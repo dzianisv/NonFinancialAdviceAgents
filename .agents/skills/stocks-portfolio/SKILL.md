@@ -7,8 +7,8 @@ description: >
   brokerage positions", "update the stock book", "sync Carta into the sheet", or to
   fix a broken price/ticker/table on any brokerage or Equity tab. Read-only data
   retrieval from brokers and Carta: NEVER sign, accept, exercise, or transact — quantity
-  and cert data only. Crypto/DeFi wallets are OUT OF SCOPE (that's the `crypto-portfolio`
-  skill) — COIN (Coinbase Global) is a STOCK, never crypto, even though the name suggests
+  and cert data only. Crypto/DeFi wallets are OUT OF SCOPE (that's `crypto-portfolio-sentry`
+  in github.com/dzianisv/skills) — COIN (Coinbase Global) is a STOCK, never crypto, even though the name suggests
   otherwise.
 license: MIT
 compatibility: >
@@ -28,7 +28,7 @@ equity from Carta (options/RSUs/shares valued from each certificate's own detail
 never its summary-page rollup).
 
 **Scope boundary:** this skill owns stocks + PE. Crypto/DeFi wallets are the
-`crypto-portfolio` skill's job — don't let a "Crypto" typed row on any brokerage tab go
+`crypto-portfolio-sentry` skill's job (github.com/dzianisv/skills) — don't let a "Crypto" typed row on any brokerage tab go
 unchallenged (COIN is Coinbase the *company*, a NASDAQ stock; MSTR is a stock that holds
 BTC on its balance sheet, still a stock). Grep every tab's Type column for "Crypto" before
 trusting a stock-side total.
@@ -68,7 +68,7 @@ trusting a stock-side total.
 | Fidelity | `2067628127` | 5 accounts: Brokerage, Trad IRA, Roth, HSA, Cash-Mgmt TOD |
 | Banks | `777000111` | Bank cash rows (Технобанк/Revolut/Paysera/CapitalOne/МТБанк) + Vault (Father/Anton) |
 | Equity | `1787009395` | Private equity from Carta — Company/Security/Type/Shares/Vested/Strike/FMV/Value/Tax est/Notes |
-| DeFi | `97679918` | Owned by `crypto-portfolio` skill, not this one — don't write here |
+| DeFi | `97679918` | Owned by `crypto-portfolio-sentry` (github.com/dzianisv/skills), not this one — don't write here |
 | Totals | `1920653426` | Asset-class Weight/Position/Value/Monthly-Yield breakdown |
 
 Column schema shared by Brokerages/IBKR/Chase/Fidelity: `Position, Quantity, Type, Cost
@@ -77,7 +77,7 @@ Basis, Price (=GOOGLEFINANCE), Value, PnL, FMV`.
 **Grand net worth = `Totals!C11`** = SUM of Brokerages + `DeFi!I1` + IBKR + Fidelity +
 Chase + Banks + `Equity!L1` (plain ranges, not structured refs). Stable cells that Totals
 depends on and that row-edits must never move or break: `Equity!L1` (PE total value,
-`Equity!K1` label "PE TOTAL:"), `DeFi!I1` (owned by crypto-portfolio).
+`Equity!K1` label "PE TOTAL:"), `DeFi!I1` (owned by crypto-portfolio-sentry).
 
 ## gws / Sheets API gotchas (each one caused a real failure this session)
 
