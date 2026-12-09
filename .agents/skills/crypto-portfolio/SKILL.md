@@ -8,7 +8,7 @@ description: >
   positions", "refresh the DeFi snapshot", "what's in my wallets", or to update the DeFi
   tab of the portfolio Google Sheet. Read-only data retrieval: no signing, no execution,
   no advice — for managing/rebalancing the book use `defi-portfolio-manager`; for realized
-  historical yield use `defi-pnl`.
+  historical yield use `crypto-portfolio-sentry` (history audit mode) in github.com/dzianisv/skills.
 license: MIT
 compatibility: >
   Needs a browser session (claude-in-chrome / chrome-use) for debank.com, plus network
