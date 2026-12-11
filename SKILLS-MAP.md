@@ -66,6 +66,7 @@ QUESTION TYPE
 | analyse-smartmoney-form4 | weekly | silent-unless-new-filing |
 | portfolio-monitor | weekly | silent-unless-discipline-breach |
 | credit-cycle-watch | weekly | silent-unless-verdict-change-or-trigger |
+| smart-money-weekly | weekly | silent-unless-movement |
 
 ### On-demand (user or orchestrator triggers)
 

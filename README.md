@@ -752,6 +752,46 @@ fetches, normalizes, and dedupes the financial-news pipeline. Remaining standalo
 
 ---
 
+## Smart-money weekly digest (`smart-money-weekly`)
+
+A weekly notify-only digest of smart-money flow: what moved this week among the **top 5 hedge funds' 13F filings** (Berkshire, Bridgewater, Soros, Duquesne, Appaloosa), **Pelosi (PTR) and Trump (OGE 278-T) trades**, and **insider Form 4 buys/sells in QQQ stocks**. It reports only new movements — a week with no movement is silent.
+
+It reuses the retrieval rules from `smart-money-signals` (sources, forms, lags, price rules — the canonical copy) and the QQQ universe from `stocks-report`; it does not duplicate them. The gather seats (`analyse-smartmoney-13f`, `analyse-smartmoney-ptr`, `analyse-smartmoney-form4`) do the pulling. The skill is the consolidation layer: it diffs every run against a **state file** and never repeats a movement already reported. The state file is read first and written back every run, even when silent.
+
+### What counts as a movement
+
+- **13F:** a new filing from one of the five, or an add / cut / exit in a QQQ stock in the latest filing. (Moves quarterly — most weeks this leg is silent.)
+- **PTR / OGE:** a new Pelosi or Trump trade, or a new trade by another tracked congressman in a QQQ stock.
+- **Form 4:** any open-market buy (any size); any open-market sale of $1M+ in the week, or 3+ insiders selling the same name in the week. Form 144 is a plan, not a sale — the digest cites the Form 4.
+
+### Setting up the weekly job (Muse)
+
+Create a scheduled job, weekly, Monday morning, owned by your portfolio goal, delivering to your stocks chat. The job body is a pointer to the skill — the skill holds the rules, the body holds only the schedule, the state-file path, and the delivery:
+
+```
+Read `.agents/skills/smart-money-weekly/SKILL.md` every run and follow it.
+State file: <path to your smart-money-weekly-state.md> — read it first,
+write it back every run even when silent; never report a movement already in it.
+Notify only when at least one movement fires; otherwise silent.
+Post the note to this chat and to Telegram via the shared helper
+(see below). Suggestions only — never trade, never move money.
+```
+
+First run establishes the baseline from the latest filings and reports nothing already in the state file. If the state file is missing mid-run, rebuild it from the latest filings and say so in the run notes.
+
+### Posting to Muse chat + Telegram
+
+- **Muse chat:** the job's delivery chat. Set it when you create the job; the run's note goes there on every movement.
+- **Telegram:** create a bot with BotFather and store its token in Bitwarden Secrets Manager (do not paste the token into the skill, the job body, or the repo). A small helper reads the token from Secrets Manager at runtime and posts the note:
+
+```bash
+telegram-notify "Bridgewater cut NVDA ~30% to 2.69M sh (Q3 13F, filed Nov 16)"
+```
+
+Send `/start` to the bot once from your Telegram account so it knows your chat. Until then the helper prints `no chat id yet` — the job notes `telegram pending /start` in the state file, skips Telegram, and does not fail the run. The bot token never appears in any file the job touches.
+
+---
+
 ## Citation Validation Harness
 
 Every `web_fetch` call during narrative analysis is logged and verified after each agent turn. Hallucinated sources (cited but never fetched) are caught **outside the LLM loop** — the agent cannot self-validate past this gate.
