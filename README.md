@@ -754,15 +754,17 @@ fetches, normalizes, and dedupes the financial-news pipeline. Remaining standalo
 
 ## Smart-money weekly digest (`smart-money-weekly`)
 
-A weekly notify-only digest of smart-money flow: what moved this week among the **top 5 hedge funds' 13F filings** (Berkshire, Bridgewater, Soros, Duquesne, Appaloosa), **Pelosi (PTR) and Trump (OGE 278-T) trades**, and **insider Form 4 buys/sells in QQQ stocks**. It reports only new movements — a week with no movement is silent.
+A weekly notify-only digest of smart-money flow: what moved this week among the **top 5 hedge funds' 13F filings** (Berkshire, Bridgewater, Soros, Duquesne, Appaloosa) **plus the largest movers across all 13F filers** (top 3 sellers + top 3 buyers by $ each quarter — the leg that catches a Renaissance or Edgewood the named five miss), **Pelosi (PTR) and Trump (OGE 278-T) trades** plus any other member of Congress with a QQQ trade in the last 45 days, **insider Form 4 buys/sells in QQQ stocks** (including warning flips when the 6-month tally turns a warning on or off), **ARK daily trades** (net ≥ $5M/week per QQQ ticker), and **real-time fund flows / prime-broker exposure** between 13Fs. Movements touching a held ticker are flagged `[HELD]`. It reports only new movements — a week with no movement is silent. On every 13F quarter it renders the who-sold chart (weekly candles, shaded filing window with range/avg close, fund table, insider dots) and attaches it.
 
 It reuses the retrieval rules from `smart-money-signals` (sources, forms, lags, price rules — the canonical copy) and the QQQ universe from `stocks-report`; it does not duplicate them. The gather seats (`analyse-smartmoney-13f`, `analyse-smartmoney-ptr`, `analyse-smartmoney-form4`) do the pulling. The skill is the consolidation layer: it diffs every run against a **state file** and never repeats a movement already reported. The state file is read first and written back every run, even when silent.
 
 ### What counts as a movement
 
-- **13F:** a new filing from one of the five, or an add / cut / exit in a QQQ stock in the latest filing. (Moves quarterly — most weeks this leg is silent.)
-- **PTR / OGE:** a new Pelosi or Trump trade, or a new trade by another tracked congressman in a QQQ stock.
-- **Form 4:** any open-market buy (any size); any open-market sale of $1M+ in the week, or 3+ insiders selling the same name in the week. Form 144 is a plan, not a sale — the digest cites the Form 4.
+- **13F:** a new filing from one of the five, or an add / cut / exit in a QQQ stock in the latest filing. (Moves quarterly — most weeks this leg is silent.) **Largest movers:** once per quarter, top 3 sellers + top 3 buyers by $ across all filers in QQQ stocks.
+- **PTR / OGE:** a new Pelosi or Trump trade, or a new trade by another tracked congressman in a QQQ stock. The congress set is re-derived each run (PTR trade in a QQQ stock in the last 45 days).
+- **Form 4:** any open-market buy (any size); any open-market sale of $1M+ in the week, or 3+ insiders selling the same name in the week. Form 144 is a plan, not a sale — the digest cites the Form 4. **Warning flip:** a QQQ ticker's 6-month insider warning turning ON (sales ≥ $100M, zero buys) or OFF.
+- **ARK:** net weekly flow ≥ $5M in either direction in a QQQ ticker.
+- **Flows:** a fresh weekly print (Lipper/EPFR, Goldman prime broker) at a 12-week extreme in tech/semi flows or AI/chip exposure.
 
 ### Setting up the weekly job (Muse)
 
