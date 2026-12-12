@@ -26,9 +26,11 @@ EDGAR FTS (8-Ks, ciks-only - the `q` name phrase undercounts, see README),
 GDELT DOC API artlist (tier-2 press; rate-limited, best-effort).
 
 Cache: data/cache/ is LOCAL ONLY (companyfacts ~4MB x 30) and is not
-committed. The bundles in bundles/ are the frozen deliverables and ARE
-committed. Never write or reconstruct news: the builder fetches and
-filters real articles only.
+committed — EXCEPT the GDELT news cache (data/cache/gdelt_*.json), which
+is tracked in git-lfs (.gitattributes) and IS committed, so a fetched
+month is never re-fetched by anyone. The bundles in bundles/ are the
+frozen deliverables and ARE committed. Never write or reconstruct news:
+the builder fetches and filters real articles only.
 """
 import argparse
 import calendar
@@ -699,6 +701,18 @@ def load_all_8k(t):
 
 
 # ------------------------------------------------------------------ GDELT
+# GDELT cache semantics (Dec 12, 2026 fix — the old code cached failures
+# permanently: 71 of 73 cache files were rate_limited/failed and never
+# retried, which is why pass 2 fetched 0 of 2,259 candidate months).
+# Fetched news is cached forever (a past month's press never changes);
+# a 429 is cached 24h (day-scale limit, retrying sooner is pointless);
+# any other failure is cached 1h. Old-format entries without a timestamp
+# are treated as expired and re-fetched.
+GDELT_REQUEST_DELAY_S = 12     # throttle between real requests only
+GDELT_RATE_LIMIT_RETRY_S = 86400
+GDELT_FAILED_RETRY_S = 3600
+
+
 def gdelt_fetch(t, month_end):
     """GDELT artlist for a ticker, trailing 90 days to month_end.
 
@@ -706,12 +720,23 @@ def gdelt_fetch(t, month_end):
     The query's enddatetime filters on PUBLICATION date (validated
     2026-12-12); seendate is the ingestion date (~1 day lag) and is
     recorded, not used as a filter. One request per 12s, one 30s retry
-    on 429. Cached per (ticker, month)."""
+    on 429. Cached per (ticker, month) in data/cache/gdelt_*.json
+    (git-lfs, see module docstring). The 12s throttle applies only
+    after a real HTTP request, never on a cache hit — re-runs over
+    cached months are fast instead of sleeping 12s per candidate."""
     import datetime
     name = f"gdelt_{t}_{month_end[:7]}.json"
     cached = load_cache(name)
-    if cached is not None:
-        return cached["status"], cached["articles"]
+    if isinstance(cached, dict):
+        if cached.get("status") == "fetched":
+            return cached["status"], cached.get("articles") or []
+        retry_after = cached.get("retry_after_s")
+        cached_at = cached.get("cached_at")
+        if retry_after is not None and cached_at is not None:
+            if time.time() < cached_at + retry_after:
+                # Fresh failure: return it without spending a request.
+                return cached["status"], cached.get("articles") or []
+        # Expired failure (or old format without a timestamp): re-fetch.
     m = datetime.date(int(month_end[:4]), int(month_end[5:7]),
                       int(month_end[8:10]))
     start = m - datetime.timedelta(days=89)
@@ -742,7 +767,19 @@ def gdelt_fetch(t, month_end):
             time.sleep(5)
             status = "failed"
             break
-    save_cache(name, {"status": status, "articles": articles})
+    now = time.time()
+    if status == "fetched":
+        save_cache(name, {"status": status, "articles": articles,
+                          "cached_at": now})
+    elif status == "rate_limited":
+        save_cache(name, {"status": status, "articles": [],
+                          "cached_at": now,
+                          "retry_after_s": GDELT_RATE_LIMIT_RETRY_S})
+    else:
+        save_cache(name, {"status": status, "articles": [],
+                          "cached_at": now,
+                          "retry_after_s": GDELT_FAILED_RETRY_S})
+    time.sleep(GDELT_REQUEST_DELAY_S)
     return status, articles
 
 
@@ -1192,7 +1229,9 @@ def main():
                 changed = True
                 print(f"{m[:7]} {t}: gdelt {status} "
                       f"n={len(articles)}", flush=True)
-                time.sleep(12)
+                # No sleep here: gdelt_fetch throttles (12s) only after a
+                # real HTTP request. Sleeping on cache hits made a re-run
+                # over cached months take ~12s per candidate for nothing.
             if changed:
                 write_json_atomic(p, bundle)
         write_inventory()
