@@ -35,8 +35,8 @@ Goal: no advice without a backtest. One suite per advice family, in this order. 
 
 ## Status
 
-- options-flow: SEEDED — straddle proxy + drawdown tested Dec 12, 2026 on 12 tickers + COIN (pooled straddle proxy INCONCLUSIVE, fixed −15% FAIL; NVDA −15% the exception, it PASSES; COIN −15% loses badly). Confidence bootstrap NOT yet computed — the suite rerun adds it.
+- options-flow: DONE Dec 12, 2026 — straddle proxy PASS at 42d only (P=0.96), INCONCLUSIVE at 21/63d; drawdown −20%/−25% PASS at all horizons (P=1.00, −25% 21d P=0.97); −15% PASS at 63d only, INCONCLUSIVE at 21/42d. Unusual options flow UNTESTABLE (paid data).
 - peter-lynch-fundamentals: DONE Dec 12, 2026 — trailing-PEG proxy < 1.0 FAIL at all horizons OOS (episode entries + daily-crossing sensitivity); IS fails too, so no OOS-decay story. Exit leg (> 2.0) rarely fires inside 63d.
-- weinstein-technical: DONE Dec 12, 2026 — stage-2 entry FAIL at 21d OOS, INCONCLUSIVE at 42/63d (headline all-crossings + episode sensitivity agree); IS no better. Exit leg (first weekly close below MA30) loses ~6.7pp median vs holding the same entries to 63d, negative for all 30 tickers.
+- weinstein-technical: FIXED + RE-RUN Dec 12, 2026 — look-ahead fixed (entry/exit at the next trading day's close). Price-only INCONCLUSIVE at all horizons OOS (21d P=0.53, median edge 0.01pp — the old FAIL flipped on a knife edge; 42d P=0.68, 63d P=0.79). Full-rule (cross + volume + RS + market) INCONCLUSIVE at all horizons: 42d P=1.00, 63d P=0.99, but n=13 OOS, too small to PASS. Basing split: entries after >= 4 weeks below the MA beat random at every horizon (63d +11.27% vs +3.64%); 1–3-week dip crosses lag. Exit leg still loses vs holding to 63d (−1.53% vs +3.96% OOS).
 - ptr, insider, 13f: QUEUED, in order.
 - Living results page: updated per suite as it lands.
