@@ -37,5 +37,6 @@ Goal: no advice without a backtest. One suite per advice family, in this order. 
 
 - options-flow: SEEDED — straddle proxy + drawdown tested Dec 12, 2026 on 12 tickers + COIN (pooled straddle proxy INCONCLUSIVE, fixed −15% FAIL; NVDA −15% the exception, it PASSES; COIN −15% loses badly). Confidence bootstrap NOT yet computed — the suite rerun adds it.
 - peter-lynch-fundamentals: DONE Dec 12, 2026 — trailing-PEG proxy < 1.0 FAIL at all horizons OOS (episode entries + daily-crossing sensitivity); IS fails too, so no OOS-decay story. Exit leg (> 2.0) rarely fires inside 63d.
-- weinstein-technical, ptr, insider, 13f: QUEUED, in order.
+- weinstein-technical: DONE Dec 12, 2026 — stage-2 entry FAIL at 21d OOS, INCONCLUSIVE at 42/63d (headline all-crossings + episode sensitivity agree); IS no better. Exit leg (first weekly close below MA30) loses ~6.7pp median vs holding the same entries to 63d, negative for all 30 tickers.
+- ptr, insider, 13f: QUEUED, in order.
 - Living results page: updated per suite as it lands.
