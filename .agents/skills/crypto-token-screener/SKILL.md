@@ -1,6 +1,6 @@
 ---
 name: crypto-token-screener
-description: Screen crypto tokens for real, BTC-beating fundamentals — find the "next HYPE" or judge whether a token (HYPE, AAVE, JUP, ASTER, PUMP, SOL, a new launch) is worth owning vs just holding Bitcoin. Use for "is this token a real infra token", "what could be the next HYPE", "does this token have real fundamentals", "screen these tokens", "is X overpriced vs BTC", "find undervalued real-cashflow tokens". Applies a 6-point value-accrual filter with BTC as the hurdle rate. Notification-first; educational, not financial advice. NOT for answering an investor's buy/sell/timing question (use crypto-advisor) or backtesting a trading strategy (use the backtest gate).
+description: Screen crypto tokens for real, BTC-beating fundamentals — builds a per-token table with mcap, holder revenue (fees), P/E (mcap÷holder-rev, i.e. mcap/fees), holder yield, mcap/FDV, and % vs BTC. Use it to find the "next HYPE" or judge whether a token (HYPE, AAVE, JUP, ASTER, PUMP, SOL, a new launch) is worth owning vs just holding Bitcoin. Applies a 6-point value-accrual filter with BTC as the hurdle rate. Notification-first; educational, not financial advice. NOT for answering an investor's buy/sell/timing question (use crypto-advisor) or backtesting a trading strategy (use the backtest gate).
 license: MIT
 compatibility: opencode (needs network for DefiLlama + CoinGecko APIs)
 metadata:
