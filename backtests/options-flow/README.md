@@ -16,31 +16,39 @@ FAIL if P ≤ 0.50 OR OOS median < random median. Else INCONCLUSIVE.
 | 42d | 538 | +3.10% | +2.36% | 0.96 | PASS |
 | 63d | 529 | +3.99% | +3.64% | 0.86 | INCONCLUSIVE |
 
-## Drawdown tiers (first close L% below trailing 252d high)
+## Drawdown tiers (first close L% below trailing 252d high of the CLOSE)
 
 | Level | Horizon | OOS n | Signal med | Random med | P | Verdict |
 |---|---:|---:|---:|---:|---|---|
-| −15% | 21d | 569 | +1.24% | +1.14% | 0.53 | INCONCLUSIVE |
-| −15% | 42d | 560 | +3.50% | +2.36% | 0.96 | PASS |
-| −15% | 63d | 552 | +6.55% | +3.64% | 1.00 | PASS |
-| −20% | 21d | 378 | +2.22% | +1.14% | 0.94 | INCONCLUSIVE |
-| −20% | 42d | 365 | +6.66% | +2.36% | 1.00 | PASS |
-| −20% | 63d | 353 | +8.51% | +3.64% | 1.00 | PASS |
-| −25% | 21d | 239 | +3.18% | +1.14% | 1.00 | PASS |
-| −25% | 42d | 235 | +4.42% | +2.36% | 0.97 | PASS |
-| −25% | 63d | 230 | +7.78% | +3.64% | 1.00 | PASS |
+| −15% | 21d | 544 | +1.19% | +1.14% | 0.51 | INCONCLUSIVE |
+| −15% | 42d | 530 | +3.27% | +2.36% | 0.93 | INCONCLUSIVE |
+| −15% | 63d | 520 | +6.64% | +3.64% | 1.00 | PASS |
+| −20% | 21d | 362 | +3.02% | +1.14% | 1.00 | PASS |
+| −20% | 42d | 349 | +6.69% | +2.36% | 1.00 | PASS |
+| −20% | 63d | 341 | +8.03% | +3.64% | 1.00 | PASS |
+| −25% | 21d | 243 | +2.40% | +1.14% | 0.97 | PASS |
+| −25% | 42d | 240 | +5.06% | +2.36% | 1.00 | PASS |
+| −25% | 63d | 233 | +7.26% | +3.64% | 1.00 | PASS |
+
+Trailing high = trailing 252d high of the CLOSE, matching the seed
+`straddle-proxy-backtest.py` −15% leg (verified: NVDA −15% 42d OOS
+reproduces the seed exactly, n=23, +11.06/+9.87/73.9%). The dip-duration
+seed used the intraday high instead; the two seeds disagree and the suite
+follows the straddle seed because it is the version behind the recorded
+Dec 12 −15% verdict.
 
 ## Notes
 
 - The edge is in the median, not the win rate: win rates barely beat
   random (two-proportion z mostly non-significant); dip-buying wins
   bigger when it wins. 21d is weak everywhere; the edge shows at 42/63d.
-- IS→OOS decay is visible (e.g. −20% 63d IS median +16.08% vs OOS
-  +8.51%) — OOS still passes.
-- This REVERSES the Dec 12 12-ticker finding (−15% FAILED OOS): the
-  12-name universe was growth-heavy; the 30-name universe adds
-  defensives, and the benchmark here is OOS-only random timing. The
-  12-ticker result stands for that universe.
+- IS→OOS decay is visible (e.g. −20% 63d IS median +15.28% vs OOS
+  +8.03%) — OOS still passes.
+- −15% vs the Dec 12 12-ticker FAIL: on the 30-name universe under the
+  plan's P+median rule, −15% is INCONCLUSIVE at 21/42d (42d P=0.93, just
+  under the bar) and PASS at 63d. The Dec 12 FAIL was on 12 growth-heavy
+  names under the mean+median+win rule vs all-period random timing; it
+  stands for that universe and rule, not for this one.
 - Unusual options flow: UNTESTABLE with free data — see
   `unusual-options-flow-untestable.md`.
 - Hindsight caveat: the 30-name universe is today's liquid leaders, not

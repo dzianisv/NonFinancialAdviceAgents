@@ -143,7 +143,12 @@ def main():
         close.index = pd.to_datetime(close.index).tz_localize(None)
         high.index = pd.to_datetime(high.index).tz_localize(None)
         close, high = close.align(high, join="inner")
-        roll_high = high.rolling(WINDOW, min_periods=WINDOW).max()
+        # Trailing high of the CLOSE (not the intraday high) — matches the
+        # seed straddle-proxy-backtest.py -15% leg, whose Dec 12 FAIL this
+        # suite re-tests. (The dip-duration seed used the intraday high;
+        # the two seeds disagree; the close-based version is the one behind
+        # the recorded Dec 12 verdict.)
+        roll_high = close.rolling(WINDOW, min_periods=WINDOW).max()
         dd = close / roll_high - 1.0
         allr = {h: {"is": [], "oos": []} for h in HORIZONS}
         for h in HORIZONS:
