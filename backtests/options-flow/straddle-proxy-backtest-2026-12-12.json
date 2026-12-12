@@ -1,0 +1,7140 @@
+{
+  "suite": "options-flow",
+  "signal": "straddle_proxy",
+  "spec": "Straddle-low proxy entry (0.8 * 30d realized vol * sqrt(T)), monthly expiries, anchor E-21d. Horizons 21/42/63 trading days. 5 bps cost on signal and random returns. IS < 2022-01-01, OOS >= 2022-01-01.",
+  "label": "PROXY \u2014 realized-vol proxy of the straddle, NOT actual options prices. Historical options chains are paid data.",
+  "caveats": [
+    "Hindsight: the 30-name universe is today's liquid leaders, not a point-in-time universe \u2014 backtested returns are inflated vs what a 2016 picker would have held.",
+    "Random timing = buying the same stock on a random day, same horizon, net of the same 5 bps cost."
+  ],
+  "verdict_rule": "PASS if P >= 0.95 AND OOS median > random median AND OOS n >= 20. FAIL if P <= 0.50 OR OOS median < random median. Else INCONCLUSIVE.",
+  "signals": {
+    "21d_is": {
+      "signal": {
+        "n": 515,
+        "mean_pct": 2.92,
+        "median_pct": 2.68,
+        "win_rate_pct": 66.6,
+        "min_pct": -23.14,
+        "max_pct": 33.04
+      },
+      "random": {
+        "n": 45720,
+        "mean_pct": 1.87,
+        "median_pct": 1.93,
+        "win_rate_pct": 62.8,
+        "min_pct": -50.31,
+        "max_pct": 61.03
+      },
+      "up_down_signal": {
+        "n": 515,
+        "pct_up": 66.6,
+        "pct_down": 33.4,
+        "pct_flat": 0.0,
+        "median_pct": 2.68
+      },
+      "up_down_random": {
+        "n": 45720,
+        "pct_up": 62.8,
+        "pct_down": 37.2,
+        "pct_flat": 0.0,
+        "median_pct": 1.93
+      },
+      "confidence_P": 0.9912,
+      "win_rate_z": {
+        "z": 1.77,
+        "p_two_sided": 0.076
+      }
+    },
+    "21d_oos": {
+      "signal": {
+        "n": 546,
+        "mean_pct": 1.46,
+        "median_pct": 1.27,
+        "win_rate_pct": 56.6,
+        "min_pct": -34.46,
+        "max_pct": 36.73
+      },
+      "random": {
+        "n": 36600,
+        "mean_pct": 1.44,
+        "median_pct": 1.14,
+        "win_rate_pct": 56.1,
+        "min_pct": -53.04,
+        "max_pct": 53.71
+      },
+      "up_down_signal": {
+        "n": 546,
+        "pct_up": 56.6,
+        "pct_down": 43.4,
+        "pct_flat": 0.0,
+        "median_pct": 1.27
+      },
+      "up_down_random": {
+        "n": 36600,
+        "pct_up": 56.1,
+        "pct_down": 43.9,
+        "pct_flat": 0.0,
+        "median_pct": 1.14
+      },
+      "confidence_P": 0.7202,
+      "win_rate_z": {
+        "z": 0.22,
+        "p_two_sided": 0.824
+      },
+      "verdict": "INCONCLUSIVE"
+    },
+    "42d_is": {
+      "signal": {
+        "n": 515,
+        "mean_pct": 4.66,
+        "median_pct": 4.66,
+        "win_rate_pct": 69.3,
+        "min_pct": -45.71,
+        "max_pct": 62.62
+      },
+      "random": {
+        "n": 45720,
+        "mean_pct": 3.82,
+        "median_pct": 3.76,
+        "win_rate_pct": 66.7,
+        "min_pct": -52.57,
+        "max_pct": 76.29
+      },
+      "up_down_signal": {
+        "n": 515,
+        "pct_up": 69.3,
+        "pct_down": 30.7,
+        "pct_flat": 0.0,
+        "median_pct": 4.66
+      },
+      "up_down_random": {
+        "n": 45720,
+        "pct_up": 66.7,
+        "pct_down": 33.3,
+        "pct_flat": 0.0,
+        "median_pct": 3.76
+      },
+      "confidence_P": 0.9844,
+      "win_rate_z": {
+        "z": 1.23,
+        "p_two_sided": 0.2177
+      }
+    },
+    "42d_oos": {
+      "signal": {
+        "n": 538,
+        "mean_pct": 3.94,
+        "median_pct": 3.1,
+        "win_rate_pct": 60.0,
+        "min_pct": -39.83,
+        "max_pct": 77.63
+      },
+      "random": {
+        "n": 35970,
+        "mean_pct": 3.11,
+        "median_pct": 2.36,
+        "win_rate_pct": 58.8,
+        "min_pct": -53.49,
+        "max_pct": 88.71
+      },
+      "up_down_signal": {
+        "n": 538,
+        "pct_up": 60.0,
+        "pct_down": 40.0,
+        "pct_flat": 0.0,
+        "median_pct": 3.1
+      },
+      "up_down_random": {
+        "n": 35970,
+        "pct_up": 58.8,
+        "pct_down": 41.2,
+        "pct_flat": 0.0,
+        "median_pct": 2.36
+      },
+      "confidence_P": 0.9612,
+      "win_rate_z": {
+        "z": 0.6,
+        "p_two_sided": 0.5503
+      },
+      "verdict": "PASS"
+    },
+    "63d_is": {
+      "signal": {
+        "n": 515,
+        "mean_pct": 6.48,
+        "median_pct": 5.99,
+        "win_rate_pct": 70.3,
+        "min_pct": -49.26,
+        "max_pct": 90.1
+      },
+      "random": {
+        "n": 45720,
+        "mean_pct": 5.77,
+        "median_pct": 5.41,
+        "win_rate_pct": 69.6,
+        "min_pct": -57.22,
+        "max_pct": 90.52
+      },
+      "up_down_signal": {
+        "n": 515,
+        "pct_up": 70.3,
+        "pct_down": 29.7,
+        "pct_flat": 0.0,
+        "median_pct": 5.99
+      },
+      "up_down_random": {
+        "n": 45720,
+        "pct_up": 69.6,
+        "pct_down": 30.4,
+        "pct_flat": 0.0,
+        "median_pct": 5.41
+      },
+      "confidence_P": 0.9089,
+      "win_rate_z": {
+        "z": 0.34,
+        "p_two_sided": 0.7328
+      }
+    },
+    "63d_oos": {
+      "signal": {
+        "n": 529,
+        "mean_pct": 5.5,
+        "median_pct": 3.99,
+        "win_rate_pct": 60.1,
+        "min_pct": -39.32,
+        "max_pct": 86.18
+      },
+      "random": {
+        "n": 35340,
+        "mean_pct": 4.79,
+        "median_pct": 3.64,
+        "win_rate_pct": 60.7,
+        "min_pct": -59.76,
+        "max_pct": 111.01
+      },
+      "up_down_signal": {
+        "n": 529,
+        "pct_up": 60.1,
+        "pct_down": 39.9,
+        "pct_flat": 0.0,
+        "median_pct": 3.99
+      },
+      "up_down_random": {
+        "n": 35340,
+        "pct_up": 60.7,
+        "pct_down": 39.3,
+        "pct_flat": 0.0,
+        "median_pct": 3.64
+      },
+      "confidence_P": 0.8616,
+      "win_rate_z": {
+        "z": -0.26,
+        "p_two_sided": 0.7925
+      },
+      "verdict": "INCONCLUSIVE"
+    }
+  },
+  "per_ticker": {
+    "NVDA": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 58.78,
+      "entries": 30,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 7.29,
+            "median_pct": 12.56,
+            "win_rate_pct": 64.7,
+            "min_pct": -16.21,
+            "max_pct": 29.54
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 5.71,
+            "median_pct": 6.01,
+            "win_rate_pct": 69.8,
+            "min_pct": -36.91,
+            "max_pct": 55.49
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 64.7,
+            "pct_down": 35.3,
+            "pct_flat": 0.0,
+            "median_pct": 12.56
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 69.8,
+            "pct_down": 30.2,
+            "pct_flat": 0.0,
+            "median_pct": 6.01
+          },
+          "confidence_P": 0.9747,
+          "win_rate_z": {
+            "z": -0.46,
+            "p_two_sided": 0.6482
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 13,
+            "mean_pct": 1.21,
+            "median_pct": -1.39,
+            "win_rate_pct": 46.2,
+            "min_pct": -27.87,
+            "max_pct": 27.51
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 4.11,
+            "median_pct": 3.08,
+            "win_rate_pct": 61.0,
+            "min_pct": -40.9,
+            "max_pct": 51.6
+          },
+          "up_down_signal": {
+            "n": 13,
+            "pct_up": 46.2,
+            "pct_down": 53.8,
+            "pct_flat": 0.0,
+            "median_pct": -1.39
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 61.0,
+            "pct_down": 39.0,
+            "pct_flat": 0.0,
+            "median_pct": 3.08
+          },
+          "confidence_P": 0.1232,
+          "win_rate_z": {
+            "z": -1.09,
+            "p_two_sided": 0.2759
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 14.73,
+            "median_pct": 18.81,
+            "win_rate_pct": 76.5,
+            "min_pct": -45.71,
+            "max_pct": 62.62
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 11.91,
+            "median_pct": 12.64,
+            "win_rate_pct": 76.8,
+            "min_pct": -46.03,
+            "max_pct": 74.34
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 76.5,
+            "pct_down": 23.5,
+            "pct_flat": 0.0,
+            "median_pct": 18.81
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 76.8,
+            "pct_down": 23.2,
+            "pct_flat": 0.0,
+            "median_pct": 12.64
+          },
+          "confidence_P": 0.9009,
+          "win_rate_z": {
+            "z": -0.04,
+            "p_two_sided": 0.9716
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 12,
+            "mean_pct": 12.13,
+            "median_pct": 5.11,
+            "win_rate_pct": 58.3,
+            "min_pct": -21.97,
+            "max_pct": 71.59
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 9.36,
+            "median_pct": 6.1,
+            "win_rate_pct": 64.7,
+            "min_pct": -44.85,
+            "max_pct": 88.71
+          },
+          "up_down_signal": {
+            "n": 12,
+            "pct_up": 58.3,
+            "pct_down": 41.7,
+            "pct_flat": 0.0,
+            "median_pct": 5.11
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 64.7,
+            "pct_down": 35.3,
+            "pct_flat": 0.0,
+            "median_pct": 6.1
+          },
+          "confidence_P": 0.4328,
+          "win_rate_z": {
+            "z": -0.46,
+            "p_two_sided": 0.6451
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 17.21,
+            "median_pct": 24.78,
+            "win_rate_pct": 70.6,
+            "min_pct": -49.26,
+            "max_pct": 62.68
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 18.31,
+            "median_pct": 18.01,
+            "win_rate_pct": 80.1,
+            "min_pct": -55.33,
+            "max_pct": 86.87
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 70.6,
+            "pct_down": 29.4,
+            "pct_flat": 0.0,
+            "median_pct": 24.78
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 80.1,
+            "pct_down": 19.9,
+            "pct_flat": 0.0,
+            "median_pct": 18.01
+          },
+          "confidence_P": 0.8062,
+          "win_rate_z": {
+            "z": -0.97,
+            "p_two_sided": 0.3324
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 12,
+            "mean_pct": 11.77,
+            "median_pct": 8.43,
+            "win_rate_pct": 66.7,
+            "min_pct": -34.8,
+            "max_pct": 69.62
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 15.1,
+            "median_pct": 10.33,
+            "win_rate_pct": 68.0,
+            "min_pct": -46.81,
+            "max_pct": 98.97
+          },
+          "up_down_signal": {
+            "n": 12,
+            "pct_up": 66.7,
+            "pct_down": 33.3,
+            "pct_flat": 0.0,
+            "median_pct": 8.43
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 68.0,
+            "pct_down": 32.0,
+            "pct_flat": 0.0,
+            "median_pct": 10.33
+          },
+          "confidence_P": 0.4095,
+          "win_rate_z": {
+            "z": -0.1,
+            "p_two_sided": 0.9217
+          }
+        }
+      }
+    },
+    "MSFT": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 22.35,
+      "entries": 34,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 13,
+            "mean_pct": 5.65,
+            "median_pct": 3.91,
+            "win_rate_pct": 84.6,
+            "min_pct": -3.94,
+            "max_pct": 18.97
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.66,
+            "median_pct": 2.95,
+            "win_rate_pct": 72.3,
+            "min_pct": -26.13,
+            "max_pct": 27.56
+          },
+          "up_down_signal": {
+            "n": 13,
+            "pct_up": 84.6,
+            "pct_down": 15.4,
+            "pct_flat": 0.0,
+            "median_pct": 3.91
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 72.3,
+            "pct_down": 27.7,
+            "pct_flat": 0.0,
+            "median_pct": 2.95
+          },
+          "confidence_P": 0.7371,
+          "win_rate_z": {
+            "z": 0.99,
+            "p_two_sided": 0.3229
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 2.71,
+            "median_pct": 3.94,
+            "win_rate_pct": 65.0,
+            "min_pct": -12.69,
+            "max_pct": 20.37
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.09,
+            "median_pct": 0.77,
+            "win_rate_pct": 54.0,
+            "min_pct": -18.93,
+            "max_pct": 31.36
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 65.0,
+            "pct_down": 35.0,
+            "pct_flat": 0.0,
+            "median_pct": 3.94
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 54.0,
+            "pct_down": 46.0,
+            "pct_flat": 0.0,
+            "median_pct": 0.77
+          },
+          "confidence_P": 0.9489,
+          "win_rate_z": {
+            "z": 0.98,
+            "p_two_sided": 0.3281
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 13,
+            "mean_pct": 8.22,
+            "median_pct": 9.3,
+            "win_rate_pct": 84.6,
+            "min_pct": -5.08,
+            "max_pct": 31.2
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 5.4,
+            "median_pct": 5.69,
+            "win_rate_pct": 81.0,
+            "min_pct": -17.76,
+            "max_pct": 35.5
+          },
+          "up_down_signal": {
+            "n": 13,
+            "pct_up": 84.6,
+            "pct_down": 15.4,
+            "pct_flat": 0.0,
+            "median_pct": 9.3
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 81.0,
+            "pct_down": 19.0,
+            "pct_flat": 0.0,
+            "median_pct": 5.69
+          },
+          "confidence_P": 0.9495,
+          "win_rate_z": {
+            "z": 0.33,
+            "p_two_sided": 0.7387
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 4.29,
+            "median_pct": 3.59,
+            "win_rate_pct": 55.0,
+            "min_pct": -13.96,
+            "max_pct": 30.16
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 2.47,
+            "median_pct": 1.75,
+            "win_rate_pct": 57.3,
+            "min_pct": -25.64,
+            "max_pct": 39.57
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 55.0,
+            "pct_down": 45.0,
+            "pct_flat": 0.0,
+            "median_pct": 3.59
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 57.3,
+            "pct_down": 42.7,
+            "pct_flat": 0.0,
+            "median_pct": 1.75
+          },
+          "confidence_P": 0.7673,
+          "win_rate_z": {
+            "z": -0.21,
+            "p_two_sided": 0.8368
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 13,
+            "mean_pct": 10.7,
+            "median_pct": 9.26,
+            "win_rate_pct": 92.3,
+            "min_pct": -5.58,
+            "max_pct": 34.27
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 8.18,
+            "median_pct": 8.49,
+            "win_rate_pct": 85.0,
+            "min_pct": -19.18,
+            "max_pct": 47.86
+          },
+          "up_down_signal": {
+            "n": 13,
+            "pct_up": 92.3,
+            "pct_down": 7.7,
+            "pct_flat": 0.0,
+            "median_pct": 9.26
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 85.0,
+            "pct_down": 15.0,
+            "pct_flat": 0.0,
+            "median_pct": 8.49
+          },
+          "confidence_P": 0.6499,
+          "win_rate_z": {
+            "z": 0.74,
+            "p_two_sided": 0.4604
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 6.46,
+            "median_pct": 4.63,
+            "win_rate_pct": 70.0,
+            "min_pct": -16.69,
+            "max_pct": 38.21
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 3.87,
+            "median_pct": 2.08,
+            "win_rate_pct": 58.1,
+            "min_pct": -26.78,
+            "max_pct": 41.65
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 70.0,
+            "pct_down": 30.0,
+            "pct_flat": 0.0,
+            "median_pct": 4.63
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 58.1,
+            "pct_down": 41.9,
+            "pct_flat": 0.0,
+            "median_pct": 2.08
+          },
+          "confidence_P": 0.7504,
+          "win_rate_z": {
+            "z": 1.07,
+            "p_two_sided": 0.2864
+          }
+        }
+      }
+    },
+    "AAPL": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 26.63,
+      "entries": 36,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 14,
+            "mean_pct": 3.52,
+            "median_pct": 3.77,
+            "win_rate_pct": 71.4,
+            "min_pct": -13.08,
+            "max_pct": 20.39
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.02,
+            "median_pct": 3.82,
+            "win_rate_pct": 68.4,
+            "min_pct": -28.48,
+            "max_pct": 36.09
+          },
+          "up_down_signal": {
+            "n": 14,
+            "pct_up": 71.4,
+            "pct_down": 28.6,
+            "pct_flat": 0.0,
+            "median_pct": 3.77
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 68.4,
+            "pct_down": 31.6,
+            "pct_flat": 0.0,
+            "median_pct": 3.82
+          },
+          "confidence_P": 0.4969,
+          "win_rate_z": {
+            "z": 0.24,
+            "p_two_sided": 0.8066
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 22,
+            "mean_pct": 1.51,
+            "median_pct": 3.0,
+            "win_rate_pct": 63.6,
+            "min_pct": -24.25,
+            "max_pct": 13.59
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.51,
+            "median_pct": 1.72,
+            "win_rate_pct": 59.4,
+            "min_pct": -24.25,
+            "max_pct": 22.4
+          },
+          "up_down_signal": {
+            "n": 22,
+            "pct_up": 63.6,
+            "pct_down": 36.4,
+            "pct_flat": 0.0,
+            "median_pct": 3.0
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 59.4,
+            "pct_down": 40.6,
+            "pct_flat": 0.0,
+            "median_pct": 1.72
+          },
+          "confidence_P": 0.7438,
+          "win_rate_z": {
+            "z": 0.4,
+            "p_two_sided": 0.6901
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 14,
+            "mean_pct": 6.44,
+            "median_pct": 7.61,
+            "win_rate_pct": 78.6,
+            "min_pct": -25.01,
+            "max_pct": 25.74
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 6.27,
+            "median_pct": 6.7,
+            "win_rate_pct": 71.7,
+            "min_pct": -34.85,
+            "max_pct": 47.62
+          },
+          "up_down_signal": {
+            "n": 14,
+            "pct_up": 78.6,
+            "pct_down": 21.4,
+            "pct_flat": 0.0,
+            "median_pct": 7.61
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 71.7,
+            "pct_down": 28.3,
+            "pct_flat": 0.0,
+            "median_pct": 6.7
+          },
+          "confidence_P": 0.608,
+          "win_rate_z": {
+            "z": 0.57,
+            "p_two_sided": 0.5673
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 2.06,
+            "median_pct": -0.9,
+            "win_rate_pct": 33.3,
+            "min_pct": -13.23,
+            "max_pct": 30.63
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 3.08,
+            "median_pct": 3.23,
+            "win_rate_pct": 60.7,
+            "min_pct": -26.04,
+            "max_pct": 34.34
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 33.3,
+            "pct_down": 66.7,
+            "pct_flat": 0.0,
+            "median_pct": -0.9
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 60.7,
+            "pct_down": 39.3,
+            "pct_flat": 0.0,
+            "median_pct": 3.23
+          },
+          "confidence_P": 0.0862,
+          "win_rate_z": {
+            "z": -2.54,
+            "p_two_sided": 0.011
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 14,
+            "mean_pct": 12.02,
+            "median_pct": 15.08,
+            "win_rate_pct": 78.6,
+            "min_pct": -29.42,
+            "max_pct": 38.17
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 9.48,
+            "median_pct": 8.57,
+            "win_rate_pct": 78.3,
+            "min_pct": -37.82,
+            "max_pct": 65.33
+          },
+          "up_down_signal": {
+            "n": 14,
+            "pct_up": 78.6,
+            "pct_down": 21.4,
+            "pct_flat": 0.0,
+            "median_pct": 15.08
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 78.3,
+            "pct_down": 21.7,
+            "pct_flat": 0.0,
+            "median_pct": 8.57
+          },
+          "confidence_P": 0.9276,
+          "win_rate_z": {
+            "z": 0.02,
+            "p_two_sided": 0.9838
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 4.0,
+            "median_pct": 3.41,
+            "win_rate_pct": 57.1,
+            "min_pct": -22.71,
+            "max_pct": 34.21
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 4.71,
+            "median_pct": 4.47,
+            "win_rate_pct": 64.1,
+            "min_pct": -29.6,
+            "max_pct": 37.45
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 57.1,
+            "pct_down": 42.9,
+            "pct_flat": 0.0,
+            "median_pct": 3.41
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 64.1,
+            "pct_down": 35.9,
+            "pct_flat": 0.0,
+            "median_pct": 4.47
+          },
+          "confidence_P": 0.3595,
+          "win_rate_z": {
+            "z": -0.66,
+            "p_two_sided": 0.5109
+          }
+        }
+      }
+    },
+    "AVGO": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 37.25,
+      "entries": 30,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 7.46,
+            "median_pct": 6.95,
+            "win_rate_pct": 88.2,
+            "min_pct": -4.7,
+            "max_pct": 17.77
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.6,
+            "median_pct": 2.75,
+            "win_rate_pct": 65.8,
+            "min_pct": -46.03,
+            "max_pct": 61.03
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 88.2,
+            "pct_down": 11.8,
+            "pct_flat": 0.0,
+            "median_pct": 6.95
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 65.8,
+            "pct_down": 34.2,
+            "pct_flat": 0.0,
+            "median_pct": 2.75
+          },
+          "confidence_P": 0.9693,
+          "win_rate_z": {
+            "z": 1.94,
+            "p_two_sided": 0.0522
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 13,
+            "mean_pct": 7.93,
+            "median_pct": 6.36,
+            "win_rate_pct": 69.2,
+            "min_pct": -5.65,
+            "max_pct": 36.73
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 3.72,
+            "median_pct": 2.63,
+            "win_rate_pct": 60.7,
+            "min_pct": -25.08,
+            "max_pct": 49.21
+          },
+          "up_down_signal": {
+            "n": 13,
+            "pct_up": 69.2,
+            "pct_down": 30.8,
+            "pct_flat": 0.0,
+            "median_pct": 6.36
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 60.7,
+            "pct_down": 39.3,
+            "pct_flat": 0.0,
+            "median_pct": 2.63
+          },
+          "confidence_P": 0.8635,
+          "win_rate_z": {
+            "z": 0.62,
+            "p_two_sided": 0.5326
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 7.4,
+            "median_pct": 9.87,
+            "win_rate_pct": 76.5,
+            "min_pct": -26.93,
+            "max_pct": 28.51
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 5.27,
+            "median_pct": 5.5,
+            "win_rate_pct": 70.7,
+            "min_pct": -45.38,
+            "max_pct": 65.66
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 76.5,
+            "pct_down": 23.5,
+            "pct_flat": 0.0,
+            "median_pct": 9.87
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 70.7,
+            "pct_down": 29.3,
+            "pct_flat": 0.0,
+            "median_pct": 5.5
+          },
+          "confidence_P": 0.9354,
+          "win_rate_z": {
+            "z": 0.52,
+            "p_two_sided": 0.605
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 12,
+            "mean_pct": 19.15,
+            "median_pct": 8.92,
+            "win_rate_pct": 83.3,
+            "min_pct": -9.53,
+            "max_pct": 77.63
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 7.76,
+            "median_pct": 5.87,
+            "win_rate_pct": 63.4,
+            "min_pct": -34.08,
+            "max_pct": 77.63
+          },
+          "up_down_signal": {
+            "n": 12,
+            "pct_up": 83.3,
+            "pct_down": 16.7,
+            "pct_flat": 0.0,
+            "median_pct": 8.92
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 63.4,
+            "pct_down": 36.6,
+            "pct_flat": 0.0,
+            "median_pct": 5.87
+          },
+          "confidence_P": 0.7029,
+          "win_rate_z": {
+            "z": 1.43,
+            "p_two_sided": 0.153
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 11.68,
+            "median_pct": 10.91,
+            "win_rate_pct": 70.6,
+            "min_pct": -11.71,
+            "max_pct": 37.98
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 7.91,
+            "median_pct": 7.81,
+            "win_rate_pct": 75.7,
+            "min_pct": -47.57,
+            "max_pct": 89.84
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 70.6,
+            "pct_down": 29.4,
+            "pct_flat": 0.0,
+            "median_pct": 10.91
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 75.7,
+            "pct_down": 24.3,
+            "pct_flat": 0.0,
+            "median_pct": 7.81
+          },
+          "confidence_P": 0.8383,
+          "win_rate_z": {
+            "z": -0.49,
+            "p_two_sided": 0.6238
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 12,
+            "mean_pct": 18.62,
+            "median_pct": 12.34,
+            "win_rate_pct": 58.3,
+            "min_pct": -16.39,
+            "max_pct": 86.18
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 11.9,
+            "median_pct": 11.3,
+            "win_rate_pct": 66.6,
+            "min_pct": -36.8,
+            "max_pct": 86.18
+          },
+          "up_down_signal": {
+            "n": 12,
+            "pct_up": 58.3,
+            "pct_down": 41.7,
+            "pct_flat": 0.0,
+            "median_pct": 12.34
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 66.6,
+            "pct_down": 33.4,
+            "pct_flat": 0.0,
+            "median_pct": 11.3
+          },
+          "confidence_P": 0.553,
+          "win_rate_z": {
+            "z": -0.61,
+            "p_two_sided": 0.544
+          }
+        }
+      }
+    },
+    "GOOGL": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 19.56,
+      "entries": 28,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 1.92,
+            "median_pct": 1.84,
+            "win_rate_pct": 61.1,
+            "min_pct": -7.52,
+            "max_pct": 10.4
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.94,
+            "median_pct": 2.23,
+            "win_rate_pct": 65.1,
+            "min_pct": -29.63,
+            "max_pct": 23.41
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 61.1,
+            "pct_down": 38.9,
+            "pct_flat": 0.0,
+            "median_pct": 1.84
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 65.1,
+            "pct_down": 34.9,
+            "pct_flat": 0.0,
+            "median_pct": 2.23
+          },
+          "confidence_P": 0.4054,
+          "win_rate_z": {
+            "z": -0.35,
+            "p_two_sided": 0.7247
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 10,
+            "mean_pct": 3.06,
+            "median_pct": 5.26,
+            "win_rate_pct": 60.0,
+            "min_pct": -11.87,
+            "max_pct": 16.13
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.63,
+            "median_pct": 1.46,
+            "win_rate_pct": 57.1,
+            "min_pct": -19.66,
+            "max_pct": 33.77
+          },
+          "up_down_signal": {
+            "n": 10,
+            "pct_up": 60.0,
+            "pct_down": 40.0,
+            "pct_flat": 0.0,
+            "median_pct": 5.26
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 57.1,
+            "pct_down": 42.9,
+            "pct_flat": 0.0,
+            "median_pct": 1.46
+          },
+          "confidence_P": 0.8781,
+          "win_rate_z": {
+            "z": 0.18,
+            "p_two_sided": 0.8551
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 4.43,
+            "median_pct": 4.78,
+            "win_rate_pct": 72.2,
+            "min_pct": -9.74,
+            "max_pct": 16.61
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.96,
+            "median_pct": 4.72,
+            "win_rate_pct": 69.2,
+            "min_pct": -29.01,
+            "max_pct": 33.4
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 72.2,
+            "pct_down": 27.8,
+            "pct_flat": 0.0,
+            "median_pct": 4.78
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 69.2,
+            "pct_down": 30.8,
+            "pct_flat": 0.0,
+            "median_pct": 4.72
+          },
+          "confidence_P": 0.5068,
+          "win_rate_z": {
+            "z": 0.27,
+            "p_two_sided": 0.7842
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 10,
+            "mean_pct": 2.66,
+            "median_pct": 1.62,
+            "win_rate_pct": 60.0,
+            "min_pct": -23.26,
+            "max_pct": 24.9
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 3.55,
+            "median_pct": 3.07,
+            "win_rate_pct": 58.1,
+            "min_pct": -29.42,
+            "max_pct": 42.16
+          },
+          "up_down_signal": {
+            "n": 10,
+            "pct_up": 60.0,
+            "pct_down": 40.0,
+            "pct_flat": 0.0,
+            "median_pct": 1.62
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 58.1,
+            "pct_down": 41.9,
+            "pct_flat": 0.0,
+            "median_pct": 3.07
+          },
+          "confidence_P": 0.3861,
+          "win_rate_z": {
+            "z": 0.12,
+            "p_two_sided": 0.9051
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 8.36,
+            "median_pct": 10.14,
+            "win_rate_pct": 77.8,
+            "min_pct": -11.18,
+            "max_pct": 23.83
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 5.97,
+            "median_pct": 7.12,
+            "win_rate_pct": 71.7,
+            "min_pct": -22.34,
+            "max_pct": 37.57
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 77.8,
+            "pct_down": 22.2,
+            "pct_flat": 0.0,
+            "median_pct": 10.14
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 71.7,
+            "pct_down": 28.3,
+            "pct_flat": 0.0,
+            "median_pct": 7.12
+          },
+          "confidence_P": 0.8621,
+          "win_rate_z": {
+            "z": 0.57,
+            "p_two_sided": 0.5701
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 10,
+            "mean_pct": 9.47,
+            "median_pct": 15.7,
+            "win_rate_pct": 70.0,
+            "min_pct": -20.84,
+            "max_pct": 29.81
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 5.85,
+            "median_pct": 4.65,
+            "win_rate_pct": 59.3,
+            "min_pct": -29.03,
+            "max_pct": 55.98
+          },
+          "up_down_signal": {
+            "n": 10,
+            "pct_up": 70.0,
+            "pct_down": 30.0,
+            "pct_flat": 0.0,
+            "median_pct": 15.7
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 59.3,
+            "pct_down": 40.7,
+            "pct_flat": 0.0,
+            "median_pct": 4.65
+          },
+          "confidence_P": 0.9275,
+          "win_rate_z": {
+            "z": 0.68,
+            "p_two_sided": 0.4941
+          }
+        }
+      }
+    },
+    "META": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 18.78,
+      "entries": 33,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 3.63,
+            "median_pct": 2.62,
+            "win_rate_pct": 66.7,
+            "min_pct": -9.31,
+            "max_pct": 18.74
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.83,
+            "median_pct": 2.22,
+            "win_rate_pct": 63.8,
+            "min_pct": -32.58,
+            "max_pct": 34.59
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 66.7,
+            "pct_down": 33.3,
+            "pct_flat": 0.0,
+            "median_pct": 2.62
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 63.8,
+            "pct_down": 36.2,
+            "pct_flat": 0.0,
+            "median_pct": 2.22
+          },
+          "confidence_P": 0.5966,
+          "win_rate_z": {
+            "z": 0.25,
+            "p_two_sided": 0.8043
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 15,
+            "mean_pct": -1.13,
+            "median_pct": -0.04,
+            "win_rate_pct": 46.7,
+            "min_pct": -33.39,
+            "max_pct": 16.26
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.95,
+            "median_pct": 2.31,
+            "win_rate_pct": 57.8,
+            "min_pct": -38.11,
+            "max_pct": 51.28
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 46.7,
+            "pct_down": 53.3,
+            "pct_flat": 0.0,
+            "median_pct": -0.04
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 57.8,
+            "pct_down": 42.2,
+            "pct_flat": 0.0,
+            "median_pct": 2.31
+          },
+          "confidence_P": 0.2621,
+          "win_rate_z": {
+            "z": -0.87,
+            "p_two_sided": 0.3863
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 6.78,
+            "median_pct": 8.36,
+            "win_rate_pct": 72.2,
+            "min_pct": -13.32,
+            "max_pct": 31.7
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.33,
+            "median_pct": 4.41,
+            "win_rate_pct": 67.3,
+            "min_pct": -40.71,
+            "max_pct": 56.19
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 72.2,
+            "pct_down": 27.8,
+            "pct_flat": 0.0,
+            "median_pct": 8.36
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 67.3,
+            "pct_down": 32.7,
+            "pct_flat": 0.0,
+            "median_pct": 4.41
+          },
+          "confidence_P": 0.9306,
+          "win_rate_z": {
+            "z": 0.45,
+            "p_two_sided": 0.6553
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 4.33,
+            "median_pct": 1.19,
+            "win_rate_pct": 60.0,
+            "min_pct": -29.64,
+            "max_pct": 42.81
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 4.76,
+            "median_pct": 3.07,
+            "win_rate_pct": 59.5,
+            "min_pct": -44.34,
+            "max_pct": 67.86
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 60.0,
+            "pct_down": 40.0,
+            "pct_flat": 0.0,
+            "median_pct": 1.19
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 59.5,
+            "pct_down": 40.5,
+            "pct_flat": 0.0,
+            "median_pct": 3.07
+          },
+          "confidence_P": 0.3037,
+          "win_rate_z": {
+            "z": 0.04,
+            "p_two_sided": 0.9718
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 8.74,
+            "median_pct": 8.39,
+            "win_rate_pct": 83.3,
+            "min_pct": -34.7,
+            "max_pct": 36.47
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 4.67,
+            "median_pct": 6.21,
+            "win_rate_pct": 67.1,
+            "min_pct": -43.45,
+            "max_pct": 61.48
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 83.3,
+            "pct_down": 16.7,
+            "pct_flat": 0.0,
+            "median_pct": 8.39
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 67.1,
+            "pct_down": 32.9,
+            "pct_flat": 0.0,
+            "median_pct": 6.21
+          },
+          "confidence_P": 0.7281,
+          "win_rate_z": {
+            "z": 1.46,
+            "p_two_sided": 0.145
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 4.68,
+            "median_pct": 4.85,
+            "win_rate_pct": 53.3,
+            "min_pct": -39.32,
+            "max_pct": 61.04
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 8.12,
+            "median_pct": 5.09,
+            "win_rate_pct": 61.5,
+            "min_pct": -46.97,
+            "max_pct": 111.01
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 53.3,
+            "pct_down": 46.7,
+            "pct_flat": 0.0,
+            "median_pct": 4.85
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 61.5,
+            "pct_down": 38.5,
+            "pct_flat": 0.0,
+            "median_pct": 5.09
+          },
+          "confidence_P": 0.4688,
+          "win_rate_z": {
+            "z": -0.64,
+            "p_two_sided": 0.5207
+          }
+        }
+      }
+    },
+    "AMZN": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 20.37,
+      "entries": 32,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 4.94,
+            "median_pct": 4.26,
+            "win_rate_pct": 70.6,
+            "min_pct": -12.82,
+            "max_pct": 29.31
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.42,
+            "median_pct": 2.95,
+            "win_rate_pct": 66.3,
+            "min_pct": -23.7,
+            "max_pct": 36.57
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 70.6,
+            "pct_down": 29.4,
+            "pct_flat": 0.0,
+            "median_pct": 4.26
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 66.3,
+            "pct_down": 33.7,
+            "pct_flat": 0.0,
+            "median_pct": 2.95
+          },
+          "confidence_P": 0.7956,
+          "win_rate_z": {
+            "z": 0.37,
+            "p_two_sided": 0.7122
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 15,
+            "mean_pct": -0.51,
+            "median_pct": 1.84,
+            "win_rate_pct": 53.3,
+            "min_pct": -30.32,
+            "max_pct": 17.75
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.31,
+            "median_pct": 2.11,
+            "win_rate_pct": 59.9,
+            "min_pct": -32.31,
+            "max_pct": 31.52
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 53.3,
+            "pct_down": 46.7,
+            "pct_flat": 0.0,
+            "median_pct": 1.84
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 59.9,
+            "pct_down": 40.1,
+            "pct_flat": 0.0,
+            "median_pct": 2.11
+          },
+          "confidence_P": 0.4413,
+          "win_rate_z": {
+            "z": -0.52,
+            "p_two_sided": 0.6051
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 6.69,
+            "median_pct": 7.84,
+            "win_rate_pct": 76.5,
+            "min_pct": -16.25,
+            "max_pct": 40.53
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 5.1,
+            "median_pct": 4.55,
+            "win_rate_pct": 67.7,
+            "min_pct": -24.06,
+            "max_pct": 41.37
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 76.5,
+            "pct_down": 23.5,
+            "pct_flat": 0.0,
+            "median_pct": 7.84
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 67.7,
+            "pct_down": 32.3,
+            "pct_flat": 0.0,
+            "median_pct": 4.55
+          },
+          "confidence_P": 0.8814,
+          "win_rate_z": {
+            "z": 0.77,
+            "p_two_sided": 0.4423
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 15,
+            "mean_pct": -0.72,
+            "median_pct": 2.67,
+            "win_rate_pct": 60.0,
+            "min_pct": -27.49,
+            "max_pct": 19.97
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 2.67,
+            "median_pct": 3.8,
+            "win_rate_pct": 62.8,
+            "min_pct": -36.92,
+            "max_pct": 39.9
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 60.0,
+            "pct_down": 40.0,
+            "pct_flat": 0.0,
+            "median_pct": 2.67
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 62.8,
+            "pct_down": 37.2,
+            "pct_flat": 0.0,
+            "median_pct": 3.8
+          },
+          "confidence_P": 0.366,
+          "win_rate_z": {
+            "z": -0.22,
+            "p_two_sided": 0.8234
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 8.19,
+            "median_pct": 3.4,
+            "win_rate_pct": 76.5,
+            "min_pct": -20.34,
+            "max_pct": 52.52
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 7.91,
+            "median_pct": 7.11,
+            "win_rate_pct": 69.2,
+            "min_pct": -30.57,
+            "max_pct": 60.29
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 76.5,
+            "pct_down": 23.5,
+            "pct_flat": 0.0,
+            "median_pct": 3.4
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 69.2,
+            "pct_down": 30.8,
+            "pct_flat": 0.0,
+            "median_pct": 7.11
+          },
+          "confidence_P": 0.1822,
+          "win_rate_z": {
+            "z": 0.64,
+            "p_two_sided": 0.5195
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 5.29,
+            "median_pct": 3.54,
+            "win_rate_pct": 60.0,
+            "min_pct": -27.0,
+            "max_pct": 27.96
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 3.96,
+            "median_pct": 4.6,
+            "win_rate_pct": 63.6,
+            "min_pct": -38.8,
+            "max_pct": 37.23
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 60.0,
+            "pct_down": 40.0,
+            "pct_flat": 0.0,
+            "median_pct": 3.54
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 63.6,
+            "pct_down": 36.4,
+            "pct_flat": 0.0,
+            "median_pct": 4.6
+          },
+          "confidence_P": 0.4025,
+          "win_rate_z": {
+            "z": -0.29,
+            "p_two_sided": 0.7745
+          }
+        }
+      }
+    },
+    "NFLX": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 16.04,
+      "entries": 37,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 6.75,
+            "median_pct": 4.78,
+            "win_rate_pct": 68.4,
+            "min_pct": -13.08,
+            "max_pct": 32.53
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.51,
+            "median_pct": 2.7,
+            "win_rate_pct": 59.8,
+            "min_pct": -41.38,
+            "max_pct": 52.76
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 68.4,
+            "pct_down": 31.6,
+            "pct_flat": 0.0,
+            "median_pct": 4.78
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 59.8,
+            "pct_down": 40.2,
+            "pct_flat": 0.0,
+            "median_pct": 2.7
+          },
+          "confidence_P": 0.7704,
+          "win_rate_z": {
+            "z": 0.76,
+            "p_two_sided": 0.4449
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 4.23,
+            "median_pct": 4.78,
+            "win_rate_pct": 52.9,
+            "min_pct": -27.78,
+            "max_pct": 34.83
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.26,
+            "median_pct": 1.12,
+            "win_rate_pct": 54.0,
+            "min_pct": -52.25,
+            "max_pct": 42.59
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 52.9,
+            "pct_down": 47.1,
+            "pct_flat": 0.0,
+            "median_pct": 4.78
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 54.0,
+            "pct_down": 46.0,
+            "pct_flat": 0.0,
+            "median_pct": 1.12
+          },
+          "confidence_P": 0.8541,
+          "win_rate_z": {
+            "z": -0.09,
+            "p_two_sided": 0.9296
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 8.04,
+            "median_pct": 8.06,
+            "win_rate_pct": 68.4,
+            "min_pct": -26.05,
+            "max_pct": 47.65
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 5.1,
+            "median_pct": 4.9,
+            "win_rate_pct": 64.3,
+            "min_pct": -45.41,
+            "max_pct": 58.56
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 68.4,
+            "pct_down": 31.6,
+            "pct_flat": 0.0,
+            "median_pct": 8.06
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 64.3,
+            "pct_down": 35.7,
+            "pct_flat": 0.0,
+            "median_pct": 4.9
+          },
+          "confidence_P": 0.7844,
+          "win_rate_z": {
+            "z": 0.37,
+            "p_two_sided": 0.7096
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 7.33,
+            "median_pct": 9.88,
+            "win_rate_pct": 70.6,
+            "min_pct": -39.83,
+            "max_pct": 40.37
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 3.12,
+            "median_pct": 3.27,
+            "win_rate_pct": 58.3,
+            "min_pct": -53.49,
+            "max_pct": 49.29
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 70.6,
+            "pct_down": 29.4,
+            "pct_flat": 0.0,
+            "median_pct": 9.88
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 58.3,
+            "pct_down": 41.7,
+            "pct_flat": 0.0,
+            "median_pct": 3.27
+          },
+          "confidence_P": 0.857,
+          "win_rate_z": {
+            "z": 1.02,
+            "p_two_sided": 0.3072
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 6.03,
+            "median_pct": 5.61,
+            "win_rate_pct": 63.2,
+            "min_pct": -40.47,
+            "max_pct": 59.96
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 7.69,
+            "median_pct": 7.35,
+            "win_rate_pct": 70.5,
+            "min_pct": -46.24,
+            "max_pct": 78.82
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 63.2,
+            "pct_down": 36.8,
+            "pct_flat": 0.0,
+            "median_pct": 5.61
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 70.5,
+            "pct_down": 29.5,
+            "pct_flat": 0.0,
+            "median_pct": 7.35
+          },
+          "confidence_P": 0.346,
+          "win_rate_z": {
+            "z": -0.7,
+            "p_two_sided": 0.4835
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 8.92,
+            "median_pct": 9.57,
+            "win_rate_pct": 64.7,
+            "min_pct": -35.14,
+            "max_pct": 39.45
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 5.42,
+            "median_pct": 7.54,
+            "win_rate_pct": 64.3,
+            "min_pct": -59.76,
+            "max_pct": 52.67
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 64.7,
+            "pct_down": 35.3,
+            "pct_flat": 0.0,
+            "median_pct": 9.57
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 64.3,
+            "pct_down": 35.7,
+            "pct_flat": 0.0,
+            "median_pct": 7.54
+          },
+          "confidence_P": 0.6182,
+          "win_rate_z": {
+            "z": 0.04,
+            "p_two_sided": 0.9697
+          }
+        }
+      }
+    },
+    "JPM": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 18.22,
+      "entries": 39,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 16,
+            "mean_pct": 2.5,
+            "median_pct": 3.74,
+            "win_rate_pct": 68.8,
+            "min_pct": -16.42,
+            "max_pct": 11.14
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.7,
+            "median_pct": 1.82,
+            "win_rate_pct": 63.3,
+            "min_pct": -41.86,
+            "max_pct": 25.51
+          },
+          "up_down_signal": {
+            "n": 16,
+            "pct_up": 68.8,
+            "pct_down": 31.2,
+            "pct_flat": 0.0,
+            "median_pct": 3.74
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 63.3,
+            "pct_down": 36.7,
+            "pct_flat": 0.0,
+            "median_pct": 1.82
+          },
+          "confidence_P": 0.8932,
+          "win_rate_z": {
+            "z": 0.45,
+            "p_two_sided": 0.6538
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 22,
+            "mean_pct": 4.09,
+            "median_pct": 3.68,
+            "win_rate_pct": 68.2,
+            "min_pct": -7.09,
+            "max_pct": 14.63
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.63,
+            "median_pct": 1.6,
+            "win_rate_pct": 58.9,
+            "min_pct": -18.16,
+            "max_pct": 30.32
+          },
+          "up_down_signal": {
+            "n": 22,
+            "pct_up": 68.2,
+            "pct_down": 31.8,
+            "pct_flat": 0.0,
+            "median_pct": 3.68
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 58.9,
+            "pct_down": 41.1,
+            "pct_flat": 0.0,
+            "median_pct": 1.6
+          },
+          "confidence_P": 0.8657,
+          "win_rate_z": {
+            "z": 0.88,
+            "p_two_sided": 0.3779
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 16,
+            "mean_pct": 3.94,
+            "median_pct": 4.6,
+            "win_rate_pct": 75.0,
+            "min_pct": -15.66,
+            "max_pct": 16.97
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.54,
+            "median_pct": 3.82,
+            "win_rate_pct": 67.5,
+            "min_pct": -42.23,
+            "max_pct": 33.11
+          },
+          "up_down_signal": {
+            "n": 16,
+            "pct_up": 75.0,
+            "pct_down": 25.0,
+            "pct_flat": 0.0,
+            "median_pct": 4.6
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 67.5,
+            "pct_down": 32.5,
+            "pct_flat": 0.0,
+            "median_pct": 3.82
+          },
+          "confidence_P": 0.6494,
+          "win_rate_z": {
+            "z": 0.64,
+            "p_two_sided": 0.5214
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 22,
+            "mean_pct": 3.4,
+            "median_pct": 4.39,
+            "win_rate_pct": 72.7,
+            "min_pct": -11.93,
+            "max_pct": 16.2
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 3.5,
+            "median_pct": 4.3,
+            "win_rate_pct": 67.3,
+            "min_pct": -23.02,
+            "max_pct": 33.36
+          },
+          "up_down_signal": {
+            "n": 22,
+            "pct_up": 72.7,
+            "pct_down": 27.3,
+            "pct_flat": 0.0,
+            "median_pct": 4.39
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 67.3,
+            "pct_down": 32.7,
+            "pct_flat": 0.0,
+            "median_pct": 4.3
+          },
+          "confidence_P": 0.5219,
+          "win_rate_z": {
+            "z": 0.54,
+            "p_two_sided": 0.5909
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 16,
+            "mean_pct": 7.71,
+            "median_pct": 8.86,
+            "win_rate_pct": 81.2,
+            "min_pct": -5.94,
+            "max_pct": 25.53
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 5.3,
+            "median_pct": 5.73,
+            "win_rate_pct": 72.5,
+            "min_pct": -42.14,
+            "max_pct": 41.82
+          },
+          "up_down_signal": {
+            "n": 16,
+            "pct_up": 81.2,
+            "pct_down": 18.8,
+            "pct_flat": 0.0,
+            "median_pct": 8.86
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 72.5,
+            "pct_down": 27.5,
+            "pct_flat": 0.0,
+            "median_pct": 5.73
+          },
+          "confidence_P": 0.9002,
+          "win_rate_z": {
+            "z": 0.78,
+            "p_two_sided": 0.4354
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 4.95,
+            "median_pct": 7.01,
+            "win_rate_pct": 71.4,
+            "min_pct": -13.19,
+            "max_pct": 29.03
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 5.62,
+            "median_pct": 6.06,
+            "win_rate_pct": 70.5,
+            "min_pct": -24.53,
+            "max_pct": 37.91
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 71.4,
+            "pct_down": 28.6,
+            "pct_flat": 0.0,
+            "median_pct": 7.01
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 70.5,
+            "pct_down": 29.5,
+            "pct_flat": 0.0,
+            "median_pct": 6.06
+          },
+          "confidence_P": 0.6236,
+          "win_rate_z": {
+            "z": 0.1,
+            "p_two_sided": 0.923
+          }
+        }
+      }
+    },
+    "BAC": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 11.88,
+      "entries": 39,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 0.43,
+            "median_pct": -0.58,
+            "win_rate_pct": 46.7,
+            "min_pct": -16.85,
+            "max_pct": 12.27
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.0,
+            "median_pct": 2.15,
+            "win_rate_pct": 61.4,
+            "min_pct": -47.09,
+            "max_pct": 35.45
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 46.7,
+            "pct_down": 53.3,
+            "pct_flat": 0.0,
+            "median_pct": -0.58
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 61.4,
+            "pct_down": 38.6,
+            "pct_flat": 0.0,
+            "median_pct": 2.15
+          },
+          "confidence_P": 0.1216,
+          "win_rate_z": {
+            "z": -1.16,
+            "p_two_sided": 0.2454
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 23,
+            "mean_pct": 2.91,
+            "median_pct": 3.11,
+            "win_rate_pct": 65.2,
+            "min_pct": -14.55,
+            "max_pct": 20.43
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 0.54,
+            "median_pct": 0.76,
+            "win_rate_pct": 54.2,
+            "min_pct": -21.31,
+            "max_pct": 27.65
+          },
+          "up_down_signal": {
+            "n": 23,
+            "pct_up": 65.2,
+            "pct_down": 34.8,
+            "pct_flat": 0.0,
+            "median_pct": 3.11
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 54.2,
+            "pct_down": 45.8,
+            "pct_flat": 0.0,
+            "median_pct": 0.76
+          },
+          "confidence_P": 0.8531,
+          "win_rate_z": {
+            "z": 1.05,
+            "p_two_sided": 0.2924
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 4.1,
+            "median_pct": 4.76,
+            "win_rate_pct": 73.3,
+            "min_pct": -13.12,
+            "max_pct": 20.03
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 4.31,
+            "median_pct": 4.35,
+            "win_rate_pct": 66.1,
+            "min_pct": -47.09,
+            "max_pct": 44.78
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 73.3,
+            "pct_down": 26.7,
+            "pct_flat": 0.0,
+            "median_pct": 4.76
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 66.1,
+            "pct_down": 33.9,
+            "pct_flat": 0.0,
+            "median_pct": 4.35
+          },
+          "confidence_P": 0.5632,
+          "win_rate_z": {
+            "z": 0.59,
+            "p_two_sided": 0.5545
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 23,
+            "mean_pct": 2.58,
+            "median_pct": 5.32,
+            "win_rate_pct": 60.9,
+            "min_pct": -15.63,
+            "max_pct": 24.17
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 1.2,
+            "median_pct": 3.06,
+            "win_rate_pct": 59.4,
+            "min_pct": -26.21,
+            "max_pct": 35.63
+          },
+          "up_down_signal": {
+            "n": 23,
+            "pct_up": 60.9,
+            "pct_down": 39.1,
+            "pct_flat": 0.0,
+            "median_pct": 5.32
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 59.4,
+            "pct_down": 40.6,
+            "pct_flat": 0.0,
+            "median_pct": 3.06
+          },
+          "confidence_P": 0.7844,
+          "win_rate_z": {
+            "z": 0.14,
+            "p_two_sided": 0.8856
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 8.18,
+            "median_pct": 8.68,
+            "win_rate_pct": 80.0,
+            "min_pct": -6.55,
+            "max_pct": 28.67
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 6.55,
+            "median_pct": 5.19,
+            "win_rate_pct": 69.4,
+            "min_pct": -47.99,
+            "max_pct": 50.27
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 80.0,
+            "pct_down": 20.0,
+            "pct_flat": 0.0,
+            "median_pct": 8.68
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 69.4,
+            "pct_down": 30.6,
+            "pct_flat": 0.0,
+            "median_pct": 5.19
+          },
+          "confidence_P": 0.7731,
+          "win_rate_z": {
+            "z": 0.89,
+            "p_two_sided": 0.3731
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 22,
+            "mean_pct": 5.82,
+            "median_pct": 6.12,
+            "win_rate_pct": 59.1,
+            "min_pct": -23.31,
+            "max_pct": 31.46
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 2.21,
+            "median_pct": 2.99,
+            "win_rate_pct": 60.5,
+            "min_pct": -28.2,
+            "max_pct": 39.27
+          },
+          "up_down_signal": {
+            "n": 22,
+            "pct_up": 59.1,
+            "pct_down": 40.9,
+            "pct_flat": 0.0,
+            "median_pct": 6.12
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 60.5,
+            "pct_down": 39.5,
+            "pct_flat": 0.0,
+            "median_pct": 2.99
+          },
+          "confidence_P": 0.7658,
+          "win_rate_z": {
+            "z": -0.14,
+            "p_two_sided": 0.8915
+          }
+        }
+      }
+    },
+    "GS": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 17.02,
+      "entries": 42,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 2.25,
+            "median_pct": 1.57,
+            "win_rate_pct": 65.0,
+            "min_pct": -6.7,
+            "max_pct": 13.23
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.51,
+            "median_pct": 0.92,
+            "win_rate_pct": 55.2,
+            "min_pct": -41.17,
+            "max_pct": 33.08
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 65.0,
+            "pct_down": 35.0,
+            "pct_flat": 0.0,
+            "median_pct": 1.57
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 55.2,
+            "pct_down": 44.8,
+            "pct_flat": 0.0,
+            "median_pct": 0.92
+          },
+          "confidence_P": 0.6108,
+          "win_rate_z": {
+            "z": 0.87,
+            "p_two_sided": 0.3835
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 3.83,
+            "median_pct": 1.54,
+            "win_rate_pct": 61.9,
+            "min_pct": -5.06,
+            "max_pct": 25.6
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.91,
+            "median_pct": 1.37,
+            "win_rate_pct": 57.7,
+            "min_pct": -18.88,
+            "max_pct": 28.06
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 61.9,
+            "pct_down": 38.1,
+            "pct_flat": 0.0,
+            "median_pct": 1.54
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 57.7,
+            "pct_down": 42.3,
+            "pct_flat": 0.0,
+            "median_pct": 1.37
+          },
+          "confidence_P": 0.5365,
+          "win_rate_z": {
+            "z": 0.39,
+            "p_two_sided": 0.6992
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 3.02,
+            "median_pct": 4.53,
+            "win_rate_pct": 80.0,
+            "min_pct": -17.44,
+            "max_pct": 14.28
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.22,
+            "median_pct": 2.69,
+            "win_rate_pct": 63.9,
+            "min_pct": -45.08,
+            "max_pct": 47.07
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 80.0,
+            "pct_down": 20.0,
+            "pct_flat": 0.0,
+            "median_pct": 4.53
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 63.9,
+            "pct_down": 36.1,
+            "pct_flat": 0.0,
+            "median_pct": 2.69
+          },
+          "confidence_P": 0.8193,
+          "win_rate_z": {
+            "z": 1.49,
+            "p_two_sided": 0.1361
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 6.67,
+            "median_pct": 5.1,
+            "win_rate_pct": 61.9,
+            "min_pct": -8.16,
+            "max_pct": 29.28
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 4.1,
+            "median_pct": 3.82,
+            "win_rate_pct": 63.7,
+            "min_pct": -29.48,
+            "max_pct": 34.33
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 61.9,
+            "pct_down": 38.1,
+            "pct_flat": 0.0,
+            "median_pct": 5.1
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 63.7,
+            "pct_down": 36.3,
+            "pct_flat": 0.0,
+            "median_pct": 3.82
+          },
+          "confidence_P": 0.6534,
+          "win_rate_z": {
+            "z": -0.17,
+            "p_two_sided": 0.8639
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 4.01,
+            "median_pct": 4.95,
+            "win_rate_pct": 70.0,
+            "min_pct": -22.94,
+            "max_pct": 28.52
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 4.89,
+            "median_pct": 3.82,
+            "win_rate_pct": 62.9,
+            "min_pct": -40.99,
+            "max_pct": 52.58
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 70.0,
+            "pct_down": 30.0,
+            "pct_flat": 0.0,
+            "median_pct": 4.95
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 62.9,
+            "pct_down": 37.1,
+            "pct_flat": 0.0,
+            "median_pct": 3.82
+          },
+          "confidence_P": 0.6273,
+          "win_rate_z": {
+            "z": 0.66,
+            "p_two_sided": 0.5113
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 11.09,
+            "median_pct": 5.9,
+            "win_rate_pct": 73.7,
+            "min_pct": -5.73,
+            "max_pct": 48.79
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 6.47,
+            "median_pct": 7.15,
+            "win_rate_pct": 67.4,
+            "min_pct": -23.38,
+            "max_pct": 54.13
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 73.7,
+            "pct_down": 26.3,
+            "pct_flat": 0.0,
+            "median_pct": 5.9
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 67.4,
+            "pct_down": 32.6,
+            "pct_flat": 0.0,
+            "median_pct": 7.15
+          },
+          "confidence_P": 0.34,
+          "win_rate_z": {
+            "z": 0.58,
+            "p_two_sided": 0.5619
+          }
+        }
+      }
+    },
+    "UNH": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 12.23,
+      "entries": 35,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 6.22,
+            "median_pct": 6.04,
+            "win_rate_pct": 80.0,
+            "min_pct": -8.18,
+            "max_pct": 25.12
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.22,
+            "median_pct": 2.34,
+            "win_rate_pct": 69.0,
+            "min_pct": -35.12,
+            "max_pct": 42.11
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 80.0,
+            "pct_down": 20.0,
+            "pct_flat": 0.0,
+            "median_pct": 6.04
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 69.0,
+            "pct_down": 31.0,
+            "pct_flat": 0.0,
+            "median_pct": 2.34
+          },
+          "confidence_P": 0.9925,
+          "win_rate_z": {
+            "z": 0.92,
+            "p_two_sided": 0.36
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 0.73,
+            "median_pct": 2.24,
+            "win_rate_pct": 63.2,
+            "min_pct": -30.49,
+            "max_pct": 16.35
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 0.18,
+            "median_pct": 0.18,
+            "win_rate_pct": 50.9,
+            "min_pct": -53.04,
+            "max_pct": 41.57
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 63.2,
+            "pct_down": 36.8,
+            "pct_flat": 0.0,
+            "median_pct": 2.24
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 50.9,
+            "pct_down": 49.1,
+            "pct_flat": 0.0,
+            "median_pct": 0.18
+          },
+          "confidence_P": 0.8068,
+          "win_rate_z": {
+            "z": 1.06,
+            "p_two_sided": 0.2889
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 8.28,
+            "median_pct": 9.19,
+            "win_rate_pct": 80.0,
+            "min_pct": -7.96,
+            "max_pct": 29.09
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 4.52,
+            "median_pct": 4.23,
+            "win_rate_pct": 75.6,
+            "min_pct": -34.94,
+            "max_pct": 47.19
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 80.0,
+            "pct_down": 20.0,
+            "pct_flat": 0.0,
+            "median_pct": 9.19
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 75.6,
+            "pct_down": 24.4,
+            "pct_flat": 0.0,
+            "median_pct": 4.23
+          },
+          "confidence_P": 0.9898,
+          "win_rate_z": {
+            "z": 0.4,
+            "p_two_sided": 0.6922
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 0.94,
+            "median_pct": -1.52,
+            "win_rate_pct": 47.4,
+            "min_pct": -31.92,
+            "max_pct": 32.58
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 0.45,
+            "median_pct": -0.21,
+            "win_rate_pct": 49.4,
+            "min_pct": -47.8,
+            "max_pct": 49.52
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 47.4,
+            "pct_down": 52.6,
+            "pct_flat": 0.0,
+            "median_pct": -1.52
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 49.4,
+            "pct_down": 50.6,
+            "pct_flat": 0.0,
+            "median_pct": -0.21
+          },
+          "confidence_P": 0.3254,
+          "win_rate_z": {
+            "z": -0.17,
+            "p_two_sided": 0.8622
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 9.81,
+            "median_pct": 7.77,
+            "win_rate_pct": 80.0,
+            "min_pct": -5.05,
+            "max_pct": 29.47
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 6.8,
+            "median_pct": 7.08,
+            "win_rate_pct": 81.2,
+            "min_pct": -33.62,
+            "max_pct": 50.79
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 80.0,
+            "pct_down": 20.0,
+            "pct_flat": 0.0,
+            "median_pct": 7.77
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 81.2,
+            "pct_down": 18.8,
+            "pct_flat": 0.0,
+            "median_pct": 7.08
+          },
+          "confidence_P": 0.6035,
+          "win_rate_z": {
+            "z": -0.12,
+            "p_two_sided": 0.9031
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 19,
+            "mean_pct": -1.3,
+            "median_pct": -0.14,
+            "win_rate_pct": 47.4,
+            "min_pct": -37.48,
+            "max_pct": 41.02
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 0.55,
+            "median_pct": 0.66,
+            "win_rate_pct": 52.3,
+            "min_pct": -51.39,
+            "max_pct": 62.96
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 47.4,
+            "pct_down": 52.6,
+            "pct_flat": 0.0,
+            "median_pct": -0.14
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 52.3,
+            "pct_down": 47.7,
+            "pct_flat": 0.0,
+            "median_pct": 0.66
+          },
+          "confidence_P": 0.39,
+          "win_rate_z": {
+            "z": -0.43,
+            "p_two_sided": 0.6699
+          }
+        }
+      }
+    },
+    "JNJ": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 11.8,
+      "entries": 35,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 1.61,
+            "median_pct": 1.54,
+            "win_rate_pct": 64.7,
+            "min_pct": -6.23,
+            "max_pct": 11.4
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.0,
+            "median_pct": 1.13,
+            "win_rate_pct": 61.1,
+            "min_pct": -25.45,
+            "max_pct": 37.61
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 64.7,
+            "pct_down": 35.3,
+            "pct_flat": 0.0,
+            "median_pct": 1.54
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 61.1,
+            "pct_down": 38.9,
+            "pct_flat": 0.0,
+            "median_pct": 1.13
+          },
+          "confidence_P": 0.6229,
+          "win_rate_z": {
+            "z": 0.3,
+            "p_two_sided": 0.761
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 18,
+            "mean_pct": -0.2,
+            "median_pct": -0.11,
+            "win_rate_pct": 50.0,
+            "min_pct": -7.59,
+            "max_pct": 6.52
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.12,
+            "median_pct": 0.57,
+            "win_rate_pct": 54.1,
+            "min_pct": -10.6,
+            "max_pct": 17.96
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 50.0,
+            "pct_down": 50.0,
+            "pct_flat": 0.0,
+            "median_pct": -0.11
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 54.1,
+            "pct_down": 45.9,
+            "pct_flat": 0.0,
+            "median_pct": 0.57
+          },
+          "confidence_P": 0.3321,
+          "win_rate_z": {
+            "z": -0.35,
+            "p_two_sided": 0.7291
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 2.14,
+            "median_pct": 1.05,
+            "win_rate_pct": 52.9,
+            "min_pct": -7.44,
+            "max_pct": 17.28
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.0,
+            "median_pct": 2.07,
+            "win_rate_pct": 64.3,
+            "min_pct": -24.6,
+            "max_pct": 31.95
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 52.9,
+            "pct_down": 47.1,
+            "pct_flat": 0.0,
+            "median_pct": 1.05
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 64.3,
+            "pct_down": 35.7,
+            "pct_flat": 0.0,
+            "median_pct": 2.07
+          },
+          "confidence_P": 0.2657,
+          "win_rate_z": {
+            "z": -0.97,
+            "p_two_sided": 0.3312
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 18,
+            "mean_pct": -0.21,
+            "median_pct": -1.36,
+            "win_rate_pct": 44.4,
+            "min_pct": -11.01,
+            "max_pct": 19.15
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 2.35,
+            "median_pct": 1.66,
+            "win_rate_pct": 60.7,
+            "min_pct": -15.54,
+            "max_pct": 20.34
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 44.4,
+            "pct_down": 55.6,
+            "pct_flat": 0.0,
+            "median_pct": -1.36
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 60.7,
+            "pct_down": 39.3,
+            "pct_flat": 0.0,
+            "median_pct": 1.66
+          },
+          "confidence_P": 0.0627,
+          "win_rate_z": {
+            "z": -1.4,
+            "p_two_sided": 0.161
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 2.64,
+            "median_pct": 4.35,
+            "win_rate_pct": 58.8,
+            "min_pct": -10.11,
+            "max_pct": 13.06
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.97,
+            "median_pct": 3.78,
+            "win_rate_pct": 66.9,
+            "min_pct": -23.1,
+            "max_pct": 29.86
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 58.8,
+            "pct_down": 41.2,
+            "pct_flat": 0.0,
+            "median_pct": 4.35
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 66.9,
+            "pct_down": 33.1,
+            "pct_flat": 0.0,
+            "median_pct": 3.78
+          },
+          "confidence_P": 0.6046,
+          "win_rate_z": {
+            "z": -0.71,
+            "p_two_sided": 0.4802
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 0.87,
+            "median_pct": -2.09,
+            "win_rate_pct": 47.1,
+            "min_pct": -12.51,
+            "max_pct": 21.64
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 3.51,
+            "median_pct": 3.14,
+            "win_rate_pct": 61.1,
+            "min_pct": -14.67,
+            "max_pct": 29.8
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 47.1,
+            "pct_down": 52.9,
+            "pct_flat": 0.0,
+            "median_pct": -2.09
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 61.1,
+            "pct_down": 38.9,
+            "pct_flat": 0.0,
+            "median_pct": 3.14
+          },
+          "confidence_P": 0.0583,
+          "win_rate_z": {
+            "z": -1.18,
+            "p_two_sided": 0.2381
+          }
+        }
+      }
+    },
+    "LLY": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 30.96,
+      "entries": 35,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 1.46,
+            "median_pct": -0.55,
+            "win_rate_pct": 47.4,
+            "min_pct": -9.63,
+            "max_pct": 12.44
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.91,
+            "median_pct": 1.64,
+            "win_rate_pct": 59.8,
+            "min_pct": -16.24,
+            "max_pct": 33.56
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 47.4,
+            "pct_down": 52.6,
+            "pct_flat": 0.0,
+            "median_pct": -0.55
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 59.8,
+            "pct_down": 40.2,
+            "pct_flat": 0.0,
+            "median_pct": 1.64
+          },
+          "confidence_P": 0.1001,
+          "win_rate_z": {
+            "z": -1.1,
+            "p_two_sided": 0.2706
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 16,
+            "mean_pct": 0.92,
+            "median_pct": -0.34,
+            "win_rate_pct": 50.0,
+            "min_pct": -16.82,
+            "max_pct": 19.63
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 3.42,
+            "median_pct": 2.53,
+            "win_rate_pct": 60.8,
+            "min_pct": -20.92,
+            "max_pct": 34.81
+          },
+          "up_down_signal": {
+            "n": 16,
+            "pct_up": 50.0,
+            "pct_down": 50.0,
+            "pct_flat": 0.0,
+            "median_pct": -0.34
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 60.8,
+            "pct_down": 39.2,
+            "pct_flat": 0.0,
+            "median_pct": 2.53
+          },
+          "confidence_P": 0.1354,
+          "win_rate_z": {
+            "z": -0.88,
+            "p_two_sided": 0.3787
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 3.67,
+            "median_pct": 3.46,
+            "win_rate_pct": 73.7,
+            "min_pct": -6.37,
+            "max_pct": 11.3
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.97,
+            "median_pct": 2.7,
+            "win_rate_pct": 61.5,
+            "min_pct": -18.63,
+            "max_pct": 48.31
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 73.7,
+            "pct_down": 26.3,
+            "pct_flat": 0.0,
+            "median_pct": 3.46
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 61.5,
+            "pct_down": 38.5,
+            "pct_flat": 0.0,
+            "median_pct": 2.7
+          },
+          "confidence_P": 0.6118,
+          "win_rate_z": {
+            "z": 1.08,
+            "p_two_sided": 0.2795
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 16,
+            "mean_pct": 5.12,
+            "median_pct": 5.37,
+            "win_rate_pct": 75.0,
+            "min_pct": -10.73,
+            "max_pct": 24.08
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 7.05,
+            "median_pct": 5.87,
+            "win_rate_pct": 67.6,
+            "min_pct": -21.35,
+            "max_pct": 53.37
+          },
+          "up_down_signal": {
+            "n": 16,
+            "pct_up": 75.0,
+            "pct_down": 25.0,
+            "pct_flat": 0.0,
+            "median_pct": 5.37
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 67.6,
+            "pct_down": 32.4,
+            "pct_flat": 0.0,
+            "median_pct": 5.87
+          },
+          "confidence_P": 0.4436,
+          "win_rate_z": {
+            "z": 0.63,
+            "p_two_sided": 0.5272
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 6.44,
+            "median_pct": 3.69,
+            "win_rate_pct": 73.7,
+            "min_pct": -9.73,
+            "max_pct": 25.78
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 6.28,
+            "median_pct": 4.08,
+            "win_rate_pct": 65.8,
+            "min_pct": -18.73,
+            "max_pct": 60.07
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 73.7,
+            "pct_down": 26.3,
+            "pct_flat": 0.0,
+            "median_pct": 3.69
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 65.8,
+            "pct_down": 34.2,
+            "pct_flat": 0.0,
+            "median_pct": 4.08
+          },
+          "confidence_P": 0.4551,
+          "win_rate_z": {
+            "z": 0.72,
+            "p_two_sided": 0.472
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 16,
+            "mean_pct": 9.51,
+            "median_pct": 8.28,
+            "win_rate_pct": 75.0,
+            "min_pct": -11.33,
+            "max_pct": 34.59
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 10.28,
+            "median_pct": 8.99,
+            "win_rate_pct": 73.6,
+            "min_pct": -23.37,
+            "max_pct": 52.58
+          },
+          "up_down_signal": {
+            "n": 16,
+            "pct_up": 75.0,
+            "pct_down": 25.0,
+            "pct_flat": 0.0,
+            "median_pct": 8.28
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 73.6,
+            "pct_down": 26.4,
+            "pct_flat": 0.0,
+            "median_pct": 8.99
+          },
+          "confidence_P": 0.43,
+          "win_rate_z": {
+            "z": 0.13,
+            "p_two_sided": 0.8995
+          }
+        }
+      }
+    },
+    "CAT": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 23.67,
+      "entries": 34,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 1.97,
+            "median_pct": -0.04,
+            "win_rate_pct": 46.7,
+            "min_pct": -8.05,
+            "max_pct": 17.1
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.17,
+            "median_pct": 2.92,
+            "win_rate_pct": 65.8,
+            "min_pct": -33.19,
+            "max_pct": 28.31
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 46.7,
+            "pct_down": 53.3,
+            "pct_flat": 0.0,
+            "median_pct": -0.04
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 65.8,
+            "pct_down": 34.2,
+            "pct_flat": 0.0,
+            "median_pct": 2.92
+          },
+          "confidence_P": 0.095,
+          "win_rate_z": {
+            "z": -1.55,
+            "p_two_sided": 0.1203
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 1.72,
+            "median_pct": 1.23,
+            "win_rate_pct": 52.6,
+            "min_pct": -22.01,
+            "max_pct": 16.59
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 2.28,
+            "median_pct": 1.83,
+            "win_rate_pct": 58.4,
+            "min_pct": -31.86,
+            "max_pct": 33.56
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 52.6,
+            "pct_down": 47.4,
+            "pct_flat": 0.0,
+            "median_pct": 1.23
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 58.4,
+            "pct_down": 41.6,
+            "pct_flat": 0.0,
+            "median_pct": 1.83
+          },
+          "confidence_P": 0.4156,
+          "win_rate_z": {
+            "z": -0.5,
+            "p_two_sided": 0.6153
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 1.95,
+            "median_pct": 1.72,
+            "win_rate_pct": 60.0,
+            "min_pct": -13.75,
+            "max_pct": 20.06
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 4.26,
+            "median_pct": 5.11,
+            "win_rate_pct": 66.8,
+            "min_pct": -36.47,
+            "max_pct": 30.96
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 60.0,
+            "pct_down": 40.0,
+            "pct_flat": 0.0,
+            "median_pct": 1.72
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 66.8,
+            "pct_down": 33.2,
+            "pct_flat": 0.0,
+            "median_pct": 5.11
+          },
+          "confidence_P": 0.1815,
+          "win_rate_z": {
+            "z": -0.56,
+            "p_two_sided": 0.5782
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 4.51,
+            "median_pct": 3.96,
+            "win_rate_pct": 55.6,
+            "min_pct": -31.3,
+            "max_pct": 36.34
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 5.18,
+            "median_pct": 5.25,
+            "win_rate_pct": 60.8,
+            "min_pct": -37.04,
+            "max_pct": 46.61
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 55.6,
+            "pct_down": 44.4,
+            "pct_flat": 0.0,
+            "median_pct": 3.96
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 60.8,
+            "pct_down": 39.2,
+            "pct_flat": 0.0,
+            "median_pct": 5.25
+          },
+          "confidence_P": 0.3999,
+          "win_rate_z": {
+            "z": -0.45,
+            "p_two_sided": 0.6511
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 6.06,
+            "median_pct": 6.71,
+            "win_rate_pct": 60.0,
+            "min_pct": -8.56,
+            "max_pct": 33.5
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 6.45,
+            "median_pct": 7.46,
+            "win_rate_pct": 65.1,
+            "min_pct": -36.27,
+            "max_pct": 38.16
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 60.0,
+            "pct_down": 40.0,
+            "pct_flat": 0.0,
+            "median_pct": 6.71
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 65.1,
+            "pct_down": 34.9,
+            "pct_flat": 0.0,
+            "median_pct": 7.46
+          },
+          "confidence_P": 0.4417,
+          "win_rate_z": {
+            "z": -0.41,
+            "p_two_sided": 0.6807
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 10.94,
+            "median_pct": 11.31,
+            "win_rate_pct": 64.7,
+            "min_pct": -14.51,
+            "max_pct": 36.79
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 8.47,
+            "median_pct": 8.34,
+            "win_rate_pct": 63.1,
+            "min_pct": -36.96,
+            "max_pct": 59.81
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 64.7,
+            "pct_down": 35.3,
+            "pct_flat": 0.0,
+            "median_pct": 11.31
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 63.1,
+            "pct_down": 36.9,
+            "pct_flat": 0.0,
+            "median_pct": 8.34
+          },
+          "confidence_P": 0.6429,
+          "win_rate_z": {
+            "z": 0.14,
+            "p_two_sided": 0.8898
+          }
+        }
+      }
+    },
+    "HON": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 10.7,
+      "entries": 39,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 0.87,
+            "median_pct": 3.27,
+            "win_rate_pct": 61.1,
+            "min_pct": -11.58,
+            "max_pct": 7.69
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.37,
+            "median_pct": 1.82,
+            "win_rate_pct": 64.1,
+            "min_pct": -42.0,
+            "max_pct": 30.5
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 61.1,
+            "pct_down": 38.9,
+            "pct_flat": 0.0,
+            "median_pct": 3.27
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 64.1,
+            "pct_down": 35.9,
+            "pct_flat": 0.0,
+            "median_pct": 1.82
+          },
+          "confidence_P": 0.9023,
+          "win_rate_z": {
+            "z": -0.26,
+            "p_two_sided": 0.7922
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 0.49,
+            "median_pct": -0.93,
+            "win_rate_pct": 42.9,
+            "min_pct": -8.13,
+            "max_pct": 16.71
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 0.49,
+            "median_pct": 0.26,
+            "win_rate_pct": 50.9,
+            "min_pct": -16.97,
+            "max_pct": 24.87
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 42.9,
+            "pct_down": 57.1,
+            "pct_flat": 0.0,
+            "median_pct": -0.93
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 50.9,
+            "pct_down": 49.1,
+            "pct_flat": 0.0,
+            "median_pct": 0.26
+          },
+          "confidence_P": 0.257,
+          "win_rate_z": {
+            "z": -0.73,
+            "p_two_sided": 0.4647
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 0.53,
+            "median_pct": 1.12,
+            "win_rate_pct": 61.1,
+            "min_pct": -13.18,
+            "max_pct": 10.09
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.68,
+            "median_pct": 2.96,
+            "win_rate_pct": 66.1,
+            "min_pct": -42.05,
+            "max_pct": 33.5
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 61.1,
+            "pct_down": 38.9,
+            "pct_flat": 0.0,
+            "median_pct": 1.12
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 66.1,
+            "pct_down": 33.9,
+            "pct_flat": 0.0,
+            "median_pct": 2.96
+          },
+          "confidence_P": 0.1639,
+          "win_rate_z": {
+            "z": -0.44,
+            "p_two_sided": 0.6584
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 2.98,
+            "median_pct": 1.49,
+            "win_rate_pct": 57.1,
+            "min_pct": -12.43,
+            "max_pct": 19.24
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 1.09,
+            "median_pct": -0.23,
+            "win_rate_pct": 48.5,
+            "min_pct": -15.47,
+            "max_pct": 32.08
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 57.1,
+            "pct_down": 42.9,
+            "pct_flat": 0.0,
+            "median_pct": 1.49
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 48.5,
+            "pct_down": 51.5,
+            "pct_flat": 0.0,
+            "median_pct": -0.23
+          },
+          "confidence_P": 0.7792,
+          "win_rate_z": {
+            "z": 0.78,
+            "p_two_sided": 0.4343
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 1.45,
+            "median_pct": 0.49,
+            "win_rate_pct": 55.6,
+            "min_pct": -11.23,
+            "max_pct": 12.74
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.92,
+            "median_pct": 4.33,
+            "win_rate_pct": 68.4,
+            "min_pct": -40.89,
+            "max_pct": 40.53
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 55.6,
+            "pct_down": 44.4,
+            "pct_flat": 0.0,
+            "median_pct": 0.49
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 68.4,
+            "pct_down": 31.6,
+            "pct_flat": 0.0,
+            "median_pct": 4.33
+          },
+          "confidence_P": 0.0678,
+          "win_rate_z": {
+            "z": -1.17,
+            "p_two_sided": 0.2429
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 4.25,
+            "median_pct": 0.93,
+            "win_rate_pct": 61.9,
+            "min_pct": -11.78,
+            "max_pct": 29.43
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 1.52,
+            "median_pct": 0.34,
+            "win_rate_pct": 51.2,
+            "min_pct": -17.14,
+            "max_pct": 31.15
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 61.9,
+            "pct_down": 38.1,
+            "pct_flat": 0.0,
+            "median_pct": 0.93
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 51.2,
+            "pct_down": 48.8,
+            "pct_flat": 0.0,
+            "median_pct": 0.34
+          },
+          "confidence_P": 0.5761,
+          "win_rate_z": {
+            "z": 0.97,
+            "p_two_sided": 0.3301
+          }
+        }
+      }
+    },
+    "GE": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 9.58,
+      "entries": 40,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 25,
+            "mean_pct": 0.51,
+            "median_pct": -0.48,
+            "win_rate_pct": 44.0,
+            "min_pct": -23.14,
+            "max_pct": 33.04
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": -0.38,
+            "median_pct": -0.94,
+            "win_rate_pct": 44.2,
+            "min_pct": -50.12,
+            "max_pct": 47.84
+          },
+          "up_down_signal": {
+            "n": 25,
+            "pct_up": 44.0,
+            "pct_down": 56.0,
+            "pct_flat": 0.0,
+            "median_pct": -0.48
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 44.2,
+            "pct_down": 55.8,
+            "pct_flat": 0.0,
+            "median_pct": -0.94
+          },
+          "confidence_P": 0.6245,
+          "win_rate_z": {
+            "z": -0.02,
+            "p_two_sided": 0.982
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 5.36,
+            "median_pct": 5.0,
+            "win_rate_pct": 73.3,
+            "min_pct": -13.38,
+            "max_pct": 20.44
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 3.39,
+            "median_pct": 3.22,
+            "win_rate_pct": 63.6,
+            "min_pct": -21.23,
+            "max_pct": 31.86
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 73.3,
+            "pct_down": 26.7,
+            "pct_flat": 0.0,
+            "median_pct": 5.0
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 63.6,
+            "pct_down": 36.4,
+            "pct_flat": 0.0,
+            "median_pct": 3.22
+          },
+          "confidence_P": 0.7442,
+          "win_rate_z": {
+            "z": 0.78,
+            "p_two_sided": 0.4361
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 25,
+            "mean_pct": -2.1,
+            "median_pct": -3.65,
+            "win_rate_pct": 36.0,
+            "min_pct": -36.43,
+            "max_pct": 45.52
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": -0.52,
+            "median_pct": -2.13,
+            "win_rate_pct": 42.5,
+            "min_pct": -51.37,
+            "max_pct": 76.29
+          },
+          "up_down_signal": {
+            "n": 25,
+            "pct_up": 36.0,
+            "pct_down": 64.0,
+            "pct_flat": 0.0,
+            "median_pct": -3.65
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 42.5,
+            "pct_down": 57.5,
+            "pct_flat": 0.0,
+            "median_pct": -2.13
+          },
+          "confidence_P": 0.2361,
+          "win_rate_z": {
+            "z": -0.65,
+            "p_two_sided": 0.5171
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 12.47,
+            "median_pct": 10.85,
+            "win_rate_pct": 86.7,
+            "min_pct": -9.74,
+            "max_pct": 33.66
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 6.92,
+            "median_pct": 8.0,
+            "win_rate_pct": 68.4,
+            "min_pct": -29.68,
+            "max_pct": 52.38
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 86.7,
+            "pct_down": 13.3,
+            "pct_flat": 0.0,
+            "median_pct": 10.85
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 68.4,
+            "pct_down": 31.6,
+            "pct_flat": 0.0,
+            "median_pct": 8.0
+          },
+          "confidence_P": 0.7972,
+          "win_rate_z": {
+            "z": 1.52,
+            "p_two_sided": 0.1295
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 25,
+            "mean_pct": -1.27,
+            "median_pct": -2.53,
+            "win_rate_pct": 44.0,
+            "min_pct": -44.7,
+            "max_pct": 90.1
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": -0.84,
+            "median_pct": -2.42,
+            "win_rate_pct": 41.9,
+            "min_pct": -57.22,
+            "max_pct": 90.52
+          },
+          "up_down_signal": {
+            "n": 25,
+            "pct_up": 44.0,
+            "pct_down": 56.0,
+            "pct_flat": 0.0,
+            "median_pct": -2.53
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 41.9,
+            "pct_down": 58.1,
+            "pct_flat": 0.0,
+            "median_pct": -2.42
+          },
+          "confidence_P": 0.4943,
+          "win_rate_z": {
+            "z": 0.21,
+            "p_two_sided": 0.83
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 14,
+            "mean_pct": 15.45,
+            "median_pct": 16.85,
+            "win_rate_pct": 92.9,
+            "min_pct": -13.63,
+            "max_pct": 36.49
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 10.82,
+            "median_pct": 10.47,
+            "win_rate_pct": 75.6,
+            "min_pct": -33.06,
+            "max_pct": 57.44
+          },
+          "up_down_signal": {
+            "n": 14,
+            "pct_up": 92.9,
+            "pct_down": 7.1,
+            "pct_flat": 0.0,
+            "median_pct": 16.85
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 75.6,
+            "pct_down": 24.4,
+            "pct_flat": 0.0,
+            "median_pct": 10.47
+          },
+          "confidence_P": 0.9119,
+          "win_rate_z": {
+            "z": 1.5,
+            "p_two_sided": 0.1346
+          }
+        }
+      }
+    },
+    "HD": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 11.84,
+      "entries": 32,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 3.31,
+            "median_pct": 4.2,
+            "win_rate_pct": 80.0,
+            "min_pct": -11.04,
+            "max_pct": 14.16
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.86,
+            "median_pct": 1.87,
+            "win_rate_pct": 63.0,
+            "min_pct": -38.04,
+            "max_pct": 34.51
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 80.0,
+            "pct_down": 20.0,
+            "pct_flat": 0.0,
+            "median_pct": 4.2
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 63.0,
+            "pct_down": 37.0,
+            "pct_flat": 0.0,
+            "median_pct": 1.87
+          },
+          "confidence_P": 0.8888,
+          "win_rate_z": {
+            "z": 1.36,
+            "p_two_sided": 0.1742
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 17,
+            "mean_pct": -1.6,
+            "median_pct": -1.66,
+            "win_rate_pct": 47.1,
+            "min_pct": -9.24,
+            "max_pct": 8.79
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 0.29,
+            "median_pct": 0.39,
+            "win_rate_pct": 52.1,
+            "min_pct": -16.57,
+            "max_pct": 23.93
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 47.1,
+            "pct_down": 52.9,
+            "pct_flat": 0.0,
+            "median_pct": -1.66
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 52.1,
+            "pct_down": 47.9,
+            "pct_flat": 0.0,
+            "median_pct": 0.39
+          },
+          "confidence_P": 0.1684,
+          "win_rate_z": {
+            "z": -0.42,
+            "p_two_sided": 0.6776
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 6.58,
+            "median_pct": 10.03,
+            "win_rate_pct": 80.0,
+            "min_pct": -13.89,
+            "max_pct": 22.15
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.73,
+            "median_pct": 4.6,
+            "win_rate_pct": 67.5,
+            "min_pct": -34.3,
+            "max_pct": 57.6
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 80.0,
+            "pct_down": 20.0,
+            "pct_flat": 0.0,
+            "median_pct": 10.03
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 67.5,
+            "pct_down": 32.5,
+            "pct_flat": 0.0,
+            "median_pct": 4.6
+          },
+          "confidence_P": 0.9968,
+          "win_rate_z": {
+            "z": 1.03,
+            "p_two_sided": 0.3039
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 2.36,
+            "median_pct": 6.4,
+            "win_rate_pct": 52.9,
+            "min_pct": -18.79,
+            "max_pct": 19.85
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 0.66,
+            "median_pct": 0.83,
+            "win_rate_pct": 53.1,
+            "min_pct": -22.27,
+            "max_pct": 27.0
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 52.9,
+            "pct_down": 47.1,
+            "pct_flat": 0.0,
+            "median_pct": 6.4
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 53.1,
+            "pct_down": 46.9,
+            "pct_flat": 0.0,
+            "median_pct": 0.83
+          },
+          "confidence_P": 0.956,
+          "win_rate_z": {
+            "z": -0.02,
+            "p_two_sided": 0.9878
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 6.39,
+            "median_pct": 7.91,
+            "win_rate_pct": 66.7,
+            "min_pct": -10.49,
+            "max_pct": 26.35
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 5.4,
+            "median_pct": 5.86,
+            "win_rate_pct": 70.8,
+            "min_pct": -29.79,
+            "max_pct": 63.03
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 66.7,
+            "pct_down": 33.3,
+            "pct_flat": 0.0,
+            "median_pct": 7.91
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 70.8,
+            "pct_down": 29.2,
+            "pct_flat": 0.0,
+            "median_pct": 5.86
+          },
+          "confidence_P": 0.7805,
+          "win_rate_z": {
+            "z": -0.35,
+            "p_two_sided": 0.7261
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 3.35,
+            "median_pct": 3.85,
+            "win_rate_pct": 52.9,
+            "min_pct": -20.53,
+            "max_pct": 20.19
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 0.83,
+            "median_pct": 0.2,
+            "win_rate_pct": 50.5,
+            "min_pct": -26.3,
+            "max_pct": 29.99
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 52.9,
+            "pct_down": 47.1,
+            "pct_flat": 0.0,
+            "median_pct": 3.85
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 50.5,
+            "pct_down": 49.5,
+            "pct_flat": 0.0,
+            "median_pct": 0.2
+          },
+          "confidence_P": 0.8014,
+          "win_rate_z": {
+            "z": 0.2,
+            "p_two_sided": 0.8422
+          }
+        }
+      }
+    },
+    "WMT": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 20.06,
+      "entries": 26,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 2.37,
+            "median_pct": 2.15,
+            "win_rate_pct": 80.0,
+            "min_pct": -14.78,
+            "max_pct": 12.3
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.41,
+            "median_pct": 1.26,
+            "win_rate_pct": 62.1,
+            "min_pct": -17.89,
+            "max_pct": 21.09
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 80.0,
+            "pct_down": 20.0,
+            "pct_flat": 0.0,
+            "median_pct": 2.15
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 62.1,
+            "pct_down": 37.9,
+            "pct_flat": 0.0,
+            "median_pct": 1.26
+          },
+          "confidence_P": 0.7143,
+          "win_rate_z": {
+            "z": 1.43,
+            "p_two_sided": 0.1541
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 11,
+            "mean_pct": 2.31,
+            "median_pct": 2.14,
+            "win_rate_pct": 63.6,
+            "min_pct": -8.4,
+            "max_pct": 14.55
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.99,
+            "median_pct": 2.06,
+            "win_rate_pct": 63.4,
+            "min_pct": -25.22,
+            "max_pct": 22.42
+          },
+          "up_down_signal": {
+            "n": 11,
+            "pct_up": 63.6,
+            "pct_down": 36.4,
+            "pct_flat": 0.0,
+            "median_pct": 2.14
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 63.4,
+            "pct_down": 36.6,
+            "pct_flat": 0.0,
+            "median_pct": 2.06
+          },
+          "confidence_P": 0.5141,
+          "win_rate_z": {
+            "z": 0.01,
+            "p_two_sided": 0.9894
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 3.91,
+            "median_pct": 2.51,
+            "win_rate_pct": 73.3,
+            "min_pct": -16.9,
+            "max_pct": 16.59
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.74,
+            "median_pct": 2.78,
+            "win_rate_pct": 66.9,
+            "min_pct": -20.17,
+            "max_pct": 24.8
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 73.3,
+            "pct_down": 26.7,
+            "pct_flat": 0.0,
+            "median_pct": 2.51
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 66.9,
+            "pct_down": 33.1,
+            "pct_flat": 0.0,
+            "median_pct": 2.78
+          },
+          "confidence_P": 0.4292,
+          "win_rate_z": {
+            "z": 0.53,
+            "p_two_sided": 0.5961
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 11,
+            "mean_pct": 6.4,
+            "median_pct": 6.45,
+            "win_rate_pct": 72.7,
+            "min_pct": -3.45,
+            "max_pct": 19.29
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 4.05,
+            "median_pct": 4.61,
+            "win_rate_pct": 71.6,
+            "min_pct": -24.74,
+            "max_pct": 25.08
+          },
+          "up_down_signal": {
+            "n": 11,
+            "pct_up": 72.7,
+            "pct_down": 27.3,
+            "pct_flat": 0.0,
+            "median_pct": 6.45
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 71.6,
+            "pct_down": 28.4,
+            "pct_flat": 0.0,
+            "median_pct": 4.61
+          },
+          "confidence_P": 0.7199,
+          "win_rate_z": {
+            "z": 0.08,
+            "p_two_sided": 0.9367
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 15,
+            "mean_pct": 3.63,
+            "median_pct": 5.51,
+            "win_rate_pct": 66.7,
+            "min_pct": -17.84,
+            "max_pct": 16.53
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 4.11,
+            "median_pct": 4.3,
+            "win_rate_pct": 70.7,
+            "min_pct": -19.24,
+            "max_pct": 29.25
+          },
+          "up_down_signal": {
+            "n": 15,
+            "pct_up": 66.7,
+            "pct_down": 33.3,
+            "pct_flat": 0.0,
+            "median_pct": 5.51
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 70.7,
+            "pct_down": 29.3,
+            "pct_flat": 0.0,
+            "median_pct": 4.3
+          },
+          "confidence_P": 0.708,
+          "win_rate_z": {
+            "z": -0.34,
+            "p_two_sided": 0.7305
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 11,
+            "mean_pct": 7.9,
+            "median_pct": 6.77,
+            "win_rate_pct": 72.7,
+            "min_pct": -4.32,
+            "max_pct": 22.89
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 5.84,
+            "median_pct": 6.87,
+            "win_rate_pct": 75.9,
+            "min_pct": -22.04,
+            "max_pct": 29.65
+          },
+          "up_down_signal": {
+            "n": 11,
+            "pct_up": 72.7,
+            "pct_down": 27.3,
+            "pct_flat": 0.0,
+            "median_pct": 6.77
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 75.9,
+            "pct_down": 24.1,
+            "pct_flat": 0.0,
+            "median_pct": 6.87
+          },
+          "confidence_P": 0.485,
+          "win_rate_z": {
+            "z": -0.24,
+            "p_two_sided": 0.8072
+          }
+        }
+      }
+    },
+    "PG": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 10.49,
+      "entries": 34,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 12,
+            "mean_pct": 1.82,
+            "median_pct": 0.72,
+            "win_rate_pct": 50.0,
+            "min_pct": -9.15,
+            "max_pct": 18.15
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.28,
+            "median_pct": 1.46,
+            "win_rate_pct": 63.6,
+            "min_pct": -22.94,
+            "max_pct": 22.16
+          },
+          "up_down_signal": {
+            "n": 12,
+            "pct_up": 50.0,
+            "pct_down": 50.0,
+            "pct_flat": 0.0,
+            "median_pct": 0.72
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 63.6,
+            "pct_down": 36.4,
+            "pct_flat": 0.0,
+            "median_pct": 1.46
+          },
+          "confidence_P": 0.2861,
+          "win_rate_z": {
+            "z": -0.98,
+            "p_two_sided": 0.3279
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 22,
+            "mean_pct": 1.27,
+            "median_pct": 1.34,
+            "win_rate_pct": 59.1,
+            "min_pct": -9.84,
+            "max_pct": 16.08
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 0.42,
+            "median_pct": 0.23,
+            "win_rate_pct": 51.9,
+            "min_pct": -14.63,
+            "max_pct": 16.08
+          },
+          "up_down_signal": {
+            "n": 22,
+            "pct_up": 59.1,
+            "pct_down": 40.9,
+            "pct_flat": 0.0,
+            "median_pct": 1.34
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 51.9,
+            "pct_down": 48.1,
+            "pct_flat": 0.0,
+            "median_pct": 0.23
+          },
+          "confidence_P": 0.8375,
+          "win_rate_z": {
+            "z": 0.67,
+            "p_two_sided": 0.5026
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 12,
+            "mean_pct": 2.84,
+            "median_pct": 1.97,
+            "win_rate_pct": 75.0,
+            "min_pct": -11.75,
+            "max_pct": 20.22
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.58,
+            "median_pct": 3.02,
+            "win_rate_pct": 67.7,
+            "min_pct": -22.24,
+            "max_pct": 23.08
+          },
+          "up_down_signal": {
+            "n": 12,
+            "pct_up": 75.0,
+            "pct_down": 25.0,
+            "pct_flat": 0.0,
+            "median_pct": 1.97
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 67.7,
+            "pct_down": 32.3,
+            "pct_flat": 0.0,
+            "median_pct": 3.02
+          },
+          "confidence_P": 0.325,
+          "win_rate_z": {
+            "z": 0.54,
+            "p_two_sided": 0.5907
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 22,
+            "mean_pct": 2.71,
+            "median_pct": 3.39,
+            "win_rate_pct": 63.6,
+            "min_pct": -7.16,
+            "max_pct": 13.77
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 0.78,
+            "median_pct": -0.08,
+            "win_rate_pct": 49.5,
+            "min_pct": -16.62,
+            "max_pct": 23.35
+          },
+          "up_down_signal": {
+            "n": 22,
+            "pct_up": 63.6,
+            "pct_down": 36.4,
+            "pct_flat": 0.0,
+            "median_pct": 3.39
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 49.5,
+            "pct_down": 50.5,
+            "pct_flat": 0.0,
+            "median_pct": -0.08
+          },
+          "confidence_P": 0.9809,
+          "win_rate_z": {
+            "z": 1.32,
+            "p_two_sided": 0.1875
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 12,
+            "mean_pct": 2.93,
+            "median_pct": 3.74,
+            "win_rate_pct": 66.7,
+            "min_pct": -13.28,
+            "max_pct": 16.54
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.78,
+            "median_pct": 4.41,
+            "win_rate_pct": 70.9,
+            "min_pct": -21.38,
+            "max_pct": 24.37
+          },
+          "up_down_signal": {
+            "n": 12,
+            "pct_up": 66.7,
+            "pct_down": 33.3,
+            "pct_flat": 0.0,
+            "median_pct": 3.74
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 70.9,
+            "pct_down": 29.1,
+            "pct_flat": 0.0,
+            "median_pct": 4.41
+          },
+          "confidence_P": 0.4303,
+          "win_rate_z": {
+            "z": -0.32,
+            "p_two_sided": 0.7459
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 22,
+            "mean_pct": 1.51,
+            "median_pct": 0.62,
+            "win_rate_pct": 54.5,
+            "min_pct": -11.22,
+            "max_pct": 10.09
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 0.95,
+            "median_pct": 0.14,
+            "win_rate_pct": 51.2,
+            "min_pct": -14.49,
+            "max_pct": 24.92
+          },
+          "up_down_signal": {
+            "n": 22,
+            "pct_up": 54.5,
+            "pct_down": 45.5,
+            "pct_flat": 0.0,
+            "median_pct": 0.62
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 51.2,
+            "pct_down": 48.8,
+            "pct_flat": 0.0,
+            "median_pct": 0.14
+          },
+          "confidence_P": 0.5957,
+          "win_rate_z": {
+            "z": 0.31,
+            "p_two_sided": 0.755
+          }
+        }
+      }
+    },
+    "PEP": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 6.14,
+      "entries": 42,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 1.64,
+            "median_pct": 2.12,
+            "win_rate_pct": 73.7,
+            "min_pct": -7.68,
+            "max_pct": 13.43
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.07,
+            "median_pct": 1.16,
+            "win_rate_pct": 64.1,
+            "min_pct": -27.97,
+            "max_pct": 26.04
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 73.7,
+            "pct_down": 26.3,
+            "pct_flat": 0.0,
+            "median_pct": 2.12
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 64.1,
+            "pct_down": 35.9,
+            "pct_flat": 0.0,
+            "median_pct": 1.16
+          },
+          "confidence_P": 0.7985,
+          "win_rate_z": {
+            "z": 0.87,
+            "p_two_sided": 0.3868
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 23,
+            "mean_pct": 1.68,
+            "median_pct": 1.08,
+            "win_rate_pct": 52.2,
+            "min_pct": -7.59,
+            "max_pct": 20.51
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": -0.0,
+            "median_pct": -0.03,
+            "win_rate_pct": 49.8,
+            "min_pct": -12.85,
+            "max_pct": 24.39
+          },
+          "up_down_signal": {
+            "n": 23,
+            "pct_up": 52.2,
+            "pct_down": 47.8,
+            "pct_flat": 0.0,
+            "median_pct": 1.08
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 49.8,
+            "pct_down": 50.2,
+            "pct_flat": 0.0,
+            "median_pct": -0.03
+          },
+          "confidence_P": 0.7662,
+          "win_rate_z": {
+            "z": 0.23,
+            "p_two_sided": 0.8181
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 3.52,
+            "median_pct": 3.8,
+            "win_rate_pct": 63.2,
+            "min_pct": -6.19,
+            "max_pct": 15.21
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.15,
+            "median_pct": 2.7,
+            "win_rate_pct": 67.8,
+            "min_pct": -26.29,
+            "max_pct": 26.25
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 63.2,
+            "pct_down": 36.8,
+            "pct_flat": 0.0,
+            "median_pct": 3.8
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 67.8,
+            "pct_down": 32.2,
+            "pct_flat": 0.0,
+            "median_pct": 2.7
+          },
+          "confidence_P": 0.7637,
+          "win_rate_z": {
+            "z": -0.43,
+            "p_two_sided": 0.6683
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 23,
+            "mean_pct": 3.03,
+            "median_pct": 3.56,
+            "win_rate_pct": 73.9,
+            "min_pct": -8.7,
+            "max_pct": 17.23
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": -0.02,
+            "median_pct": -0.2,
+            "win_rate_pct": 48.5,
+            "min_pct": -15.93,
+            "max_pct": 18.35
+          },
+          "up_down_signal": {
+            "n": 23,
+            "pct_up": 73.9,
+            "pct_down": 26.1,
+            "pct_flat": 0.0,
+            "median_pct": 3.56
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 48.5,
+            "pct_down": 51.5,
+            "pct_flat": 0.0,
+            "median_pct": -0.2
+          },
+          "confidence_P": 0.9833,
+          "win_rate_z": {
+            "z": 2.41,
+            "p_two_sided": 0.0159
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 4.73,
+            "median_pct": 7.16,
+            "win_rate_pct": 73.7,
+            "min_pct": -16.02,
+            "max_pct": 17.87
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.13,
+            "median_pct": 3.53,
+            "win_rate_pct": 71.5,
+            "min_pct": -23.1,
+            "max_pct": 27.25
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 73.7,
+            "pct_down": 26.3,
+            "pct_flat": 0.0,
+            "median_pct": 7.16
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 71.5,
+            "pct_down": 28.5,
+            "pct_flat": 0.0,
+            "median_pct": 3.53
+          },
+          "confidence_P": 0.9922,
+          "win_rate_z": {
+            "z": 0.21,
+            "p_two_sided": 0.8356
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 1.03,
+            "median_pct": 1.82,
+            "win_rate_pct": 52.4,
+            "min_pct": -10.8,
+            "max_pct": 12.34
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": -0.13,
+            "median_pct": -0.13,
+            "win_rate_pct": 48.9,
+            "min_pct": -17.14,
+            "max_pct": 20.46
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 52.4,
+            "pct_down": 47.6,
+            "pct_flat": 0.0,
+            "median_pct": 1.82
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 48.9,
+            "pct_down": 51.1,
+            "pct_flat": 0.0,
+            "median_pct": -0.13
+          },
+          "confidence_P": 0.8208,
+          "win_rate_z": {
+            "z": 0.32,
+            "p_two_sided": 0.7515
+          }
+        }
+      }
+    },
+    "XOM": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 11.13,
+      "entries": 36,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 19,
+            "mean_pct": -2.91,
+            "median_pct": -1.83,
+            "win_rate_pct": 47.4,
+            "min_pct": -15.29,
+            "max_pct": 5.07
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 0.64,
+            "median_pct": 0.64,
+            "win_rate_pct": 54.3,
+            "min_pct": -46.86,
+            "max_pct": 33.91
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 47.4,
+            "pct_down": 52.6,
+            "pct_flat": 0.0,
+            "median_pct": -1.83
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 54.3,
+            "pct_down": 45.7,
+            "pct_flat": 0.0,
+            "median_pct": 0.64
+          },
+          "confidence_P": 0.0767,
+          "win_rate_z": {
+            "z": -0.6,
+            "p_two_sided": 0.5488
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 1.56,
+            "median_pct": 2.16,
+            "win_rate_pct": 64.7,
+            "min_pct": -8.54,
+            "max_pct": 14.15
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.9,
+            "median_pct": 1.72,
+            "win_rate_pct": 61.1,
+            "min_pct": -18.17,
+            "max_pct": 26.87
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 64.7,
+            "pct_down": 35.3,
+            "pct_flat": 0.0,
+            "median_pct": 2.16
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 61.1,
+            "pct_down": 38.9,
+            "pct_flat": 0.0,
+            "median_pct": 1.72
+          },
+          "confidence_P": 0.5802,
+          "win_rate_z": {
+            "z": 0.3,
+            "p_two_sided": 0.7649
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 19,
+            "mean_pct": -2.24,
+            "median_pct": -0.19,
+            "win_rate_pct": 42.1,
+            "min_pct": -33.73,
+            "max_pct": 20.37
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.54,
+            "median_pct": 0.74,
+            "win_rate_pct": 53.9,
+            "min_pct": -52.57,
+            "max_pct": 49.26
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 42.1,
+            "pct_down": 57.9,
+            "pct_flat": 0.0,
+            "median_pct": -0.19
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 53.9,
+            "pct_down": 46.1,
+            "pct_flat": 0.0,
+            "median_pct": 0.74
+          },
+          "confidence_P": 0.3429,
+          "win_rate_z": {
+            "z": -1.02,
+            "p_two_sided": 0.3067
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 16,
+            "mean_pct": 1.91,
+            "median_pct": 3.37,
+            "win_rate_pct": 62.5,
+            "min_pct": -8.22,
+            "max_pct": 11.16
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 3.78,
+            "median_pct": 3.04,
+            "win_rate_pct": 64.3,
+            "min_pct": -14.76,
+            "max_pct": 36.32
+          },
+          "up_down_signal": {
+            "n": 16,
+            "pct_up": 62.5,
+            "pct_down": 37.5,
+            "pct_flat": 0.0,
+            "median_pct": 3.37
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 64.3,
+            "pct_down": 35.7,
+            "pct_flat": 0.0,
+            "median_pct": 3.04
+          },
+          "confidence_P": 0.5753,
+          "win_rate_z": {
+            "z": -0.15,
+            "p_two_sided": 0.8811
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 0.85,
+            "median_pct": 0.57,
+            "win_rate_pct": 52.6,
+            "min_pct": -24.22,
+            "max_pct": 23.55
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.38,
+            "median_pct": 0.63,
+            "win_rate_pct": 52.5,
+            "min_pct": -54.08,
+            "max_pct": 60.82
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 52.6,
+            "pct_down": 47.4,
+            "pct_flat": 0.0,
+            "median_pct": 0.57
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 52.5,
+            "pct_down": 47.5,
+            "pct_flat": 0.0,
+            "median_pct": 0.63
+          },
+          "confidence_P": 0.4888,
+          "win_rate_z": {
+            "z": 0.01,
+            "p_two_sided": 0.9904
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 16,
+            "mean_pct": 3.31,
+            "median_pct": 2.84,
+            "win_rate_pct": 62.5,
+            "min_pct": -14.21,
+            "max_pct": 26.89
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 5.55,
+            "median_pct": 3.69,
+            "win_rate_pct": 68.8,
+            "min_pct": -19.94,
+            "max_pct": 44.87
+          },
+          "up_down_signal": {
+            "n": 16,
+            "pct_up": 62.5,
+            "pct_down": 37.5,
+            "pct_flat": 0.0,
+            "median_pct": 2.84
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 68.8,
+            "pct_down": 31.2,
+            "pct_flat": 0.0,
+            "median_pct": 3.69
+          },
+          "confidence_P": 0.3617,
+          "win_rate_z": {
+            "z": -0.54,
+            "p_two_sided": 0.5865
+          }
+        }
+      }
+    },
+    "CVX": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 12.16,
+      "entries": 37,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 16,
+            "mean_pct": -0.31,
+            "median_pct": 0.54,
+            "win_rate_pct": 68.8,
+            "min_pct": -9.69,
+            "max_pct": 4.17
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.18,
+            "median_pct": 0.89,
+            "win_rate_pct": 56.9,
+            "min_pct": -50.31,
+            "max_pct": 58.3
+          },
+          "up_down_signal": {
+            "n": 16,
+            "pct_up": 68.8,
+            "pct_down": 31.2,
+            "pct_flat": 0.0,
+            "median_pct": 0.54
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 56.9,
+            "pct_down": 43.1,
+            "pct_flat": 0.0,
+            "median_pct": 0.89
+          },
+          "confidence_P": 0.4003,
+          "win_rate_z": {
+            "z": 0.95,
+            "p_two_sided": 0.3404
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": -0.25,
+            "median_pct": -0.86,
+            "win_rate_pct": 38.1,
+            "min_pct": -15.07,
+            "max_pct": 14.3
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.44,
+            "median_pct": 1.45,
+            "win_rate_pct": 59.8,
+            "min_pct": -21.92,
+            "max_pct": 26.77
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 38.1,
+            "pct_down": 61.9,
+            "pct_flat": 0.0,
+            "median_pct": -0.86
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 59.8,
+            "pct_down": 40.2,
+            "pct_flat": 0.0,
+            "median_pct": 1.45
+          },
+          "confidence_P": 0.0729,
+          "win_rate_z": {
+            "z": -2.0,
+            "p_two_sided": 0.0451
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 16,
+            "mean_pct": -0.05,
+            "median_pct": -0.71,
+            "win_rate_pct": 50.0,
+            "min_pct": -33.79,
+            "max_pct": 18.41
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.55,
+            "median_pct": 1.12,
+            "win_rate_pct": 55.6,
+            "min_pct": -52.4,
+            "max_pct": 72.19
+          },
+          "up_down_signal": {
+            "n": 16,
+            "pct_up": 50.0,
+            "pct_down": 50.0,
+            "pct_flat": 0.0,
+            "median_pct": -0.71
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 55.6,
+            "pct_down": 44.4,
+            "pct_flat": 0.0,
+            "median_pct": 1.12
+          },
+          "confidence_P": 0.2115,
+          "win_rate_z": {
+            "z": -0.45,
+            "p_two_sided": 0.6552
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 0.32,
+            "median_pct": 0.03,
+            "win_rate_pct": 50.0,
+            "min_pct": -10.99,
+            "max_pct": 11.68
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 2.82,
+            "median_pct": 2.28,
+            "win_rate_pct": 59.4,
+            "min_pct": -18.71,
+            "max_pct": 40.94
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 50.0,
+            "pct_down": 50.0,
+            "pct_flat": 0.0,
+            "median_pct": 0.03
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 59.4,
+            "pct_down": 40.6,
+            "pct_flat": 0.0,
+            "median_pct": 2.28
+          },
+          "confidence_P": 0.1895,
+          "win_rate_z": {
+            "z": -0.85,
+            "p_two_sided": 0.3971
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 16,
+            "mean_pct": 5.47,
+            "median_pct": 3.57,
+            "win_rate_pct": 62.5,
+            "min_pct": -26.28,
+            "max_pct": 29.81
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 4.05,
+            "median_pct": 2.31,
+            "win_rate_pct": 60.6,
+            "min_pct": -53.61,
+            "max_pct": 71.35
+          },
+          "up_down_signal": {
+            "n": 16,
+            "pct_up": 62.5,
+            "pct_down": 37.5,
+            "pct_flat": 0.0,
+            "median_pct": 3.57
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 60.6,
+            "pct_down": 39.4,
+            "pct_flat": 0.0,
+            "median_pct": 2.31
+          },
+          "confidence_P": 0.6088,
+          "win_rate_z": {
+            "z": 0.15,
+            "p_two_sided": 0.8789
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 1.31,
+            "median_pct": -0.1,
+            "win_rate_pct": 50.0,
+            "min_pct": -13.56,
+            "max_pct": 24.46
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 3.77,
+            "median_pct": 2.69,
+            "win_rate_pct": 58.4,
+            "min_pct": -20.66,
+            "max_pct": 41.78
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 50.0,
+            "pct_down": 50.0,
+            "pct_flat": 0.0,
+            "median_pct": -0.1
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 58.4,
+            "pct_down": 41.6,
+            "pct_flat": 0.0,
+            "median_pct": 2.69
+          },
+          "confidence_P": 0.2049,
+          "win_rate_z": {
+            "z": -0.76,
+            "p_two_sided": 0.4498
+          }
+        }
+      }
+    },
+    "LIN": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 17.37,
+      "entries": 40,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 1.67,
+            "median_pct": 2.33,
+            "win_rate_pct": 66.7,
+            "min_pct": -8.01,
+            "max_pct": 7.68
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.91,
+            "median_pct": 2.06,
+            "win_rate_pct": 67.2,
+            "min_pct": -31.33,
+            "max_pct": 24.19
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 66.7,
+            "pct_down": 33.3,
+            "pct_flat": 0.0,
+            "median_pct": 2.33
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 67.2,
+            "pct_down": 32.8,
+            "pct_flat": 0.0,
+            "median_pct": 2.06
+          },
+          "confidence_P": 0.5797,
+          "win_rate_z": {
+            "z": -0.05,
+            "p_two_sided": 0.9624
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 22,
+            "mean_pct": 1.05,
+            "median_pct": 1.98,
+            "win_rate_pct": 63.6,
+            "min_pct": -10.78,
+            "max_pct": 19.17
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.02,
+            "median_pct": 1.02,
+            "win_rate_pct": 58.0,
+            "min_pct": -18.82,
+            "max_pct": 22.11
+          },
+          "up_down_signal": {
+            "n": 22,
+            "pct_up": 63.6,
+            "pct_down": 36.4,
+            "pct_flat": 0.0,
+            "median_pct": 1.98
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 58.0,
+            "pct_down": 42.0,
+            "pct_flat": 0.0,
+            "median_pct": 1.02
+          },
+          "confidence_P": 0.7952,
+          "win_rate_z": {
+            "z": 0.53,
+            "p_two_sided": 0.5975
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 3.24,
+            "median_pct": 3.53,
+            "win_rate_pct": 83.3,
+            "min_pct": -11.16,
+            "max_pct": 11.02
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.76,
+            "median_pct": 3.59,
+            "win_rate_pct": 68.7,
+            "min_pct": -28.65,
+            "max_pct": 33.14
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 83.3,
+            "pct_down": 16.7,
+            "pct_flat": 0.0,
+            "median_pct": 3.53
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 68.7,
+            "pct_down": 31.3,
+            "pct_flat": 0.0,
+            "median_pct": 3.59
+          },
+          "confidence_P": 0.4853,
+          "win_rate_z": {
+            "z": 1.33,
+            "p_two_sided": 0.1826
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 22,
+            "mean_pct": 3.21,
+            "median_pct": 3.68,
+            "win_rate_pct": 72.7,
+            "min_pct": -16.01,
+            "max_pct": 17.15
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 2.23,
+            "median_pct": 2.45,
+            "win_rate_pct": 64.0,
+            "min_pct": -21.69,
+            "max_pct": 29.82
+          },
+          "up_down_signal": {
+            "n": 22,
+            "pct_up": 72.7,
+            "pct_down": 27.3,
+            "pct_flat": 0.0,
+            "median_pct": 3.68
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 64.0,
+            "pct_down": 36.0,
+            "pct_flat": 0.0,
+            "median_pct": 2.45
+          },
+          "confidence_P": 0.7939,
+          "win_rate_z": {
+            "z": 0.85,
+            "p_two_sided": 0.3961
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 5.51,
+            "median_pct": 3.82,
+            "win_rate_pct": 88.9,
+            "min_pct": -20.69,
+            "max_pct": 25.55
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 5.55,
+            "median_pct": 5.18,
+            "win_rate_pct": 74.7,
+            "min_pct": -28.08,
+            "max_pct": 40.59
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 88.9,
+            "pct_down": 11.1,
+            "pct_flat": 0.0,
+            "median_pct": 3.82
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 74.7,
+            "pct_down": 25.3,
+            "pct_flat": 0.0,
+            "median_pct": 5.18
+          },
+          "confidence_P": 0.2882,
+          "win_rate_z": {
+            "z": 1.38,
+            "p_two_sided": 0.167
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 22,
+            "mean_pct": 4.97,
+            "median_pct": 3.33,
+            "win_rate_pct": 63.6,
+            "min_pct": -10.2,
+            "max_pct": 24.71
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 3.24,
+            "median_pct": 3.51,
+            "win_rate_pct": 67.7,
+            "min_pct": -18.55,
+            "max_pct": 26.15
+          },
+          "up_down_signal": {
+            "n": 22,
+            "pct_up": 63.6,
+            "pct_down": 36.4,
+            "pct_flat": 0.0,
+            "median_pct": 3.33
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 67.7,
+            "pct_down": 32.3,
+            "pct_flat": 0.0,
+            "median_pct": 3.51
+          },
+          "confidence_P": 0.4617,
+          "win_rate_z": {
+            "z": -0.4,
+            "p_two_sided": 0.6897
+          }
+        }
+      }
+    },
+    "NEE": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 14.3,
+      "entries": 30,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 13,
+            "mean_pct": 2.67,
+            "median_pct": 1.62,
+            "win_rate_pct": 69.2,
+            "min_pct": -1.48,
+            "max_pct": 9.97
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.92,
+            "median_pct": 2.43,
+            "win_rate_pct": 69.4,
+            "min_pct": -34.27,
+            "max_pct": 36.01
+          },
+          "up_down_signal": {
+            "n": 13,
+            "pct_up": 69.2,
+            "pct_down": 30.8,
+            "pct_flat": 0.0,
+            "median_pct": 1.62
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 69.4,
+            "pct_down": 30.6,
+            "pct_flat": 0.0,
+            "median_pct": 2.43
+          },
+          "confidence_P": 0.3044,
+          "win_rate_z": {
+            "z": -0.01,
+            "p_two_sided": 0.9922
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 0.44,
+            "median_pct": -1.13,
+            "win_rate_pct": 41.2,
+            "min_pct": -15.34,
+            "max_pct": 14.31
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 0.55,
+            "median_pct": 0.33,
+            "win_rate_pct": 51.8,
+            "min_pct": -26.25,
+            "max_pct": 24.83
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 41.2,
+            "pct_down": 58.8,
+            "pct_flat": 0.0,
+            "median_pct": -1.13
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 51.8,
+            "pct_down": 48.2,
+            "pct_flat": 0.0,
+            "median_pct": 0.33
+          },
+          "confidence_P": 0.2347,
+          "win_rate_z": {
+            "z": -0.87,
+            "p_two_sided": 0.3839
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 13,
+            "mean_pct": 4.46,
+            "median_pct": 5.7,
+            "win_rate_pct": 92.3,
+            "min_pct": -5.8,
+            "max_pct": 11.86
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.64,
+            "median_pct": 4.37,
+            "win_rate_pct": 76.4,
+            "min_pct": -29.79,
+            "max_pct": 25.95
+          },
+          "up_down_signal": {
+            "n": 13,
+            "pct_up": 92.3,
+            "pct_down": 7.7,
+            "pct_flat": 0.0,
+            "median_pct": 5.7
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 76.4,
+            "pct_down": 23.6,
+            "pct_flat": 0.0,
+            "median_pct": 4.37
+          },
+          "confidence_P": 0.7412,
+          "win_rate_z": {
+            "z": 1.34,
+            "p_two_sided": 0.1787
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 2.93,
+            "median_pct": 2.8,
+            "win_rate_pct": 52.9,
+            "min_pct": -26.36,
+            "max_pct": 27.26
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 1.16,
+            "median_pct": 0.34,
+            "win_rate_pct": 51.2,
+            "min_pct": -27.99,
+            "max_pct": 29.07
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 52.9,
+            "pct_down": 47.1,
+            "pct_flat": 0.0,
+            "median_pct": 2.8
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 51.2,
+            "pct_down": 48.8,
+            "pct_flat": 0.0,
+            "median_pct": 0.34
+          },
+          "confidence_P": 0.7568,
+          "win_rate_z": {
+            "z": 0.14,
+            "p_two_sided": 0.8872
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 13,
+            "mean_pct": 8.7,
+            "median_pct": 8.76,
+            "win_rate_pct": 92.3,
+            "min_pct": -7.1,
+            "max_pct": 19.38
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 5.41,
+            "median_pct": 6.32,
+            "win_rate_pct": 79.1,
+            "min_pct": -24.17,
+            "max_pct": 36.69
+          },
+          "up_down_signal": {
+            "n": 13,
+            "pct_up": 92.3,
+            "pct_down": 7.7,
+            "pct_flat": 0.0,
+            "median_pct": 8.76
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 79.1,
+            "pct_down": 20.9,
+            "pct_flat": 0.0,
+            "median_pct": 6.32
+          },
+          "confidence_P": 0.8987,
+          "win_rate_z": {
+            "z": 1.17,
+            "p_two_sided": 0.2435
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 4.52,
+            "median_pct": 0.87,
+            "win_rate_pct": 52.9,
+            "min_pct": -29.5,
+            "max_pct": 37.71
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 1.42,
+            "median_pct": -0.49,
+            "win_rate_pct": 48.3,
+            "min_pct": -31.28,
+            "max_pct": 44.89
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 52.9,
+            "pct_down": 47.1,
+            "pct_flat": 0.0,
+            "median_pct": 0.87
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 48.3,
+            "pct_down": 51.7,
+            "pct_flat": 0.0,
+            "median_pct": -0.49
+          },
+          "confidence_P": 0.6682,
+          "win_rate_z": {
+            "z": 0.38,
+            "p_two_sided": 0.7039
+          }
+        }
+      }
+    },
+    "AMGN": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 13.76,
+      "entries": 42,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 3.25,
+            "median_pct": 2.43,
+            "win_rate_pct": 70.0,
+            "min_pct": -7.61,
+            "max_pct": 19.72
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 0.91,
+            "median_pct": 0.51,
+            "win_rate_pct": 53.7,
+            "min_pct": -19.89,
+            "max_pct": 23.27
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 70.0,
+            "pct_down": 30.0,
+            "pct_flat": 0.0,
+            "median_pct": 2.43
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 53.7,
+            "pct_down": 46.3,
+            "pct_flat": 0.0,
+            "median_pct": 0.51
+          },
+          "confidence_P": 0.8543,
+          "win_rate_z": {
+            "z": 1.46,
+            "p_two_sided": 0.1456
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 2.33,
+            "median_pct": 2.71,
+            "win_rate_pct": 66.7,
+            "min_pct": -8.19,
+            "max_pct": 16.06
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.71,
+            "median_pct": 1.03,
+            "win_rate_pct": 55.0,
+            "min_pct": -14.67,
+            "max_pct": 25.9
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 66.7,
+            "pct_down": 33.3,
+            "pct_flat": 0.0,
+            "median_pct": 2.71
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 55.0,
+            "pct_down": 45.0,
+            "pct_flat": 0.0,
+            "median_pct": 1.03
+          },
+          "confidence_P": 0.7706,
+          "win_rate_z": {
+            "z": 1.07,
+            "p_two_sided": 0.2864
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 4.62,
+            "median_pct": 5.48,
+            "win_rate_pct": 65.0,
+            "min_pct": -16.92,
+            "max_pct": 30.11
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.86,
+            "median_pct": 2.16,
+            "win_rate_pct": 57.2,
+            "min_pct": -23.02,
+            "max_pct": 30.11
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 65.0,
+            "pct_down": 35.0,
+            "pct_flat": 0.0,
+            "median_pct": 5.48
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 57.2,
+            "pct_down": 42.8,
+            "pct_flat": 0.0,
+            "median_pct": 2.16
+          },
+          "confidence_P": 0.9033,
+          "win_rate_z": {
+            "z": 0.7,
+            "p_two_sided": 0.4845
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 6.66,
+            "median_pct": 4.21,
+            "win_rate_pct": 66.7,
+            "min_pct": -11.27,
+            "max_pct": 28.23
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 3.46,
+            "median_pct": 3.0,
+            "win_rate_pct": 62.5,
+            "min_pct": -18.96,
+            "max_pct": 30.98
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 66.7,
+            "pct_down": 33.3,
+            "pct_flat": 0.0,
+            "median_pct": 4.21
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 62.5,
+            "pct_down": 37.5,
+            "pct_flat": 0.0,
+            "median_pct": 3.0
+          },
+          "confidence_P": 0.6667,
+          "win_rate_z": {
+            "z": 0.39,
+            "p_two_sided": 0.6936
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 6.04,
+            "median_pct": 5.76,
+            "win_rate_pct": 60.0,
+            "min_pct": -15.07,
+            "max_pct": 23.97
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.87,
+            "median_pct": 3.03,
+            "win_rate_pct": 59.8,
+            "min_pct": -22.62,
+            "max_pct": 29.8
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 60.0,
+            "pct_down": 40.0,
+            "pct_flat": 0.0,
+            "median_pct": 5.76
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 59.8,
+            "pct_down": 40.2,
+            "pct_flat": 0.0,
+            "median_pct": 3.03
+          },
+          "confidence_P": 0.7888,
+          "win_rate_z": {
+            "z": 0.01,
+            "p_two_sided": 0.9886
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 8.01,
+            "median_pct": 5.02,
+            "win_rate_pct": 76.2,
+            "min_pct": -11.08,
+            "max_pct": 23.06
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 4.88,
+            "median_pct": 5.35,
+            "win_rate_pct": 65.5,
+            "min_pct": -22.4,
+            "max_pct": 34.2
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 76.2,
+            "pct_down": 23.8,
+            "pct_flat": 0.0,
+            "median_pct": 5.02
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 65.5,
+            "pct_down": 34.5,
+            "pct_flat": 0.0,
+            "median_pct": 5.35
+          },
+          "confidence_P": 0.4555,
+          "win_rate_z": {
+            "z": 1.02,
+            "p_two_sided": 0.3079
+          }
+        }
+      }
+    },
+    "CRM": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 7.34,
+      "entries": 44,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 4.75,
+            "median_pct": 2.99,
+            "win_rate_pct": 71.4,
+            "min_pct": -9.94,
+            "max_pct": 19.44
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.82,
+            "median_pct": 2.52,
+            "win_rate_pct": 61.7,
+            "min_pct": -34.16,
+            "max_pct": 43.65
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 71.4,
+            "pct_down": 28.6,
+            "pct_flat": 0.0,
+            "median_pct": 2.99
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 61.7,
+            "pct_down": 38.3,
+            "pct_flat": 0.0,
+            "median_pct": 2.52
+          },
+          "confidence_P": 0.5957,
+          "win_rate_z": {
+            "z": 0.91,
+            "p_two_sided": 0.3642
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 23,
+            "mean_pct": -1.13,
+            "median_pct": 1.38,
+            "win_rate_pct": 65.2,
+            "min_pct": -23.13,
+            "max_pct": 13.67
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 0.25,
+            "median_pct": 0.5,
+            "win_rate_pct": 51.7,
+            "min_pct": -28.73,
+            "max_pct": 41.61
+          },
+          "up_down_signal": {
+            "n": 23,
+            "pct_up": 65.2,
+            "pct_down": 34.8,
+            "pct_flat": 0.0,
+            "median_pct": 1.38
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 51.7,
+            "pct_down": 48.3,
+            "pct_flat": 0.0,
+            "median_pct": 0.5
+          },
+          "confidence_P": 0.6101,
+          "win_rate_z": {
+            "z": 1.28,
+            "p_two_sided": 0.1993
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 8.08,
+            "median_pct": 8.81,
+            "win_rate_pct": 66.7,
+            "min_pct": -8.59,
+            "max_pct": 31.23
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.74,
+            "median_pct": 4.73,
+            "win_rate_pct": 68.2,
+            "min_pct": -31.8,
+            "max_pct": 50.67
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 66.7,
+            "pct_down": 33.3,
+            "pct_flat": 0.0,
+            "median_pct": 8.81
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 68.2,
+            "pct_down": 31.8,
+            "pct_flat": 0.0,
+            "median_pct": 4.73
+          },
+          "confidence_P": 0.9756,
+          "win_rate_z": {
+            "z": -0.15,
+            "p_two_sided": 0.8828
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 22,
+            "mean_pct": -1.26,
+            "median_pct": -3.45,
+            "win_rate_pct": 36.4,
+            "min_pct": -23.5,
+            "max_pct": 26.17
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 1.02,
+            "median_pct": -0.93,
+            "win_rate_pct": 48.1,
+            "min_pct": -31.5,
+            "max_pct": 63.36
+          },
+          "up_down_signal": {
+            "n": 22,
+            "pct_up": 36.4,
+            "pct_down": 63.6,
+            "pct_flat": 0.0,
+            "median_pct": -3.45
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 48.1,
+            "pct_down": 51.9,
+            "pct_flat": 0.0,
+            "median_pct": -0.93
+          },
+          "confidence_P": 0.2494,
+          "win_rate_z": {
+            "z": -1.09,
+            "p_two_sided": 0.2739
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 21,
+            "mean_pct": 5.46,
+            "median_pct": 4.84,
+            "win_rate_pct": 57.1,
+            "min_pct": -18.64,
+            "max_pct": 29.64
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 5.63,
+            "median_pct": 6.77,
+            "win_rate_pct": 65.9,
+            "min_pct": -35.86,
+            "max_pct": 61.34
+          },
+          "up_down_signal": {
+            "n": 21,
+            "pct_up": 57.1,
+            "pct_down": 42.9,
+            "pct_flat": 0.0,
+            "median_pct": 4.84
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 65.9,
+            "pct_down": 34.1,
+            "pct_flat": 0.0,
+            "median_pct": 6.77
+          },
+          "confidence_P": 0.2652,
+          "win_rate_z": {
+            "z": -0.84,
+            "p_two_sided": 0.4021
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 22,
+            "mean_pct": 1.0,
+            "median_pct": -3.3,
+            "win_rate_pct": 40.9,
+            "min_pct": -26.19,
+            "max_pct": 42.49
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 1.9,
+            "median_pct": -2.13,
+            "win_rate_pct": 46.4,
+            "min_pct": -36.57,
+            "max_pct": 58.84
+          },
+          "up_down_signal": {
+            "n": 22,
+            "pct_up": 40.9,
+            "pct_down": 59.1,
+            "pct_flat": 0.0,
+            "median_pct": -3.3
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 46.4,
+            "pct_down": 53.6,
+            "pct_flat": 0.0,
+            "median_pct": -2.13
+          },
+          "confidence_P": 0.385,
+          "win_rate_z": {
+            "z": -0.51,
+            "p_two_sided": 0.6066
+          }
+        }
+      }
+    },
+    "ORCL": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 10.65,
+      "entries": 36,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 2.87,
+            "median_pct": 1.89,
+            "win_rate_pct": 70.6,
+            "min_pct": -3.2,
+            "max_pct": 11.93
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.43,
+            "median_pct": 1.23,
+            "win_rate_pct": 60.5,
+            "min_pct": -27.88,
+            "max_pct": 33.67
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 70.6,
+            "pct_down": 29.4,
+            "pct_flat": 0.0,
+            "median_pct": 1.89
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 60.5,
+            "pct_down": 39.5,
+            "pct_flat": 0.0,
+            "median_pct": 1.23
+          },
+          "confidence_P": 0.6561,
+          "win_rate_z": {
+            "z": 0.85,
+            "p_two_sided": 0.3972
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 19,
+            "mean_pct": 0.92,
+            "median_pct": 4.24,
+            "win_rate_pct": 63.2,
+            "min_pct": -34.46,
+            "max_pct": 21.13
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.34,
+            "median_pct": 0.54,
+            "win_rate_pct": 51.4,
+            "min_pct": -42.7,
+            "max_pct": 53.71
+          },
+          "up_down_signal": {
+            "n": 19,
+            "pct_up": 63.2,
+            "pct_down": 36.8,
+            "pct_flat": 0.0,
+            "median_pct": 4.24
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 51.4,
+            "pct_down": 48.6,
+            "pct_flat": 0.0,
+            "median_pct": 0.54
+          },
+          "confidence_P": 0.8381,
+          "win_rate_z": {
+            "z": 1.02,
+            "p_two_sided": 0.3086
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 3.83,
+            "median_pct": 3.66,
+            "win_rate_pct": 64.7,
+            "min_pct": -8.37,
+            "max_pct": 14.82
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.8,
+            "median_pct": 2.82,
+            "win_rate_pct": 65.8,
+            "min_pct": -26.96,
+            "max_pct": 31.91
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 64.7,
+            "pct_down": 35.3,
+            "pct_flat": 0.0,
+            "median_pct": 3.66
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 65.8,
+            "pct_down": 34.2,
+            "pct_flat": 0.0,
+            "median_pct": 2.82
+          },
+          "confidence_P": 0.6504,
+          "win_rate_z": {
+            "z": -0.1,
+            "p_two_sided": 0.9237
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 6.82,
+            "median_pct": 6.69,
+            "win_rate_pct": 72.2,
+            "min_pct": -27.51,
+            "max_pct": 33.85
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 3.22,
+            "median_pct": 2.75,
+            "win_rate_pct": 56.1,
+            "min_pct": -47.53,
+            "max_pct": 69.22
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 72.2,
+            "pct_down": 27.8,
+            "pct_flat": 0.0,
+            "median_pct": 6.69
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 56.1,
+            "pct_down": 43.9,
+            "pct_flat": 0.0,
+            "median_pct": 2.75
+          },
+          "confidence_P": 0.769,
+          "win_rate_z": {
+            "z": 1.37,
+            "p_two_sided": 0.1718
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 4.13,
+            "median_pct": 2.71,
+            "win_rate_pct": 70.6,
+            "min_pct": -15.51,
+            "max_pct": 23.55
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 4.11,
+            "median_pct": 4.01,
+            "win_rate_pct": 68.6,
+            "min_pct": -28.43,
+            "max_pct": 29.8
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 70.6,
+            "pct_down": 29.4,
+            "pct_flat": 0.0,
+            "median_pct": 2.71
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 68.6,
+            "pct_down": 31.4,
+            "pct_flat": 0.0,
+            "median_pct": 4.01
+          },
+          "confidence_P": 0.2989,
+          "win_rate_z": {
+            "z": 0.17,
+            "p_two_sided": 0.8629
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 18,
+            "mean_pct": 11.15,
+            "median_pct": 15.94,
+            "win_rate_pct": 66.7,
+            "min_pct": -33.61,
+            "max_pct": 83.42
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 5.11,
+            "median_pct": 3.28,
+            "win_rate_pct": 55.7,
+            "min_pct": -44.91,
+            "max_pct": 94.23
+          },
+          "up_down_signal": {
+            "n": 18,
+            "pct_up": 66.7,
+            "pct_down": 33.3,
+            "pct_flat": 0.0,
+            "median_pct": 15.94
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 55.7,
+            "pct_down": 44.3,
+            "pct_flat": 0.0,
+            "median_pct": 3.28
+          },
+          "confidence_P": 0.9759,
+          "win_rate_z": {
+            "z": 0.93,
+            "p_two_sided": 0.3519
+          }
+        }
+      }
+    },
+    "ADBE": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 7.56,
+      "entries": 45,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 4.92,
+            "median_pct": 4.71,
+            "win_rate_pct": 85.0,
+            "min_pct": -10.19,
+            "max_pct": 17.09
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 2.64,
+            "median_pct": 3.33,
+            "win_rate_pct": 66.6,
+            "min_pct": -23.74,
+            "max_pct": 22.25
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 85.0,
+            "pct_down": 15.0,
+            "pct_flat": 0.0,
+            "median_pct": 4.71
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 66.6,
+            "pct_down": 33.4,
+            "pct_flat": 0.0,
+            "median_pct": 3.33
+          },
+          "confidence_P": 0.8164,
+          "win_rate_z": {
+            "z": 1.74,
+            "p_two_sided": 0.0825
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 24,
+            "mean_pct": -0.78,
+            "median_pct": -1.93,
+            "win_rate_pct": 37.5,
+            "min_pct": -18.46,
+            "max_pct": 26.34
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": -0.88,
+            "median_pct": -1.11,
+            "win_rate_pct": 44.8,
+            "min_pct": -32.61,
+            "max_pct": 42.74
+          },
+          "up_down_signal": {
+            "n": 24,
+            "pct_up": 37.5,
+            "pct_down": 62.5,
+            "pct_flat": 0.0,
+            "median_pct": -1.93
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 44.8,
+            "pct_down": 55.2,
+            "pct_flat": 0.0,
+            "median_pct": -1.11
+          },
+          "confidence_P": 0.3982,
+          "win_rate_z": {
+            "z": -0.71,
+            "p_two_sided": 0.479
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 8.28,
+            "median_pct": 12.12,
+            "win_rate_pct": 80.0,
+            "min_pct": -17.19,
+            "max_pct": 22.59
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 5.35,
+            "median_pct": 6.13,
+            "win_rate_pct": 73.4,
+            "min_pct": -28.05,
+            "max_pct": 31.35
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 80.0,
+            "pct_down": 20.0,
+            "pct_flat": 0.0,
+            "median_pct": 12.12
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 73.4,
+            "pct_down": 26.6,
+            "pct_flat": 0.0,
+            "median_pct": 6.13
+          },
+          "confidence_P": 0.9951,
+          "win_rate_z": {
+            "z": 0.66,
+            "p_two_sided": 0.508
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 24,
+            "mean_pct": 0.96,
+            "median_pct": -1.78,
+            "win_rate_pct": 37.5,
+            "min_pct": -15.52,
+            "max_pct": 41.08
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": -1.66,
+            "median_pct": -3.05,
+            "win_rate_pct": 40.4,
+            "min_pct": -35.84,
+            "max_pct": 54.17
+          },
+          "up_down_signal": {
+            "n": 24,
+            "pct_up": 37.5,
+            "pct_down": 62.5,
+            "pct_flat": 0.0,
+            "median_pct": -1.78
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 40.4,
+            "pct_down": 59.6,
+            "pct_flat": 0.0,
+            "median_pct": -3.05
+          },
+          "confidence_P": 0.6523,
+          "win_rate_z": {
+            "z": -0.28,
+            "p_two_sided": 0.7768
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 20,
+            "mean_pct": 10.19,
+            "median_pct": 10.13,
+            "win_rate_pct": 80.0,
+            "min_pct": -29.01,
+            "max_pct": 30.03
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 8.07,
+            "median_pct": 8.18,
+            "win_rate_pct": 76.8,
+            "min_pct": -37.17,
+            "max_pct": 54.1
+          },
+          "up_down_signal": {
+            "n": 20,
+            "pct_up": 80.0,
+            "pct_down": 20.0,
+            "pct_flat": 0.0,
+            "median_pct": 10.13
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 76.8,
+            "pct_down": 23.2,
+            "pct_flat": 0.0,
+            "median_pct": 8.18
+          },
+          "confidence_P": 0.7228,
+          "win_rate_z": {
+            "z": 0.34,
+            "p_two_sided": 0.7339
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 24,
+            "mean_pct": -3.31,
+            "median_pct": -5.76,
+            "win_rate_pct": 29.2,
+            "min_pct": -26.73,
+            "max_pct": 51.65
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": -2.4,
+            "median_pct": -6.32,
+            "win_rate_pct": 38.1,
+            "min_pct": -34.26,
+            "max_pct": 56.84
+          },
+          "up_down_signal": {
+            "n": 24,
+            "pct_up": 29.2,
+            "pct_down": 70.8,
+            "pct_flat": 0.0,
+            "median_pct": -5.76
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 38.1,
+            "pct_down": 61.9,
+            "pct_flat": 0.0,
+            "median_pct": -6.32
+          },
+          "confidence_P": 0.5336,
+          "win_rate_z": {
+            "z": -0.89,
+            "p_two_sided": 0.3711
+          }
+        }
+      }
+    },
+    "COST": {
+      "first_bar": "2015-12-14",
+      "last_bar": "2026-12-11",
+      "buy_hold_cagr_pct": 20.78,
+      "entries": 27,
+      "by_horizon": {
+        "21d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 3.89,
+            "median_pct": 5.02,
+            "win_rate_pct": 76.5,
+            "min_pct": -9.39,
+            "max_pct": 13.05
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 1.9,
+            "median_pct": 2.25,
+            "win_rate_pct": 65.6,
+            "min_pct": -16.81,
+            "max_pct": 15.21
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 76.5,
+            "pct_down": 23.5,
+            "pct_flat": 0.0,
+            "median_pct": 5.02
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 65.6,
+            "pct_down": 34.4,
+            "pct_flat": 0.0,
+            "median_pct": 2.25
+          },
+          "confidence_P": 0.9467,
+          "win_rate_z": {
+            "z": 0.94,
+            "p_two_sided": 0.3484
+          }
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 10,
+            "mean_pct": -1.2,
+            "median_pct": -0.25,
+            "win_rate_pct": 50.0,
+            "min_pct": -7.93,
+            "max_pct": 7.8
+          },
+          "random": {
+            "n": 1220,
+            "mean_pct": 1.62,
+            "median_pct": 1.64,
+            "win_rate_pct": 59.3,
+            "min_pct": -29.86,
+            "max_pct": 17.69
+          },
+          "up_down_signal": {
+            "n": 10,
+            "pct_up": 50.0,
+            "pct_down": 50.0,
+            "pct_flat": 0.0,
+            "median_pct": -0.25
+          },
+          "up_down_random": {
+            "n": 1220,
+            "pct_up": 59.3,
+            "pct_down": 40.7,
+            "pct_flat": 0.0,
+            "median_pct": 1.64
+          },
+          "confidence_P": 0.2153,
+          "win_rate_z": {
+            "z": -0.59,
+            "p_two_sided": 0.5528
+          }
+        },
+        "42d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 7.75,
+            "median_pct": 6.15,
+            "win_rate_pct": 76.5,
+            "min_pct": -6.16,
+            "max_pct": 22.23
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 3.97,
+            "median_pct": 4.7,
+            "win_rate_pct": 70.4,
+            "min_pct": -17.0,
+            "max_pct": 25.29
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 76.5,
+            "pct_down": 23.5,
+            "pct_flat": 0.0,
+            "median_pct": 6.15
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 70.4,
+            "pct_down": 29.6,
+            "pct_flat": 0.0,
+            "median_pct": 4.7
+          },
+          "confidence_P": 0.7178,
+          "win_rate_z": {
+            "z": 0.55,
+            "p_two_sided": 0.5857
+          }
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 10,
+            "mean_pct": 5.51,
+            "median_pct": 4.38,
+            "win_rate_pct": 80.0,
+            "min_pct": -0.47,
+            "max_pct": 17.2
+          },
+          "random": {
+            "n": 1199,
+            "mean_pct": 3.12,
+            "median_pct": 2.22,
+            "win_rate_pct": 63.4,
+            "min_pct": -25.49,
+            "max_pct": 27.16
+          },
+          "up_down_signal": {
+            "n": 10,
+            "pct_up": 80.0,
+            "pct_down": 20.0,
+            "pct_flat": 0.0,
+            "median_pct": 4.38
+          },
+          "up_down_random": {
+            "n": 1199,
+            "pct_up": 63.4,
+            "pct_down": 36.6,
+            "pct_flat": 0.0,
+            "median_pct": 2.22
+          },
+          "confidence_P": 0.7389,
+          "win_rate_z": {
+            "z": 1.09,
+            "p_two_sided": 0.2771
+          }
+        },
+        "63d_is": {
+          "signal": {
+            "n": 17,
+            "mean_pct": 8.99,
+            "median_pct": 7.53,
+            "win_rate_pct": 82.4,
+            "min_pct": -4.52,
+            "max_pct": 26.37
+          },
+          "random": {
+            "n": 1524,
+            "mean_pct": 6.1,
+            "median_pct": 6.45,
+            "win_rate_pct": 74.0,
+            "min_pct": -18.43,
+            "max_pct": 28.92
+          },
+          "up_down_signal": {
+            "n": 17,
+            "pct_up": 82.4,
+            "pct_down": 17.6,
+            "pct_flat": 0.0,
+            "median_pct": 7.53
+          },
+          "up_down_random": {
+            "n": 1524,
+            "pct_up": 74.0,
+            "pct_down": 26.0,
+            "pct_flat": 0.0,
+            "median_pct": 6.45
+          },
+          "confidence_P": 0.5931,
+          "win_rate_z": {
+            "z": 0.78,
+            "p_two_sided": 0.4352
+          }
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 10,
+            "mean_pct": 8.48,
+            "median_pct": 8.49,
+            "win_rate_pct": 70.0,
+            "min_pct": -3.77,
+            "max_pct": 24.01
+          },
+          "random": {
+            "n": 1178,
+            "mean_pct": 4.26,
+            "median_pct": 4.55,
+            "win_rate_pct": 64.0,
+            "min_pct": -20.35,
+            "max_pct": 32.87
+          },
+          "up_down_signal": {
+            "n": 10,
+            "pct_up": 70.0,
+            "pct_down": 30.0,
+            "pct_flat": 0.0,
+            "median_pct": 8.49
+          },
+          "up_down_random": {
+            "n": 1178,
+            "pct_up": 64.0,
+            "pct_down": 36.0,
+            "pct_flat": 0.0,
+            "median_pct": 4.55
+          },
+          "confidence_P": 0.9031,
+          "win_rate_z": {
+            "z": 0.39,
+            "p_two_sided": 0.6941
+          }
+        }
+      }
+    }
+  }
+}
