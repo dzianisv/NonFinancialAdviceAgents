@@ -1,0 +1,6467 @@
+{
+  "month_end": "2018-01-31",
+  "cutoff": "2018-01-31T23:59:59",
+  "built_at": "2026-12-12T17:38:00.351326+00:00",
+  "builder": "build_bundles.py",
+  "sources": [
+    "yfinance prices/dividends",
+    "EDGAR companyfacts",
+    "EDGAR FTS 8-Ks (ciks-only)",
+    "GDELT artlist (tier 2, best-effort)"
+  ],
+  "context": {
+    "wti_close": 64.7300033569336,
+    "wti_3m_change_pct": 0.19032736457386545,
+    "sox_close": 1361.5,
+    "sox_3m_change_pct": 0.06733250416252101
+  },
+  "names": {
+    "NVDA": {
+      "category": "cyclical",
+      "category_rule": "fixed cyclical set",
+      "price": {
+        "close": 245.79999923706055,
+        "pct_from_52w_high": -0.004253576848611829,
+        "ret_1y_pct": 1.2513280294554159,
+        "ret_3y_pct": 11.80208357974577,
+        "vs_200d_ma_pct": 0.41357143445256095,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 4.03,
+        "ttm_eps_yoy_pct": 1.1099476439790577,
+        "growth_sustainable_pct": 0.7685185185185184,
+        "growth_3y": [
+          1.1099476439790577,
+          0.7685185185185184,
+          0.05882352941176472
+        ],
+        "growth_spike": true,
+        "pe_ttm": 60.9925556419505,
+        "pe_5y_median": 40.26737550438604,
+        "pe_5y_p40": 32.89814790089925,
+        "peg": 0.793638073413332,
+        "peg_div_adj": 0.7912505224456072,
+        "div_yield_pct": 0.002318958510045667,
+        "payout_pct": 0.141439205955335,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 2802000000.0,
+        "total_debt": 1985000000.0,
+        "net_cash": 817000000.0,
+        "debt_to_equity": 0.3125,
+        "debt_yoy_pct": 0.0015136226034309086,
+        "inventory": 857000000.0,
+        "inventory_yoy_pct": 0.26215022091310747,
+        "revenue_ttm": 8976000000.0,
+        "revenue_yoy_pct": 0.4623655913978495,
+        "inv_minus_rev_pp": -20.0215370484742,
+        "fcf_ttm": 2650000000.0,
+        "net_income_ttm": 2583000000.0,
+        "fcf_to_ni": 1.0259388308168795,
+        "shares_cagr_3y_pct": 0.009880553006187398,
+        "gross_margin_pct": 0.5931372549019608,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-02",
+          "form": "8-K",
+          "items": [
+            "1.01"
+          ],
+          "accession": "0001045810-17-000012",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-02-09",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001045810-17-000016",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-03-13",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0001045810-17-000038",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-05-09",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001045810-17-000068",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-05-30",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0001045810-17-000097",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-05",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "3.02",
+            "9.01"
+          ],
+          "accession": "0001045810-17-000103",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-08-10",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001045810-17-000117",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-09",
+          "form": "8-K",
+          "items": [
+            "1.02",
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001045810-17-000164",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-15",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "2.03",
+            "9.01"
+          ],
+          "accession": "0001045810-17-000178",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-10-29",
+        "last_report_date": "2017-10-29",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "gross_profit": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "MSFT": {
+      "category": "stalwart",
+      "category_rule": "growth < 5%, yield < 2%",
+      "price": {
+        "close": 95.01000213623047,
+        "pct_from_52w_high": 0.0,
+        "ret_1y_pct": 0.46960556680263466,
+        "ret_3y_pct": 1.3517326373210703,
+        "vs_200d_ma_pct": 0.2394252520482465,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 1.46,
+        "ttm_eps_yoy_pct": -0.3113207547169812,
+        "growth_sustainable_pct": -0.3113207547169812,
+        "growth_3y": [
+          -0.3113207547169812,
+          0.5142857142857145,
+          -0.435483870967742
+        ],
+        "growth_spike": true,
+        "pe_ttm": 65.07534392892498,
+        "pe_5y_median": 30.027122386827177,
+        "pe_5y_p40": 28.971153039198654,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.016735080141564173,
+        "payout_pct": 1.089041095890411,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 12859000000.0,
+        "total_debt": 76800000000.0,
+        "net_cash": -63941000000.0,
+        "debt_to_equity": 0.9800918836140888,
+        "debt_yoy_pct": 0.28213689482470783,
+        "inventory": 2003000000.0,
+        "inventory_yoy_pct": 0.021417644059153584,
+        "revenue_ttm": 98863000000.0,
+        "revenue_yoy_pct": 0.1537554850154048,
+        "inv_minus_rev_pp": -13.233784095625122,
+        "fcf_ttm": 19528000000.0,
+        "net_income_ttm": 11588000000.0,
+        "fcf_to_ni": 1.6851915774939592,
+        "shares_cagr_3y_pct": -0.02125662502467418,
+        "gross_margin_pct": 0.6372960561585224,
+        "eps_down_20pct": true,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-03",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-030734",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-03-14",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-082168",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-27",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-142963",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-14",
+          "form": "8-K",
+          "items": [
+            "5.03",
+            "9.01"
+          ],
+          "accession": "0001193125-17-203579",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-07-20",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-232047",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-08-03",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-247395",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-09-19",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-288464",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-26",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-321202",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-30",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "5.07"
+          ],
+          "accession": "0001193125-17-357415",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2018-01-31",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-18-027377",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-12-31",
+        "last_report_date": "2017-12-31",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "gross_profit": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "AAPL": {
+      "category": "stalwart",
+      "category_rule": "growth < 5%, yield < 2%",
+      "price": {
+        "close": 167.42999267578125,
+        "pct_from_52w_high": -0.06599354118915557,
+        "ret_1y_pct": 0.3797280163253327,
+        "ret_3y_pct": 0.4290712482277743,
+        "vs_200d_ma_pct": 0.05145552777554374,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 9.2,
+        "ttm_eps_yoy_pct": 0.11245465538089472,
+        "growth_sustainable_pct": -0.12208067940552025,
+        "growth_3y": [
+          0.11245465538089472,
+          -0.12208067940552025,
+          -0.4579976985040276
+        ],
+        "growth_spike": false,
+        "pe_ttm": 18.198912247367527,
+        "pe_5y_median": 13.546553661341823,
+        "pe_5y_p40": 12.98913043478261,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.01469270804283944,
+        "payout_pct": 0.2673913043478261,
+        "div_cut_last_5y": true,
+        "div_cut_last_12m": false,
+        "cash": 20289000000.0,
+        "total_debt": 40072000000.0,
+        "net_cash": -19783000000.0,
+        "debt_to_equity": 0.29893992405648767,
+        "debt_yoy_pct": 0.0,
+        "inventory": 4855000000.0,
+        "inventory_yoy_pct": 1.277204502814259,
+        "revenue_ttm": 229234000000.0,
+        "revenue_yoy_pct": 0.06304518199398057,
+        "inv_minus_rev_pp": 121.41593208202784,
+        "fcf_ttm": 33821000000.0,
+        "net_income_ttm": 48351000000.0,
+        "fcf_to_ni": 0.699489152240905,
+        "shares_cagr_3y_pct": -0.04178130607074804,
+        "gross_margin_pct": 0.38469860491899105,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-09",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-036283",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-03-01",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0001193125-17-064019",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-03-03",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-069853",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-05-02",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001628280-17-004663",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-11",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-167400",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-05-24",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-181867",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-20",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-208226",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-08-01",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000320193-17-000006",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-08-18",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-262261",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-09-12",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-282809",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-12",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001193125-17-308859",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-02",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000320193-17-000067",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-13",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-341015",
+          "description": "FORM 8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "gross_profit": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "AVGO": {
+      "category": "cyclical",
+      "category_rule": "fixed cyclical set",
+      "price": {
+        "close": 248.0299949645996,
+        "pct_from_52w_high": -0.12855738916660553,
+        "ret_1y_pct": 0.2432580725779112,
+        "ret_3y_pct": 1.41086695557461,
+        "vs_200d_ma_pct": -0.005846980174124106,
+        "stage_30w": "late_stage_3_to_4"
+      },
+      "fundamentals": {
+        "ttm_eps": null,
+        "ttm_eps_yoy_pct": null,
+        "growth_sustainable_pct": null,
+        "growth_3y": [],
+        "growth_spike": false,
+        "pe_ttm": null,
+        "pe_5y_median": null,
+        "pe_5y_p40": null,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.01939281577894042,
+        "payout_pct": null,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": null,
+        "total_debt": null,
+        "net_cash": null,
+        "debt_to_equity": null,
+        "debt_yoy_pct": null,
+        "inventory": null,
+        "inventory_yoy_pct": null,
+        "revenue_ttm": null,
+        "revenue_yoy_pct": null,
+        "inv_minus_rev_pp": null,
+        "fcf_ttm": null,
+        "net_income_ttm": null,
+        "fcf_to_ni": null,
+        "shares_cagr_3y_pct": null,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": null,
+        "last_report_date": null,
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {}
+      }
+    },
+    "GOOGL": {
+      "category": "stalwart",
+      "category_rule": "no growth series; mature default",
+      "price": {
+        "close": 1182.2200012207031,
+        "pct_from_52w_high": -0.004496586251233947,
+        "ret_1y_pct": 0.44139777574663785,
+        "ret_3y_pct": 1.1992744446654595,
+        "vs_200d_ma_pct": 0.18693188317872322,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 29.560000000000002,
+        "ttm_eps_yoy_pct": null,
+        "growth_sustainable_pct": null,
+        "growth_3y": [],
+        "growth_spike": false,
+        "pe_ttm": 39.99391073141756,
+        "pe_5y_median": 36.70419373127245,
+        "pe_5y_p40": 35.63599334840684,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.0,
+        "payout_pct": 0.0,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 10581000000.0,
+        "total_debt": 4000000000.0,
+        "net_cash": 6581000000.0,
+        "debt_to_equity": 0.025461489497135583,
+        "debt_yoy_pct": 0.24031007751937983,
+        "inventory": 765000000.0,
+        "inventory_yoy_pct": 0.368515205724508,
+        "revenue_ttm": 104596000000.0,
+        "revenue_yoy_pct": 0.2228158574651904,
+        "inv_minus_rev_pp": 14.569934825931764,
+        "fcf_ttm": 24252000000.0,
+        "net_income_ttm": 21015000000.0,
+        "fcf_to_ni": 1.1540328336902212,
+        "shares_cagr_3y_pct": null,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-04-27",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001652044-17-000011",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-09",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "5.07",
+            "9.01"
+          ],
+          "accession": "0001193125-17-200227",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-27",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-214148",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-07-24",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0001652044-17-000024",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-26",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001652044-17-000039",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-21",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-376656",
+          "description": "FORM 8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "cur_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "META": {
+      "category": "fast_grower",
+      "category_rule": "sustainable growth >= 20%",
+      "price": {
+        "close": 186.88999938964844,
+        "pct_from_52w_high": -0.016368424265008175,
+        "ret_1y_pct": 0.43408524314068764,
+        "ret_3y_pct": 1.4619943403182174,
+        "vs_200d_ma_pct": 0.11608901906565827,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 5.390000000000001,
+        "ttm_eps_yoy_pct": 1.0730769230769233,
+        "growth_sustainable_pct": 1.0155038759689923,
+        "growth_3y": [
+          1.0730769230769233,
+          1.0155038759689923,
+          0.17272727272727262
+        ],
+        "growth_spike": true,
+        "pe_ttm": 34.67346927451733,
+        "pe_5y_median": 65.84186900745739,
+        "pe_5y_p40": 59.30143657483553,
+        "peg": 0.34144103331394926,
+        "peg_div_adj": 0.34144103331394926,
+        "div_yield_pct": 0.0,
+        "payout_pct": 0.0,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 7201000000.0,
+        "total_debt": null,
+        "net_cash": null,
+        "debt_to_equity": null,
+        "debt_yoy_pct": null,
+        "inventory": null,
+        "inventory_yoy_pct": null,
+        "revenue_ttm": 36490000000.0,
+        "revenue_yoy_pct": 0.4790644886709092,
+        "inv_minus_rev_pp": null,
+        "fcf_ttm": 17156000000.0,
+        "net_income_ttm": 15938000000.0,
+        "fcf_to_ni": 1.0764211318860584,
+        "shares_cagr_3y_pct": null,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-01",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001326801-17-000004",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-03-07",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001326801-17-000011",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-03",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001326801-17-000021",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-06",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0001326801-17-000033",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-07-26",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001326801-17-000035",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-09-22",
+          "form": "8-K",
+          "items": [
+            "3.03",
+            "8.01"
+          ],
+          "accession": "0001326801-17-000042",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-01",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001326801-17-000046",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-18",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0001326801-18-000003",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-31",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001326801-18-000006",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "AMZN": {
+      "category": "stalwart",
+      "category_rule": "growth < 5%, yield < 2%",
+      "price": {
+        "close": 1450.8900451660156,
+        "pct_from_52w_high": 0.0,
+        "ret_1y_pct": 0.7619007780318501,
+        "ret_3y_pct": 3.0924324637814644,
+        "vs_200d_ma_pct": 0.38292416479022595,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 3.94,
+        "ttm_eps_yoy_pct": -0.09839816933638446,
+        "growth_sustainable_pct": -0.09839816933638446,
+        "growth_3y": [
+          -0.09839816933638446,
+          2.524193548387097,
+          -3.2962962962962967
+        ],
+        "growth_spike": true,
+        "pe_ttm": 368.24620435685677,
+        "pe_5y_median": 249.79441299051197,
+        "pe_5y_p40": 208.28607663586362,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.0,
+        "payout_pct": 0.0,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 12767000000.0,
+        "total_debt": 25847000000.0,
+        "net_cash": -13080000000.0,
+        "debt_to_equity": 1.0482196447400438,
+        "debt_yoy_pct": 2.0973037747153986,
+        "inventory": 13711000000.0,
+        "inventory_yoy_pct": 0.281881077038145,
+        "revenue_ttm": 161154000000.0,
+        "revenue_yoy_pct": 0.2590844811825648,
+        "inv_minus_rev_pp": 2.279659585558025,
+        "fcf_ttm": 16381000000.0,
+        "net_income_ttm": 3785000000.0,
+        "fcf_to_ni": 4.327873183619551,
+        "shares_cagr_3y_pct": 0.012040816762381557,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-02",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001018724-17-000003",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-03-17",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001018724-17-000044",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-12",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-120198",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-27",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001018724-17-000049",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-25",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0001018724-17-000084",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-16",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-205287",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-07-27",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001018724-17-000098",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-08-15",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-258008",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-08-16",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-258814",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-08-22",
+          "form": "8-K",
+          "items": [
+            "1.02",
+            "2.03",
+            "9.01"
+          ],
+          "accession": "0001193125-17-264654",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-08-24",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-266837",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-08-28",
+          "form": "8-K",
+          "items": [
+            "2.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-269093",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-09-08",
+          "form": "8-K/A",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0001018724-17-000127",
+          "description": "8-K/A"
+        },
+        {
+          "file_date": "2017-10-26",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001018724-17-000131",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-13",
+          "form": "8-K/A",
+          "items": [
+            "9.01"
+          ],
+          "accession": "0001018724-17-000143",
+          "description": "8-K/A"
+        },
+        {
+          "file_date": "2017-12-20",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-374998",
+          "description": "FORM 8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "NFLX": {
+      "category": "stalwart",
+      "category_rule": "growth < 5%, yield < 2%",
+      "price": {
+        "close": 270.3000068664551,
+        "pct_from_52w_high": -0.050212550178570514,
+        "ret_1y_pct": 0.9209722476099347,
+        "ret_3y_pct": -0.38818472726308806,
+        "vs_200d_ma_pct": 0.4910746963719532,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 1.25,
+        "ttm_eps_yoy_pct": 1.9761904761904763,
+        "growth_sustainable_pct": -0.3114754098360656,
+        "growth_3y": [
+          1.9761904761904763,
+          -0.3114754098360656,
+          -0.8587962962962963
+        ],
+        "growth_spike": true,
+        "pe_ttm": 216.24000549316406,
+        "pe_5y_median": 197.50312146577727,
+        "pe_5y_p40": 171.0781256357829,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.0,
+        "payout_pct": 0.0,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 2822795000.0,
+        "total_debt": null,
+        "net_cash": null,
+        "debt_to_equity": null,
+        "debt_yoy_pct": null,
+        "inventory": null,
+        "inventory_yoy_pct": null,
+        "revenue_ttm": 11692713000.0,
+        "revenue_yoy_pct": 0.324102737855988,
+        "inv_minus_rev_pp": null,
+        "fcf_ttm": -1959250000.0,
+        "net_income_ttm": 558929000.0,
+        "fcf_to_ni": -3.505364724320978,
+        "shares_cagr_3y_pct": 0.9286063136332934,
+        "gross_margin_pct": 0.021327129127346238,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-04-10",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0001628280-17-003480",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-17",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001628280-17-003667",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-27",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "2.03",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-143189",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-03",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "2.03",
+            "9.01"
+          ],
+          "accession": "0001193125-17-156178",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-09",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0001193125-17-200010",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-29",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001065280-17-000010",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-07-17",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001065280-17-000041",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-07-28",
+          "form": "8-K",
+          "items": [
+            "1.01"
+          ],
+          "accession": "0001065280-17-000062",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-06",
+          "form": "8-K/A",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0001065280-17-000164",
+          "description": "8-K/A"
+        },
+        {
+          "file_date": "2017-10-16",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001065280-17-000172",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-26",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "2.03",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-321206",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-28",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001065280-17-000281",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-22",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001065280-18-000052",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-24",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0001065280-18-000056",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-12-31",
+        "last_report_date": "2017-12-31",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "gross_profit": "edgar",
+          "cash": "edgar",
+          "shares": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "JPM": {
+      "category": "stalwart",
+      "category_rule": "growth 5-10%",
+      "price": {
+        "close": 115.66999816894531,
+        "pct_from_52w_high": -0.005588046144981429,
+        "ret_1y_pct": 0.36677303465555444,
+        "ret_3y_pct": 1.1270686998343296,
+        "vs_200d_ma_pct": 0.20973855327072766,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 6.9399999999999995,
+        "ttm_eps_yoy_pct": 0.1944922547332184,
+        "growth_sustainable_pct": 0.07918968692449346,
+        "growth_3y": [
+          0.1944922547332184,
+          -0.00853242320819092,
+          0.07918968692449346
+        ],
+        "growth_spike": false,
+        "pe_ttm": 16.667146710222667,
+        "pe_5y_median": 11.838766138916137,
+        "pe_5y_p40": 11.570396836483953,
+        "peg": 2.1047117822443995,
+        "peg_div_adj": 1.7091408575878086,
+        "div_yield_pct": 0.018328002365000214,
+        "payout_pct": 0.3054755043227666,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": null,
+        "total_debt": 269929000000.0,
+        "net_cash": null,
+        "debt_to_equity": 1.0446896455635455,
+        "debt_yoy_pct": 0.0,
+        "inventory": null,
+        "inventory_yoy_pct": null,
+        "revenue_ttm": 98847000000.0,
+        "revenue_yoy_pct": 0.0385597360706893,
+        "inv_minus_rev_pp": null,
+        "fcf_ttm": null,
+        "net_income_ttm": 26936000000.0,
+        "fcf_to_ni": null,
+        "shares_cagr_3y_pct": -0.017604405587351768,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-01",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-027518",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-02-01",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-027516",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-02-01",
+          "form": "8-K",
+          "items": [
+            "8.01"
+          ],
+          "accession": "0001193125-17-027483",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-02-22",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-052146",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-02-28",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000019617-17-000316",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-03-09",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-076902",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-04",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000019617-17-000335",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-13",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000019617-17-000355",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-13",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000019617-17-000353",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-18",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-127536",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-25",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-136758",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-05-19",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000019617-17-000419",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-01",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-191201",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-08",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000019617-17-000436",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-21",
+          "form": "8-K/A",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000019617-17-000440",
+          "description": "8-K/A"
+        },
+        {
+          "file_date": "2017-06-22",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000019617-17-000444",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-28",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000019617-17-000452",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-07-03",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-220969",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-07-14",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000019617-17-000474",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-07-14",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000019617-17-000472",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-07-24",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-233890",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-05",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-304675",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-05",
+          "form": "8-K",
+          "items": [
+            "5.03",
+            "9.01"
+          ],
+          "accession": "0000019617-17-000543",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-12",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000019617-17-000547",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-12",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000019617-17-000545",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-20",
+          "form": "8-K",
+          "items": [
+            "3.03",
+            "5.03",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-315381",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-31",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-327263",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-13",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-340980",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-16",
+          "form": "8-K",
+          "items": [
+            "3.03",
+            "9.01"
+          ],
+          "accession": "0001193125-17-345556",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-12",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-367482",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2018-01-04",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000019617-18-000002",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-12",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000019617-18-000006",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-12",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000019617-18-000004",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-18",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000019617-18-000008",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-24",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-18-018435",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2018-01-30",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "5.03"
+          ],
+          "accession": "0000019617-18-000010",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "debt/inventory n/a for banks (funding, not corporate leverage)",
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "lt_debt": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "BAC": {
+      "category": "fast_grower",
+      "category_rule": "sustainable growth >= 20%",
+      "price": {
+        "close": 32.0,
+        "pct_from_52w_high": -0.008674064122841774,
+        "ret_1y_pct": 0.41342759994203826,
+        "ret_3y_pct": 1.1122112743065782,
+        "vs_200d_ma_pct": 0.24055049611642754,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 1.87,
+        "ttm_eps_yoy_pct": 0.5583333333333331,
+        "growth_sustainable_pct": 0.5583333333333331,
+        "growth_3y": [
+          0.5583333333333331,
+          -0.11111111111111105,
+          2.5526315789473695
+        ],
+        "growth_spike": true,
+        "pe_ttm": 17.11229946524064,
+        "pe_5y_median": 14.855614830465877,
+        "pe_5y_p40": 14.077777862548828,
+        "peg": 0.30648894564610113,
+        "peg_div_adj": 0.29994171054648566,
+        "div_yield_pct": 0.0121875,
+        "payout_pct": 0.20855614973262032,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 172381000000.0,
+        "total_debt": 228666000000.0,
+        "net_cash": -56285000000.0,
+        "debt_to_equity": 0.8392675595227171,
+        "debt_yoy_pct": 0.015679411555681977,
+        "inventory": null,
+        "inventory_yoy_pct": null,
+        "revenue_ttm": 89072000000.0,
+        "revenue_yoy_pct": 0.11269065970443837,
+        "inv_minus_rev_pp": null,
+        "fcf_ttm": null,
+        "net_income_ttm": 21751000000.0,
+        "fcf_to_ni": null,
+        "shares_cagr_3y_pct": -0.0018552471994468522,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-17",
+          "form": "8-K",
+          "items": [
+            "8.01"
+          ],
+          "accession": "0000070858-17-000009",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-18",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000070858-17-000020",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-19",
+          "form": "8-K",
+          "items": [
+            "9.01"
+          ],
+          "accession": "0001193125-17-127662",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-26",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000070858-17-000022",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-28",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000070858-17-000028",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-07-18",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000070858-17-000033",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-13",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000070858-17-000042",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-04",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000070858-17-000048",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-05",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000070858-17-000050",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-14",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000070858-17-000052",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-20",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000070858-17-000054",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-22",
+          "form": "8-K",
+          "items": [
+            "8.01"
+          ],
+          "accession": "0000070858-17-000056",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-17",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000070858-18-000002",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "debt/inventory n/a for banks (funding, not corporate leverage)",
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "GS": {
+      "category": "stalwart",
+      "category_rule": "growth < 5%, yield < 2%",
+      "price": {
+        "close": 267.8900146484375,
+        "pct_from_52w_high": -0.01684525892844646,
+        "ret_1y_pct": 0.1681929447598851,
+        "ret_3y_pct": 0.5537962354751218,
+        "vs_200d_ma_pct": 0.14402561715947249,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 19.13,
+        "ttm_eps_yoy_pct": 0.518253968253968,
+        "growth_sustainable_pct": -0.12037037037037035,
+        "growth_3y": [
+          0.518253968253968,
+          -0.17105263157894735,
+          -0.12037037037037035
+        ],
+        "growth_spike": true,
+        "pe_ttm": 14.00365993980332,
+        "pe_5y_median": 12.495787114830883,
+        "pe_5y_p40": 11.857236561022306,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.01082533816650756,
+        "payout_pct": 0.15159435441714586,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 116610000000.0,
+        "total_debt": null,
+        "net_cash": null,
+        "debt_to_equity": null,
+        "debt_yoy_pct": null,
+        "inventory": null,
+        "inventory_yoy_pct": null,
+        "revenue_ttm": 32409000000.0,
+        "revenue_yoy_pct": 0.09080811820537837,
+        "inv_minus_rev_pp": null,
+        "fcf_ttm": null,
+        "net_income_ttm": 8561000000.0,
+        "fcf_to_ni": null,
+        "shares_cagr_3y_pct": -0.04535144199380181,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-16",
+          "form": "8-K",
+          "items": [
+            "9.01"
+          ],
+          "accession": "0001193125-17-046706",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-03-07",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001193125-17-073332",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-03-13",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001193125-17-080384",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-03-27",
+          "form": "8-K",
+          "items": [
+            "9.01"
+          ],
+          "accession": "0001193125-17-097657",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-18",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-126730",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-26",
+          "form": "8-K",
+          "items": [
+            "9.01"
+          ],
+          "accession": "0001193125-17-139624",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-28",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0001193125-17-148346",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-23",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-178841",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-05",
+          "form": "8-K",
+          "items": [
+            "9.01"
+          ],
+          "accession": "0001193125-17-194737",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-28",
+          "form": "8-K",
+          "items": [
+            "8.01"
+          ],
+          "accession": "0001193125-17-216725",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-07-18",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-229806",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-07-24",
+          "form": "8-K",
+          "items": [
+            "9.01"
+          ],
+          "accession": "0001193125-17-233885",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-09-12",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-282281",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-09-29",
+          "form": "8-K",
+          "items": [
+            "9.01"
+          ],
+          "accession": "0001193125-17-299540",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-17",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-311348",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-18",
+          "form": "8-K",
+          "items": [
+            "8.01"
+          ],
+          "accession": "0001193125-17-312174",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-31",
+          "form": "8-K",
+          "items": [
+            "9.01"
+          ],
+          "accession": "0001193125-17-327195",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-01",
+          "form": "8-K",
+          "items": [
+            "3.03",
+            "5.03",
+            "9.01"
+          ],
+          "accession": "0001193125-17-329568",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-29",
+          "form": "8-K",
+          "items": [
+            "8.01"
+          ],
+          "accession": "0001193125-17-381960",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2018-01-17",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-18-011730",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2018-01-23",
+          "form": "8-K",
+          "items": [
+            "5.03",
+            "9.01"
+          ],
+          "accession": "0001193125-18-017580",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2018-01-29",
+          "form": "8-K",
+          "items": [
+            "9.01"
+          ],
+          "accession": "0001193125-18-023878",
+          "description": "FORM 8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "debt/inventory n/a for banks (funding, not corporate leverage)",
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "UNH": {
+      "category": "fast_grower",
+      "category_rule": "growth 10-20%, trend rising",
+      "price": {
+        "close": 236.77999877929688,
+        "pct_from_52w_high": -0.04704794294673276,
+        "ret_1y_pct": 0.46070320705658263,
+        "ret_3y_pct": 1.2285176355698528,
+        "vs_200d_ma_pct": 0.18847085223199533,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 8.8,
+        "ttm_eps_yoy_pct": 0.2998522895125555,
+        "growth_sustainable_pct": 0.13309352517985618,
+        "growth_3y": [
+          0.2998522895125555,
+          0.07460317460317456,
+          0.13309352517985618
+        ],
+        "growth_spike": false,
+        "pe_ttm": 26.906818043101914,
+        "pe_5y_median": 21.90969085429139,
+        "pe_5y_p40": 21.291080289789956,
+        "peg": 2.0216474097249537,
+        "peg_div_adj": 1.8526324402469454,
+        "div_yield_pct": 0.012142072872801193,
+        "payout_pct": 0.3267045454545454,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 16269000000.0,
+        "total_debt": 4539000000.0,
+        "net_cash": 11730000000.0,
+        "debt_to_equity": 0.13746214415505753,
+        "debt_yoy_pct": 3.4851778656126484,
+        "inventory": null,
+        "inventory_yoy_pct": null,
+        "revenue_ttm": 196633000000.0,
+        "revenue_yoy_pct": 0.08694666784592942,
+        "inv_minus_rev_pp": null,
+        "fcf_ttm": 12888000000.0,
+        "net_income_ttm": 8625000000.0,
+        "fcf_to_ni": 1.4942608695652173,
+        "shares_cagr_3y_pct": 0.0024196430310323702,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-03-10",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000731766-17-000011",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-03-13",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-080362",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-18",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000731766-17-000013",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-30",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000731766-17-000018",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-09",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000731766-17-000020",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-07-18",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000731766-17-000025",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-08-07",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000731766-17-000031",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-08-16",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "5.03",
+            "9.01"
+          ],
+          "accession": "0000731766-17-000032",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-08-18",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000731766-17-000035",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-08-29",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-271246",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-09-08",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000731766-17-000037",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-17",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000731766-17-000039",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-25",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-319409",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-20",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000731766-17-000047",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-27",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000731766-17-000049",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-22",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000731766-17-000052",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-16",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000731766-18-000002",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "cur_debt": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "JNJ": {
+      "category": "slow_grower",
+      "category_rule": "growth < 5%, yield >= 2%",
+      "price": {
+        "close": 138.19000244140625,
+        "pct_from_52w_high": -0.06716617381691081,
+        "ret_1y_pct": 0.2202207721095475,
+        "ret_3y_pct": 0.37996807752817974,
+        "vs_200d_ma_pct": 0.02623857768823523,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 1.4100000000000004,
+        "ttm_eps_yoy_pct": 0.03676470588235303,
+        "growth_sustainable_pct": -0.13410596026490063,
+        "growth_3y": [
+          0.03676470588235303,
+          -0.739961759082218,
+          -0.13410596026490063
+        ],
+        "growth_spike": false,
+        "pe_ttm": 98.00709393007533,
+        "pe_5y_median": 82.25974167094509,
+        "pe_5y_p40": 80.15624999999999,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.024024892838450513,
+        "payout_pct": 2.3546099290780136,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 15721000000.0,
+        "total_debt": 13869000000.0,
+        "net_cash": 1852000000.0,
+        "debt_to_equity": null,
+        "debt_yoy_pct": -0.14224751066856334,
+        "inventory": 9521000000.0,
+        "inventory_yoy_pct": 0.12170122525918936,
+        "revenue_ttm": 73652000000.0,
+        "revenue_yoy_pct": 0.0,
+        "inv_minus_rev_pp": 12.170122525918936,
+        "fcf_ttm": 17536000000.0,
+        "net_income_ttm": 3724000000.0,
+        "fcf_to_ni": 4.708915145005371,
+        "shares_cagr_3y_pct": null,
+        "gross_margin_pct": 0.1744012382555803,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-01",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "9.01"
+          ],
+          "accession": "0000950157-17-000161",
+          "description": "CURRENT REPORT"
+        },
+        {
+          "file_date": "2017-03-03",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-069940",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-18",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000200406-17-000020",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-01",
+          "form": "8-K",
+          "items": [
+            "5.07",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000200406-17-000022",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-16",
+          "form": "8-K",
+          "items": [
+            "2.01",
+            "9.01"
+          ],
+          "accession": "0000200406-17-000029",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-07-18",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000200406-17-000040",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-08-29",
+          "form": "8-K/A",
+          "items": [
+            "2.01",
+            "9.01"
+          ],
+          "accession": "0000200406-17-000046",
+          "description": "8-K/A"
+        },
+        {
+          "file_date": "2017-10-02",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000200406-17-000048",
+          "description": "8-K CODMAN NEUROSURGERY DIVESTITURE"
+        },
+        {
+          "file_date": "2017-10-17",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000200406-17-000050",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-09",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-338831",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-13",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-339898",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-21",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000200406-17-000055",
+          "description": "8-K JANSSEN TIEGEN"
+        },
+        {
+          "file_date": "2018-01-23",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000200406-18-000003",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2014-09-28",
+        "last_report_date": "2014-09-28",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "gross_profit": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "cur_debt": "edgar",
+          "inventory": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar"
+        }
+      }
+    },
+    "LLY": {
+      "category": "slow_grower",
+      "category_rule": "growth < 5%, yield >= 2%",
+      "price": {
+        "close": 81.44999694824219,
+        "pct_from_52w_high": -0.07327343823107069,
+        "ret_1y_pct": 0.057380218603005684,
+        "ret_3y_pct": 0.13124995761447478,
+        "vs_200d_ma_pct": -0.019401322568216806,
+        "stage_30w": "late_stage_3_to_4"
+      },
+      "fundamentals": {
+        "ttm_eps": 2.11,
+        "ttm_eps_yoy_pct": -0.08260869565217388,
+        "growth_sustainable_pct": -0.08260869565217388,
+        "growth_3y": [
+          -0.08260869565217388,
+          0.040723981900452344,
+          -0.11599999999999999
+        ],
+        "growth_spike": false,
+        "pe_ttm": 38.60189428826644,
+        "pe_5y_median": 35.45946229979394,
+        "pe_5y_p40": 34.594828506995896,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.025537140306116236,
+        "payout_pct": 0.9857819905213271,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 3724300000.0,
+        "total_debt": 12544000000.0,
+        "net_cash": -8819700000.0,
+        "debt_to_equity": 0.8424276206658026,
+        "debt_yoy_pct": 1.1426619294889315,
+        "inventory": 4406900000.0,
+        "inventory_yoy_pct": 0.13544779964959286,
+        "revenue_ttm": 22471100000.0,
+        "revenue_yoy_pct": 0.07841264661278857,
+        "inv_minus_rev_pp": 5.703515303680429,
+        "fcf_ttm": null,
+        "net_income_ttm": 2224600000.0,
+        "fcf_to_ni": null,
+        "shares_cagr_3y_pct": null,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-09",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000059478-17-000093",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-25",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000059478-17-000127",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-03",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000059478-17-000131",
+          "description": "2017 ANNUAL MEETING VOTE RESULTS-8-K"
+        },
+        {
+          "file_date": "2017-05-05",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000059478-17-000142",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-01",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000059478-17-000155",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-21",
+          "form": "8-K/A",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000059478-17-000166",
+          "description": "8-K/A"
+        },
+        {
+          "file_date": "2017-07-25",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000059478-17-000180",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-08-30",
+          "form": "8-K",
+          "items": [
+            "5.03",
+            "9.01"
+          ],
+          "accession": "0000059478-17-000189",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-24",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000059478-17-000201",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-13",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000059478-17-000255",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-31",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000059478-18-000028",
+          "description": "8-K 2017 EARNINGS RELEASE 2"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "cur_debt": "edgar",
+          "inventory": "edgar",
+          "ocf": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "CAT": {
+      "category": "cyclical",
+      "category_rule": "fixed cyclical set",
+      "price": {
+        "close": 162.77999877929688,
+        "pct_from_52w_high": -0.04745743249644385,
+        "ret_1y_pct": 0.7016516051396882,
+        "ret_3y_pct": 1.0355132711584276,
+        "vs_200d_ma_pct": 0.30590383519811515,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 1.4400000000000002,
+        "ttm_eps_yoy_pct": -0.16279069767441845,
+        "growth_sustainable_pct": -0.2200647249190938,
+        "growth_3y": [
+          -0.16279069767441845,
+          -0.6431535269709544,
+          -0.2200647249190938
+        ],
+        "growth_spike": false,
+        "pe_ttm": 113.04166581895615,
+        "pe_5y_median": 22.42151193840559,
+        "pe_5y_p40": 15.072614424456203,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.019105541364554578,
+        "payout_pct": 2.1597222222222223,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 3538000000.0,
+        "total_debt": null,
+        "net_cash": null,
+        "debt_to_equity": null,
+        "debt_yoy_pct": null,
+        "inventory": 10212000000.0,
+        "inventory_yoy_pct": 0.0774424984173876,
+        "revenue_ttm": 42140000000.0,
+        "revenue_yoy_pct": 0.0536843947690846,
+        "inv_minus_rev_pp": 2.3758103648302997,
+        "fcf_ttm": null,
+        "net_income_ttm": 891000000.0,
+        "fcf_to_ni": null,
+        "shares_cagr_3y_pct": -0.005815050890665141,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-17",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000018230-17-000048",
+          "description": "8-K_JANUARY RETAIL STATISTICS"
+        },
+        {
+          "file_date": "2017-03-20",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000018230-17-000103",
+          "description": "8-K FEBRUARY RETAIL STATISTICS"
+        },
+        {
+          "file_date": "2017-04-12",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000018230-17-000127",
+          "description": "8-K NEW DIRECTOR"
+        },
+        {
+          "file_date": "2017-04-13",
+          "form": "8-K/A",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000018230-17-000129",
+          "description": "8-K/A"
+        },
+        {
+          "file_date": "2017-04-24",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000018230-17-000132",
+          "description": "8-K, RETAIL STATISTICS"
+        },
+        {
+          "file_date": "2017-04-25",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000018230-17-000135",
+          "description": "8-K, 1Q EARNINGS"
+        },
+        {
+          "file_date": "2017-05-18",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000018230-17-000161",
+          "description": "8-K APRIL RETAIL STATS"
+        },
+        {
+          "file_date": "2017-06-14",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000018230-17-000172",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-19",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000018230-17-000175",
+          "description": "8-K ANNUAL MEETING"
+        },
+        {
+          "file_date": "2017-06-20",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000018230-17-000178",
+          "description": "8-K MAY 2017 RETAIL STATISTICS"
+        },
+        {
+          "file_date": "2017-07-24",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000018230-17-000223",
+          "description": "8-K JUNE 2017 RETAIL STATISTICS"
+        },
+        {
+          "file_date": "2017-07-25",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000018230-17-000226",
+          "description": "8-K 2Q FINANCIAL RESULTS"
+        },
+        {
+          "file_date": "2017-08-01",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000018230-17-000240",
+          "description": "8-K, HALVERSON RETIREMENT"
+        },
+        {
+          "file_date": "2017-08-10",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000018230-17-000253",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-08-18",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000018230-17-000264",
+          "description": "8-K JULY 2017 RETAIL STATISTICS"
+        },
+        {
+          "file_date": "2017-09-12",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "2.03",
+            "9.01"
+          ],
+          "accession": "0001104659-17-056770",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-09-21",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000018230-17-000272",
+          "description": "8-K, AUGUST 2017 RETAIL STATISTICS"
+        },
+        {
+          "file_date": "2017-10-02",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000018230-17-000274",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-23",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000018230-17-000294",
+          "description": "8-K SEPTEMBER 2017 RETAIL STATISTICS"
+        },
+        {
+          "file_date": "2017-10-24",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000018230-17-000298",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-13",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000018230-17-000307",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-13",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000018230-17-000317",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-05",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000018230-18-000021",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-24",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000018230-18-000025",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-25",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000018230-18-000028",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar"
+        }
+      }
+    },
+    "HON": {
+      "category": "cyclical",
+      "category_rule": "fixed cyclical set",
+      "price": {
+        "close": 159.67000745015685,
+        "pct_from_52w_high": -0.03224435707644213,
+        "ret_1y_pct": 0.34947601476517054,
+        "ret_3y_pct": 0.6332856442534756,
+        "vs_200d_ma_pct": 0.12783168471199846,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 6.6,
+        "ttm_eps_yoy_pct": 0.04430379746835422,
+        "growth_sustainable_pct": 0.07518796992481191,
+        "growth_3y": [
+          0.04430379746835422,
+          0.104895104895105,
+          0.07518796992481191
+        ],
+        "growth_spike": false,
+        "pe_ttm": 24.19242537123589,
+        "pe_5y_median": 18.6986716145017,
+        "pe_5y_p40": 18.483516438752837,
+        "peg": 3.217592574374378,
+        "peg_div_adj": 2.6196916987995666,
+        "div_yield_pct": 0.01716039832906198,
+        "payout_pct": 0.415151655916513,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 7389000000.0,
+        "total_debt": 12851000000.0,
+        "net_cash": -5462000000.0,
+        "debt_to_equity": 0.6098035493973617,
+        "debt_yoy_pct": 0.25290045822365204,
+        "inventory": 4751000000.0,
+        "inventory_yoy_pct": 0.03575321560933076,
+        "revenue_ttm": 39676000000.0,
+        "revenue_yoy_pct": 0.009593119417796947,
+        "inv_minus_rev_pp": 2.616009619153381,
+        "fcf_ttm": 3769000000.0,
+        "net_income_ttm": 5100000000.0,
+        "fcf_to_ni": 0.7390196078431372,
+        "shares_cagr_3y_pct": -0.009878673667593318,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-10",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000930413-17-000396",
+          "description": ""
+        },
+        {
+          "file_date": "2017-03-06",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000930413-17-000893",
+          "description": ""
+        },
+        {
+          "file_date": "2017-04-21",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000930413-17-001642",
+          "description": ""
+        },
+        {
+          "file_date": "2017-04-24",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000930413-17-001666",
+          "description": ""
+        },
+        {
+          "file_date": "2017-04-28",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "2.03",
+            "9.01"
+          ],
+          "accession": "0000930413-17-001870",
+          "description": ""
+        },
+        {
+          "file_date": "2017-07-21",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000930413-17-002529",
+          "description": ""
+        },
+        {
+          "file_date": "2017-10-11",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000930413-17-003540",
+          "description": ""
+        },
+        {
+          "file_date": "2017-10-20",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000930413-17-003584",
+          "description": ""
+        },
+        {
+          "file_date": "2017-10-23",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000930413-17-003598",
+          "description": ""
+        },
+        {
+          "file_date": "2017-10-30",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "2.03",
+            "9.01"
+          ],
+          "accession": "0000930413-17-003664",
+          "description": ""
+        },
+        {
+          "file_date": "2017-11-03",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000930413-17-003707",
+          "description": ""
+        },
+        {
+          "file_date": "2017-11-06",
+          "form": "8-K/A",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000930413-17-003714",
+          "description": ""
+        },
+        {
+          "file_date": "2017-11-06",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000930413-17-003711",
+          "description": ""
+        },
+        {
+          "file_date": "2017-11-20",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000930413-17-003823",
+          "description": ""
+        },
+        {
+          "file_date": "2017-11-21",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "2.03",
+            "9.01"
+          ],
+          "accession": "0000930413-17-003838",
+          "description": ""
+        },
+        {
+          "file_date": "2017-12-08",
+          "form": "8-K",
+          "items": [
+            "8.01"
+          ],
+          "accession": "0000930413-17-004005",
+          "description": ""
+        },
+        {
+          "file_date": "2017-12-12",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000930413-17-004027",
+          "description": ""
+        },
+        {
+          "file_date": "2017-12-28",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000930413-17-004104",
+          "description": ""
+        },
+        {
+          "file_date": "2018-01-26",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000930413-18-000180",
+          "description": ""
+        },
+        {
+          "file_date": "2018-01-30",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000930413-18-000214",
+          "description": ""
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "GE": {
+      "category": "cyclical",
+      "category_rule": "fixed cyclical set",
+      "price": {
+        "close": 16.170000195503537,
+        "pct_from_52w_high": -0.47018345680802576,
+        "ret_1y_pct": -0.4555555412618143,
+        "ret_3y_pct": -0.3231477308628127,
+        "vs_200d_ma_pct": -0.31381139543130865,
+        "stage_30w": "stage_4"
+      },
+      "fundamentals": {
+        "ttm_eps": 0.8,
+        "ttm_eps_yoy_pct": -0.30434782608695643,
+        "growth_sustainable_pct": -1.5454545454545456,
+        "growth_3y": [
+          -0.30434782608695643,
+          -2.597222222222222,
+          -1.5454545454545456
+        ],
+        "growth_spike": false,
+        "pe_ttm": 20.21250024437942,
+        "pe_5y_median": 26.6112012860996,
+        "pe_5y_p40": 25.20000051142959,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.05194804616364893,
+        "payout_pct": 1.0499998957777874,
+        "div_cut_last_5y": true,
+        "div_cut_last_12m": true,
+        "cash": 74295000000.0,
+        "total_debt": 40244000000.0,
+        "net_cash": 34051000000.0,
+        "debt_to_equity": 0.5287957427238683,
+        "debt_yoy_pct": 0.0,
+        "inventory": 25848000000.0,
+        "inventory_yoy_pct": 0.0718195388953391,
+        "revenue_ttm": 93339000000.0,
+        "revenue_yoy_pct": -0.18267791000078804,
+        "inv_minus_rev_pp": 25.449744889612713,
+        "fcf_ttm": -2014000000.0,
+        "net_income_ttm": 7523000000.0,
+        "fcf_to_ni": -0.26771234879702244,
+        "shares_cagr_3y_pct": -0.04771925768276908,
+        "gross_margin_pct": null,
+        "eps_down_20pct": true,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-03-22",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "7.01"
+          ],
+          "accession": "0000040545-17-000015",
+          "description": ""
+        },
+        {
+          "file_date": "2017-04-21",
+          "form": "8-K",
+          "items": [
+            "9.01"
+          ],
+          "accession": "0000040545-17-000020",
+          "description": ""
+        },
+        {
+          "file_date": "2017-05-01",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "5.07"
+          ],
+          "accession": "0000040545-17-000023",
+          "description": ""
+        },
+        {
+          "file_date": "2017-05-16",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000930413-17-002134",
+          "description": ""
+        },
+        {
+          "file_date": "2017-05-17",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000930413-17-002149",
+          "description": ""
+        },
+        {
+          "file_date": "2017-06-12",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "5.03",
+            "9.01"
+          ],
+          "accession": "0000040545-17-000035",
+          "description": ""
+        },
+        {
+          "file_date": "2017-07-03",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-220845",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-07-21",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000040545-17-000042",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-02",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000040545-17-000057",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-10",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000040545-17-000061",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-10",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000040545-17-000060",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-20",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000040545-17-000066",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-06",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001206774-17-003099",
+          "description": "CURRENT REPORT"
+        },
+        {
+          "file_date": "2017-12-11",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000040545-17-000077",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-16",
+          "form": "8-K",
+          "items": [
+            "2.03",
+            "8.01"
+          ],
+          "accession": "0000040545-18-000003",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-24",
+          "form": "8-K",
+          "items": [
+            "2.02"
+          ],
+          "accession": "0000040545-18-000006",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "cur_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "HD": {
+      "category": "stalwart",
+      "category_rule": "growth 10-20%, trend flat/falling",
+      "price": {
+        "close": 200.89999389648438,
+        "pct_from_52w_high": -0.030545779865658207,
+        "ret_1y_pct": 0.4602412503467277,
+        "ret_3y_pct": 0.9239609023114539,
+        "vs_200d_ma_pct": 0.22174706173174208,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 7.2,
+        "ttm_eps_yoy_pct": 0.16504854368932054,
+        "growth_sustainable_pct": 0.16504854368932054,
+        "growth_3y": [
+          0.16504854368932054,
+          2.4915254237288136,
+          0.10624999999999973
+        ],
+        "growth_spike": true,
+        "pe_ttm": 27.902776930067272,
+        "pe_5y_median": 24.479852753244476,
+        "pe_5y_p40": 23.818965341852998,
+        "peg": 1.690580013998192,
+        "peg_div_adj": 1.526670660553686,
+        "div_yield_pct": 0.017720259373598207,
+        "payout_pct": 0.49444444444444446,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 3549000000.0,
+        "total_debt": 9749000000.0,
+        "net_cash": -6200000000.0,
+        "debt_to_equity": 3.8336610302791976,
+        "debt_yoy_pct": 0.0,
+        "inventory": 13419000000.0,
+        "inventory_yoy_pct": 0.013443093421946939,
+        "revenue_ttm": 99228000000.0,
+        "revenue_yoy_pct": 0.0627624025362008,
+        "inv_minus_rev_pp": -4.931930911425386,
+        "fcf_ttm": null,
+        "net_income_ttm": 8595000000.0,
+        "fcf_to_ni": null,
+        "shares_cagr_3y_pct": -0.03947395772370488,
+        "gross_margin_pct": 0.3407909057927198,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-21",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000354950-17-000002",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-16",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000354950-17-000009",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-22",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000354950-17-000012",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-05-26",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000354950-17-000017",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-05",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000354950-17-000020",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-08-15",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000354950-17-000029",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-09-07",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000354950-17-000034",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-09-14",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000354950-17-000037",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-14",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000354950-17-000042",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-10-29",
+        "last_report_date": "2017-10-29",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "gross_profit": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "WMT": {
+      "category": "stalwart",
+      "category_rule": "growth < 5%, yield < 2%",
+      "price": {
+        "close": 106.5999984741211,
+        "pct_from_52w_high": -0.026928350374113674,
+        "ret_1y_pct": 0.597242923984159,
+        "ret_3y_pct": 0.2544127355041286,
+        "vs_200d_ma_pct": 0.25549793919684394,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 3.76,
+        "ttm_eps_yoy_pct": -0.18260869565217386,
+        "growth_sustainable_pct": -0.04303278688524592,
+        "growth_3y": [
+          -0.18260869565217386,
+          -0.014989293361884481,
+          -0.04303278688524592
+        ],
+        "growth_spike": false,
+        "pe_ttm": 28.351063423968377,
+        "pe_5y_median": 15.471704849030598,
+        "pe_5y_p40": 15.146237034951486,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.01913696087430286,
+        "payout_pct": 0.5425531914893618,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 7026000000.0,
+        "total_debt": 38271000000.0,
+        "net_cash": -31245000000.0,
+        "debt_to_equity": 0.5026068684746208,
+        "debt_yoy_pct": -0.06562660221196803,
+        "inventory": 50147000000.0,
+        "inventory_yoy_pct": 0.006523222672714768,
+        "revenue_ttm": 495012000000.0,
+        "revenue_yoy_pct": 0.021477329943624168,
+        "inv_minus_rev_pp": -1.49541072709094,
+        "fcf_ttm": 18878000000.0,
+        "net_income_ttm": 11444000000.0,
+        "fcf_to_ni": 1.6495980426424328,
+        "shares_cagr_3y_pct": 0.0,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-21",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000104169-17-000013",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-05-18",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000104169-17-000025",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-06",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000104169-17-000031",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-15",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000104169-17-000035",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-29",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000104169-17-000041",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-07-14",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-228608",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-08-17",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000104169-17-000052",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-06",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000104169-17-000060",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-10",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000104169-17-000062",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-18",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-312781",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-23",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000104169-17-000064",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-06",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000104169-17-000067",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-08",
+          "form": "8-K",
+          "items": [
+            "5.03",
+            "9.01"
+          ],
+          "accession": "0000104169-17-000072",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-16",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000104169-17-000075",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-06",
+          "form": "8-K",
+          "items": [
+            "5.03",
+            "9.01"
+          ],
+          "accession": "0000104169-17-000084",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2018-01-09",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-18-007298",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-17",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000104169-18-000004",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2018-01-25",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-18-019675",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-10-31",
+        "last_report_date": "2017-10-31",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "PG": {
+      "category": "slow_grower",
+      "category_rule": "growth < 5%, yield >= 2%",
+      "price": {
+        "close": 86.33999633789062,
+        "pct_from_52w_high": -0.08538140950960371,
+        "ret_1y_pct": -0.01438358628057168,
+        "ret_3y_pct": 0.02432074267525186,
+        "vs_200d_ma_pct": -0.03754139094459741,
+        "stage_30w": "late_stage_3_to_4"
+      },
+      "fundamentals": {
+        "ttm_eps": 3.74,
+        "ttm_eps_yoy_pct": -0.31999999999999995,
+        "growth_sustainable_pct": -0.17318435754189943,
+        "growth_3y": [
+          -0.31999999999999995,
+          0.8581081081081081,
+          -0.17318435754189943
+        ],
+        "growth_spike": true,
+        "pe_ttm": 23.085560518152572,
+        "pe_5y_median": 23.720287396287638,
+        "pe_5y_p40": 23.085560518152572,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.031966644858296846,
+        "payout_pct": 0.7379679144385026,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 7432000000.0,
+        "total_debt": 38676000000.0,
+        "net_cash": -31244000000.0,
+        "debt_to_equity": null,
+        "debt_yoy_pct": 0.0702900154970112,
+        "inventory": 5131000000.0,
+        "inventory_yoy_pct": 0.07186129099644867,
+        "revenue_ttm": 65732000000.0,
+        "revenue_yoy_pct": 0.007680397357084923,
+        "inv_minus_rev_pp": 6.4180893639363745,
+        "fcf_ttm": 10188000000.0,
+        "net_income_ttm": 10085000000.0,
+        "fcf_to_ni": 1.010213187902826,
+        "shares_cagr_3y_pct": null,
+        "gross_margin_pct": null,
+        "eps_down_20pct": true,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-04-11",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000918866-17-000004",
+          "description": "APRIL 2017 QUARTERLY DIVIDEND"
+        },
+        {
+          "file_date": "2017-04-12",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "7.01"
+          ],
+          "accession": "0000080424-17-000018",
+          "description": "AMY CHANG APPOINTED TO BOARD OF DIRECTORS"
+        },
+        {
+          "file_date": "2017-04-26",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000080424-17-000025",
+          "description": "JFM Q3 FY17 EARNINGS POWERPOINT"
+        },
+        {
+          "file_date": "2017-04-26",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000080424-17-000023",
+          "description": "FY1617 Q3 JFM 8-K"
+        },
+        {
+          "file_date": "2017-05-03",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-156299",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-05-17",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000080424-17-000030",
+          "description": "PATRICE LOUVET RESIGNATION FROM THE PROCTER & GAMBLE COMPANY"
+        },
+        {
+          "file_date": "2017-07-11",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000080424-17-000036",
+          "description": "JULY 2017 QUARTERLY DIVIDEND"
+        },
+        {
+          "file_date": "2017-07-27",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000080424-17-000044",
+          "description": "AMJ Q4 FY17 EARNINGS SLIDES"
+        },
+        {
+          "file_date": "2017-07-27",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000080424-17-000039",
+          "description": "FY1617 Q4 AMJ 8-K"
+        },
+        {
+          "file_date": "2017-08-11",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-255939",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-08-22",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-264573",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-10",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000080424-17-000055",
+          "description": "OCTOBER 2017 QUARTERLY DIVIDEND"
+        },
+        {
+          "file_date": "2017-10-16",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0001193125-17-311028",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-20",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000080424-17-000066",
+          "description": "JAS Q1 FY18 EARNINGS SLIDES"
+        },
+        {
+          "file_date": "2017-10-20",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000080424-17-000064",
+          "description": "FY1718 Q1 JAS 8-K"
+        },
+        {
+          "file_date": "2017-10-25",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-319343",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-25",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-319276",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-15",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-344275",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-15",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-370870",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-15",
+          "form": "8-K/A",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0001193125-17-370868",
+          "description": "FORM 8-K/A"
+        },
+        {
+          "file_date": "2018-01-09",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000080424-18-000002",
+          "description": "JANUARY 2018 QUARTERLY DIVIDEND"
+        },
+        {
+          "file_date": "2018-01-23",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000080424-18-000011",
+          "description": "OND Q2 FY2018 EARNINGS"
+        },
+        {
+          "file_date": "2018-01-23",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000080424-18-000009",
+          "description": "FY1718 Q2 OND 8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-12-31",
+        "last_report_date": "2017-12-31",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "cur_debt": "edgar",
+          "inventory": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar"
+        }
+      }
+    },
+    "PEP": {
+      "category": "stalwart",
+      "category_rule": "growth 5-10%",
+      "price": {
+        "close": 120.30000305175781,
+        "pct_from_52w_high": -0.011990793847384662,
+        "ret_1y_pct": 0.15918292991690142,
+        "ret_3y_pct": 0.28278955659696137,
+        "vs_200d_ma_pct": 0.04245470760061365,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 4.83,
+        "ttm_eps_yoy_pct": 0.0592105263157896,
+        "growth_sustainable_pct": 0.0592105263157896,
+        "growth_3y": [
+          0.0592105263157896,
+          0.35311572700296745,
+          -0.2544247787610622
+        ],
+        "growth_spike": false,
+        "pe_ttm": 24.906832929970562,
+        "pe_5y_median": 24.51882419632625,
+        "pe_5y_p40": 23.658174162457705,
+        "peg": 4.206487339283908,
+        "peg_div_adj": 2.9115580243703545,
+        "div_yield_pct": 0.026334163920486365,
+        "payout_pct": 0.6559006211180124,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 10243000000.0,
+        "total_debt": 41346000000.0,
+        "net_cash": -31103000000.0,
+        "debt_to_equity": 3.0740520446096653,
+        "debt_yoy_pct": 0.1360976011870414,
+        "inventory": 3251000000.0,
+        "inventory_yoy_pct": 0.04198717948717956,
+        "revenue_ttm": 63514000000.0,
+        "revenue_yoy_pct": 0.026588436858523634,
+        "inv_minus_rev_pp": 1.5398742628655926,
+        "fcf_ttm": null,
+        "net_income_ttm": 6968000000.0,
+        "fcf_to_ni": null,
+        "shares_cagr_3y_pct": null,
+        "gross_margin_pct": 0.5488868595900116,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-15",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000077476-17-000005",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-26",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000077476-17-000014",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-05-02",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001104659-17-028885",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-04",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001104659-17-029883",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-05",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000077476-17-000020",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-06",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "1.02",
+            "2.03",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000950103-17-005509",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-07-11",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000077476-17-000030",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-07-20",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000077476-17-000036",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-09-29",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000077476-17-000038",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-04",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000077476-17-000044",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-10",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001104659-17-061593",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-13",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000077476-17-000050",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-14",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0001104659-17-068540",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-07",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000077476-17-000052",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-08",
+          "form": "8-K",
+          "items": [
+            "3.01",
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0000950103-17-012290",
+          "description": "FORM 8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-09",
+        "last_report_date": "2017-09-09",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "gross_profit": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "cur_debt": "edgar",
+          "inventory": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "XOM": {
+      "category": "cyclical",
+      "category_rule": "fixed cyclical set",
+      "price": {
+        "close": 87.30000305175781,
+        "pct_from_52w_high": -0.019101089306092,
+        "ret_1y_pct": 0.04064851218165755,
+        "ret_3y_pct": -0.0013726277705428114,
+        "vs_200d_ma_pct": 0.0661638661066255,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 3.07,
+        "ttm_eps_yoy_pct": 0.4345794392523359,
+        "growth_sustainable_pct": -0.4037735849056605,
+        "growth_3y": [
+          0.4345794392523359,
+          -0.5485232067510546,
+          -0.4037735849056605
+        ],
+        "growth_spike": false,
+        "pe_ttm": 28.436483078748473,
+        "pe_5y_median": 27.40012840759323,
+        "pe_5y_p40": 21.71168736049107,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.03505154516645101,
+        "payout_pct": 0.9967426710097721,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 4266000000.0,
+        "total_debt": 15741000000.0,
+        "net_cash": -11475000000.0,
+        "debt_to_equity": 0.08635805042901973,
+        "debt_yoy_pct": -0.08689599164684725,
+        "inventory": 15158000000.0,
+        "inventory_yoy_pct": 0.0,
+        "revenue_ttm": null,
+        "revenue_yoy_pct": null,
+        "inv_minus_rev_pp": null,
+        "fcf_ttm": 29630000000.0,
+        "net_income_ttm": 13010000000.0,
+        "fcf_to_ni": 2.277478862413528,
+        "shares_cagr_3y_pct": -0.024144731912016715,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-23",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "7.01"
+          ],
+          "accession": "0000034088-17-000019",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-03-07",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0001193125-17-072778",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-03-27",
+          "form": "8-K",
+          "items": [
+            "8.01"
+          ],
+          "accession": "0000034088-17-000022",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-28",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "7.01"
+          ],
+          "accession": "0000034088-17-000025",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-06",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000034088-17-000031",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-07-28",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "7.01"
+          ],
+          "accession": "0000034088-17-000038",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-27",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "7.01"
+          ],
+          "accession": "0000034088-17-000044",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-31",
+          "form": "8-K",
+          "items": [
+            "5.03",
+            "9.01"
+          ],
+          "accession": "0000034088-17-000047",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-01",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000034088-17-000054",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-11",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000034088-17-000057",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-27",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000034088-17-000059",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2018-01-19",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0000034088-18-000002",
+          "description": "FORM 8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": null,
+        "last_report_date": null,
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "cur_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "CVX": {
+      "category": "cyclical",
+      "category_rule": "fixed cyclical set",
+      "price": {
+        "close": 125.3499984741211,
+        "pct_from_52w_high": -0.06175155129111509,
+        "ret_1y_pct": 0.12572968290838138,
+        "ret_3y_pct": 0.22256900386730605,
+        "vs_200d_ma_pct": 0.10610731344411684,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 3.4299999999999997,
+        "ttm_eps_yoy_pct": -5.2875,
+        "growth_sustainable_pct": -1.17353579175705,
+        "growth_3y": [
+          -5.2875,
+          -1.17353579175705,
+          -0.5755064456721914
+        ],
+        "growth_spike": false,
+        "pe_ttm": 36.54518905951053,
+        "pe_5y_median": 34.0571438536352,
+        "pe_5y_p40": 18.757050156334728,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.03446350261337959,
+        "payout_pct": 1.2594752186588922,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 6641000000.0,
+        "total_debt": 52330000000.0,
+        "net_cash": -45689000000.0,
+        "debt_to_equity": 0.35668277521419367,
+        "debt_yoy_pct": 0.3082827070676768,
+        "inventory": 5761000000.0,
+        "inventory_yoy_pct": -0.03597724230254351,
+        "revenue_ttm": 135603000000.0,
+        "revenue_yoy_pct": 0.20834595712070714,
+        "inv_minus_rev_pp": -24.432319942325066,
+        "fcf_ttm": null,
+        "net_income_ttm": 6499000000.0,
+        "fcf_to_ni": null,
+        "shares_cagr_3y_pct": null,
+        "gross_margin_pct": null,
+        "eps_down_20pct": true,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-03-03",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-069851",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-28",
+          "form": "8-K",
+          "items": [
+            "2.02"
+          ],
+          "accession": "0000093410-17-000016",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-05",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000093410-17-000024",
+          "description": "8-K VOTE RESULTS"
+        },
+        {
+          "file_date": "2017-07-28",
+          "form": "8-K",
+          "items": [
+            "2.02"
+          ],
+          "accession": "0000093410-17-000028",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-07-31",
+          "form": "8-K/A",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000093410-17-000030",
+          "description": "8-K/A"
+        },
+        {
+          "file_date": "2017-09-28",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000093410-17-000035",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-03",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000093410-17-000037",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-26",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000093410-17-000041",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-27",
+          "form": "8-K",
+          "items": [
+            "2.02"
+          ],
+          "accession": "0000093410-17-000043",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-13",
+          "form": "8-K",
+          "items": [
+            "5.04",
+            "9.01"
+          ],
+          "accession": "0000093410-17-000048",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "cur_debt": "edgar",
+          "inventory": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "LIN": {
+      "category": "cyclical",
+      "category_rule": "fixed cyclical set",
+      "price": {
+        "close": 161.49000549316406,
+        "pct_from_52w_high": -0.025348523666824496,
+        "ret_1y_pct": 0.3634751955789193,
+        "ret_3y_pct": 0.3391658545263778,
+        "vs_200d_ma_pct": 0.1522005206324899,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": null,
+        "ttm_eps_yoy_pct": null,
+        "growth_sustainable_pct": null,
+        "growth_3y": [],
+        "growth_spike": false,
+        "pe_ttm": null,
+        "pe_5y_median": null,
+        "pe_5y_p40": null,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.01951823575938528,
+        "payout_pct": null,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 83342.0,
+        "total_debt": null,
+        "net_cash": null,
+        "debt_to_equity": null,
+        "debt_yoy_pct": null,
+        "inventory": null,
+        "inventory_yoy_pct": null,
+        "revenue_ttm": null,
+        "revenue_yoy_pct": null,
+        "inv_minus_rev_pp": null,
+        "fcf_ttm": null,
+        "net_income_ttm": null,
+        "fcf_to_ni": null,
+        "shares_cagr_3y_pct": null,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": null,
+        "last_report_date": null,
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "cash": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "NEE": {
+      "category": "slow_grower",
+      "category_rule": "growth < 5%, yield >= 2%",
+      "price": {
+        "close": 158.4199981689453,
+        "pct_from_52w_high": -0.005211942424205307,
+        "ret_1y_pct": 0.28047200619034207,
+        "ret_3y_pct": 0.4502014030291994,
+        "vs_200d_ma_pct": 0.07486572327527874,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 4.75,
+        "ttm_eps_yoy_pct": -0.09523809523809523,
+        "growth_sustainable_pct": -0.09523809523809523,
+        "growth_3y": [
+          -0.09523809523809523,
+          -0.24677187948350066,
+          0.6022988505747127
+        ],
+        "growth_spike": true,
+        "pe_ttm": 33.35157856188322,
+        "pe_5y_median": 21.8848074764363,
+        "pe_5y_p40": 20.053422829145582,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.024820098759291493,
+        "payout_pct": 0.8277894736842105,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 1381000000.0,
+        "total_debt": 4614000000.0,
+        "net_cash": -3233000000.0,
+        "debt_to_equity": 0.17478596863398743,
+        "debt_yoy_pct": 0.3251005169442849,
+        "inventory": 1352000000.0,
+        "inventory_yoy_pct": 0.032849503437738736,
+        "revenue_ttm": 14881000000.0,
+        "revenue_yoy_pct": 0.0,
+        "inv_minus_rev_pp": 3.2849503437738736,
+        "fcf_ttm": null,
+        "net_income_ttm": 4189000000.0,
+        "fcf_to_ni": null,
+        "shares_cagr_3y_pct": 0.025346034704473164,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-10",
+          "form": "8-K",
+          "items": [
+            "2.03",
+            "9.01"
+          ],
+          "accession": "0000753308-17-000009",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-21",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000753308-17-000079",
+          "description": "8-K DATED APRIL 21, 2017"
+        },
+        {
+          "file_date": "2017-04-28",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000753308-17-000083",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-24",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0000753308-17-000094",
+          "description": "8-K DATED 05-18-2017"
+        },
+        {
+          "file_date": "2017-07-10",
+          "form": "8-K",
+          "items": [
+            "1.02",
+            "9.01"
+          ],
+          "accession": "0000753308-17-000103",
+          "description": "8-K DATED JULY 06, 2017"
+        },
+        {
+          "file_date": "2017-07-26",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000753308-17-000106",
+          "description": "FORM 8-K DATED JULY 26, 2017"
+        },
+        {
+          "file_date": "2017-09-11",
+          "form": "8-K",
+          "items": [
+            "2.03",
+            "8.01"
+          ],
+          "accession": "0000753308-17-000116",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-09-15",
+          "form": "8-K",
+          "items": [
+            "8.01"
+          ],
+          "accession": "0000753308-17-000119",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-09-25",
+          "form": "8-K",
+          "items": [
+            "2.03",
+            "9.01"
+          ],
+          "accession": "0000753308-17-000130",
+          "description": "8-K DATED SEPTEMBER 25, 2017"
+        },
+        {
+          "file_date": "2017-09-29",
+          "form": "8-K",
+          "items": [
+            "2.03",
+            "9.01"
+          ],
+          "accession": "0000753308-17-000133",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-26",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000753308-17-000139",
+          "description": "FORM 8-K DATED OCTOBER 26, 2017"
+        },
+        {
+          "file_date": "2017-11-02",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000753308-17-000148",
+          "description": "FORM 8-K DATED NOVEMBER 2, 2017"
+        },
+        {
+          "file_date": "2017-11-03",
+          "form": "8-K",
+          "items": [
+            "1.02"
+          ],
+          "accession": "0000753308-17-000153",
+          "description": "FORM 8-K DATED OCTOBER 31, 2017"
+        },
+        {
+          "file_date": "2017-11-06",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000753308-17-000156",
+          "description": "NEE-FPL FORM 8-K DATED 11-06-2016"
+        },
+        {
+          "file_date": "2017-11-16",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000753308-17-000159",
+          "description": "FORM 8-K DATED NOVEMBER 16, 2017"
+        },
+        {
+          "file_date": "2017-12-14",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0000753308-17-000166",
+          "description": "8-K DATED DECEMBER 14, 2017"
+        },
+        {
+          "file_date": "2018-01-26",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000753308-18-000003",
+          "description": "8-K DATED JANUARY 26, 2018"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2013-09-30",
+        "last_report_date": "2013-09-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "cur_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "ocf": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "AMGN": {
+      "category": "stalwart",
+      "category_rule": "growth 10-20%, trend flat/falling",
+      "price": {
+        "close": 186.0500030517578,
+        "pct_from_52w_high": -0.060353519940617106,
+        "ret_1y_pct": 0.18745220672017826,
+        "ret_3y_pct": 0.2219230905292382,
+        "vs_200d_ma_pct": 0.0677696727582715,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 11.05,
+        "ttm_eps_yoy_pct": 0.10279441117764487,
+        "growth_sustainable_pct": 0.19570405727923634,
+        "growth_3y": [
+          0.10279441117764487,
+          0.19570405727923634,
+          0.31968503937007875
+        ],
+        "growth_spike": false,
+        "pe_ttm": 16.837104348575366,
+        "pe_5y_median": 17.02629519143855,
+        "pe_5y_p40": 16.530318927870038,
+        "peg": 0.8603349661040336,
+        "peg_div_adj": 0.7638348590524826,
+        "div_yield_pct": 0.024724536009388356,
+        "payout_pct": 0.41628959276018096,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 3000000000.0,
+        "total_debt": 37775000000.0,
+        "net_cash": -34775000000.0,
+        "debt_to_equity": 1.1720810450215644,
+        "debt_yoy_pct": 0.06941652747501625,
+        "inventory": 2927000000.0,
+        "inventory_yoy_pct": 0.09175680716150691,
+        "revenue_ttm": 23012000000.0,
+        "revenue_yoy_pct": 0.019945040333303687,
+        "inv_minus_rev_pp": 7.181176682820323,
+        "fcf_ttm": 10527000000.0,
+        "net_income_ttm": 8178000000.0,
+        "fcf_to_ni": 1.2872340425531914,
+        "shares_cagr_3y_pct": -0.015128226267348222,
+        "gross_margin_pct": null,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-02",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-029270",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-02-03",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001193125-17-030857",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-24",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-134763",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-26",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-139540",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-05-11",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-167330",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-22",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "5.07"
+          ],
+          "accession": "0001193125-17-178257",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-07-25",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-235011",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-24",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001193125-17-317928",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-25",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-319303",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-10-31",
+          "form": "8-K",
+          "items": [
+            "1.02"
+          ],
+          "accession": "0001193125-17-325797",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-02",
+          "form": "8-K",
+          "items": [
+            "1.01",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-331065",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-22",
+          "form": "8-K",
+          "items": [
+            "7.01"
+          ],
+          "accession": "0001193125-17-377669",
+          "description": "FORM 8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-30",
+        "last_report_date": "2017-09-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "cur_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "CRM": {
+      "category": "turnaround",
+      "category_rule": "TTM NI <= 0 or EPS down >= 50%",
+      "price": {
+        "close": 113.91000366210938,
+        "pct_from_52w_high": 0.0,
+        "ret_1y_pct": 0.4400759274271917,
+        "ret_3y_pct": 1.0178919773707702,
+        "vs_200d_ma_pct": 0.18775028871887312,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 0.01,
+        "ttm_eps_yoy_pct": -0.9666666666666667,
+        "growth_sustainable_pct": -0.9666666666666667,
+        "growth_3y": [
+          -0.9666666666666667,
+          -3.3076923076923075,
+          -0.7450980392156863
+        ],
+        "growth_spike": false,
+        "pe_ttm": 11391.000366210938,
+        "pe_5y_median": 312.2407418710214,
+        "pe_5y_p40": 271.1666615804037,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.0,
+        "payout_pct": 0.0,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 2071837000.0,
+        "total_debt": null,
+        "net_cash": null,
+        "debt_to_equity": null,
+        "debt_yoy_pct": null,
+        "inventory": null,
+        "inventory_yoy_pct": null,
+        "revenue_ttm": 5373586000.0,
+        "revenue_yoy_pct": 0.0,
+        "inv_minus_rev_pp": null,
+        "fcf_ttm": 1852549000.0,
+        "net_income_ttm": 8483000.0,
+        "fcf_to_ni": 218.3837085936579,
+        "shares_cagr_3y_pct": 0.0505661874314276,
+        "gross_margin_pct": 1.3512968807049892,
+        "eps_down_20pct": true,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-28",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001108524-17-000003",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-03-17",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001193125-17-085701",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-04-19",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001193125-17-128892",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-18",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001108524-17-000009",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-07",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "5.07",
+            "9.01"
+          ],
+          "accession": "0001193125-17-197168",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-08-22",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001108524-17-000017",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-09-08",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0001108524-17-000023",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-06",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0001108524-17-000027",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-07",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001108524-17-000030",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-21",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0001108524-17-000036",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-11-21",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001108524-17-000034",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-18",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001108524-17-000045",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2015-01-31",
+        "last_report_date": "2015-01-31",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "gross_profit": "edgar",
+          "cash": "edgar",
+          "shares": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "ORCL": {
+      "category": "stalwart",
+      "category_rule": "growth < 5%, yield < 2%",
+      "price": {
+        "close": 51.59000015258789,
+        "pct_from_52w_high": -0.02291664965827034,
+        "ret_1y_pct": 0.2862128987171737,
+        "ret_3y_pct": 0.2315588661797987,
+        "vs_200d_ma_pct": 0.06344712483905135,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 2.34,
+        "ttm_eps_yoy_pct": 0.13043478260869557,
+        "growth_sustainable_pct": -0.004807692307692402,
+        "growth_3y": [
+          0.13043478260869557,
+          -0.004807692307692402,
+          -0.12970711297071114
+        ],
+        "growth_spike": false,
+        "pe_ttm": 22.04700861221705,
+        "pe_5y_median": 19.257453236602935,
+        "pe_5y_p40": 18.574879595622924,
+        "peg": null,
+        "peg_div_adj": null,
+        "div_yield_pct": 0.014731537076025312,
+        "payout_pct": 0.3247863247863248,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 21310000000.0,
+        "total_debt": 2499000000.0,
+        "net_cash": 18811000000.0,
+        "debt_to_equity": 0.04473043602777977,
+        "debt_yoy_pct": -0.3488796248045857,
+        "inventory": 436000000.0,
+        "inventory_yoy_pct": 0.33333333333333326,
+        "revenue_ttm": 38906000000.0,
+        "revenue_yoy_pct": 0.04484907079170686,
+        "inv_minus_rev_pp": 28.84842625416264,
+        "fcf_ttm": 12187000000.0,
+        "net_income_ttm": 9914000000.0,
+        "fcf_to_ni": 1.229271736937664,
+        "shares_cagr_3y_pct": -0.019713016302326247,
+        "gross_margin_pct": 0.6097774122243356,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-03-15",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-083638",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-21",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-209415",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-07-28",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001193125-17-240675",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-09-05",
+          "form": "8-K",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-276868",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-09-14",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-285108",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-09",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-338832",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-17",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "5.07",
+            "9.01"
+          ],
+          "accession": "0001193125-17-347046",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-14",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-369491",
+          "description": "FORM 8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-11-30",
+        "last_report_date": "2017-11-30",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "gross_profit": "edgar",
+          "cash": "edgar",
+          "cur_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "ADBE": {
+      "category": "fast_grower",
+      "category_rule": "sustainable growth >= 20%",
+      "price": {
+        "close": 199.75999450683594,
+        "pct_from_52w_high": -0.007650315556755882,
+        "ret_1y_pct": 0.7618627566231833,
+        "ret_3y_pct": 1.8484243879975355,
+        "vs_200d_ma_pct": 0.2639697692248799,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 0.8399999999999997,
+        "ttm_eps_yoy_pct": 0.5555555555555549,
+        "growth_sustainable_pct": 0.5555555555555549,
+        "growth_3y": [
+          0.5555555555555549,
+          -0.564516129032258,
+          1.3846153846153846
+        ],
+        "growth_spike": true,
+        "pe_ttm": 237.80951727004285,
+        "pe_5y_median": 113.19444444444446,
+        "pe_5y_p40": 96.84536334165593,
+        "peg": 4.280571310860776,
+        "peg_div_adj": 4.280571310860776,
+        "div_yield_pct": 0.0,
+        "payout_pct": 0.0,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 2306072000.0,
+        "total_debt": 1889218000.0,
+        "net_cash": 416854000.0,
+        "debt_to_equity": 0.22331527828622405,
+        "debt_yoy_pct": -0.014282129051007786,
+        "inventory": null,
+        "inventory_yoy_pct": null,
+        "revenue_ttm": 1841074000.0,
+        "revenue_yoy_pct": 0.2575925550234397,
+        "inv_minus_rev_pp": null,
+        "fcf_ttm": 1995923000.0,
+        "net_income_ttm": 419569000.0,
+        "fcf_to_ni": 4.757079288507969,
+        "shares_cagr_3y_pct": -0.004186480459152264,
+        "gross_margin_pct": 0.8571909657080595,
+        "eps_down_20pct": false,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-01",
+          "form": "8-K",
+          "items": [
+            "8.01"
+          ],
+          "accession": "0000796343-17-000062",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-02-15",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0000796343-17-000068",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-03-16",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000796343-17-000075",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-13",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "5.07",
+            "9.01"
+          ],
+          "accession": "0000796343-17-000113",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-06-20",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000796343-17-000123",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-09-19",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0000796343-17-000151",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-12-14",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000796343-17-000188",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-26",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0000796343-18-000039",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-09-01",
+        "last_report_date": "2017-09-01",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "gross_profit": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "cur_debt": "edgar",
+          "shares": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    },
+    "COST": {
+      "category": "turnaround",
+      "category_rule": "TTM NI <= 0 or EPS down >= 50%",
+      "price": {
+        "close": 194.8699951171875,
+        "pct_from_52w_high": -0.0203107358631629,
+        "ret_1y_pct": 0.18859407590417043,
+        "ret_3y_pct": 0.3628224885025526,
+        "vs_200d_ma_pct": 0.14726183932659032,
+        "stage_30w": "stage_2"
+      },
+      "fundamentals": {
+        "ttm_eps": 1.7999999999999998,
+        "ttm_eps_yoy_pct": -0.6721311475409837,
+        "growth_sustainable_pct": 0.028089887640449396,
+        "growth_3y": [
+          -0.6721311475409837,
+          0.028089887640449396,
+          0.10788381742738573
+        ],
+        "growth_spike": false,
+        "pe_ttm": 108.26110839843751,
+        "pe_5y_median": 29.42688898028937,
+        "pe_5y_p40": 28.473135751496155,
+        "peg": 38.540954589843814,
+        "peg_div_adj": 14.626332945436607,
+        "div_yield_pct": 0.045928055751311564,
+        "payout_pct": 4.972222222222222,
+        "div_cut_last_5y": false,
+        "div_cut_last_12m": false,
+        "cash": 5689000000.0,
+        "total_debt": 6594000000.0,
+        "net_cash": -905000000.0,
+        "debt_to_equity": 0.5952337967142084,
+        "debt_yoy_pct": 0.2949725058915946,
+        "inventory": 11213000000.0,
+        "inventory_yoy_pct": 0.04589124148866719,
+        "revenue_ttm": 32570000000.0,
+        "revenue_yoy_pct": -0.8513844019784993,
+        "inv_minus_rev_pp": 89.72756434671665,
+        "fcf_ttm": 1634000000.0,
+        "net_income_ttm": 795000000.0,
+        "fcf_to_ni": 2.0553459119496855,
+        "shares_cagr_3y_pct": -0.0009953172160579449,
+        "gross_margin_pct": null,
+        "eps_down_20pct": true,
+        "ni_negative": false,
+        "tsm_rev_yoy_pct": null,
+        "hyperscaler_capex": {
+          "MSFT": 8696000000.0,
+          "GOOGL": 11984000000.0,
+          "AMZN": 6737000000.0,
+          "META": 5739000000.0
+        }
+      },
+      "news_8k": [
+        {
+          "file_date": "2017-02-01",
+          "form": "8-K",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0001193125-17-027552",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-03-03",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-069544",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-03-21",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-089659",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-04-26",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-139196",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-05-16",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-172294",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2017-05-26",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-184018",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-06-07",
+          "form": "8-K/A",
+          "items": [
+            "5.07"
+          ],
+          "accession": "0001193125-17-196917",
+          "description": "8-K/A"
+        },
+        {
+          "file_date": "2017-08-01",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-243839",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-05",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-304742",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-10-31",
+          "form": "8-K",
+          "items": [
+            "5.02",
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-17-327404",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-11-02",
+          "form": "8-K",
+          "items": [
+            "5.03",
+            "9.01"
+          ],
+          "accession": "0001193125-17-330827",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2017-12-15",
+          "form": "8-K",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "accession": "0001193125-17-369704",
+          "description": "FORM 8-K"
+        },
+        {
+          "file_date": "2018-01-09",
+          "form": "8-K",
+          "items": [
+            "5.02"
+          ],
+          "accession": "0001193125-18-006983",
+          "description": "8-K"
+        },
+        {
+          "file_date": "2018-01-31",
+          "form": "8-K",
+          "items": [
+            "8.01",
+            "9.01"
+          ],
+          "accession": "0001193125-18-026879",
+          "description": "8-K"
+        }
+      ],
+      "news_gdelt": {
+        "status": "not_fetched",
+        "status_reason": "pass 2 not run yet",
+        "articles": []
+      },
+      "coverage": {
+        "fundamentals_asof": "2017-11-26",
+        "last_report_date": "2017-11-26",
+        "gaps": [
+          "insider buying/selling and institutional ownership not in bundle"
+        ],
+        "field_sources": {
+          "revenue": "edgar",
+          "net_income": "edgar",
+          "eps_diluted": "edgar",
+          "cash": "edgar",
+          "lt_debt": "edgar",
+          "inventory": "edgar",
+          "shares": "edgar",
+          "dps": "edgar",
+          "ocf": "edgar",
+          "capex": "edgar",
+          "equity": "edgar"
+        }
+      }
+    }
+  }
+}
