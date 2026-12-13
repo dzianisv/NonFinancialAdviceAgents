@@ -1,0 +1,646 @@
+{
+  "month": "2023-08",
+  "month_end": "2023-08-31",
+  "bundle": "runs/2026-12-12/bundles/2023-08.json",
+  "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md, Dec 12 2026",
+  "verdicts": [
+    {
+      "ticker": "NVDA",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 493.5499954223633,
+      "reason": "trough EPS fails: TTM EPS +4.3% YoY, not down >=20% or <=0",
+      "checklist": {
+        "passed": [
+          "balance sheet survives: net cash -$5.17B but debt/equity 0.40 <0.5",
+          "dividend not cut in last 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +4.3% YoY",
+          "inventories cleaned out: inv-minus-rev +1.16pp (inventory growth > revenue growth)",
+          "capacity/product prices: no capacity-closure or product-price evidence in bundle (SOX +6.3% 3m is semis index only)"
+        ]
+      },
+      "story": "NVIDIA designs GPUs and AI accelerators sold to hyperscalers and gamers. It will make more money if AI hardware demand keeps growing and its chips stay ahead of rivals. It could be killed by a hyperscaler capex pause, a channel inventory glut, or a rival chip catching up.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "MSFT",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 327.760009765625,
+      "reason": "div-adj PEG 1.64 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 28.1% <70% and no dividend cut in 5y",
+          "debt not rising YoY: -5.1%"
+        ],
+        "failed": [
+          "div-adj PEG: 1.64 > 1.0",
+          "P/E 33.86 > own 5y 40th percentile 29.77",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Microsoft sells cloud (Azure), Office, and Windows software on subscription. It will make more money as cloud and AI workloads grow and customers expand seats. It could be killed by a cloud spending slowdown or by AI competition eroding its pricing power.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AAPL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 187.8699951171875,
+      "reason": "div-adj PEG null: sustainable growth -1.7%, PEG undefined",
+      "checklist": {
+        "passed": [
+          "debt not rising YoY: -3.1%"
+        ],
+        "failed": [
+          "div-adj PEG: null (growth -1.7%)",
+          "P/E 31.57 > own 5y 40th percentile 20.99",
+          "payout/div: dividend cut in last 5y = true",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Apple sells iPhones, Macs, and services to a large installed base. It will make more money from services growth and replacement cycles. It could be killed by a long iPhone replacement cycle or by regulation hitting its services fees.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AVGO",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 922.8900146484375,
+      "reason": "trough EPS fails: TTM EPS +58.5% YoY, not down >=20% or <=0",
+      "checklist": {
+        "passed": [
+          "inventories cleaned out (company): inv-minus-rev -3.76pp",
+          "dividend not cut in last 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +58.5% YoY",
+          "balance sheet survives: net cash -$27.89B and debt/equity 1.58 >= 0.5",
+          "capacity/product prices: not assessed, trough fails"
+        ]
+      },
+      "story": "Broadcom sells semiconductors and infrastructure software, including AI networking chips. It will make more money if AI networking demand and its software subscriptions keep growing. It could be killed by a semiconductor downturn or by a large customer designing its own chips.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "GOOGL",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 136.1699981689453,
+      "reason": "debt falling QoQ (last 2 quarters) not evidenced in bundle: no quarterly debt series",
+      "checklist": {
+        "passed": [
+          "survival arithmetic: cash > total debt (net cash +$9.29B)"
+        ],
+        "failed": [
+          "debt falling quarter over quarter: no bundle data, fails per SPEC",
+          "recovery plan: no named actions with numbers in bundle 8-Ks/news"
+        ]
+      },
+      "story": "Alphabet earns mainly from search and YouTube advertising plus Google Cloud. It will make more money if ad spending recovers and cloud keeps growing. It could be killed by an AI-driven loss of search share or by antitrust remedies.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "META",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 295.8900146484375,
+      "reason": "div-adj PEG null: sustainable growth -10.7%, PEG undefined",
+      "checklist": {
+        "passed": [
+          "payout 0.0% <70% and no dividend cut in 5y"
+        ],
+        "failed": [
+          "div-adj PEG: null (growth -10.7%)",
+          "P/E 34.45 > own 5y 40th percentile 25.16",
+          "debt not rising YoY: debt_yoy null, no bundle data",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Meta earns from advertising on Facebook, Instagram, and WhatsApp. It will make more money if ad demand and engagement grow and Reality Labs losses shrink. It could be killed by an ad downturn, regulation, or continued heavy metaverse spending.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMZN",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 138.00999450683594,
+      "reason": "survival arithmetic fails: cash < total debt (net cash -$17.94B)",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "survival arithmetic: net cash -$17.94B (cash < total debt)",
+          "debt falling quarter over quarter: no bundle data, fails per SPEC",
+          "recovery plan: no named actions with numbers in bundle 8-Ks/news"
+        ]
+      },
+      "story": "Amazon earns from e-commerce, AWS cloud, and advertising. It will make more money if AWS growth re-accelerates and retail margins improve. It could be killed by a cloud slowdown, retail margin pressure, or antitrust action.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "NFLX",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 433.6800003051758,
+      "reason": "div-adj PEG 2.79 > 1.0",
+      "checklist": {
+        "passed": [
+          "P/E 46.19 <= own 5y 40th percentile 60.80",
+          "payout 0.0% <70% and no dividend cut in 5y",
+          "debt not rising YoY: 0.0%"
+        ],
+        "failed": [
+          "div-adj PEG: 2.79 > 1.0",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Netflix earns subscription fees from global streaming. It will make more money from paid sharing, advertising, and subscriber growth. It could be killed by subscriber saturation, content-cost inflation, or rival streaming bundles.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "JPM",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 146.3300018310547,
+      "reason": "growth not steady: last 3 annual TTM-EPS growth rates +24.7%, -16.9%, +102.4% (one <10%); growth_spike true, median used",
+      "checklist": {
+        "passed": [
+          "div-adj PEG: 0.34 <= 1.0",
+          "P/E 9.41 <= own 5y median 11.51",
+          "balance sheet: net cash +$8.86B (banks: debt/inventory n/a)",
+          "buybacks: 3y diluted-share CAGR -1.65% <= 0"
+        ],
+        "failed": [
+          "growth steady: each of last 3 growth rates >10% fails (-16.9% year)",
+          "cash flow: FCF/net income null, no bundle data",
+          "room to expand: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "JPMorgan is the largest US bank, earning from lending, deposits, fees, and trading. It will make more money from loan growth, fee income, and a healthy credit cycle. It could be killed by a credit downturn or a sharp fall in rates compressing margins.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "BAC",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 28.670000076293945,
+      "reason": "stalwart checklist passes: div-adj PEG 0.67, P/E 8.24 at/below own 5y p40 10.96, payout 32.2%, no dividend cut, no M&A in 8-Ks, news leg clean (8-K only, press gap)",
+      "checklist": {
+        "passed": [
+          "div-adj PEG: 0.67 <= 1.0",
+          "P/E 8.24 <= own 5y 40th percentile 10.96",
+          "payout 32.2% <70% and no dividend cut in 5y",
+          "debt: n/a for banks (funding, not corporate leverage)",
+          "diworseification: no 1.01/2.01 M&A 8-Ks in trailing 12m"
+        ],
+        "failed": []
+      },
+      "story": "Bank of America is a large US bank earning from consumer and commercial lending, deposits, and fees. It will make more money from loan growth and fee income in a steady economy. It could be killed by rising credit losses in a recession or by falling rates squeezing net interest income.",
+      "news_cited": [
+        "8-K 2023-07-18 items 2.02/7.01 earnings",
+        "8-K 2023-04-28 items 5.02/5.07 governance",
+        "8-K 2023-04-18 items 2.02/7.01 earnings",
+        "8-K 2023-01-13 items 2.02/7.01 earnings",
+        "8-K 2022-12-16 items 5.03/9.01 governance; no 1.01/2.01, 1.03, 4.02 or 5.02 abrupt-departure RISK item in trailing 12m"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GS",
+      "verdict": "BUY",
+      "category": "slow_grower",
+      "entry": 327.7099914550781,
+      "reason": "slow-grower checklist passes: yield 3.13%, payout 43.7%, no dividend cut, shares shrinking -1.29% CAGR, news leg clean (8-K only, press gap)",
+      "checklist": {
+        "passed": [
+          "dividend yield: 3.13% >= 3%",
+          "payout 43.7% <70% and no dividend cut in 5y",
+          "shares: 3y diluted-share CAGR -1.29% <= 0.5%",
+          "debt: n/a for banks (funding, not corporate leverage)"
+        ],
+        "failed": []
+      },
+      "story": "Goldman Sachs earns from investment banking, trading, and asset and wealth management. It will make more money if deal activity and trading volumes recover and its fee businesses grow. It could be killed by a prolonged deal drought or by trading losses.",
+      "news_cited": [
+        "8-K 2023-07-19 items 2.02/7.01 earnings",
+        "8-K 2023-04-18 items 2.02/7.01 earnings",
+        "8-K 2023-08-18 items 3.03/5.03 bylaws amendment, not a RISK-listed item",
+        "8-K 2023-03-06 items 5.02/8.01; no 1.01/2.01, 1.03, 4.02 or guidance/dividend-cut RISK item in trailing 12m"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "UNH",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 476.5799865722656,
+      "reason": "div-adj PEG 1.18 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 30.6% <70% and no dividend cut in 5y"
+        ],
+        "failed": [
+          "div-adj PEG: 1.18 > 1.0",
+          "P/E 21.33 > own 5y 40th percentile 21.19",
+          "debt rising YoY: +13.0%",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "UnitedHealth runs health insurance (UnitedHealthcare) and health services (Optum). It will make more money from membership growth, Optum services, and cost control. It could be killed by rising medical costs or by regulation of insurance margins.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "JNJ",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 161.67999267578125,
+      "reason": "dividend yield 2.87% < 3% (slow grower: dividend IS the return)",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "dividend yield: 2.87% < 3%",
+          "payout 85.8% > 70%",
+          "shares: 3y diluted-share CAGR null, no bundle data",
+          "debt rising YoY: +14.8%"
+        ]
+      },
+      "story": "Johnson & Johnson sells pharmaceuticals and medical devices. It will make more money from its drug pipeline and device sales. It could be killed by patent expirations, drug-price pressure, or large litigation liabilities.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "LLY",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 554.2000122070312,
+      "reason": "div-adj PEG 8.66 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 60.8% <70% and no dividend cut in 5y",
+          "debt not rising YoY: -18.0%"
+        ],
+        "failed": [
+          "div-adj PEG: 8.66 > 1.0",
+          "P/E 77.08 > own 5y 40th percentile 30.18",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Eli Lilly sells pharmaceuticals, including diabetes and weight-loss drugs. It will make more money if demand for its GLP-1 drugs keeps growing and supply keeps up. It could be killed by competition, pricing pressure, or a safety issue in its key drugs.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "CAT",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 281.1300048828125,
+      "reason": "trough EPS fails: TTM EPS +28.6% YoY, not down >=20% or <=0",
+      "checklist": {
+        "passed": [
+          "inventories cleaned out (company): inv-minus-rev -8.13pp",
+          "dividend not cut in last 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +28.6% YoY",
+          "balance sheet survives: net cash null and debt/equity null, no bundle data",
+          "capacity/product prices: not assessed, trough fails"
+        ]
+      },
+      "story": "Caterpillar sells construction, mining, and energy equipment. It will make more money in a construction and mining upswing with strong dealer demand. It could be killed by a capex downturn, dealer inventory build, or falling commodity prices.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "HON",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 187.94000531040192,
+      "reason": "trough EPS fails: TTM EPS +6.9% YoY, not down >=20% or <=0",
+      "checklist": {
+        "passed": [
+          "dividend not cut in last 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +6.9% YoY",
+          "inventories cleaned out: inv-minus-rev +1.74pp (inventory growth > revenue growth)",
+          "balance sheet survives: net cash -$9.92B and debt/equity 1.07 >= 0.5",
+          "capacity/product prices: not assessed, trough fails"
+        ]
+      },
+      "story": "Honeywell sells aerospace, building, and industrial automation products. It will make more money from aerospace aftermarket demand and industrial automation orders. It could be killed by an aerospace or industrial downturn and by inventory building across its markets.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "GE",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 114.4599994277954,
+      "reason": "peer inventories not cleaned out: cyclical peers mixed (CVX inv-minus-rev +16.06pp, LIN +15.00pp, NVDA +1.16pp, HON +1.74pp vs CAT -8.13pp, AVGO -3.76pp, XOM -3.30pp); ambiguity: SPEC peer set is all bundle cyclicals vs same sub-industry, recorded here",
+      "checklist": {
+        "passed": [
+          "trough EPS: TTM EPS -222.7% YoY (down >=20%)",
+          "inventories cleaned out (company): inv-minus-rev -1.18pp",
+          "balance sheet survives: net cash +$41.42B > 0",
+          "dividend not cut in last 12m: false"
+        ],
+        "failed": [
+          "peer inventories cleaned out: peers mixed, not cleaned out",
+          "capacity/product prices: no capacity-closure or order-book evidence in bundle for GE"
+        ]
+      },
+      "story": "GE (now focused on aerospace) sells jet engines and services. It will make more money from engine demand and aftermarket services as air travel grows. It could be killed by an aerospace downturn or by a build in industry inventories signalling falling demand.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "HD",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 330.29998779296875,
+      "reason": "div-adj PEG 1.22 > 1.0",
+      "checklist": {
+        "passed": [
+          "P/E 20.62 <= own 5y 40th percentile 22.92"
+        ],
+        "failed": [
+          "div-adj PEG: 1.22 > 1.0",
+          "payout/div: payout 51.0% but dividend cut in last 5y = true and in last 12m = true",
+          "debt rising YoY: +13.0%",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Home Depot sells home-improvement products through its stores. It will make more money from housing turnover and renovation spending. It could be killed by a housing downturn or by consumers deferring big projects.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "WMT",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 162.61000442504883,
+      "reason": "div-adj PEG null: sustainable growth -10.6%, PEG undefined",
+      "checklist": {
+        "passed": [
+          "payout 54.7% <70% and no dividend cut in 5y"
+        ],
+        "failed": [
+          "div-adj PEG: null (growth -10.6%)",
+          "P/E 39.18 > own 5y 40th percentile 28.60",
+          "debt rising YoY: +3.1%",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Walmart is the largest US retailer, earning from everyday goods at scale. It will make more money from grocery share gains and its advertising and marketplace businesses. It could be killed by a consumer-spending downturn or by margin pressure from wages and prices.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "PG",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 154.33999633789062,
+      "reason": "div-adj PEG 3.25 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 62.8% <70% and no dividend cut in 5y"
+        ],
+        "failed": [
+          "div-adj PEG: 3.25 > 1.0",
+          "P/E 26.16 > own 5y 40th percentile 25.76",
+          "debt rising YoY: +5.0%",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Procter & Gamble sells branded consumer staples such as detergent, diapers, and razors. It will make more money from pricing power and steady volumes. It could be killed by private-label competition, input-cost inflation, or weak consumer spending.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "PEP",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 177.9199981689453,
+      "reason": "div-adj PEG 2.00 > 1.0",
+      "checklist": {
+        "passed": [
+          "no dividend cut in 5y",
+          "debt not rising YoY: -4.6%"
+        ],
+        "failed": [
+          "div-adj PEG: 2.00 > 1.0",
+          "P/E 31.10 > own 5y 40th percentile 25.85",
+          "payout 104.5% > 70%",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "PepsiCo sells beverages and snacks globally. It will make more money from pricing and volume growth in snacks and drinks. It could be killed by a consumer shift away from sugary drinks and snacks or by input-cost pressure.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "XOM",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 111.19000244140625,
+      "reason": "trough EPS fails: TTM EPS +36.8% YoY, not down >=20% or <=0",
+      "checklist": {
+        "passed": [
+          "inventories cleaned out (company): inv-minus-rev -3.30pp",
+          "balance sheet survives: net cash +$25.60B > 0",
+          "dividend not cut in last 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +36.8% YoY",
+          "capacity/product prices: not assessed, trough fails (WTI +22.8% 3m firming noted)"
+        ]
+      },
+      "story": "Exxon Mobil produces oil and gas and refines and sells fuels and chemicals. It will make more money if oil prices stay firm and production grows at low cost. It could be killed by a fall in oil prices or by a demand downturn.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "CVX",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 161.10000610351562,
+      "reason": "trough EPS fails: TTM EPS +5.2% YoY, not down >=20% or <=0",
+      "checklist": {
+        "passed": [
+          "balance sheet survives: net cash -$22.40B but debt/equity 0.20 <0.5",
+          "dividend not cut in last 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +5.2% YoY",
+          "inventories cleaned out: inv-minus-rev +16.06pp (inventory growth > revenue growth)",
+          "capacity/product prices: not assessed, trough fails"
+        ]
+      },
+      "story": "Chevron produces oil and gas and refines fuels. It will make more money if oil prices stay firm and its projects deliver. It could be killed by a fall in oil prices or by cost overruns on major projects.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "LIN",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 387.0400085449219,
+      "reason": "trough EPS fails: TTM EPS +65.6% YoY, not down >=20% or <=0",
+      "checklist": {
+        "passed": [
+          "balance sheet survives: net cash -$11.12B but debt/equity 0.36 <0.5",
+          "dividend not cut in last 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +65.6% YoY",
+          "inventories cleaned out: inv-minus-rev +15.00pp (inventory growth > revenue growth)",
+          "capacity/product prices: not assessed, trough fails"
+        ]
+      },
+      "story": "Linde sells industrial gases to manufacturers, healthcare, and electronics customers. It will make more money from volume growth and pricing in industrial gases. It could be killed by an industrial downturn or by customer shutdowns.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "NEE",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 66.80000305175781,
+      "reason": "dividend yield 2.74% < 3% (slow grower: dividend IS the return)",
+      "checklist": {
+        "passed": [
+          "debt not rising YoY: 0.0%"
+        ],
+        "failed": [
+          "dividend yield: 2.74% < 3%",
+          "payout/div: payout 45.2% but dividend cut in last 5y = true",
+          "shares: 3y diluted-share CAGR +60.4% > 0.5%"
+        ]
+      },
+      "story": "NextEra Energy is a regulated utility plus a large renewables developer. It will make more money from regulated rate-base growth and renewables build-out. It could be killed by rising interest rates, regulation, or project delays.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMGN",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 256.3399963378906,
+      "reason": "growth not steady: last 3 annual TTM-EPS growth rates +26.0%, +19.7%, -19.7% (one <10%)",
+      "checklist": {
+        "passed": [
+          "div-adj PEG: 0.75 <= 1.0",
+          "P/E 17.29 <= own 5y median 19.78",
+          "cash flow: FCF/net income 1.21 >= 0.8",
+          "buybacks: 3y diluted-share CAGR -3.02% <= 0"
+        ],
+        "failed": [
+          "growth steady: each of last 3 growth rates >10% fails (-19.7% year)",
+          "balance sheet: net cash -$29.30B and debt/equity 9.37 >= 0.5",
+          "room to expand: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Amgen sells biotech drugs for serious illnesses. It will make more money from its pipeline and new drug launches. It could be killed by patent expirations, biosimilar competition, or a pipeline failure.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "CRM",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 221.4600067138672,
+      "reason": "div-adj PEG null: sustainable growth -3.1%, PEG undefined",
+      "checklist": {
+        "passed": [
+          "payout 0.0% <70% and no dividend cut in 5y",
+          "debt not rising YoY: -11.1%"
+        ],
+        "failed": [
+          "div-adj PEG: null (growth -3.1%)",
+          "P/E 139.28 > own 5y 40th percentile 120.84",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Salesforce sells cloud customer-relationship software on subscription. It will make more money from seat expansion and AI products on its platform. It could be killed by slower enterprise software spending or by competition.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "ORCL",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 120.38999938964844,
+      "reason": "div-adj PEG 1.37 > 1.0",
+      "checklist": {
+        "passed": [
+          "balance sheet: net cash +$5.70B > 0",
+          "cash flow: FCF/net income 1.00 >= 0.8",
+          "buybacks: 3y diluted-share CAGR -4.01% <= 0"
+        ],
+        "failed": [
+          "div-adj PEG: 1.37 > 1.0",
+          "P/E 39.21 > own 5y median 19.70",
+          "growth steady: each of last 3 growth rates >10% fails (-47.0% year)",
+          "room to expand: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Oracle sells database software and cloud infrastructure. It will make more money from cloud growth and its installed database base. It could be killed by a cloud-spending slowdown or by customers moving to rival clouds.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "ADBE",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 559.3400268554688,
+      "reason": "div-adj PEG null: sustainable growth -6.4%, PEG undefined",
+      "checklist": {
+        "passed": [
+          "payout 0.0% <70% and no dividend cut in 5y",
+          "debt not rising YoY: -12.0%"
+        ],
+        "failed": [
+          "div-adj PEG: null (growth -6.4%)",
+          "P/E 59.06 > own 5y 40th percentile 48.22",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Adobe sells creative and document software on subscription. It will make more money from subscriber growth and AI features in its products. It could be killed by slower creative spending or by AI rivals commoditising its tools.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "COST",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 549.280029296875,
+      "reason": "div-adj PEG 2.03 > 1.0",
+      "checklist": {
+        "passed": [
+          "debt not rising YoY: 0.0%"
+        ],
+        "failed": [
+          "div-adj PEG: 2.03 > 1.0",
+          "P/E 40.69 > own 5y 40th percentile 39.73",
+          "payout/div: payout 28.4% but dividend cut in last 5y = true",
+          "diworseification: not assessed, fundamentals fail first"
+        ]
+      },
+      "story": "Costco is a membership warehouse retailer selling goods at low margins on high volume. It will make more money from membership growth and renewal fees. It could be killed by a consumer downturn or by margin pressure if it cannot pass on costs.",
+      "news_cited": [],
+      "press_gap": true
+    }
+  ]
+}

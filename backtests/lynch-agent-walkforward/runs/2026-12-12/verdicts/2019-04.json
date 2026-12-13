@@ -1,0 +1,645 @@
+{
+  "month": "2019-04",
+  "month_end": "2019-04-30",
+  "bundle": "runs/2026-12-12/bundles/2019-04.json",
+  "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md, Dec 12 2026",
+  "verdicts": [
+    {
+      "ticker": "NVDA",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 181.00000381469727,
+      "reason": "trough EPS fails: TTM EPS +37.5% YoY (needs down >=20% or <=0)",
+      "checklist": {
+        "passed": [
+          "balance sheet survives: debt/equity 0.21 < 0.5",
+          "dividend not cut in 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +37.5% YoY, EPS $6.63 (needs down >=20% YoY or <=0)",
+          "inventories cleaned out: inv-rev +77.3pp, inventory +97.9% YoY vs revenue +20.6% YoY; peers not cleaned out (NVDA itself building)",
+          "capacity/product prices: not assessed - trough fails first (WTI +18.8% 3m, SOX +22.3% 3m in bundle context)",
+          "NVDA cycle signals: TSM revenue YoY null in bundle, hyperscaler capex present but trough fails first"
+        ]
+      },
+      "story": "NVDA is a cyclical semiconductor company (fixed cyclical set). TTM EPS is $6.63, up 37.5% YoY on revenue up 20.6% YoY, so earnings are near a peak, not a trough. What could kill the thesis is the cycle turning: inventory grew 97.9% YoY against revenue up 20.6%, the channel filling while the P/E looks cheap after record earnings.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "MSFT",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 130.60000610351562,
+      "reason": "growth steady fails: 3y EPS growth +150.0%, -20.4%, +79.4% (one year below +10%)",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.36 <= 1.0",
+          "P/E 29.02 <= 5y median 30.50",
+          "FCF/NI 0.96 >= 0.8",
+          "shares CAGR -0.87% <= 0"
+        ],
+        "failed": [
+          "growth steady: 3y EPS growth +150.0%, -20.4%, +79.4%; -20.4% year fails >10% each year (growth_spike true, median 79.4% used)",
+          "balance sheet: net cash -$61.89bn, debt/equity 0.77 > 0.5",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "MSFT is a fast grower on the bundle's growth bands (sustainable growth 79.4% median, revenue up 18.0% YoY). Earnings growth is not steady: one of the last three years fell 20.4%, so the run rate is unproven. A slowdown in that growth while the P/E sits at 29.0x would compress the multiple and kill the thesis.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AAPL",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 200.6699981689453,
+      "reason": "P/E fails: 16.50 > own 5y median 15.04",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.92 <= 1.0",
+          "FCF/NI 1.04 >= 0.8",
+          "shares CAGR -4.78% <= 0",
+          "balance sheet: net cash +$4.70bn > 0"
+        ],
+        "failed": [
+          "P/E 16.50 > own 5y median 15.04",
+          "growth steady: 3y EPS growth +25.0%, +16.5%, -7.1%; -7.1% year fails >10% each year",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "AAPL is a fast grower on the bundle's bands (sustainable growth 16.5%, revenue up 9.4% YoY). Its P/E of 16.50 sits above its own 5y median of 15.04 and the latest EPS growth year was -7.1%, so growth is not steady. The thesis breaks if iPhone-driven earnings stall while the stock still carries a fast-grower multiple.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AVGO",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 318.4000015258789,
+      "reason": "trough EPS fails: TTM EPS YoY null in bundle (no data = fail)",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "trough EPS: TTM EPS YoY null, TTM EPS $14.80 with no YoY (needs down >=20% YoY or <=0)",
+          "inventories cleaned out: inventory/revenue YoY null in bundle",
+          "balance sheet: net cash -$32.55bn, debt/equity 1.62 > 0.5",
+          "capacity/product prices: not assessed - trough fails first"
+        ]
+      },
+      "story": "AVGO is a cyclical semiconductor company (fixed cyclical set) with TTM EPS of $14.80, but the bundle carries no TTM EPS YoY, no revenue YoY and no inventory figures for it. Without a trough read or an inventory read there is no cyclical buy case. The thesis would break if the semi cycle turns while its debt/equity of 1.62 leaves little room at the bottom.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "GOOGL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 1198.9600372314453,
+      "reason": "div-adj PEG fails: 2.53 > 1.0",
+      "checklist": {
+        "passed": [
+          "P/E 30.07 <= 5y p40 30.86",
+          "payout 0.0% < 70%, no dividend cut in 5y",
+          "debt not rising YoY: +0.7% (debt/equity 0.03)"
+        ],
+        "failed": [
+          "div-adj PEG 2.53 > 1.0 (P/E 30.07 / sustainable growth 11.9%)",
+          "diworseification: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "GOOGL is a stalwart (sustainable growth 11.9%, revenue up 21.1% YoY) whose search/advertising earnings keep growing. At a div-adj PEG of 2.53 the price already pays for growth that has not happened, more than twice the book's fair level. The thesis breaks if growth slows toward stalwart rates while the multiple stays stretched.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "META",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 193.39999389648438,
+      "reason": "balance sheet fails: net cash null, total debt null, debt/equity null in bundle (no data = fail)",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.39 <= 1.0",
+          "P/E 28.74 <= 5y median 43.05",
+          "growth steady: 3y EPS growth +11.4%, +73.1%, +114.1% all >10%",
+          "FCF/NI 0.81 >= 0.8"
+        ],
+        "failed": [
+          "balance sheet: net cash null, total debt null, debt/equity null (no data = fail)",
+          "buybacks: 3y diluted-share CAGR null in bundle (no data = fail)",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "META is a fast grower (sustainable growth 73.1% median, revenue up 32.2% YoY) with EPS growth above 10% in each of the last three years. The bundle carries no debt or share-count figures for it, so the balance-sheet and buyback conditions cannot be verified. The thesis breaks if ad-revenue growth slows or if leverage hidden by the missing data is high.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMZN",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 1926.5199279785156,
+      "reason": "balance sheet fails: net cash -$1.92bn, debt/equity 0.52 > 0.5",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.68 <= 1.0",
+          "P/E 80.44 <= 5y median 197.25",
+          "growth steady: 3y EPS growth +201.6%, +49.2%, +118.9% all >10% (growth_spike true, median 118.9% used)",
+          "FCF/NI 1.96 >= 0.8"
+        ],
+        "failed": [
+          "balance sheet: net cash -$1.92bn, debt/equity 0.52 > 0.5",
+          "buybacks: 3y diluted-share CAGR +1.39% > 0 (shares growing, not shrinking)",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "AMZN is a fast grower (sustainable growth 118.9% median, revenue up 25.0% YoY) across retail and cloud. It fails the book's balance-sheet test with debt/equity of 0.52 and net cash negative, and its share count is growing 1.39% a year rather than shrinking. The thesis breaks if growth slows while the P/E of 80.4x still assumes fast-grower earnings.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "NFLX",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 370.5400085449219,
+      "reason": "div-adj PEG fails: 1.38 > 1.0",
+      "checklist": {
+        "passed": [
+          "P/E 132.34 <= 5y median 189.47"
+        ],
+        "failed": [
+          "div-adj PEG 1.38 > 1.0 (P/E 132.34 / sustainable growth 96.1%)",
+          "balance sheet: net cash -$11.42bn, debt/equity 2.59 > 0.5",
+          "cash flow: FCF/NI -2.39 < 0.8",
+          "buybacks: 3y diluted-share CAGR +0.69% > 0",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "NFLX is a fast grower (sustainable growth 96.1% median, revenue up 30.2% YoY) selling streaming subscriptions. Its div-adj PEG of 1.38 is above the book's 1.0 buy level, cash flow is negative against net income (FCF/NI -2.39), and debt/equity is 2.59. The thesis breaks if subscriber growth slows while content spending keeps cash flow negative.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "JPM",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 116.05000305175781,
+      "reason": "dividend yield fails: 2.55% < 3.0% (slow grower - the dividend IS the return)",
+      "checklist": {
+        "passed": [
+          "payout 32.9% < 70%, no dividend cut in 5y",
+          "shares CAGR -3.66% <= 0.5%",
+          "debt/inventory n/a for banks - skipped"
+        ],
+        "failed": [
+          "dividend yield 2.55% < 3.0%"
+        ]
+      },
+      "story": "JPM is a slow grower on the bundle's bands (sustainable growth 4.9%, yield 2.55%) with TTM EPS of $9.00, up 42.6% YoY. As a slow grower the dividend is the return, and a 2.55% yield is below the book's 3% bar. The thesis breaks if loan growth and rates turn while the yield alone cannot carry the return.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "BAC",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 30.579999923706055,
+      "reason": "cash flow fails: FCF/NI null in bundle (fcf_ttm null; no data = fail) - AMBIGUITY: SPEC labels debt/inventory n/a for banks but does not label FCF n/a for banks, so the strict SPEC rule (null = fail) is applied; if FCF were treated as n/a for banks, BAC would pass fundamentals and need a news leg",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.57 <= 1.0",
+          "P/E 11.37 <= 5y median 15.06",
+          "growth steady: 3y EPS growth +52.0%, +18.0%, +14.5% all >10% (growth_spike true, median 18.0% used)",
+          "shares CAGR -2.68% <= 0",
+          "balance sheet: debt/inventory n/a for banks - skipped"
+        ],
+        "failed": [
+          "cash flow: FCF/NI null in bundle (fcf_ttm null; capex not in field_sources, so FCF cannot be computed)",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "BAC is a fast grower on the bundle's bands (sustainable growth 18.0% median, revenue $91.13bn, up 3.3% YoY) with EPS growth above 10% in each of the last three years and a shrinking share count. The bundle carries no free-cash-flow figure for it, so the FCF/NI >= 0.8 condition cannot be verified and fails under the SPEC's null-means-fail rule. The thesis breaks if earnings growth stalls or credit costs rise while the bank still carries $233.93bn of debt on its books.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "GS",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 205.9199981689453,
+      "reason": "growth steady fails: 3y EPS growth +180.5%, -44.7%, +34.2% (one year below +10%)",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.23 <= 1.0",
+          "P/E 8.15 <= 5y median 12.95",
+          "shares CAGR -4.29% <= 0",
+          "balance sheet: debt/inventory n/a for banks - skipped"
+        ],
+        "failed": [
+          "growth steady: 3y EPS growth +180.5%, -44.7%, +34.2%; -44.7% year fails >10% each year (growth_spike true, median 34.2% used)",
+          "cash flow: FCF/NI null in bundle (no data = fail)",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "GS is a fast grower on the bundle's bands (sustainable growth 34.2% median, revenue up 14.2% YoY) in trading and advisory. Earnings growth is not steady: one of the last three years fell 44.7%, so the run rate is unproven. The thesis breaks if deal and trading revenue falls in a downturn while the multiple assumes fast-grower growth.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "UNH",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 233.07000732421875,
+      "reason": "buybacks fail: 3y diluted-share CAGR +0.24% > 0 (shares growing, not shrinking)",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.86 <= 1.0",
+          "P/E 19.12 <= 5y median 21.60",
+          "growth steady: 3y EPS growth +13.7%, +47.9%, +20.6% all >10%",
+          "balance sheet: net cash +$9.37bn > 0",
+          "FCF/NI 1.14 >= 0.8"
+        ],
+        "failed": [
+          "buybacks: 3y diluted-share CAGR +0.24% > 0",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "UNH is a fast grower (sustainable growth 20.6%, revenue $226.25bn, up 12.5% YoY) in health insurance and health services. It passes PEG, P/E, growth, balance-sheet and cash-flow checks, but its share count is growing 0.24% a year instead of shrinking. The thesis breaks if medical costs rise faster than premiums while earnings growth slows.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "JNJ",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 141.1999969482422,
+      "reason": "growth steady fails: 3y EPS growth +1338.5%, -74.5%, +27.5% (one year below +10%)",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.84 <= 1.0",
+          "P/E 25.17 <= 5y median 84.31",
+          "FCF/NI 1.21 >= 0.8"
+        ],
+        "failed": [
+          "growth steady: 3y EPS growth +1338.5%, -74.5%, +27.5%; -74.5% year fails >10% each year (growth_spike true, median 27.5% used)",
+          "balance sheet: net cash +$6.14bn > 0 passes, but debt/equity null",
+          "buybacks: 3y diluted-share CAGR null in bundle (no data = fail)",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "JNJ is a fast grower on the bundle's bands (sustainable growth 27.5% median, revenue up 6.9% YoY) in pharma and consumer health. Earnings growth is not steady: one of the last three years fell 74.5% and another spiked 1338.5%, so the run rate is unproven. The thesis breaks if drug pricing or litigation hits earnings while the multiple assumes steady fast growth.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "LLY",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 117.04000091552734,
+      "reason": "div-adj PEG fails: 1.79 > 1.0",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "div-adj PEG 1.79 > 1.0 (P/E 37.39 / sustainable growth 18.9% + yield 1.99%)",
+          "P/E 37.39 > own 5y median 36.91",
+          "growth steady: 3y EPS growth +195.3%, -58.9%, +18.9%; -58.9% year fails >10% each year",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "LLY is a fast grower on the bundle's bands (sustainable growth 18.9%, revenue up 5.2% YoY) in pharmaceuticals. Its div-adj PEG of 1.79 is well above the book's 1.0 buy level and its P/E sits above its own 5y median. The thesis breaks if pipeline earnings disappoint while the stock already pays for growth that has not happened.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "CAT",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 139.4199981689453,
+      "reason": "trough EPS fails: TTM EPS +711.1% YoY (needs down >=20% or <=0)",
+      "checklist": {
+        "passed": [
+          "inventories cleaned out (company): inv-rev -5.3pp",
+          "dividend not cut in 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +711.1% YoY, EPS $10.22 (needs down >=20% YoY or <=0)",
+          "balance sheet: net cash null, debt null, debt/equity null in bundle (no data = fail)",
+          "capacity/product prices: not assessed - trough fails first"
+        ]
+      },
+      "story": "CAT is a cyclical industrial (fixed cyclical set) with TTM EPS of $10.22, up 711.1% YoY on revenue up 20.4% YoY, so earnings are at a peak, not a trough. Buying a cyclical after record earnings is the book's classic trap. The thesis breaks when construction and mining demand cools and those peak earnings fall.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "HON",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 173.63000534384918,
+      "reason": "trough EPS fails: TTM EPS +299.1% YoY (needs down >=20% or <=0)",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "trough EPS: TTM EPS +299.1% YoY, EPS $9.02 (needs down >=20% YoY or <=0)",
+          "balance sheet: net cash -$3.97bn, debt/equity 0.67 > 0.5",
+          "inventories: inv-rev -1.8pp passes company, but trough fails first",
+          "capacity/product prices: not assessed - trough fails first"
+        ]
+      },
+      "story": "HON is a cyclical industrial (fixed cyclical set) with TTM EPS of $9.02, up 299.1% YoY, so earnings are at a peak, not a trough. The book warns a low-looking P/E after record earnings is a danger signal, not a buy. The thesis breaks when aerospace and industrial demand cools and peak earnings revert.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "GE",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 10.1700000708189,
+      "reason": "inventories fails: industry not cleaned out - NVDA inv-rev +77.3pp and AVGO/LIN inventory null in the same bundle",
+      "checklist": {
+        "passed": [
+          "trough EPS: TTM EPS -$2.08 <= 0",
+          "inventories cleaned out (company): inv-rev -9.9pp",
+          "balance sheet: net cash +$3.06bn > 0"
+        ],
+        "failed": [
+          "inventories cleaned out (industry): peer cyclicals in the same bundle do not show the same - NVDA inv-rev +77.3pp, AVGO and LIN inventory null",
+          "dividend not cut in 12m: dividend cut in last 12m true, cut in last 5y true",
+          "capacity/product prices: not assessed - inventory/dividend fail first"
+        ]
+      },
+      "story": "GE is a cyclical industrial (fixed cyclical set) with TTM EPS of -$2.08, so earnings are at a trough, and its own inventory is cleaned out (inv-rev -9.9pp). But the industry is not cleaned out and GE cut its dividend in the last 12 months, so the bottom is not confirmed. The thesis breaks if the turnaround stalls and the balance sheet cannot survive a longer downturn.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "HD",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 203.6999969482422,
+      "reason": "survival arithmetic fails: cash $1.78bn < total debt $9.75bn",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "survival: cash $1.78bn < total debt $9.75bn",
+          "debt falling QoQ: not assessed - survival fails first; debt YoY 0.0%",
+          "recovery plan: not assessed - survival fails first (turnaround category rule: TTM EPS down 65.5% YoY)"
+        ]
+      },
+      "story": "HD is a turnaround on the bundle's rule (TTM EPS down 65.5% YoY, TTM EPS $2.51) in home-improvement retail. Cash of $1.78bn does not cover debt of $9.75bn, so survival arithmetic fails before any recovery story matters. The thesis breaks if the housing slowdown deepens before earnings recover.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "WMT",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 102.83999633789062,
+      "reason": "dividend yield fails: 2.03% < 3.0% (slow grower - the dividend IS the return)",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "dividend yield 2.03% < 3.0%",
+          "payout 91.7% > 70%",
+          "debt rising YoY: +34.4%",
+          "shares CAGR 0.0% <= 0.5% passes"
+        ]
+      },
+      "story": "WMT is a slow grower (sustainable growth -25.5%, yield 2.03%) in retail with revenue up 2.8% YoY. As a slow grower the dividend is the return, and a 2.03% yield with a 91.7% payout is below the book's bar and barely covered. The thesis breaks if the payout proves unsustainable and the dividend is cut.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "PG",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 106.4800033569336,
+      "reason": "div-adj PEG fails: 1.76 > 1.0",
+      "checklist": {
+        "passed": [
+          "debt not rising YoY: -11.0%",
+          "payout 69.0% < 70%, no dividend cut in 5y"
+        ],
+        "failed": [
+          "div-adj PEG 1.76 > 1.0 (P/E 25.35 / sustainable growth 11.7% + yield 2.72%)",
+          "P/E 25.35 > own 5y p40 22.74",
+          "diworseification: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "PG is a stalwart (sustainable growth 11.7%, revenue up 1.0% YoY) in consumer staples. Its div-adj PEG of 1.76 is above the book's 1.0 buy level and its P/E sits above the low end of its own range. The thesis breaks if organic growth stays near 1% while the multiple still assumes stalwart earnings growth.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "PEP",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 128.0500030517578,
+      "reason": "growth steady fails: 3y EPS growth +159.2%, -26.3%, +32.3% (one year below +10%)",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.41 <= 1.0",
+          "P/E 14.49 <= 5y median 24.94"
+        ],
+        "failed": [
+          "growth steady: 3y EPS growth +159.2%, -26.3%, +32.3%; -26.3% year fails >10% each year (growth_spike true, median 32.3% used)",
+          "balance sheet: net cash -$31.20bn, debt/equity 2.55 > 0.5",
+          "cash flow: FCF/NI null in bundle (no data = fail)",
+          "buybacks: 3y diluted-share CAGR null in bundle (no data = fail)",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "PEP is a fast grower on the bundle's bands (sustainable growth 32.3% median, revenue up 1.5% YoY) in beverages and snacks. Earnings growth is not steady: one of the last three years fell 26.3%, so the run rate is unproven. The thesis breaks if snack and beverage volumes stall while leverage (debt/equity 2.55) leaves no cushion.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "XOM",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 80.27999877929688,
+      "reason": "trough EPS fails: TTM EPS +5.4% YoY (needs down >=20% or <=0)",
+      "checklist": {
+        "passed": [
+          "balance sheet: debt/equity 0.09 < 0.5",
+          "dividend not cut in 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +5.4% YoY, EPS $4.88 (needs down >=20% YoY or <=0)",
+          "inventories cleaned out: inventory/revenue YoY null in bundle (revenue YoY null)",
+          "capacity/product prices: not assessed - trough fails first (WTI $63.91, +18.8% 3m in bundle context)"
+        ]
+      },
+      "story": "XOM is a cyclical oil major (fixed cyclical set) with TTM EPS of $4.88, up 5.4% YoY. Earnings are not at a trough, so there is no cyclical buy signal. The thesis breaks if oil prices fall from $63.91 (up 18.8% over 3m) and earnings follow them down.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "CVX",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 120.05999755859375,
+      "reason": "trough EPS fails: TTM EPS +59.6% YoY (needs down >=20% or <=0)",
+      "checklist": {
+        "passed": [
+          "inventories cleaned out (company): inv-rev -15.2pp",
+          "balance sheet: debt/equity 0.25 < 0.5",
+          "dividend not cut in 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +59.6% YoY, EPS $7.74 (needs down >=20% YoY or <=0)",
+          "capacity/product prices: not assessed - trough fails first (WTI $63.91, +18.8% 3m in bundle context)"
+        ]
+      },
+      "story": "CVX is a cyclical oil major (fixed cyclical set) with TTM EPS of $7.74, up 59.6% YoY on revenue up 17.4% YoY. Earnings are growing strongly, not at a trough, so the book's cyclical buy case does not apply. The thesis breaks if oil prices reverse and those earnings fall with them.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "LIN",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 180.25999450683594,
+      "reason": "trough EPS fails: TTM EPS null in bundle (no data = fail)",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "trough EPS: TTM EPS null, TTM EPS YoY null (needs down >=20% YoY or <=0)",
+          "inventories cleaned out: inventory/revenue YoY null in bundle",
+          "balance sheet: debt/equity 0.27 < 0.5 passes, but net cash -$9.35bn",
+          "dividend not cut in 12m: false passes",
+          "capacity/product prices: not assessed - trough fails first"
+        ]
+      },
+      "story": "LIN is a cyclical industrial-gas company (fixed cyclical set), but the bundle carries no TTM EPS, revenue or inventory figures for it at this month-end. Without a trough read there is no cyclical buy case. The thesis breaks if industrial demand falls while the cycle position cannot even be measured from the bundle.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "NEE",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 194.44000244140625,
+      "reason": "survival arithmetic fails: cash $0.97bn < total debt $10.33bn",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "survival: cash $0.97bn < total debt $10.33bn",
+          "debt falling QoQ: not assessed - survival fails first; debt YoY +149.7%",
+          "recovery plan: not assessed - survival fails first (turnaround category rule: TTM EPS down 65.2% YoY)"
+        ]
+      },
+      "story": "NEE is a turnaround on the bundle's rule (TTM EPS down 65.2% YoY, TTM EPS $6.03) in regulated electric utilities and renewables. Cash of $0.97bn does not cover debt of $10.33bn, and debt rose 149.7% YoY, so survival arithmetic fails. The thesis breaks if earnings do not recover before the debt burden bites.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMGN",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 179.32000732421875,
+      "reason": "growth steady fails: 3y EPS growth +315.8%, -71.2%, +16.1% (one year below +10%)",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.74 <= 1.0",
+          "P/E 14.23 <= 5y median 17.59",
+          "FCF/NI 1.26 >= 0.8",
+          "shares CAGR -5.83% <= 0"
+        ],
+        "failed": [
+          "growth steady: 3y EPS growth +315.8%, -71.2%, +16.1%; -71.2% year fails >10% each year (growth_spike true, median 16.1% used)",
+          "balance sheet: net cash -$28.98bn, debt/equity 2.87 > 0.5",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "AMGN is a fast grower on the bundle's bands (sustainable growth 16.1% median, revenue up 3.5% YoY) in biotechnology. Earnings growth is not steady: one of the last three years fell 71.2% and another spiked 315.8%, so the run rate is unproven. The thesis breaks if key drug sales fall while leverage (debt/equity 2.87) leaves no cushion.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "CRM",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 165.35000610351562,
+      "reason": "div-adj PEG fails: PEG null in bundle (sustainable growth -37.0%, PEG not computable; no data = fail)",
+      "checklist": {
+        "passed": [
+          "P/E 114.83 <= 5y p40 214.30",
+          "payout 0.0% < 70%, no dividend cut in 5y"
+        ],
+        "failed": [
+          "div-adj PEG null (sustainable growth -37.0%, peg null in bundle)",
+          "debt rising YoY: +85.2%",
+          "diworseification: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "CRM is a stalwart on the bundle's rule (sustainable growth -37.0%, revenue up 147.2% YoY) in cloud software. With negative sustainable growth there is no PEG to judge, so the book's stalwart buy test cannot pass. The thesis breaks if growth stays negative while debt rose 85.2% YoY.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "ORCL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 55.33000183105469,
+      "reason": "div-adj PEG fails: 3.67 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 29.1% < 70%, no dividend cut in 5y",
+          "debt not rising YoY: -0.1%"
+        ],
+        "failed": [
+          "div-adj PEG 3.67 > 1.0 (P/E 19.90 / sustainable growth 4.0% + yield 1.46%)",
+          "P/E 19.90 > own 5y p40 19.73",
+          "diworseification: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "ORCL is a stalwart (sustainable growth 4.0%, revenue up 0.4% YoY) in database and cloud software. Its div-adj PEG of 3.67 is far above the book's 1.0 buy level. The thesis breaks if cloud growth stalls while the price already pays several times over for the growth rate.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "ADBE",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 289.25,
+      "reason": "div-adj PEG fails: 1.22 > 1.0",
+      "checklist": {
+        "passed": [
+          "P/E 53.56 <= 5y median 113.87",
+          "FCF/NI 1.42 >= 0.8",
+          "shares CAGR -0.82% <= 0",
+          "balance sheet: debt/equity 0.42 < 0.5"
+        ],
+        "failed": [
+          "div-adj PEG 1.22 > 1.0 (P/E 53.56 / sustainable growth 44.0%)",
+          "growth steady: 3y EPS growth +346.3%, +44.0%, -46.5%; -46.5% year fails >10% each year",
+          "room to expand: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "ADBE is a fast grower (sustainable growth 44.0% median, revenue up 326.7% YoY per bundle) in creative software. Its div-adj PEG of 1.22 is above the book's 1.0 buy level and EPS growth is not steady (one year -46.5%). The thesis breaks if subscription growth slows while the P/E of 53.6x still assumes fast-grower earnings.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "COST",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 245.52999877929688,
+      "reason": "div-adj PEG fails: 22.43 > 1.0",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "div-adj PEG 22.43 > 1.0 (P/E 102.30 / sustainable growth 3.6% + yield 0.93%)",
+          "P/E 102.30 > own 5y p40 29.63",
+          "payout 95.0% > 70% and dividend cut in last 12m true (also cut in last 5y true)",
+          "diworseification: not assessed - quantitative checklist failed first"
+        ]
+      },
+      "story": "COST is a stalwart (sustainable growth 3.6%, revenue up 6.2% YoY) in warehouse retail. Its div-adj PEG of 22.43 and P/E of 102.30 are far above its own history, and the payout is 95.0% with a dividend cut in the last 12 months. The thesis breaks if membership growth slows while the multiple collapses toward its own range.",
+      "news_cited": [],
+      "press_gap": true
+    }
+  ]
+}

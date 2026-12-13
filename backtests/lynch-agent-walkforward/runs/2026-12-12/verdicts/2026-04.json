@@ -1,0 +1,676 @@
+{
+ "month": "2026-04",
+ "month_end": "2026-04-30",
+ "bundle": "runs/2026-12-12/bundles/2026-04.json",
+ "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md, Dec 12 2026",
+ "verdicts": [
+  {
+   "ticker": "NVDA",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 199.57000732421875,
+   "reason": "trough EPS fails: TTM EPS +66.7% YoY, not down >=20% and not <=0",
+   "checklist": {
+    "passed": [
+     "balance sheet survives bottom: net cash +$1.14B",
+     "dividend not cut in last 12m: false"
+    ],
+    "failed": [
+     "trough EPS: TTM EPS +66.7% YoY (need down >=20% or <=0)",
+     "inventories cleaned out (company): inv-minus-rev +46.9pp, inventory +112.3% YoY vs revenue +65.5% YoY",
+     "NVDA cycle signals: TSM quarterly revenue YoY null (gap, SPEC \u00a79)",
+     "capacity judgment: not assessed \u2014 fundamentals fail first",
+     "product prices judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "NVIDIA sells GPUs and AI computing platforms; earnings are driven by hyperscaler AI hardware spending. It could make more money if AI infrastructure demand keeps growing, but the thesis breaks if hyperscaler capex is cut or chip inventories pile up.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "MSFT",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 407.7799987792969,
+   "reason": "FCF/net income 0.58 < 0.8",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.94 <= 1.0",
+     "P/E 24.3 <= own 5y median 34.2",
+     "growth steady: last 3 annual TTM-EPS growth 29.9%, 12.0%, 24.9% all >10%",
+     "balance sheet: debt/equity 0.10 < 0.5 (net cash -$8.16B)",
+     "buybacks: 3y diluted-share CAGR -0.04% <= 0"
+    ],
+    "failed": [
+     "cash flow: FCF/net income 0.58 < 0.8",
+     "room to expand judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Microsoft sells cloud (Azure), productivity software and Windows; growth comes from cloud and AI services on a large installed base. It could make more money as enterprise cloud adoption deepens, but the thesis breaks if cloud growth stalls or AI spending fails to convert into revenue.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "AAPL",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 271.3500061035156,
+   "reason": "div-adj PEG 3.60 > 1.0",
+   "checklist": {
+    "passed": [
+     "payout ratio 13.2% < 70% and no dividend cut in last 5y",
+     "debt not rising YoY: -6.6%"
+    ],
+    "failed": [
+     "div-adj PEG 3.60 > 1.0",
+     "P/E 34.3 > own 5y p40 29.0",
+     "diworseification judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Apple sells iPhones, Macs and services to a large installed base. It could make more money from services growth and new device cycles, but the thesis breaks if iPhone demand falls or services growth slows.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "AVGO",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 417.42999267578125,
+   "reason": "inventories not cleaned out: inv-minus-rev +30.0pp",
+   "checklist": {
+    "passed": [
+     "trough EPS: TTM EPS -1191.5% YoY (down >=20%)"
+    ],
+    "failed": [
+     "inventories cleaned out (company): inv-minus-rev +30.0pp, inventory +55.2% YoY vs revenue +25.2% YoY",
+     "balance sheet survives bottom: net cash -$54.14B, debt/equity 2.74 (need net cash >0 or D/E <0.5)",
+     "dividend not cut in last 12m: cut in last 12m = true",
+     "capacity judgment: not assessed \u2014 fundamentals fail first",
+     "product prices judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Broadcom sells semiconductors and infrastructure software. It could make more money from AI networking chips and software subscriptions, but the thesis breaks if semiconductor demand falls or its heavy debt load strains the balance sheet.",
+   "news_cited": [],
+   "press_gap": false
+  },
+  {
+   "ticker": "GOOGL",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 384.79998779296875,
+   "reason": "P/E 29.4 > own 5y median 24.2",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.78 <= 1.0",
+     "balance sheet: debt/equity 0.11 < 0.5 (net cash -$12.35B)",
+     "buybacks: 3y diluted-share CAGR -1.61% <= 0"
+    ],
+    "failed": [
+     "P/E 29.4 > own 5y median 24.2",
+     "growth steady: last 3 annual TTM-EPS growth 46.3%, 37.4%, -134.5% (one year <10%)",
+     "cash flow: FCF/net income 0.40 < 0.8",
+     "room to expand judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Alphabet sells search advertising, YouTube and cloud services. It could make more money from cloud and AI-driven ad growth, but the thesis breaks if ad spending falls or cloud competition compresses margins.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "META",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 611.9099731445312,
+   "reason": "FCF/net income 0.68 < 0.8",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.59 <= 1.0",
+     "P/E 22.3 <= own 5y median 26.8",
+     "growth steady: last 3 annual TTM-EPS growth 15.3%, 37.3%, 115.4% all >10% (growth_spike true, median 37.3% used)",
+     "balance sheet: debt/equity 0.24 < 0.5 (net cash -$35.32B)"
+    ],
+    "failed": [
+     "cash flow: FCF/net income 0.68 < 0.8",
+     "buybacks: 3y diluted-share CAGR null (no bundle data = fail)",
+     "room to expand judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Meta sells advertising on Facebook, Instagram and WhatsApp. It could make more money from ad pricing and AI-driven engagement, but the thesis breaks if ad demand weakens or Reality Labs losses keep draining cash.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMZN",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 265.05999755859375,
+   "reason": "growth not steady: last 3 annual TTM-EPS growth 51.2%, 90.7%, -61.8% (one year <10%)",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.62 <= 1.0",
+     "P/E 31.7 <= own 5y median 34.7",
+     "balance sheet: debt/equity 0.28 < 0.5 (net cash -$20.82B)",
+     "cash flow: FCF/net income 1.63 >= 0.8"
+    ],
+    "failed": [
+     "growth steady: last 3 annual TTM-EPS growth 51.2%, 90.7%, -61.8% (growth_spike true, median 51.2% used)",
+     "buybacks: 3y diluted-share CAGR +1.59% > 0",
+     "room to expand judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Amazon sells e-commerce, AWS cloud and advertising. It could make more money from AWS and advertising growth, but the thesis breaks if consumer spending falls or AWS growth slows.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "NFLX",
+   "verdict": "DON'T BUY",
+   "category": "turnaround",
+   "entry": 93.61000061035156,
+   "reason": "survival arithmetic fails: cash $12.26B < total debt $20.54B (net cash -$8.28B)",
+   "checklist": {
+    "passed": [],
+    "failed": [
+     "survival: cash $12.26B < total debt $20.54B",
+     "debt falling QoQ (last 2 quarters): no quarterly debt series in bundle (no data = fail)",
+     "recovery plan with named actions/numbers: not visible from bundle (no data = fail)"
+    ]
+   },
+   "story": "Netflix sells streaming subscriptions. It could make more money from subscriber growth and price increases, but the thesis breaks if subscriber growth stalls while content spending stays high.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "JPM",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 313.2300109863281,
+   "reason": "P/E 15.6 > own 5y median 11.8",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.66 <= 1.0",
+     "balance sheet: debt/inventory n/a for banks (skipped per SPEC \u00a73)",
+     "buybacks: 3y diluted-share CAGR -2.78% <= 0"
+    ],
+    "failed": [
+     "P/E 15.6 > own 5y median 11.8",
+     "growth steady: last 3 annual TTM-EPS growth 1.4%, 21.7%, 34.2% (one year <10%)",
+     "cash flow: FCF/net income null (no bundle data = fail)",
+     "room to expand judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "JPMorgan is a large bank earning from lending, fees and trading. It could make more money from loan growth and capital-markets activity, but the thesis breaks in a credit downturn or a sharp fall in deal activity.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "BAC",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 53.459999084472656,
+   "reason": "P/E 14.0 > own 5y p40 11.9",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.89 <= 1.0",
+     "payout ratio 28.9% < 70% and no dividend cut in last 5y",
+     "debt check: n/a for banks (skipped per SPEC \u00a73)"
+    ],
+    "failed": [
+     "P/E 14.0 > own 5y p40 11.9",
+     "diworseification judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Bank of America is a large bank earning from lending and fees. It could make more money from loan growth and higher rates, but the thesis breaks if credit losses rise or loan demand falls.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "GS",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 923.77001953125,
+   "reason": "P/E 18.0 > own 5y median 13.7",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.64 <= 1.0",
+     "balance sheet: debt/inventory n/a for banks (skipped per SPEC \u00a73)",
+     "buybacks: 3y diluted-share CAGR -3.98% <= 0"
+    ],
+    "failed": [
+     "P/E 18.0 > own 5y median 13.7",
+     "growth steady: last 3 annual TTM-EPS growth 26.6%, 77.3%, -23.9% (one year <10%, growth_spike true, median 26.6% used)",
+     "cash flow: FCF/net income -2.75 < 0.8",
+     "room to expand judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Goldman Sachs earns from investment banking, trading and asset management. It could make more money from a rebound in deal activity, but the thesis breaks if capital markets stay quiet or trading revenue falls.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "UNH",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 370.4800109863281,
+   "reason": "dividend yield 2.4% < 3%",
+   "checklist": {
+    "passed": [
+     "payout ratio 66.8% < 70% and no dividend cut in last 5y",
+     "shares: 3y diluted-share CAGR -1.01% <= 0.5%"
+    ],
+    "failed": [
+     "dividend yield 2.4% < 3%",
+     "debt not rising YoY: debt +33.5% YoY"
+    ]
+   },
+   "story": "UnitedHealth sells health insurance and health services. It could make more money from enrollment growth and Optum services, but the thesis breaks if medical costs outrun premiums or regulation squeezes margins.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "JNJ",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 229.85000610351562,
+   "reason": "dividend yield 2.3% < 3%",
+   "checklist": {
+    "passed": [
+     "payout ratio 60.3% < 70% and no dividend cut in last 5y"
+    ],
+    "failed": [
+     "dividend yield 2.3% < 3%",
+     "shares: 3y diluted-share CAGR null (no bundle data = fail)",
+     "debt not rising YoY: debt +30.0% YoY"
+    ]
+   },
+   "story": "Johnson & Johnson sells pharmaceuticals and medical devices. It could make more money from new drugs and devices, but the thesis breaks if key drugs lose exclusivity or litigation costs mount.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "LLY",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 934.5999755859375,
+   "reason": "growth not steady: last 3 annual TTM-EPS growth 140.4%, 72.5%, 7.9% (one year <10%)",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.45 <= 1.0",
+     "P/E 33.2 <= own 5y median 55.5"
+    ],
+    "failed": [
+     "growth steady: last 3 annual TTM-EPS growth 140.4%, 72.5%, 7.9% (growth_spike true, median 72.5% used)",
+     "balance sheet: net cash -$28.19B, debt/equity 1.07 (need net cash >0 or D/E <0.5)",
+     "cash flow: FCF/net income null (no bundle data = fail)",
+     "buybacks: 3y diluted-share CAGR null (no bundle data = fail)",
+     "room to expand judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Eli Lilly sells pharmaceuticals, led by diabetes and weight-loss drugs. It could make more money from GLP-1 demand growth, but the thesis breaks if competition or pricing pressure hits those drugs.",
+   "news_cited": [],
+   "press_gap": false
+  },
+  {
+   "ticker": "CAT",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 890.1099853515625,
+   "reason": "trough EPS fails: TTM EPS -14.7% YoY, not down >=20% and not <=0",
+   "checklist": {
+    "passed": [
+     "dividend not cut in last 12m: false"
+    ],
+    "failed": [
+     "trough EPS: TTM EPS -14.7% YoY (need down >=20% or <=0)",
+     "inventories cleaned out (company): inv-minus-rev +3.5pp, inventory +7.8% YoY vs revenue +4.3% YoY",
+     "balance sheet survives bottom: net cash null, debt/equity null (no bundle data = fail)",
+     "capacity judgment: not assessed \u2014 fundamentals fail first",
+     "product prices judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Caterpillar sells construction and mining equipment. It could make more money in a construction and mining upturn, but the thesis breaks if commodity and construction demand fall.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "HON",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 214.32999851989746,
+   "reason": "peer inventories not cleaned out: industrial peers CAT inv-minus-rev +3.5pp and LIN +2.6pp (only GE -4.0pp also cleaned out)",
+   "checklist": {
+    "passed": [
+     "trough EPS: TTM EPS -26.2% YoY (down >=20%)",
+     "inventories cleaned out (company): inv-minus-rev -4.8pp",
+     "dividend not cut in last 12m: false"
+    ],
+    "failed": [
+     "inventories cleaned out (peers): CAT +3.5pp, LIN +2.6pp \u2014 industry inventories not cleaned out",
+     "balance sheet survives bottom: net cash -$20.13B, debt/equity 2.36 (need net cash >0 or D/E <0.5)",
+     "capacity judgment: not assessed \u2014 fundamentals fail first",
+     "product prices judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Honeywell sells aerospace, building and industrial technologies. It could make more money from aerospace demand and industrial automation, but the thesis breaks if industrial orders fall or aerospace demand weakens.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "GE",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 289.92999267578125,
+   "reason": "trough EPS fails: TTM EPS +26.3% YoY, not down >=20% and not <=0",
+   "checklist": {
+    "passed": [
+     "inventories cleaned out (company): inv-minus-rev -4.0pp",
+     "balance sheet survives bottom: net cash +$20.73B",
+     "dividend not cut in last 12m: false"
+    ],
+    "failed": [
+     "trough EPS: TTM EPS +26.3% YoY (need down >=20% or <=0)",
+     "capacity judgment: not assessed \u2014 fundamentals fail first",
+     "product prices judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "GE sells aerospace engines and energy equipment. It could make more money from aerospace aftermarket demand, but the thesis breaks if air travel demand falls or energy orders slow.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "HD",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 328.79998779296875,
+   "reason": "dividend yield 2.8% < 3%",
+   "checklist": {
+    "passed": [
+     "payout ratio 65.6% < 70% and no dividend cut in last 5y",
+     "shares: 3y diluted-share CAGR -0.66% <= 0.5%",
+     "debt not rising YoY: -3.8%"
+    ],
+    "failed": [
+     "dividend yield 2.8% < 3%"
+    ]
+   },
+   "story": "Home Depot sells home-improvement products. It could make more money from housing turnover and contractor demand, but the thesis breaks if housing activity falls or consumers cut big-ticket spending.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "WMT",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 131.92999267578125,
+   "reason": "div-adj PEG 3.45 > 1.0",
+   "checklist": {
+    "passed": [
+     "payout ratio 34.9% < 70%"
+    ],
+    "failed": [
+     "div-adj PEG 3.45 > 1.0",
+     "P/E 48.3 > own 5y p40 34.4",
+     "dividend cut in last 5y: true",
+     "debt not rising YoY: debt +6.0% YoY",
+     "diworseification judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Walmart sells groceries and general merchandise at scale. It could make more money from e-commerce and advertising growth, but the thesis breaks if consumer spending weakens or price competition compresses margins.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "PG",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 147.08999633789062,
+   "reason": "div-adj PEG 2.26 > 1.0",
+   "checklist": {
+    "passed": [
+     "P/E 21.5 <= own 5y p40 25.3",
+     "payout ratio 62.3% < 70% and no dividend cut in last 5y"
+    ],
+    "failed": [
+     "div-adj PEG 2.26 > 1.0",
+     "debt not rising YoY: debt +9.9% YoY",
+     "diworseification judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Procter & Gamble sells branded consumer staples. It could make more money from pricing and volume in household and personal care, but the thesis breaks if consumers trade down to private label.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "PEP",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 158.49000549316406,
+   "reason": "payout ratio 89.4% >= 70%",
+   "checklist": {
+    "passed": [
+     "dividend yield 3.6% >= 3%",
+     "no dividend cut in last 5y"
+    ],
+    "failed": [
+     "payout ratio 89.4% >= 70%",
+     "shares: 3y diluted-share CAGR null (no bundle data = fail)",
+     "debt not rising YoY: debt +10.1% YoY"
+    ]
+   },
+   "story": "PepsiCo sells beverages and snacks. It could make more money from pricing and international growth, but the thesis breaks if volumes fall or input costs squeeze margins.",
+   "news_cited": [],
+   "press_gap": false
+  },
+  {
+   "ticker": "XOM",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 154.3300018310547,
+   "reason": "trough EPS fails: TTM EPS -14.5% YoY, not down >=20% and not <=0",
+   "checklist": {
+    "passed": [
+     "balance sheet survives bottom: net cash +$1.39B",
+     "dividend not cut in last 12m: false"
+    ],
+    "failed": [
+     "trough EPS: TTM EPS -14.5% YoY (need down >=20% or <=0)",
+     "inventories cleaned out (company): inv-minus-rev +5.0pp, inventory +0.0% YoY vs revenue -5.0% YoY",
+     "capacity judgment: not assessed \u2014 fundamentals fail first",
+     "product prices judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Exxon Mobil produces oil and gas. It could make more money if oil prices rise, but the thesis breaks if oil prices fall or demand weakens.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "CVX",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 193.30999755859375,
+   "reason": "inventories not cleaned out: inv-minus-rev +13.8pp",
+   "checklist": {
+    "passed": [
+     "trough EPS: TTM EPS -31.8% YoY (down >=20%)",
+     "balance sheet survives bottom: debt/equity 0.20 < 0.5 (net cash -$32.59B)",
+     "dividend not cut in last 12m: false"
+    ],
+    "failed": [
+     "inventories cleaned out (company): inv-minus-rev +13.8pp, inventory +7.0% YoY vs revenue -6.8% YoY",
+     "capacity judgment: not assessed \u2014 fundamentals fail first",
+     "product prices judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Chevron produces oil and gas. It could make more money if oil prices rise, but the thesis breaks if oil prices fall or its dividend becomes uncovered by earnings.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "LIN",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 501.1400146484375,
+   "reason": "trough EPS fails: TTM EPS +7.3% YoY, not down >=20% and not <=0",
+   "checklist": {
+    "passed": [
+     "dividend not cut in last 12m: false"
+    ],
+    "failed": [
+     "trough EPS: TTM EPS +7.3% YoY (need down >=20% or <=0)",
+     "inventories cleaned out (company): inv-minus-rev +2.6pp, inventory +5.6% YoY vs revenue +3.0% YoY",
+     "balance sheet survives bottom: net cash -$17.42B, debt/equity 0.59 (need net cash >0 or D/E <0.5)",
+     "capacity judgment: not assessed \u2014 fundamentals fail first",
+     "product prices judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Linde sells industrial gases. It could make more money from industrial demand and on-site gas contracts, but the thesis breaks if industrial production falls.",
+   "news_cited": [],
+   "press_gap": false
+  },
+  {
+   "ticker": "NEE",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 97.87999725341797,
+   "reason": "div-adj PEG 2.70 > 1.0",
+   "checklist": {
+    "passed": [
+     "no dividend cut in last 5y",
+     "debt not rising YoY: 0.0%"
+    ],
+    "failed": [
+     "div-adj PEG 2.70 > 1.0",
+     "P/E 29.7 > own 5y p40 23.5",
+     "payout ratio 70.4% >= 70%",
+     "diworseification judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "NextEra sells regulated utility power and renewables. It could make more money from renewables build-out and rate-base growth, but the thesis breaks if interest costs rise or renewable returns disappoint.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMGN",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 346.25,
+   "reason": "dividend yield 2.8% < 3%",
+   "checklist": {
+    "passed": [
+     "payout ratio 67.9% < 70% and no dividend cut in last 5y",
+     "shares: 3y diluted-share CAGR +0.28% <= 0.5%",
+     "debt not rising YoY: -8.8%"
+    ],
+    "failed": [
+     "dividend yield 2.8% < 3%"
+    ]
+   },
+   "story": "Amgen sells biotechnology drugs. It could make more money from new drug launches, but the thesis breaks if key drugs face competition or pricing pressure.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "CRM",
+   "verdict": "BUY",
+   "category": "fast_grower",
+   "entry": 176.52999877929688,
+   "reason": "all fast-grower conditions pass: div-adj PEG 0.43, P/E 22.6 <= 5y median 97.9, growth 22.6%/51.4%/1900% all >10% (spike, median 51.4% used), D/E 0.24, FCF/NI 1.93, shares -2.72%; story passes; 8-K leg clean, press_gap true (GDELT rate_limited). Ambiguity: 8-K descriptions in bundle are bare item codes, so the 2026-03-06 item 5.02 cannot be classified as routine vs abrupt departure from the bundle \u2014 treated as not a RISK item, not invented.",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.43 <= 1.0",
+     "P/E 22.6 <= own 5y median 97.9",
+     "growth steady: last 3 annual TTM-EPS growth 22.6%, 51.4%, 1900.0% all >10% (growth_spike true, median 51.4% used)",
+     "balance sheet: debt/equity 0.24 < 0.5 (net cash -$7.11B)",
+     "cash flow: FCF/net income 1.93 >= 0.8",
+     "buybacks: 3y diluted-share CAGR -2.72% <= 0",
+     "room to expand: TTM revenue $41.53B +9.6% YoY, gross margin 77.7% \u2014 platform still expanding into AI agents/data across installed base, not saturated",
+     "news leg clean: 8-Ks trailing 12m show earnings releases (2.02), no 1.03 bankruptcy, no 4.02 restatement, no fraud/investigation item; GDELT rate_limited (press_gap true)"
+    ],
+    "failed": []
+   },
+   "story": "Salesforce sells cloud CRM and enterprise software subscriptions (TTM revenue $41.5B, +9.6% YoY, gross margin 77.7%). It can make more money by expanding AI agent and data products across its large installed customer base, with FCF $14.4B vs net income $7.5B funding that expansion. The thesis breaks if enterprise IT spending is cut or competitors take share in CRM and AI agents.",
+   "news_cited": [
+    "8-K 2025-05-28 item 2.02 (results of operations)",
+    "8-K 2025-09-03 items 2.02, 8.01 (results of operations)",
+    "8-K 2025-12-03 item 2.02 (results of operations)",
+    "8-K 2026-02-25 item 2.02 (results of operations)",
+    "8-K 2025-06-09 items 5.02, 5.07 (executive change / shareholder vote)",
+    "8-K 2025-07-09 items 5.02, 7.01 (executive change)",
+    "8-K 2026-03-06 item 5.02 (executive change \u2014 content not in bundle, not classifiable as abrupt departure)",
+    "8-K 2025-06-24 items 1.01, 2.03 (material agreement / financial obligation)",
+    "8-K 2026-03-12 items 1.01, 2.03 (material agreement / financial obligation)",
+    "8-K 2026-03-13 items 1.01, 2.03 (material agreement / financial obligation)",
+    "8-K 2026-03-16 item 7.01 (Reg FD disclosure)",
+    "GDELT press: rate_limited \u2014 press_gap true, 8-K check only"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "ORCL",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 161.38999938964844,
+   "reason": "div-adj PEG 1.10 > 1.0",
+   "checklist": {
+    "passed": [
+     "P/E 29.0 <= own 5y median 31.3",
+     "growth steady: last 3 annual TTM-EPS growth 30.8%, 12.1%, 25.0% all >10%",
+     "balance sheet: net cash +$31.18B"
+    ],
+    "failed": [
+     "div-adj PEG 1.10 > 1.0",
+     "cash flow: FCF/net income -1.53 < 0.8",
+     "buybacks: 3y diluted-share CAGR +2.12% > 0",
+     "room to expand judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Oracle sells database and cloud infrastructure software. It could make more money from cloud infrastructure growth, but the thesis breaks if cloud spending slows or its AI-infrastructure bets fail to earn a return.",
+   "news_cited": [],
+   "press_gap": false
+  },
+  {
+   "ticker": "ADBE",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 246.10000610351562,
+   "reason": "div-adj PEG 1.07 > 1.0",
+   "checklist": {
+    "passed": [
+     "P/E 14.3 <= own 5y p40 39.8",
+     "payout ratio 0.0% < 70% and no dividend cut in last 5y"
+    ],
+    "failed": [
+     "div-adj PEG 1.07 > 1.0",
+     "debt not rising YoY: debt +1.2% YoY",
+     "diworseification judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Adobe sells creative and document software subscriptions. It could make more money from AI features driving subscription growth, but the thesis breaks if AI competition commoditizes creative tools or subscribers churn.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "COST",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 1014.530029296875,
+   "reason": "div-adj PEG 2.79 > 1.0",
+   "checklist": {
+    "passed": [
+     "balance sheet: net cash +$10.77B",
+     "cash flow: FCF/net income 1.06 >= 0.8"
+    ],
+    "failed": [
+     "div-adj PEG 2.79 > 1.0",
+     "P/E 52.8 > own 5y median 48.3",
+     "growth steady: last 3 annual TTM-EPS growth 22.0%, 18.4%, -2.2% (one year <10%)",
+     "buybacks: 3y diluted-share CAGR +0.01% > 0",
+     "room to expand judgment: not assessed \u2014 fundamentals fail first"
+    ]
+   },
+   "story": "Costco sells bulk groceries and merchandise through membership warehouses. It could make more money from membership growth and new warehouses, but the thesis breaks if consumer spending falls or membership growth stalls.",
+   "news_cited": [],
+   "press_gap": true
+  }
+ ]
+}

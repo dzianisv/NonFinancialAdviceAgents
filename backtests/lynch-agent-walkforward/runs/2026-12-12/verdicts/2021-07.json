@@ -1,0 +1,650 @@
+{
+  "month": "2021-07",
+  "month_end": "2021-07-31",
+  "bundle": "runs/2026-12-12/bundles/2021-07.json",
+  "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md, Dec 12 2026",
+  "verdicts": [
+    {
+      "ticker": "NVDA",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 194.99000549316406,
+      "reason": "trough EPS fails: TTM EPS +58.1% YoY, not down >=20% (peak earnings, danger signal for a cyclical)",
+      "checklist": {
+        "passed": [
+          "balance sheet: D/E 0.42 < 0.5",
+          "dividend not cut in 12m: false flag",
+          "SOX +8.0% 3m"
+        ],
+        "failed": [
+          "trough EPS: +58.1% YoY (need down >=20% or <=0)",
+          "inventories: +76.6% YoY vs revenue +63.5% (inv-minus-rev +13.1pp, not cleaned out)",
+          "TSM quarterly revenue YoY: null (no bundle data)",
+          "NVDA inventory vs revenue: inv growing faster than revenue"
+        ]
+      },
+      "story": "NVIDIA makes GPUs for gaming, data centers and AI. Earnings are up 58% YoY on record demand, so this is peak-cycle territory, not a trough. What could kill the thesis: hyperscaler capex cuts or a channel inventory build \u2014 inventory already growing faster than revenue.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "MSFT",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 284.9100036621094,
+      "reason": "P/E 35.39 above own 5y median 30.52",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.87 <= 1.0",
+          "growth steady: 3y [40.0%, 27.8%, 150.0%] all >10% (spike flagged, median 40.0% used)",
+          "balance sheet: D/E 0.41 < 0.5",
+          "FCF/NI 0.92 >= 0.8",
+          "shares CAGR -0.75% <= 0"
+        ],
+        "failed": [
+          "P/E 35.39 > 5y median 30.52"
+        ]
+      },
+      "story": "Microsoft sells cloud (Azure), Office and Windows software. Earnings grew 40% YoY with strong cash conversion, and it keeps expanding cloud. What could kill the thesis: paying a premium multiple if Azure growth slows.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AAPL",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 145.86000061035156,
+      "reason": "survival fails: cash $34.05B < total debt $40.07B",
+      "checklist": {
+        "passed": [
+          "debt YoY 0.0% (not rising)"
+        ],
+        "failed": [
+          "survival: cash $34.05B < total debt $40.07B",
+          "debt falling QoQ last 2 quarters: no quarterly debt series in bundle (no data = fail)",
+          "recovery plan: no concrete plan with numbers citable from bundle (turnaround category from TTM EPS -61.1% YoY)"
+        ]
+      },
+      "story": "Apple sells iPhones, Macs and services. TTM EPS is down 61.1% YoY per the bundle, which froze it as a turnaround, but cash does not cover total debt. What could kill the thesis: the earnings drop proving structural rather than a one-off.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AVGO",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 485.40000915527344,
+      "reason": "trough EPS fails: TTM EPS +92.0% YoY, not down >=20% (peak earnings)",
+      "checklist": {
+        "passed": [
+          "inventories cleaned out (company): +5.4% vs revenue +11.6%",
+          "dividend not cut in 12m: false flag",
+          "SOX +8.0% 3m"
+        ],
+        "failed": [
+          "trough EPS: +92.0% YoY (need down >=20% or <=0)",
+          "balance sheet: net cash -$30.86B, D/E 1.62 (need net cash > 0 or D/E < 0.5)",
+          "peer inventories: NVDA inv +76.6% vs rev +63.5% (industry not cleaned out)"
+        ]
+      },
+      "story": "Broadcom sells semiconductors and infrastructure software. Earnings are up 92% YoY, so this is peak-cycle territory for a cyclical. What could kill the thesis: a semiconductor downcycle after record earnings, with leverage (D/E 1.62) limiting its cushion.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "GOOGL",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 2694.530029296875,
+      "reason": "growth not steady: 3y EPS growth [102.8%, -8.3%, 52.7%], -8.3% year not >10%",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.56 <= 1.0",
+          "P/E 29.24 <= 5y median 31.24",
+          "balance sheet: net cash +$6.98B > 0",
+          "FCF/NI 0.93 >= 0.8",
+          "shares CAGR -1.37% <= 0"
+        ],
+        "failed": [
+          "growth steady: 3y [102.8%, -8.3%, 52.7%] \u2014 2020 year -8.3% not >10% (spike flagged, median 52.7% used)"
+        ]
+      },
+      "story": "Alphabet earns from Google search advertising, YouTube and cloud. Revenue grew 32.7% YoY, but EPS growth was not steady across the last three years. What could kill the thesis: an advertising slowdown while the multiple still prices fast growth.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "META",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 356.29998779296875,
+      "reason": "growth not steady: 3y EPS growth [64.9%, 38.6%, -8.7%], -8.7% year not >10%",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.68 <= 1.0",
+          "P/E 26.41 <= 5y median 31.15",
+          "FCF/NI 0.83 >= 0.8"
+        ],
+        "failed": [
+          "growth steady: 3y [64.9%, 38.6%, -8.7%] \u2014 one year -8.7% not >10% (spike flagged, median 38.6% used)",
+          "balance sheet: net cash null, D/E null (no bundle data = fail)",
+          "shares CAGR: null (no bundle data = fail)"
+        ]
+      },
+      "story": "Meta earns from Facebook/Instagram advertising. Revenue grew 39.4% YoY, but EPS growth was not steady across the last three years. What could kill the thesis: ad demand or engagement softening while growth is priced in.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMZN",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 3327.5900268554688,
+      "reason": "growth not steady: 3y EPS growth [120.6%, 7.9%, 91.1%], 7.9% year not >10%",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.64 <= 1.0",
+          "P/E 58.00 <= 5y median 118.88",
+          "balance sheet: D/E 0.45 < 0.5",
+          "FCF/NI 1.64 >= 0.8"
+        ],
+        "failed": [
+          "growth steady: 3y [120.6%, 7.9%, 91.1%] \u2014 one year 7.9% not >10% (spike flagged, median 91.1% used)",
+          "buybacks: shares CAGR +1.28% > 0 (shares growing, not shrinking)"
+        ]
+      },
+      "story": "Amazon earns from e-commerce, AWS cloud and advertising. Revenue grew 37.8% YoY, but EPS growth was not steady across the last three years. What could kill the thesis: retail margin pressure or AWS growth slowing while shares outstanding rise.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "NFLX",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 517.5699996948242,
+      "reason": "balance sheet fails: net cash -$12.95B and D/E 1.49 (need net cash > 0 or D/E < 0.5)",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.85 <= 1.0",
+          "P/E 53.63 <= 5y median 128.93",
+          "growth steady: 3y [62.7%, 132.5%, 16.4%] all >10% (spike flagged, median 62.7% used)"
+        ],
+        "failed": [
+          "balance sheet: net cash -$12.95B, D/E 1.49",
+          "cash flow: FCF/NI 0.32 < 0.8",
+          "buybacks: shares CAGR +0.54% > 0"
+        ]
+      },
+      "story": "Netflix sells streaming subscriptions. Earnings grew 62.7% YoY, but the balance sheet is levered and free cash flow covers only 32% of net income. What could kill the thesis: content spending outrunning subscriber growth while debt stays high.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "JPM",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 151.77999877929688,
+      "reason": "growth not steady: 3y EPS growth [42.4%, -4.6%, 32.0%], -4.6% year not >10%",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.35 <= 1.0",
+          "P/E 12.05 <= 5y median 13.51",
+          "shares CAGR -3.80% <= 0",
+          "debt/inventory n/a for banks per SPEC"
+        ],
+        "failed": [
+          "growth steady: 3y [42.4%, -4.6%, 32.0%] \u2014 one year -4.6% not >10%",
+          "cash flow: FCF/NI null (no bundle data = fail)"
+        ]
+      },
+      "story": "JPMorgan is a large US bank earning from lending, markets and fees. Earnings grew 42.4% YoY, but EPS growth was not steady across the last three years. What could kill the thesis: a credit cycle turn or trading revenue normalizing.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "BAC",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 38.36000061035156,
+      "reason": "growth not steady: 3y EPS growth [43.8%, -25.7%, 44.3%], -25.7% year not >10%",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.28 <= 1.0",
+          "P/E 12.83 <= 5y median 13.68",
+          "shares CAGR -5.36% <= 0",
+          "debt/inventory n/a for banks per SPEC"
+        ],
+        "failed": [
+          "growth steady: 3y [43.8%, -25.7%, 44.3%] \u2014 one year -25.7% not >10%",
+          "cash flow: FCF/NI null (no bundle data = fail)"
+        ]
+      },
+      "story": "Bank of America is a large US bank earning from lending and fees. Earnings grew 43.8% YoY, but EPS growth was not steady across the last three years. What could kill the thesis: a credit cycle turn or net interest margin compression.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "GS",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 374.8800048828125,
+      "reason": "growth not steady: 3y EPS growth [118.3%, -23.3%, 122.3%], -23.3% year not >10%",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.08 <= 1.0",
+          "P/E 9.32 <= 5y median 13.08",
+          "FCF/NI 1.95 >= 0.8",
+          "shares CAGR -3.44% <= 0",
+          "debt/inventory n/a for banks per SPEC"
+        ],
+        "failed": [
+          "growth steady: 3y [118.3%, -23.3%, 122.3%] \u2014 one year -23.3% not >10% (spike flagged, median 118.3% used)"
+        ]
+      },
+      "story": "Goldman Sachs earns from investment banking, trading and asset management. Earnings grew 118.3% YoY, but EPS growth was not steady across the last three years. What could kill the thesis: a deal/trading slump after a record year.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "UNH",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 412.2200012207031,
+      "reason": "div-adj PEG 1.60 > 1.0",
+      "checklist": {
+        "passed": [
+          "balance sheet: net cash +$11.12B > 0",
+          "FCF/NI 1.37 >= 0.8",
+          "shares CAGR -0.63% <= 0"
+        ],
+        "failed": [
+          "div-adj PEG 1.60 > 1.0",
+          "P/E 23.43 > 5y median 21.36",
+          "growth steady: 3y [23.1%, 10.9%, 13.4%] \u2014 10.9% year not >10%"
+        ]
+      },
+      "story": "UnitedHealth sells health insurance and health services. Earnings grew 23.1% YoY, but the div-adjusted PEG of 1.60 prices growth already. What could kill the thesis: medical cost inflation or regulatory pressure on margins.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "JNJ",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 172.1999969482422,
+      "reason": "dividend yield 2.38% < 3% (the dividend IS the return for a slow grower)",
+      "checklist": {
+        "passed": [
+          "no dividend cut in 5y: false flag"
+        ],
+        "failed": [
+          "dividend yield 2.38% < 3%",
+          "payout 74.8% >= 70%",
+          "shares CAGR: null (no bundle data = fail)",
+          "debt rising YoY: +13.5%"
+        ]
+      },
+      "story": "Johnson & Johnson sells pharmaceuticals, medical devices and consumer health. EPS is down 3.9% YoY and the 2.38% yield is below the 3% slow-grower bar. What could kill the thesis: drug pricing pressure or a payout that keeps climbing toward earnings.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "LLY",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 243.5,
+      "reason": "div-adj PEG null (no bundle data = fail); P/E 36.45 above 5y p40 27.59",
+      "checklist": {
+        "passed": [
+          "payout 47.6% < 70% and no dividend cut in 5y"
+        ],
+        "failed": [
+          "div-adj PEG: null (sustainable growth -1.9%, PEG not computable)",
+          "P/E 36.45 > 5y p40 27.59",
+          "debt rising YoY: +59.2%"
+        ]
+      },
+      "story": "Eli Lilly sells prescription drugs including diabetes treatments. EPS grew 8.4% YoY, but the P/E sits above the low end of its own range and debt rose 59.2% YoY. What could kill the thesis: pipeline or pricing setbacks while leverage rises.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "CAT",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 206.75,
+      "reason": "inventories not cleaned out: +3.4% YoY vs revenue -15.6% (inv-minus-rev +19.0pp)",
+      "checklist": {
+        "passed": [
+          "trough EPS: -33.8% YoY (down >=20%)",
+          "dividend not cut in 12m: false flag"
+        ],
+        "failed": [
+          "inventories (company): +3.4% vs revenue -15.6%",
+          "peer inventories: HON +(-0.6%) vs rev -7.4%, GE +11.6% vs rev -9.2% (industry not cleaned out)",
+          "balance sheet: net cash null, D/E null (no bundle data = fail)"
+        ]
+      },
+      "story": "Caterpillar sells construction and mining equipment. EPS is down 33.8% YoY, a trough read, but inventories are still building against falling revenue. What could kill the thesis: a deeper capex downturn with inventory overhang.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "HON",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 233.79000728520205,
+      "reason": "trough EPS fails: TTM EPS -17.0% YoY, not down >=20% and EPS $7.22 > 0",
+      "checklist": {
+        "passed": [
+          "dividend not cut in 12m: false flag"
+        ],
+        "failed": [
+          "trough EPS: -17.0% YoY (need down >=20% or <=0)",
+          "inventories: -0.6% vs revenue -7.4% (inv growth above revenue growth)",
+          "balance sheet: net cash -$6.36B, D/E 0.99 (need net cash > 0 or D/E < 0.5)"
+        ]
+      },
+      "story": "Honeywell sells aerospace, building and industrial technologies. EPS is down 17.0% YoY, short of the 20% trough bar, and inventories are not cleaned out versus revenue. What could kill the thesis: an industrial downturn arriving before inventories clear.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "GE",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 12.950000279826162,
+      "reason": "inventories not cleaned out: +11.6% YoY vs revenue -9.2% (inv-minus-rev +20.8pp)",
+      "checklist": {
+        "passed": [
+          "trough EPS: -74.4% YoY (down >=20%)",
+          "balance sheet: net cash +$3.06B > 0",
+          "dividend not cut in 12m: false flag"
+        ],
+        "failed": [
+          "inventories (company): +11.6% vs revenue -9.2%",
+          "peer inventories: CAT +3.4% vs rev -15.6%, HON -0.6% vs rev -7.4% (industry not cleaned out)"
+        ]
+      },
+      "story": "GE sells jet engines, power equipment and healthcare technology. EPS is down 74.4% YoY and TTM net income is negative, a trough read, but inventories are building against falling revenue. What could kill the thesis: inventory overhang plus a balance sheet still carrying $40.2B of debt.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "HD",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 328.19000244140625,
+      "reason": "div-adj PEG null (no bundle data = fail)",
+      "checklist": {
+        "passed": [
+          "P/E 23.92 <= 5y p40 24.26",
+          "payout 45.9% < 70% and no dividend cut in 5y"
+        ],
+        "failed": [
+          "div-adj PEG: null (sustainable growth -13.3%, PEG not computable)",
+          "debt rising YoY: +17.8%"
+        ]
+      },
+      "story": "Home Depot sells home-improvement goods through big-box stores. TTM EPS is up sharply per the bundle but the sustainable growth rate is negative, so no PEG can be computed. What could kill the thesis: a housing slowdown hitting demand while debt rises.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "WMT",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 142.54999923706055,
+      "reason": "div-adj PEG null (no bundle data = fail); P/E 33.00 above 5y p40 23.37",
+      "checklist": {
+        "passed": [
+          "payout 50.5% < 70% and no dividend cut in 5y",
+          "debt not rising YoY: -9.6%"
+        ],
+        "failed": [
+          "div-adj PEG: null (sustainable growth -3.3%, PEG not computable)",
+          "P/E 33.00 > 5y p40 23.37"
+        ]
+      },
+      "story": "Walmart sells groceries and general merchandise at scale. EPS is down 17.9% YoY and the P/E sits well above the low end of its own range. What could kill the thesis: margin pressure from wages and prices while the multiple stays high.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "PG",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 142.22999572753906,
+      "reason": "div-adj PEG 1.87 > 1.0",
+      "checklist": {
+        "passed": [
+          "P/E 26.19 vs 5y median 24.15 (also fails)",
+          "FCF/NI 1.15 >= 0.8"
+        ],
+        "failed": [
+          "div-adj PEG 1.87 > 1.0",
+          "P/E 26.19 > 5y median 24.15",
+          "growth steady: 3y [206.8%, -57.9%, 11.7%] \u2014 -57.9% year not >10% (spike flagged, median 11.7% used)",
+          "balance sheet: net cash -$22.60B, D/E null (no bundle data for D/E = fail)",
+          "shares CAGR: null (no bundle data = fail)"
+        ]
+      },
+      "story": "Procter & Gamble sells branded consumer staples. EPS growth is not steady across the last three years and the div-adjusted PEG of 1.87 prices growth already. What could kill the thesis: input-cost inflation squeezing staples margins.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "PEP",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 156.9499969482422,
+      "reason": "div-adj PEG 1.12 > 1.0",
+      "checklist": {
+        "passed": [
+          "FCF/NI: null"
+        ],
+        "failed": [
+          "div-adj PEG 1.12 > 1.0",
+          "P/E 26.51 > 5y median 25.38",
+          "growth steady: 3y [21.1%, -45.7%, 178.6%] \u2014 -45.7% year not >10% (spike flagged, median 21.1% used)",
+          "balance sheet: net cash -$42.06B, D/E 3.11",
+          "cash flow: FCF/NI null (no bundle data = fail)",
+          "buybacks: shares CAGR null (no bundle data = fail)"
+        ]
+      },
+      "story": "PepsiCo sells beverages and snacks. EPS grew 21.1% YoY, but growth is not steady and the div-adjusted PEG of 1.12 is above 1.0 with D/E of 3.11. What could kill the thesis: input costs or a snacks/beverage demand slowdown while levered.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "XOM",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 57.56999969482422,
+      "reason": "inventories not cleaned out: 0.0% YoY vs revenue -28.9% (inv-minus-rev +28.9pp)",
+      "checklist": {
+        "passed": [
+          "trough EPS: -267.4% YoY, TTM EPS -$4.47 <= 0",
+          "balance sheet: D/E 0.12 < 0.5",
+          "dividend not cut in 12m: false flag",
+          "WTI $73.95, +16.3% 3m (product price firming)"
+        ],
+        "failed": [
+          "inventories (company): 0.0% vs revenue -28.9%",
+          "peer inventories: CVX -14.5% vs rev -33.3% (industry not cleaned out)"
+        ]
+      },
+      "story": "Exxon Mobil produces oil and gas and refines fuels. TTM EPS is negative, a trough read, and WTI is firming (+16.3% over 3 months), but inventories are not cleaned out versus revenue. What could kill the thesis: oil prices rolling over before the inventory overhang clears.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "CVX",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 101.80999755859375,
+      "reason": "inventories not cleaned out: -14.5% YoY vs revenue -33.3% (inv-minus-rev +18.8pp)",
+      "checklist": {
+        "passed": [
+          "trough EPS: -300.5% YoY, TTM EPS -$4.17 <= 0",
+          "balance sheet: D/E 0.28 < 0.5",
+          "dividend not cut in 12m: false flag",
+          "WTI $73.95, +16.3% 3m (product price firming)"
+        ],
+        "failed": [
+          "inventories (company): -14.5% vs revenue -33.3%",
+          "peer inventories: XOM 0.0% vs rev -28.9% (industry not cleaned out)"
+        ]
+      },
+      "story": "Chevron produces oil and gas and refines fuels. TTM EPS is negative, a trough read, and WTI is firming, but inventories are falling slower than revenue. What could kill the thesis: oil prices rolling over before the inventory overhang clears.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "LIN",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 307.3900146484375,
+      "reason": "trough EPS fails: TTM EPS +47.3% YoY, not down >=20% (peak earnings)",
+      "checklist": {
+        "passed": [
+          "inventories cleaned out (company): -1.3% vs revenue +6.5%",
+          "balance sheet: D/E 0.26 < 0.5",
+          "dividend not cut in 12m: false flag"
+        ],
+        "failed": [
+          "trough EPS: +47.3% YoY (need down >=20% or <=0)"
+        ]
+      },
+      "story": "Linde sells industrial gases. Earnings are up 47.3% YoY, so this is peak-cycle territory for a cyclical. What could kill the thesis: an industrial slowdown after record earnings.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "NEE",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 77.9000015258789,
+      "reason": "survival fails: cash $0.88B < total debt $5.04B",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "survival: cash $0.88B < total debt $5.04B",
+          "debt falling QoQ last 2 quarters: no quarterly debt series in bundle (no data = fail)",
+          "recovery plan: no concrete plan with numbers citable from bundle (turnaround category from TTM EPS -52.1% YoY)",
+          "dividend cut in 12m: true flag in bundle"
+        ]
+      },
+      "story": "NextEra sells regulated electricity and renewables. TTM EPS is down 52.1% YoY per the bundle, which froze it as a turnaround, but cash does not cover total debt. What could kill the thesis: the earnings drop proving structural while debt stays ahead of cash.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMGN",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 241.5399932861328,
+      "reason": "dividend yield 2.78% < 3% (the dividend IS the return for a slow grower)",
+      "checklist": {
+        "passed": [
+          "payout 55.7% < 70% and no dividend cut in 5y",
+          "shares CAGR -3.94% <= 0.5%",
+          "debt not rising YoY: -4.2%"
+        ],
+        "failed": [
+          "dividend yield 2.78% < 3%"
+        ]
+      },
+      "story": "Amgen sells biotech drugs. EPS is down 1.4% YoY and the 2.78% yield is below the 3% slow-grower bar. What could kill the thesis: drug competition or pricing pressure while the dividend case is thin.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "CRM",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 241.92999267578125,
+      "reason": "debt falling QoQ last 2 quarters: no quarterly debt series in bundle (no data = fail); ambiguity: SPEC 4.5 requires QoQ debt but the bundle carries only debt YoY (-0.1%)",
+      "checklist": {
+        "passed": [
+          "survival: cash $8.54B > total debt $2.69B",
+          "FCF/NI 1.26 (not a turnaround condition, noted)"
+        ],
+        "failed": [
+          "debt falling QoQ last 2 quarters: no quarterly debt series in bundle (only debt_yoy_pct -0.1%)",
+          "recovery plan: no concrete recovery plan with numbers citable from bundle 8-Ks (items listed are earnings 2.02, M&A 1.01/2.01, exec 5.02)"
+        ]
+      },
+      "story": "Salesforce sells cloud CRM software. TTM EPS is down sharply per the bundle (frozen as a turnaround), but cash covers debt and no concrete recovery plan with numbers is citable from the bundle. What could kill the thesis: the earnings collapse proving structural rather than a one-off.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "ORCL",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 87.13999938964844,
+      "reason": "growth not steady: 3y EPS growth [47.7%, 3.7%, 230.0%], 3.7% year not >10%",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.39 <= 1.0",
+          "P/E 19.15 <= 5y median 19.35",
+          "balance sheet: net cash +$21.85B > 0",
+          "FCF/NI 1.00 >= 0.8",
+          "shares CAGR -11.04% <= 0"
+        ],
+        "failed": [
+          "growth steady: 3y [47.7%, 3.7%, 230.0%] \u2014 3.7% year not >10% (spike flagged, median 47.7% used)"
+        ]
+      },
+      "story": "Oracle sells database and cloud software. Revenue grew only 3.6% YoY while EPS growth was not steady across the last three years. What could kill the thesis: cloud growth stalling while the multiple prices a fast grower.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "ADBE",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 621.6300048828125,
+      "reason": "div-adj PEG 1.03 > 1.0",
+      "checklist": {
+        "passed": [
+          "P/E 53.87 <= 5y median 58.58",
+          "growth steady: 3y [52.2%, 41.4%, 199.4%] all >10% (spike flagged, median 52.2% used)",
+          "balance sheet: net cash +$0.13B > 0",
+          "FCF/NI 1.18 >= 0.8",
+          "shares CAGR -0.92% <= 0"
+        ],
+        "failed": [
+          "div-adj PEG 1.03 > 1.0"
+        ]
+      },
+      "story": "Adobe sells creative and document cloud software. Earnings grew 52.2% YoY steadily, but the div-adjusted PEG of 1.03 is just above Lynch's 1.0 buy line. What could kill the thesis: subscription growth slowing while the multiple stays at a premium.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "COST",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 429.7200012207031,
+      "reason": "div-adj PEG 1.09 > 1.0",
+      "checklist": {
+        "passed": [
+          "P/E 40.39 <= 5y median 40.69",
+          "growth steady: 3y [34.0%, 188.7%, 18.0%] all >10% (spike flagged, median 34.0% used)",
+          "balance sheet: net cash +$2.60B > 0",
+          "FCF/NI 1.46 >= 0.8"
+        ],
+        "failed": [
+          "div-adj PEG 1.09 > 1.0",
+          "buybacks: shares CAGR +0.27% > 0",
+          "payout 122.0% (not a fast-grower condition, noted)"
+        ]
+      },
+      "story": "Costco sells bulk groceries and goods through membership warehouses. Earnings grew 34.0% YoY, but the div-adjusted PEG of 1.09 is above 1.0 and shares outstanding are rising. What could kill the thesis: membership or margin softening while the multiple prices fast growth.",
+      "news_cited": [],
+      "press_gap": true
+    }
+  ]
+}

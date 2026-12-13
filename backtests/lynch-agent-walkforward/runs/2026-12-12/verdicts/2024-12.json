@@ -1,0 +1,612 @@
+{
+  "month": "2024-12",
+  "month_end": "2024-12-31",
+  "bundle": "runs/2026-12-12/bundles/2024-12.json",
+  "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md, Dec 12 2026",
+  "verdicts": [
+    {
+      "ticker": "NVDA",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 134.2899932861328,
+      "reason": "trough EPS fails: TTM EPS +62.9% YoY, not down >=20% (record-earnings zone for a cyclical, not a trough)",
+      "checklist": {
+        "passed": [
+          "inventory cleaned company: inv-rev -92.28pp",
+          "balance sheet survives: net cash +$0.65B, D/E 0.128"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +62.9% YoY (need down >=20% or <=0)",
+          "dividend not cut 12m: div_cut_last_12m=true"
+        ]
+      },
+      "story": "NVIDIA sells GPUs/AI accelerators into the hyperscaler AI buildout; revenue TTM +152.4% YoY and net income $63.1B show the cycle at full strength. More money comes only if hyperscaler capex keeps rising, but a cyclical at record earnings with a dividend cut in the last 12m is the peak-earnings danger zone, not the trough to buy.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "MSFT",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 421.5,
+      "reason": "div-adj PEG 2.95 > 1.0",
+      "checklist": {
+        "passed": [
+          "balance sheet: net cash -$24.28B but D/E 0.157 < 0.5",
+          "FCF/NI 0.80 >= 0.8",
+          "buybacks: 3y share CAGR -0.33% <= 0"
+        ],
+        "failed": [
+          "div-adj PEG 2.95 > 1.0",
+          "P/E 34.81 > own 5y median 34.46",
+          "growth steady: 3y EPS growth 17.3%/11.1%/3.9%, last year 3.9% < 10%"
+        ]
+      },
+      "story": "Microsoft sells software and Azure cloud services; revenue +16.4% YoY and net income $90.5B show a large durable franchise. Growth has slowed toward stalwart rates while the price still carries a fast-grower multiple, so the PEG fails the book's buy filter.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AAPL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 250.4199981689453,
+      "reason": "div-adj PEG 56.99 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 16.3% < 70%",
+          "debt not rising: debt YoY -8.0%"
+        ],
+        "failed": [
+          "div-adj PEG 56.99 > 1.0 (sustainable growth 0.3%)",
+          "P/E 41.19 > own 5y p40 25.63",
+          "no dividend cut 5y: div_cut_last_5y=true"
+        ]
+      },
+      "story": "Apple sells iPhone, Mac, services; revenue +2.0% YoY and net income $93.7B show a mature cash machine. EPS growth is near zero (sustainable growth 0.3%), so the PEG is far above the book's buy filter at this multiple.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AVGO",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 231.83999633789062,
+      "reason": "inventories not cleaned out industry-wide: peers HON inv-rev +1.67pp, XOM +1.45pp, CVX +9.09pp (SPEC 4.4 requires peers show the same cleaning; applied strictly, mixed peers fail)",
+      "checklist": {
+        "passed": [
+          "trough EPS: TTM EPS -96.3% YoY",
+          "inventory cleaned company: inv-rev -51.26pp"
+        ],
+        "failed": [
+          "inventories cleaned peers: HON +1.67pp, XOM +1.45pp, CVX +9.09pp not cleaned",
+          "balance sheet survives: net cash -$30.09B, D/E 1.58 > 0.5",
+          "dividend not cut 12m: div_cut_last_12m=true"
+        ]
+      },
+      "story": "Broadcom sells semiconductors and infrastructure software; revenue +44.0% YoY but TTM EPS -96.3% YoY and net income only $5.9B against $39.4B debt. The trough earnings are there, but the balance sheet is levered, the dividend was cut in the last 12m, and peer inventories are not cleaned out.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "GOOGL",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 189.3000030517578,
+      "reason": "debt falling QoQ (last 2 quarters): no bundle data, condition fails per SPEC 4 (ambiguity: bundle carries no quarterly debt series; also TTM EPS YoY -141.5% with net income $94.3B positive looks like an EPS-series artifact, so the turnaround trigger itself is unreliable)",
+      "checklist": {
+        "passed": [
+          "survival: cash $19.96B > total debt $16.19B"
+        ],
+        "failed": [
+          "debt falling QoQ last 2 quarters: no bundle data",
+          "recovery plan: no named actions with numbers in trailing-12m 8-Ks (items 2.02/5.02/8.01 only)"
+        ]
+      },
+      "story": "Alphabet sells search advertising, YouTube, and Google Cloud; revenue +14.4% YoY and net income $94.3B show a healthy operating business, not a distressed one. No concrete recovery plan with named actions and numbers is visible in the filings, and the debt trend the checklist requires is absent from the bundle.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "META",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 585.510009765625,
+      "reason": "div-adj PEG 3.15 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 9.4% < 70% and no dividend cut 5y"
+        ],
+        "failed": [
+          "div-adj PEG 3.15 > 1.0",
+          "P/E 27.62 > own 5y p40 26.57",
+          "debt rising YoY: +56.8%"
+        ]
+      },
+      "story": "Meta sells advertising on Facebook, Instagram, and WhatsApp; revenue +23.1% YoY and net income $55.5B show strong earnings. The multiple is above the low end of its own range and debt rose 56.8% YoY, so the stalwart checklist fails.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMZN",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 219.38999938964844,
+      "reason": "div-adj PEG null (no bundle data) \u2014 condition fails per SPEC 4",
+      "checklist": {
+        "passed": [
+          "P/E 46.98 <= own 5y p40 47.39",
+          "payout 0% < 70% and no dividend cut 5y",
+          "debt not rising: debt YoY -10.3%"
+        ],
+        "failed": [
+          "div-adj PEG: null (peg null in bundle)"
+        ]
+      },
+      "story": "Amazon sells e-commerce, AWS cloud, and advertising; revenue +11.9% YoY and net income $76.0B show a large growing franchise. The PEG cannot be computed from the bundle, so the book's buy filter cannot pass.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "NFLX",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 891.3200378417969,
+      "reason": "div-adj PEG 93.21 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 0% < 70% and no dividend cut 5y",
+          "debt not rising: debt YoY 0.0%"
+        ],
+        "failed": [
+          "div-adj PEG 93.21 > 1.0 (sustainable growth 0.5%)",
+          "P/E 50.39 > own 5y p40 44.46"
+        ]
+      },
+      "story": "Netflix sells streaming subscriptions; revenue +14.8% YoY and net income $7.8B show a profitable streamer. Sustainable EPS growth is only 0.5%, so the PEG is far above the book's buy filter at this multiple.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "JPM",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 239.7100067138672,
+      "reason": "div-adj PEG 1.45 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 25.6% < 70% and no dividend cut 5y",
+          "debt/inventory n/a for banks"
+        ],
+        "failed": [
+          "div-adj PEG 1.45 > 1.0",
+          "P/E 13.33 > own 5y p40 10.78"
+        ]
+      },
+      "story": "JPMorgan is the largest US bank; revenue +12.5% YoY and net income $53.8B show a strong franchise. The multiple sits above the low end of its own range and the PEG is above 1.0, so the stalwart checklist fails.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "BAC",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 43.95000076293945,
+      "reason": "dividend yield 2.28% < 3.0%",
+      "checklist": {
+        "passed": [
+          "payout 36.2% < 70% and no dividend cut 5y",
+          "shares shrinking: 3y share CAGR -2.29% <= 0.5%",
+          "debt n/a for banks"
+        ],
+        "failed": [
+          "dividend yield 2.28% < 3.0% (the dividend IS the return for a slow grower)"
+        ]
+      },
+      "story": "Bank of America is a large US bank; revenue -2.6% YoY and net income $23.6B show a mature lender. The yield is below the 3% the slow-grower checklist requires, so the dividend case does not carry the thesis.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "GS",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 572.6199951171875,
+      "reason": "dividend yield 2.01% < 3.0%",
+      "checklist": {
+        "passed": [
+          "payout 33.7% < 70% and no dividend cut 5y",
+          "shares shrinking: 3y share CAGR -2.09% <= 0.5%",
+          "debt n/a for banks"
+        ],
+        "failed": [
+          "dividend yield 2.01% < 3.0%"
+        ]
+      },
+      "story": "Goldman Sachs sells investment banking, trading, and asset management; revenue +11.9% YoY and net income $12.2B show a recovering deal franchise. The yield is below the 3% the slow-grower checklist requires, so the dividend case does not carry the thesis.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "UNH",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 505.8599853515625,
+      "reason": "div-adj PEG 2.29 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 53.2% < 70% and no dividend cut 5y",
+          "debt not rising: debt YoY -26.1%"
+        ],
+        "failed": [
+          "div-adj PEG 2.29 > 1.0",
+          "P/E 32.91 > own 5y p40 22.77"
+        ]
+      },
+      "story": "UnitedHealth sells health insurance and Optum health services; revenue +9.4% YoY and net income $14.3B show scale, but TTM EPS fell 33.3% YoY. The multiple is well above the low end of its own range and the PEG is above 1.0.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "JNJ",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 144.6199951171875,
+      "reason": "survival arithmetic fails: cash $19.98B < total debt $30.85B",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "survival: cash $19.98B < total debt $30.85B"
+        ]
+      },
+      "story": "Johnson & Johnson sells pharmaceuticals and medical devices; revenue -8.1% YoY, net income $14.7B, TTM EPS -56.2% YoY. A turnaround must first survive, and cash does not cover total debt, so the survival test fails before any recovery plan matters.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "LLY",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 772.0,
+      "reason": "div-adj PEG 40.76 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 56.2% < 70% and no dividend cut 5y"
+        ],
+        "failed": [
+          "div-adj PEG 40.76 > 1.0 (sustainable growth 1.4%)",
+          "P/E 83.46 > own 5y p40 40.84",
+          "debt rising YoY: +24.1%"
+        ]
+      },
+      "story": "Eli Lilly sells diabetes and weight-loss drugs (Mounjaro/Zepbound) and other medicines; revenue +27.4% YoY and net income $8.4B show a booming franchise. The P/E of 83.5x is far above its own range and the PEG is far above 1.0, so the stalwart checklist fails at this price.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "CAT",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 362.760009765625,
+      "reason": "trough EPS fails: TTM EPS +22.2% YoY, not down >=20%",
+      "checklist": {
+        "passed": [
+          "inventory cleaned company: inv-rev -0.14pp",
+          "dividend not cut 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +22.2% YoY (need down >=20% or <=0)"
+        ]
+      },
+      "story": "Caterpillar sells construction and mining equipment; revenue -1.4% YoY and net income $10.7B show a still-profitable industrial. Earnings are growing, not in a trough, so the cyclical buy setup is absent.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "HON",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 225.88999839328005,
+      "reason": "trough EPS fails: TTM EPS +7.3% YoY, not down >=20%",
+      "checklist": {
+        "passed": [
+          "dividend not cut 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +7.3% YoY (need down >=20% or <=0)",
+          "inventory cleaned company: inv-rev +1.67pp (inventory +5.6% vs revenue +4.0%)",
+          "balance sheet survives: net cash -$17.05B, D/E 1.59 > 0.5"
+        ]
+      },
+      "story": "Honeywell sells aerospace, building, and industrial automation products; revenue +4.0% YoY and net income $5.7B show a steady industrial. Earnings are growing, not in a trough, and inventories are building faster than sales.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "GE",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 166.7899932861328,
+      "reason": "inventories not cleaned out industry-wide: peers HON inv-rev +1.67pp, XOM +1.45pp, CVX +9.09pp (SPEC 4.4 requires peers show the same cleaning; applied strictly, mixed peers fail)",
+      "checklist": {
+        "passed": [
+          "trough EPS: TTM EPS -35.7% YoY",
+          "inventory cleaned company: inv-rev -20.28pp",
+          "balance sheet survives: net cash +$20.76B",
+          "dividend not cut 12m: false"
+        ],
+        "failed": [
+          "inventories cleaned peers: HON +1.67pp, XOM +1.45pp, CVX +9.09pp not cleaned"
+        ]
+      },
+      "story": "GE sells jet engines and power equipment; revenue -22.6% YoY and net income $6.2B show a company in transition, with earnings down 35.7% YoY. The company-level trough and balance sheet pass, but the industry's inventories are not cleaned out, so the cyclical buy setup is not confirmed.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "HD",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 388.989990234375,
+      "reason": "dividend yield 2.31% < 3.0%",
+      "checklist": {
+        "passed": [
+          "payout 61.1% < 70% and no dividend cut 5y",
+          "shares shrinking: 3y share CAGR -1.72% <= 0.5%"
+        ],
+        "failed": [
+          "dividend yield 2.31% < 3.0%",
+          "debt rising YoY: +2.4%"
+        ]
+      },
+      "story": "Home Depot sells home-improvement retail; revenue +0.6% YoY and net income $14.6B show a mature retailer. The yield is below the 3% the slow-grower checklist requires, so the dividend case does not carry the thesis.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "WMT",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 90.3499984741211,
+      "reason": "survival arithmetic fails: cash $10.05B < total debt $39.58B",
+      "checklist": {
+        "passed": [],
+        "failed": [
+          "survival: cash $10.05B < total debt $39.58B",
+          "P/E null in bundle"
+        ]
+      },
+      "story": "Walmart sells retail groceries and general merchandise; revenue +5.5% YoY and net income $19.7B show a healthy retailer. The bundle classifies it turnaround on TTM EPS -100.7% YoY, but cash does not cover total debt, so the survival test fails.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "PG",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 167.64999389648438,
+      "reason": "div-adj PEG 3.78 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 68.3% < 70% and no dividend cut 5y",
+          "debt not rising: debt YoY -4.0%"
+        ],
+        "failed": [
+          "div-adj PEG 3.78 > 1.0",
+          "P/E 28.91 > own 5y p40 26.16"
+        ]
+      },
+      "story": "Procter & Gamble sells consumer staples (Tide, Pampers, Gillette); revenue +0.8% YoY and net income $14.3B show a steady staple. The multiple is above the low end of its own range and the PEG is above 1.0, so the stalwart checklist fails.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "PEP",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 152.05999755859375,
+      "reason": "div-adj PEG 1.39 > 1.0",
+      "checklist": {
+        "passed": [
+          "P/E 22.46 <= own 5y p40 26.04"
+        ],
+        "failed": [
+          "div-adj PEG 1.39 > 1.0",
+          "payout 78.7% >= 70%",
+          "debt rising YoY: +13.9%"
+        ]
+      },
+      "story": "PepsiCo sells beverages and snacks; revenue +0.3% YoY and net income $9.4B show a mature staple. The PEG is above 1.0, the payout is 78.7% of earnings, and debt is rising, so the stalwart checklist fails.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "XOM",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 107.56999969482422,
+      "reason": "inventories not cleaned out: inv-rev +1.45pp (inventory +0.0% vs revenue -1.45%)",
+      "checklist": {
+        "passed": [
+          "trough EPS: TTM EPS -20.3% YoY",
+          "balance sheet survives: net cash +$21.29B",
+          "dividend not cut 12m: false",
+          "product prices: WTI $71.72, +5.2% over 3m, firming"
+        ],
+        "failed": [
+          "inventories cleaned company: inv-rev +1.45pp (inventory growth not below revenue growth)"
+        ]
+      },
+      "story": "Exxon Mobil sells oil and gas; revenue -1.5% YoY and net income $33.7B show a profitable major, with TTM EPS down 20.3% YoY. Inventories have not been cleaned out relative to sales, so the cyclical buy setup is not confirmed.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "CVX",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 144.83999633789062,
+      "reason": "inventories not cleaned out: inv-rev +9.09pp (inventory +3.2% vs revenue -5.9%)",
+      "checklist": {
+        "passed": [
+          "trough EPS: TTM EPS -32.4% YoY",
+          "balance sheet survives: net cash -$26.74B but D/E 0.197 < 0.5",
+          "dividend not cut 12m: false",
+          "product prices: WTI $71.72, +5.2% over 3m, firming"
+        ],
+        "failed": [
+          "inventories cleaned company: inv-rev +9.09pp (inventory growth above revenue growth)"
+        ]
+      },
+      "story": "Chevron sells oil and gas; revenue -5.9% YoY and net income $16.7B show a profitable major, with TTM EPS down 32.4% YoY. Inventories are building faster than sales, so the cyclical buy setup is not confirmed.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "LIN",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 418.6700134277344,
+      "reason": "trough EPS fails: TTM EPS +8.9% YoY, not down >=20%",
+      "checklist": {
+        "passed": [
+          "inventory cleaned company: inv-rev -1.34pp",
+          "balance sheet survives: net cash -$13.57B but D/E 0.479 < 0.5",
+          "dividend not cut 12m: false"
+        ],
+        "failed": [
+          "trough EPS: TTM EPS +8.9% YoY (need down >=20% or <=0)"
+        ]
+      },
+      "story": "Linde sells industrial gases; revenue +1.8% YoY and net income $6.4B show a steady industrial-gas franchise. Earnings are growing, not in a trough, so the cyclical buy setup is absent.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "NEE",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 71.69000244140625,
+      "reason": "growth not steady: 3y EPS growth -11.1%/95.4%/61.7%, one year below 10% (growth_spike=true, median used)",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.33 <= 1.0",
+          "P/E 21.27 <= own 5y median 24.54",
+          "balance sheet: net cash -$2.78B but D/E 0.101 < 0.5"
+        ],
+        "failed": [
+          "growth steady: 3y EPS growth -11.1%/95.4%/61.7% (need each > 10%)",
+          "FCF/NI: null in bundle (need >= 0.8)",
+          "buybacks: 3y share CAGR +1.57% > 0"
+        ]
+      },
+      "story": "NextEra sells regulated electric utility service and renewables; revenue +0.0% YoY and net income $7.0B show a large utility. EPS growth is a spike pattern, not steady, free cash flow is absent from the bundle, and shares are being issued, so the fast-grower checklist fails.",
+      "news_cited": [],
+      "press_gap": false
+    },
+    {
+      "ticker": "AMGN",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 260.6400146484375,
+      "reason": "div-adj PEG 2.02 > 1.0",
+      "checklist": {
+        "passed": [
+          "debt not rising: debt YoY -0.1%"
+        ],
+        "failed": [
+          "div-adj PEG 2.02 > 1.0",
+          "P/E 33.37 > own 5y p40 19.99",
+          "payout 115.2% >= 70%"
+        ]
+      },
+      "story": "Amgen sells biotech medicines; revenue +21.2% YoY but net income $4.2B and TTM EPS -44.5% YoY show earnings under pressure. The multiple is far above its own range and the payout exceeds earnings, so the stalwart checklist fails.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "CRM",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 334.3299865722656,
+      "reason": "growth not steady: 3y EPS growth 131.2%/911.5%/-85.6%, one year below 10% (growth_spike=true, median used)",
+      "checklist": {
+        "passed": [
+          "div-adj PEG 0.42 <= 1.0",
+          "P/E 54.99 <= own 5y median 115.93",
+          "balance sheet: net cash -$0.44B but D/E 0.144 < 0.5",
+          "FCF/NI 2.00 >= 0.8"
+        ],
+        "failed": [
+          "growth steady: 3y EPS growth 131.2%/911.5%/-85.6% (need each > 10%)",
+          "buybacks: 3y share CAGR +1.85% > 0"
+        ]
+      },
+      "story": "Salesforce sells cloud CRM software; revenue +9.5% YoY and net income $5.9B show a large SaaS franchise. EPS growth is a spike pattern, not steady, and shares are being issued, so the fast-grower checklist fails.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "ORCL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 166.63999938964844,
+      "reason": "div-adj PEG 2.99 > 1.0",
+      "checklist": {
+        "passed": [
+          "payout 39.1% < 70% and no dividend cut 5y"
+        ],
+        "failed": [
+          "div-adj PEG 2.99 > 1.0",
+          "P/E 40.74 > own 5y p40 23.66",
+          "debt rising YoY: +161.1%"
+        ]
+      },
+      "story": "Oracle sells database and cloud software; revenue +6.4% YoY and net income $11.6B show a growing software franchise. The multiple is far above its own range, the PEG is above 1.0, and debt rose 161.1% YoY, so the stalwart checklist fails.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "ADBE",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 444.67999267578125,
+      "reason": "div-adj PEG 47.77 > 1.0",
+      "checklist": {
+        "passed": [
+          "P/E 38.14 <= own 5y p40 45.79",
+          "payout 0% < 70% and no dividend cut 5y"
+        ],
+        "failed": [
+          "div-adj PEG 47.77 > 1.0 (sustainable growth 0.8%)",
+          "debt rising YoY: +54.9%"
+        ]
+      },
+      "story": "Adobe sells creative and document software; revenue +18.1% YoY and net income $5.3B show a strong software franchise. Sustainable EPS growth is only 0.8%, so the PEG is far above the book's buy filter at this multiple.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "COST",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 916.27001953125,
+      "reason": "div-adj PEG 4.20 > 1.0",
+      "checklist": {
+        "passed": [
+          "balance sheet: net cash +$4.29B > 0",
+          "FCF/NI 1.06 >= 0.8"
+        ],
+        "failed": [
+          "div-adj PEG 4.20 > 1.0",
+          "P/E 59.81 > own 5y median 41.32",
+          "growth steady: 3y EPS growth 20.7%/-4.1%/13.8%, one year below 10%",
+          "buybacks: 3y share CAGR +0.04% > 0"
+        ]
+      },
+      "story": "Costco sells membership warehouse retail; revenue +1.1% YoY and net income $6.8B show a steady retailer. The multiple is above its own 5y median and the PEG is far above 1.0, so the fast-grower checklist fails.",
+      "news_cited": [],
+      "press_gap": true
+    }
+  ]
+}

@@ -1,0 +1,655 @@
+{
+ "month": "2019-09",
+ "month_end": "2019-09-30",
+ "bundle": "runs/2026-12-12/bundles/2019-09.json",
+ "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md, Dec 12 2026",
+ "verdicts": [
+  {
+   "ticker": "NVDA",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 174.06999588012695,
+   "reason": "inventories not cleaned out: inventory +10.5% YoY vs revenue -14.2% YoY (inv-minus-rev +24.7pp)",
+   "checklist": {
+    "passed": [
+     "trough EPS -35.3% YoY (down >=20%)",
+     "balance sheet: net cash +$5.12B, debt/equity 0.19",
+     "dividend not cut in 12m",
+     "product prices: SOX +6.8% over 3m (semis firming)"
+    ],
+    "failed": [
+     "inventories not cleaned out: inventory +10.5% YoY vs revenue -14.2% YoY",
+     "capacity: not reached (fundamentals fail first)",
+     "TSM quarterly revenue YoY: null in bundle (gap, SPEC section 9)",
+     "story test: not reached"
+    ]
+   },
+   "story": "NVDA sells GPUs into the hyperscaler AI-hardware cycle; TTM revenue fell 14.2% YoY to $10.19B and TTM EPS fell 35.3% to $4.43, so earnings are in a trough. The thesis breaks if the inventory build (+10.5% while revenue falls) means the channel is filling rather than clearing.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "MSFT",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 139.02999877929688,
+   "reason": "growth not steady: annual TTM-EPS growth rates +140.3%, -21.9%, +31.7% \u2014 one year below +10%",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.83 <= 1.0",
+     "P/E 27.42 <= own 5y median 30.29",
+     "FCF/net income 0.98 >= 0.8",
+     "shares shrinking: 3y CAGR -0.71%",
+     "room to expand: revenue +14.0% YoY"
+    ],
+    "failed": [
+     "growth not steady: one of last 3 annual EPS growth rates -21.9% (<10%)",
+     "balance sheet: net cash -$60.84B and debt/equity 0.71 (>0.5)"
+    ]
+   },
+   "story": "Microsoft's software/cloud franchise earned TTM net income of $39.24B on revenue growing 14.0% YoY. The thesis breaks if the -21.9% earnings year repeats and growth is not in fact steady.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "AAPL",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 223.97000122070312,
+   "reason": "div-adj PEG 2.48 > 1.0",
+   "checklist": {
+    "passed": [
+     "payout 25.6% < 70%, no dividend cut in 5y",
+     "debt not rising YoY (0.0%)"
+    ],
+    "failed": [
+     "div-adj PEG 2.48 > 1.0",
+     "P/E 19.09 > own 5y 40th percentile 14.01",
+     "diworseification: not reached (fundamentals fail first)"
+    ]
+   },
+   "story": "Apple earns TTM net income of $55.70B on a device-and-services franchise growing revenue 1.5% YoY. The thesis breaks if the 19.1x multiple keeps compressing toward its own low end while growth stays single-digit.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "AVGO",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 276.0700035095215,
+   "reason": "trough earnings unproven: TTM EPS YoY missing (null) in bundle, TTM EPS $7.11 positive",
+   "checklist": {
+    "passed": [
+     "dividend not cut in 12m"
+    ],
+    "failed": [
+     "trough earnings: TTM EPS YoY null (no data = fail)",
+     "inventories: revenue YoY null, cannot compare inventory vs revenue growth",
+     "balance sheet: net cash -$32.10B, debt/equity 1.75",
+     "capacity/product prices: not reached (fundamentals fail first)"
+    ]
+   },
+   "story": "Broadcom sells semiconductors and infrastructure software; TTM net income is $2.99B and it pays a 3.84% yield. The thesis breaks if the missing earnings history hides peak-cycle earnings being paid for as growth.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "GOOGL",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 1221.1399841308594,
+   "reason": "FCF/net income 0.797 < 0.8",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.63 <= 1.0",
+     "P/E 24.65 <= own 5y median 30.86",
+     "growth steady: the 2 annual EPS growth rates in bundle (+52.7%, +26.0%) both >10%",
+     "balance sheet: net cash +$11.20B",
+     "room to expand: revenue +19.7% YoY"
+    ],
+    "failed": [
+     "FCF/net income 0.797 < 0.8",
+     "shares growing: 3y CAGR +0.35% (>0)"
+    ]
+   },
+   "story": "Alphabet's search/advertising franchise earned TTM net income of $34.74B on revenue growing 19.7% YoY. The thesis breaks if cash conversion stays below reported earnings and share issuance keeps diluting holders.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "META",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 178.0800018310547,
+   "reason": "growth not steady: annual TTM-EPS growth rates -8.7%, +39.8%, +121.1% \u2014 one year below +10%",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.76 <= 1.0",
+     "P/E 30.18 <= own 5y median 38.91",
+     "FCF/net income 1.05 >= 0.8",
+     "room to expand: revenue +29.1% YoY"
+    ],
+    "failed": [
+     "growth not steady: one of last 3 annual EPS growth rates -8.7% (<10%)",
+     "balance sheet: net cash and total debt null in bundle (no data = fail)",
+     "shares CAGR: null in bundle (no data = fail)"
+    ]
+   },
+   "story": "Meta's social platforms earned TTM net income of $17.06B on revenue growing 29.1% YoY. The thesis breaks if the -8.7% earnings year marks a growth stall rather than a one-off.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMZN",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 1735.9100341796875,
+   "reason": "growth not steady: annual TTM-EPS growth rates +91.1%, +220.1%, -2.0% \u2014 one year below +10%",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.79 <= 1.0",
+     "P/E 72.03 <= own 5y median 188.60",
+     "balance sheet: debt/equity 0.47 < 0.5",
+     "FCF/net income 2.12 >= 0.8",
+     "room to expand: revenue +21.1% YoY"
+    ],
+    "failed": [
+     "growth not steady: one of last 3 annual EPS growth rates -2.0% (<10%)",
+     "shares growing: 3y CAGR +1.39% (>0)"
+    ]
+   },
+   "story": "Amazon's retail/cloud franchise earned TTM net income of $20.54B on revenue growing 21.1% YoY. The thesis breaks if earnings growth is not steady and the market stops paying a premium for the cloud leg.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "NFLX",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 267.61999130249023,
+   "reason": "balance sheet: net cash -$12.90B and debt/equity 2.93 (>0.5)",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.67 <= 1.0",
+     "P/E 104.95 <= own 5y median 169.36",
+     "growth steady: +16.4%, +167.1%, +156.3% all >10%",
+     "room to expand: revenue +27.0% YoY"
+    ],
+    "failed": [
+     "balance sheet: net cash -$12.90B, debt/equity 2.93",
+     "FCF/net income -2.66 < 0.8",
+     "shares growing: 3y CAGR +0.70% (>0)"
+    ]
+   },
+   "story": "Netflix's streaming subscription business earned TTM net income of $1.15B on revenue growing 27.0% YoY. The thesis breaks if content spending keeps FCF deeply negative and debt keeps funding growth.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "JPM",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 117.69000244140625,
+   "reason": "FCF/net income missing (null) in bundle \u2014 AMBIGUITY: SPEC section 3 marks only debt/inventory n/a for banks, not FCF, so the condition fails as written; banks carry no FCF field in the bundle",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.70 <= 1.0",
+     "P/E 12.00 <= own 5y median 12.46",
+     "growth steady: +30.8%, +10.9%, +14.4% all >10%",
+     "shares shrinking: 3y CAGR -3.66%",
+     "room to expand: revenue +5.9% YoY"
+    ],
+    "failed": [
+     "FCF/net income: null in bundle (no data = fail)",
+     "balance sheet: debt/inventory n/a for banks (skipped per SPEC section 3)"
+    ]
+   },
+   "story": "JPMorgan's banking franchise earned TTM net income of $34.28B with EPS up 30.8% YoY and a 2.72% yield. The thesis breaks if loan losses rise into a downturn and the 12.0x multiple is peak-cycle earnings.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "BAC",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 29.170000076293945,
+   "reason": "growth not steady: annual TTM-EPS growth rates +44.3%, +7.8%, +55.2% \u2014 one year (+7.8%) below +10%",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.22 <= 1.0",
+     "P/E 10.42 <= own 5y median 14.25",
+     "shares shrinking: 3y CAGR -2.94%",
+     "room to expand: revenue +4.1% YoY"
+    ],
+    "failed": [
+     "growth not steady: one of last 3 annual EPS growth rates +7.8% (<10%)",
+     "FCF/net income: null in bundle (no data = fail)",
+     "balance sheet: debt/inventory n/a for banks (skipped per SPEC section 3)"
+    ]
+   },
+   "story": "Bank of America's banking franchise earned TTM net income of $29.10B with EPS up 44.3% YoY and a 2.16% yield. The thesis breaks if the +7.8% growth year is the run rate and the cheap multiple reflects it.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "GS",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 207.22999572753906,
+   "reason": "growth not steady: annual TTM-EPS growth rates +85.8%, -32.4%, +78.8% \u2014 one year below +10%",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.11 <= 1.0",
+     "P/E 8.69 <= own 5y median 12.64",
+     "shares shrinking: 3y CAGR -3.93%"
+    ],
+    "failed": [
+     "growth not steady: one of last 3 annual EPS growth rates -32.4% (<10%)",
+     "FCF/net income -3.20 < 0.8",
+     "balance sheet: debt/inventory n/a for banks (skipped per SPEC section 3)",
+     "room to expand: revenue -0.4% YoY"
+    ]
+   },
+   "story": "Goldman's dealmaking/trading franchise earned TTM net income of $9.73B with EPS up 85.8% YoY. The thesis breaks if deal activity rolls over and the -32.4% earnings year repeats.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "UNH",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 217.32000732421875,
+   "reason": "FCF/net income 0.798 < 0.8",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.51 <= 1.0",
+     "P/E 16.32 <= own 5y median 21.37",
+     "growth steady: +10.8%, +44.5%, +30.2% all >10%",
+     "balance sheet: net cash +$5.95B",
+     "shares shrinking: 3y CAGR -0.11%",
+     "room to expand: revenue +10.4% YoY"
+    ],
+    "failed": [
+     "FCF/net income 0.798 < 0.8"
+    ]
+   },
+   "story": "UnitedHealth's insurance/optum franchise earned TTM net income of $12.99B on revenue growing 10.4% YoY. The thesis breaks if cash conversion stays below earnings while medical costs rise.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "JNJ",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 129.3800048828125,
+   "reason": "growth not steady: annual TTM-EPS growth rates +1302.3%, -72.6%, +52.4% \u2014 one year below +10% (growth_spike true; median used)",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.39 <= 1.0",
+     "P/E 21.46 <= own 5y median 82.88",
+     "balance sheet: net cash +$2.41B",
+     "FCF/net income 1.13 >= 0.8",
+     "room to expand: revenue +10.4% YoY"
+    ],
+    "failed": [
+     "growth not steady: one of last 3 annual EPS growth rates -72.6% (<10%)",
+     "shares CAGR: null in bundle (no data = fail)"
+    ]
+   },
+   "story": "Johnson & Johnson's pharma/consumer-health franchise earned TTM net income of $16.33B on revenue growing 10.4% YoY. The thesis breaks if the -72.6% earnings year reflects a real earnings break rather than a one-off.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "LLY",
+   "verdict": "DON'T BUY",
+   "category": "turnaround",
+   "entry": 111.83000183105469,
+   "reason": "survival arithmetic fails: cash $2.29B < total debt $11.07B",
+   "checklist": {
+    "passed": [],
+    "failed": [
+     "survival: cash $2.29B < total debt $11.07B",
+     "debt falling QoQ: no quarterly debt series in bundle (no data = fail)",
+     "recovery plan: not reached (survival fails first)"
+    ]
+   },
+   "story": "Eli Lilly's pharma franchise earned TTM net income of $7.84B but TTM EPS fell 57.9% YoY to $7.97 and revenue fell 2.7% YoY. The thesis breaks if debt stays far above cash and no funded recovery plan is visible.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "CAT",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 126.30999755859375,
+   "reason": "no trough: TTM EPS +108.5% YoY \u2014 record earnings, and P/E 11.76 after record earnings is the cyclical danger signal",
+   "checklist": {
+    "passed": [
+     "inventories cleaned out: inventory +6.7% YoY < revenue +8.9% YoY",
+     "dividend not cut in 12m"
+    ],
+    "failed": [
+     "trough earnings: TTM EPS +108.5% YoY (not down >=20%, not <=0)",
+     "balance sheet: net cash and debt/equity null in bundle (no data = fail)",
+     "capacity/product prices: not reached (fundamentals fail first)"
+    ]
+   },
+   "story": "Caterpillar sells construction/mining machinery; TTM net income is $6.28B with EPS up 108.5% YoY. The thesis breaks if these are peak-cycle earnings and the order book rolls over.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "HON",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 169.19999484728243,
+   "reason": "no trough: TTM EPS +341.1% YoY \u2014 record earnings, not a trough",
+   "checklist": {
+    "passed": [
+     "dividend not cut in 12m"
+    ],
+    "failed": [
+     "trough earnings: TTM EPS +341.1% YoY (not down >=20%, not <=0)",
+     "inventories not cleaned out: inventory -4.0% YoY vs revenue -8.7% YoY (inv-minus-rev +4.6pp)",
+     "balance sheet: net cash -$4.40B, debt/equity 0.71",
+     "capacity/product prices: not reached (fundamentals fail first)"
+    ]
+   },
+   "story": "Honeywell's industrial/aerospace franchise earned TTM net income of $7.02B with EPS up 341.1% YoY on revenue down 8.7% YoY. The thesis breaks if the earnings spike is a one-off and the cycle turns while inventories are still building relative to sales.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "GE",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 8.940000143531798,
+   "reason": "inventories not cleaned out: inventory -2.5% YoY vs revenue -3.8% YoY (inv-minus-rev +1.3pp)",
+   "checklist": {
+    "passed": [
+     "trough earnings: TTM EPS -$2.16 (<=0)",
+     "balance sheet: net cash +$3.06B"
+    ],
+    "failed": [
+     "inventories not cleaned out: inventory -2.5% YoY vs revenue -3.8% YoY",
+     "dividend cut in last 12m (True)",
+     "capacity/product prices: not reached (fundamentals fail first)"
+    ]
+   },
+   "story": "GE's industrial franchise lost TTM net income of $18.29B with TTM EPS of -$2.16 and revenue down 3.8% YoY. The thesis breaks if inventories are not clearing and the dividend cut signals deeper trouble.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "HD",
+   "verdict": "DON'T BUY",
+   "category": "turnaround",
+   "entry": 232.02000427246094,
+   "reason": "survival arithmetic fails: cash $2.55B < total debt $9.75B",
+   "checklist": {
+    "passed": [],
+    "failed": [
+     "survival: cash $2.55B < total debt $9.75B",
+     "debt falling QoQ: no quarterly debt series in bundle (no data = fail)",
+     "recovery plan: not reached (survival fails first)"
+    ]
+   },
+   "story": "Home Depot's home-improvement retail franchise earned TTM net income of $2.95B with TTM EPS down 66.8% YoY to $2.82. The thesis breaks if cash stays well below debt and no funded recovery plan is visible.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "WMT",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 118.68000411987305,
+   "reason": "div-adj PEG missing (null) in bundle (no data = fail)",
+   "checklist": {
+    "passed": [
+     "payout 47.5% < 70%, no dividend cut in 5y"
+    ],
+    "failed": [
+     "div-adj PEG: null in bundle (no data = fail)",
+     "P/E 26.73 > own 5y 40th percentile 16.42",
+     "debt rising YoY +44.5%",
+     "diworseification: not reached (fundamentals fail first)"
+    ]
+   },
+   "story": "Walmart's retail franchise earned TTM net income of $12.85B on revenue growing 1.5% YoY with a 1.78% yield. The thesis breaks if the 26.7x multiple keeps compressing while debt rises 44.5% YoY.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "PG",
+   "verdict": "DON'T BUY",
+   "category": "turnaround",
+   "entry": 124.37999725341797,
+   "reason": "survival arithmetic fails: cash $4.24B < total debt $32.83B",
+   "checklist": {
+    "passed": [],
+    "failed": [
+     "survival: cash $4.24B < total debt $32.83B",
+     "debt falling QoQ: no quarterly debt series in bundle (no data = fail)",
+     "recovery plan: not reached (survival fails first)"
+    ]
+   },
+   "story": "Procter & Gamble's consumer-brands franchise earned TTM net income of $3.92B with TTM EPS down 62.8% YoY to $1.36. The thesis breaks if cash stays far below debt and no funded recovery plan is visible.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "PEP",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 137.10000610351562,
+   "reason": "dividend yield 2.75% < 3%",
+   "checklist": {
+    "passed": [
+     "payout 41.8% < 70%, no dividend cut in 5y",
+     "debt not rising YoY (-16.2%)"
+    ],
+    "failed": [
+     "dividend yield 2.75% < 3% (the dividend IS the return)",
+     "shares CAGR: null in bundle (no data = fail)"
+    ]
+   },
+   "story": "PepsiCo's snacks/beverages franchise earned TTM net income of $12.80B on revenue growing 1.4% YoY. The thesis breaks if the 2.75% yield is the whole return and it is below the 3% slow-grower floor.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "XOM",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 70.61000061035156,
+   "reason": "no trough: TTM EPS -15.5% YoY, short of the >=20% trough",
+   "checklist": {
+    "passed": [
+     "inventories cleaned out: inventory 0.0% YoY < revenue +5.2% YoY",
+     "balance sheet: debt/equity 0.14 < 0.5",
+     "dividend not cut in 12m"
+    ],
+    "failed": [
+     "trough earnings: TTM EPS -15.5% YoY (not down >=20%)",
+     "product prices: WTI -7.5% over 3m (falling)",
+     "capacity: not reached (fundamentals fail first)"
+    ]
+   },
+   "story": "Exxon's oil/gas franchise earned TTM net income of $17.72B with EPS down 15.5% YoY and a 4.79% yield. The thesis breaks if WTI keeps falling and the earnings decline deepens into a real trough.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "CVX",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 118.5999984741211,
+   "reason": "no trough: TTM EPS +21.6% YoY \u2014 earnings rising, not a trough",
+   "checklist": {
+    "passed": [
+     "inventories cleaned out: inventory +2.5% YoY < revenue +4.3% YoY",
+     "balance sheet: debt/equity 0.25 < 0.5",
+     "dividend not cut in 12m"
+    ],
+    "failed": [
+     "trough earnings: TTM EPS +21.6% YoY (not down >=20%, not <=0)",
+     "product prices: WTI -7.5% over 3m (falling)",
+     "capacity: not reached (fundamentals fail first)"
+    ]
+   },
+   "story": "Chevron's oil/gas franchise earned TTM net income of $14.73B with EPS up 21.6% YoY and a 3.95% yield. The thesis breaks if WTI keeps falling and these earnings prove to be the cycle peak.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "LIN",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 193.72000122070312,
+   "reason": "trough earnings unproven: TTM EPS YoY missing (null) in bundle, TTM EPS $11.77 positive",
+   "checklist": {
+    "passed": [
+     "balance sheet: debt/equity 0.25 < 0.5",
+     "dividend not cut in 12m"
+    ],
+    "failed": [
+     "trough earnings: TTM EPS YoY null (no data = fail)",
+     "inventories: inventory/revenue YoY null in bundle (no data = fail)",
+     "capacity/product prices: not reached (fundamentals fail first)"
+    ]
+   },
+   "story": "Linde's industrial-gases franchise earned TTM net income of $4.01B. The thesis breaks if the missing earnings history hides peak-cycle earnings being paid for as growth.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "NEE",
+   "verdict": "DON'T BUY",
+   "category": "turnaround",
+   "entry": 232.99000549316406,
+   "reason": "survival arithmetic fails: cash $1.02B < total debt $7.77B",
+   "checklist": {
+    "passed": [],
+    "failed": [
+     "survival: cash $1.02B < total debt $7.77B",
+     "debt falling QoQ: no quarterly debt series in bundle (no data = fail); debt YoY +84.6% (rising)",
+     "recovery plan: not reached (survival fails first)"
+    ]
+   },
+   "story": "NextEra's regulated-utility/renewables franchise earned TTM net income of $3.34B with TTM EPS down 59.8% YoY to $6.95 and a 2.09% yield. The thesis breaks if debt keeps rising while cash stays far below it.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMGN",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 193.50999450683594,
+   "reason": "div-adj PEG 1.016 > 1.0",
+   "checklist": {
+    "passed": [
+     "P/E 15.33 <= own 5y median 17.31",
+     "FCF/net income 1.14 >= 0.8",
+     "shares shrinking: 3y CAGR -7.01%"
+    ],
+    "failed": [
+     "div-adj PEG 1.016 > 1.0",
+     "growth not steady: one of last 3 annual EPS growth rates -67.2% (<10%)",
+     "balance sheet: net cash -$27.09B, debt/equity 3.02",
+     "room to expand: revenue +1.6% YoY, limited expansion evidence"
+    ]
+   },
+   "story": "Amgen's biotech franchise earned TTM net income of $7.96B with EPS up 250.6% YoY on revenue growing 1.6% YoY. The thesis breaks if the earnings spike does not repeat and the debt load constrains the pipeline.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "CRM",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 148.44000244140625,
+   "reason": "div-adj PEG missing (null) in bundle (no data = fail)",
+   "checklist": {
+    "passed": [
+     "P/E 124.74 <= own 5y 40th percentile 157.46",
+     "payout 0.0% < 70%, no dividend cut in 5y",
+     "debt not rising YoY (-19.0%)"
+    ],
+    "failed": [
+     "div-adj PEG: null in bundle (no data = fail)",
+     "diworseification: not reached (fundamentals fail first)"
+    ]
+   },
+   "story": "Salesforce's cloud-software franchise earned TTM net income of $1.24B on revenue growing 30.8% YoY with no dividend. The thesis breaks if the 124.7x multiple keeps compressing while earnings stay thin.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "ORCL",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 55.029998779296875,
+   "reason": "div-adj PEG 1.64 > 1.0",
+   "checklist": {
+    "passed": [
+     "P/E 18.16 <= own 5y 40th percentile 19.18",
+     "payout 28.4% < 70%, no dividend cut in 5y"
+    ],
+    "failed": [
+     "div-adj PEG 1.64 > 1.0",
+     "debt rising YoY +20.1%",
+     "diworseification: not reached (fundamentals fail first)"
+    ]
+   },
+   "story": "Oracle's database/cloud franchise earned TTM net income of $10.96B with EPS up 218.9% YoY on revenue down 0.8% YoY. The thesis breaks if the earnings spike is a one-off and debt keeps rising.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "ADBE",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 276.25,
+   "reason": "growth not steady: annual TTM-EPS growth rates +145.9%, +62.4%, -28.1% \u2014 one year below +10%",
+   "checklist": {
+    "passed": [
+     "div-adj PEG 0.79 <= 1.0",
+     "P/E 49.07 <= own 5y median 109.34",
+     "balance sheet: debt/equity 0.40 < 0.5",
+     "FCF/net income 1.36 >= 0.8",
+     "shares shrinking: 3y CAGR -0.82%"
+    ],
+    "failed": [
+     "growth not steady: one of last 3 annual EPS growth rates -28.1% (<10%)",
+     "room to expand: not evidenced from bundle (revenue YoY +242% looks like a tag artifact, not relied on)"
+    ]
+   },
+   "story": "Adobe's creative/cloud-software franchise earned TTM net income of $2.78B with EPS up 145.9% YoY. The thesis breaks if the -28.1% earnings year is the run rate and growth has stalled.",
+   "news_cited": [],
+   "press_gap": true
+  },
+  {
+   "ticker": "COST",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 288.1099853515625,
+   "reason": "div-adj PEG 10.78 > 1.0",
+   "checklist": {
+    "passed": [
+     "debt not rising YoY (-1.2%)"
+    ],
+    "failed": [
+     "div-adj PEG 10.78 > 1.0",
+     "P/E 104.77 > own 5y 40th percentile 29.86",
+     "payout 88.7% >= 70%",
+     "dividend cut in last 5y (True)",
+     "diworseification: not reached (fundamentals fail first)"
+    ]
+   },
+   "story": "Costco's warehouse-retail franchise earned TTM net income of $1.22B with TTM EPS of $2.75 and P/E 104.77. The thesis breaks if the multiple compresses toward its own 29.9x low end while the payout stays near 89%.",
+   "news_cited": [],
+   "press_gap": true
+  }
+ ]
+}
