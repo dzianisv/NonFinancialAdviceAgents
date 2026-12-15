@@ -1,0 +1,119 @@
+DIX/GEX backtest  data 2011-05-02..2026-12-14  n=3929 sessions
+Latest: 2026-12-14 SPX=6984.58 DIX=43.00% GEX=$-0.34B  DIX 252d percentile=17th
+Median DIX by year: 2011=44.0  2012=42.7  2013=40.9  2014=39.5  2015=42.1  2016=43.8  2017=41.9  2018=41.3  2019=42.5  2020=43.2  2021=42.7  2022=47.1  2023=48.4  2024=46.4  2025=47.3  2026=45.2
+
+== Forward 21 sessions, FIXED bands (skill's old rule) ==
+-- 2011-2018 (paper sample)  base n=1930 mean= +0.79% median= +1.22% hit=65.5% p10= -3.66% p90= +4.45%
+   DIX>=45%  n= 253 mean= +2.12% median= +2.12% hit=76.3% p10= -2.29% p90= +6.84%
+   40-45%    n=1179 mean= +0.72% median= +1.25% hit=66.5% p10= -3.71% p90= +4.20%
+   DIX<=40%  n= 498 mean= +0.27% median= +0.58% hit=57.6% p10= -4.42% p90= +4.26%
+-- 2019-2021  base n= 757 mean= +1.73% median= +2.48% hit=75.6% p10= -3.17% p90= +6.30%
+   DIX>=45%  n= 143 mean= +3.97% median= +4.20% hit=86.0% p10= -1.00% p90= +8.84%
+   40-45%    n= 524 mean= +1.38% median= +2.36% hit=76.0% p10= -2.87% p90= +5.47%
+   DIX<=40%  n=  90 mean= +0.25% median= +0.80% hit=56.7% p10= -5.44% p90= +6.04%
+-- 2022+ (level shift)  base n=1221 mean= +0.89% median= +1.30% hit=63.0% p10= -5.00% p90= +5.72%
+   DIX>=45%  n= 935 mean= +0.93% median= +1.39% hit=64.3% p10= -5.18% p90= +5.63%
+   40-45%    n= 279 mean= +0.81% median= +0.92% hit=59.5% p10= -4.43% p90= +5.95%
+   DIX<=40%  n=   7 mean= +0.20% median= -1.86% hit=28.6% p10= -4.19% p90=+12.49%
+-- ALL  base n=3908 mean= +1.01% median= +1.45% hit=66.7% p10= -4.19% p90= +5.32%
+   DIX>=45%  n=1331 mean= +1.48% median= +1.88% hit=68.9% p10= -4.53% p90= +6.31%
+   40-45%    n=1982 mean= +0.91% median= +1.49% hit=68.0% p10= -3.66% p90= +4.85%
+   DIX<=40%  n= 595 mean= +0.26% median= +0.57% hit=57.1% p10= -4.64% p90= +4.31%
+
+== Forward 60 sessions, FIXED bands (skill's old rule) ==
+-- 2011-2018 (paper sample)  base n=1930 mean= +2.42% median= +3.24% hit=74.7% p10= -5.10% p90= +8.13%
+   DIX>=45%  n= 253 mean= +5.36% median= +5.72% hit=90.1% p10= +0.09% p90=+10.75%
+   40-45%    n=1179 mean= +2.21% median= +3.18% hit=74.1% p10= -5.68% p90= +7.61%
+   DIX<=40%  n= 498 mean= +1.42% median= +2.06% hit=68.3% p10= -5.22% p90= +7.44%
+-- 2019-2021  base n= 757 mean= +4.35% median= +5.46% hit=80.6% p10= -5.22% p90=+11.83%
+   DIX>=45%  n= 143 mean= +6.50% median= +8.13% hit=79.7% p10= -6.99% p90=+16.23%
+   40-45%    n= 524 mean= +3.53% median= +5.06% hit=81.1% p10= -5.22% p90=+10.31%
+   DIX<=40%  n=  90 mean= +5.70% median= +5.29% hit=78.9% p10= -2.75% p90=+11.20%
+-- 2022+ (level shift)  base n=1182 mean= +2.91% median= +3.53% hit=73.0% p10= -6.32% p90=+10.58%
+   DIX>=45%  n= 910 mean= +2.90% median= +3.51% hit=71.8% p10= -6.51% p90=+10.65%
+   40-45%    n= 267 mean= +2.96% median= +3.60% hit=77.5% p10= -5.41% p90= +9.43%
+   DIX<=40%  n=   5 mean= +3.67% median= +1.12% hit=60.0% p10= -1.86% p90=+15.98%
+-- ALL  base n=3869 mean= +2.95% median= +3.64% hit=75.3% p10= -5.51% p90= +9.79%
+   DIX>=45%  n=1306 mean= +3.77% median= +4.67% hit=76.2% p10= -5.79% p90=+11.41%
+   40-45%    n=1970 mean= +2.66% median= +3.57% hit=76.4% p10= -5.53% p90= +8.90%
+   DIX<=40%  n= 593 mean= +2.09% median= +2.39% hit=69.8% p10= -4.91% p90= +8.40%
+
+== Forward 21 sessions, trailing-252d PERCENTILE quintiles ==
+-- 2011-2018 (paper sample)
+   Q1 (0-20th pct) n= 429 mean= +0.73% median= +1.02% hit=62.9% p10= -2.75% p90= +4.07%
+   Q2 (20-40th pct) n= 309 mean= +0.76% median= +1.41% hit=69.3% p10= -3.85% p90= +4.01%
+   Q3 (40-60th pct) n= 313 mean= +0.69% median= +1.08% hit=64.2% p10= -4.10% p90= +4.12%
+   Q4 (60-80th pct) n= 280 mean= +0.81% median= +1.13% hit=65.0% p10= -3.21% p90= +4.45%
+   Q5 (80-100th pct) n= 342 mean= +1.40% median= +1.58% hit=75.1% p10= -1.87% p90= +4.75%
+-- 2019-2021
+   Q1 (0-20th pct) n= 125 mean= +0.90% median= +1.64% hit=61.6% p10= -5.33% p90= +6.04%
+   Q2 (20-40th pct) n= 128 mean= +0.92% median= +1.95% hit=71.9% p10= -3.66% p90= +5.24%
+   Q3 (40-60th pct) n= 160 mean= +0.94% median= +2.51% hit=73.8% p10= -2.87% p90= +5.17%
+   Q4 (60-80th pct) n= 159 mean= +2.25% median= +2.94% hit=81.8% p10= -1.52% p90= +5.81%
+   Q5 (80-100th pct) n= 176 mean= +2.87% median= +3.15% hit=83.0% p10= -1.78% p90= +7.51%
+-- 2022+ (level shift)
+   Q1 (0-20th pct) n= 246 mean= +1.37% median= +1.61% hit=65.4% p10= -3.19% p90= +5.60%
+   Q2 (20-40th pct) n= 248 mean= +1.54% median= +1.35% hit=67.7% p10= -3.29% p90= +5.95%
+   Q3 (40-60th pct) n= 216 mean= +0.54% median= +1.06% hit=62.0% p10= -5.04% p90= +5.25%
+   Q4 (60-80th pct) n= 231 mean= +0.68% median= +1.62% hit=63.6% p10= -6.90% p90= +6.03%
+   Q5 (80-100th pct) n= 273 mean= +0.40% median= +1.07% hit=57.1% p10= -6.34% p90= +5.89%
+-- ALL
+   Q1 (0-20th pct) n= 800 mean= +0.95% median= +1.22% hit=63.5% p10= -3.21% p90= +4.68%
+   Q2 (20-40th pct) n= 685 mean= +1.07% median= +1.46% hit=69.2% p10= -3.40% p90= +4.98%
+   Q3 (40-60th pct) n= 689 mean= +0.70% median= +1.32% hit=65.7% p10= -4.45% p90= +4.89%
+   Q4 (60-80th pct) n= 670 mean= +1.10% median= +1.62% hit=68.5% p10= -4.28% p90= +5.47%
+   Q5 (80-100th pct) n= 791 mean= +1.38% median= +1.84% hit=70.7% p10= -4.96% p90= +5.93%
+
+== Forward 60 sessions, trailing-252d PERCENTILE quintiles ==
+-- 2011-2018 (paper sample)
+   Q1 (0-20th pct) n= 429 mean= +2.75% median= +3.04% hit=75.1% p10= -2.58% p90= +8.12%
+   Q2 (20-40th pct) n= 309 mean= +2.38% median= +3.22% hit=79.0% p10= -3.44% p90= +7.38%
+   Q3 (40-60th pct) n= 313 mean= +2.27% median= +2.80% hit=77.6% p10= -4.22% p90= +7.12%
+   Q4 (60-80th pct) n= 280 mean= +2.43% median= +3.28% hit=77.5% p10= -5.15% p90= +7.50%
+   Q5 (80-100th pct) n= 342 mean= +3.33% median= +4.15% hit=80.7% p10= -3.69% p90= +8.50%
+-- 2019-2021
+   Q1 (0-20th pct) n= 125 mean= +5.30% median= +5.40% hit=80.8% p10= -3.09% p90=+11.45%
+   Q2 (20-40th pct) n= 128 mean= +4.18% median= +5.49% hit=83.6% p10= -5.56% p90=+10.85%
+   Q3 (40-60th pct) n= 160 mean= +3.51% median= +5.14% hit=81.9% p10= -6.00% p90= +9.44%
+   Q4 (60-80th pct) n= 159 mean= +3.74% median= +5.33% hit=81.8% p10= -4.53% p90= +9.88%
+   Q5 (80-100th pct) n= 176 mean= +4.49% median= +6.37% hit=75.0% p10= -8.77% p90=+14.84%
+-- 2022+ (level shift)
+   Q1 (0-20th pct) n= 237 mean= +4.27% median= +4.03% hit=88.2% p10= -1.09% p90=+10.66%
+   Q2 (20-40th pct) n= 244 mean= +3.74% median= +3.42% hit=79.5% p10= -3.87% p90=+10.92%
+   Q3 (40-60th pct) n= 210 mean= +3.46% median= +3.42% hit=74.8% p10= -5.20% p90=+10.99%
+   Q4 (60-80th pct) n= 226 mean= +2.52% median= +4.17% hit=68.6% p10= -8.37% p90=+10.46%
+   Q5 (80-100th pct) n= 258 mean= +0.97% median= +1.55% hit=57.0% p10= -9.37% p90= +9.75%
+-- ALL
+   Q1 (0-20th pct) n= 791 mean= +3.61% median= +3.64% hit=79.9% p10= -2.54% p90= +9.31%
+   Q2 (20-40th pct) n= 681 mean= +3.21% median= +3.54% hit=80.0% p10= -3.93% p90= +9.56%
+   Q3 (40-60th pct) n= 683 mean= +2.93% median= +3.42% hit=77.7% p10= -4.81% p90= +9.30%
+   Q4 (60-80th pct) n= 665 mean= +2.77% median= +3.88% hit=75.5% p10= -6.22% p90= +9.35%
+   Q5 (80-100th pct) n= 776 mean= +2.81% median= +3.99% hit=71.5% p10= -7.16% p90=+10.84%
+
+== Non-overlapping episodes (enter signal, skip 60 sessions) ==
+   DIX>=45%                 2011-2018 (paper sample)   n=  18 mean= +4.22% median= +3.53% hit=94.4% p10= +0.09% p90=+12.53%
+   DIX>=45%                 2019-2021                  n=  11 mean= +5.05% median= +7.53% hit=81.8% p10= -8.77% p90=+12.92%
+   DIX>=45%                 2022+ (level shift)        n=  20 mean= +2.63% median= +3.40% hit=70.0% p10= -4.49% p90= +9.38%
+   DIX>=45%                 ALL                        n=  47 mean= +3.92% median= +4.48% hit=80.9% p10= -4.04% p90=+13.18%
+   DIX top-quintile pct     2011-2018 (paper sample)   n=  20 mean= +2.37% median= +2.65% hit=85.0% p10= -3.34% p90= +7.53%
+   DIX top-quintile pct     2019-2021                  n=  11 mean= +5.29% median= +7.53% hit=81.8% p10= -1.75% p90=+11.51%
+   DIX top-quintile pct     2022+ (level shift)        n=  17 mean= +3.67% median= +5.16% hit=64.7% p10= -8.93% p90=+13.93%
+   DIX top-quintile pct     ALL                        n=  48 mean= +3.69% median= +3.68% hit=79.2% p10= -4.04% p90=+11.51%
+   DIX bottom-quintile pct  2011-2018 (paper sample)   n=  23 mean= +1.98% median= +2.49% hit=69.6% p10= -1.98% p90= +7.61%
+   DIX bottom-quintile pct  2019-2021                  n=  10 mean= +1.84% median= +5.89% hit=80.0% p10= -4.25% p90= +9.78%
+   DIX bottom-quintile pct  2022+ (level shift)        n=  18 mean= +3.58% median= +3.70% hit=77.8% p10= -6.92% p90= +8.93%
+   DIX bottom-quintile pct  ALL                        n=  50 mean= +2.55% median= +3.20% hit=74.0% p10= -3.95% p90= +8.62%
+
+== GEX sign -> next 21 sessions (return + realized vol, ann.) ==
+   2011-2018 (paper sample)   GEX<0   n= 136 mean= +2.79% median= +2.98% hit=74.3% p10= -2.94% p90= +8.80%  medVol=19.3%
+   2011-2018 (paper sample)   GEX>=0  n=1794 mean= +0.64% median= +1.13% hit=64.8% p10= -3.68% p90= +4.18%  medVol=10.4%
+   2019-2021                  GEX<0   n=  65 mean= +4.23% median= +5.19% hit=83.1% p10=-14.67% p90=+14.59%  medVol=16.9%
+   2019-2021                  GEX>=0  n= 692 mean= +1.50% median= +2.29% hit=74.9% p10= -2.90% p90= +5.67%  medVol=12.6%
+   2022+ (level shift)        GEX<0   n= 146 mean= +1.90% median= +2.44% hit=61.6% p10= -6.98% p90= +9.21%  medVol=23.3%
+   2022+ (level shift)        GEX>=0  n=1075 mean= +0.76% median= +1.27% hit=63.2% p10= -4.91% p90= +5.20%  medVol=12.6%
+   ALL                        GEX<0   n= 347 mean= +2.68% median= +3.42% hit=70.6% p10= -5.04% p90=+10.14%  medVol=20.8%
+   ALL                        GEX>=0  n=3561 mean= +0.84% median= +1.34% hit=66.3% p10= -4.12% p90= +4.90%  medVol=11.5%
+
+Caveats: overlapping windows inflate n in band/quintile tables (episodes table is the honest count);
+SPX price return only (no dividends); DIX level shifted up after 2022 (see yearly medians),
+so fixed bands compare different regimes; percentile uses prior 252 sessions only (no look-ahead).

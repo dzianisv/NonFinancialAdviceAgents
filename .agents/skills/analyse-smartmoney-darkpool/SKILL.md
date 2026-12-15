@@ -6,7 +6,7 @@ description: >-
   TRF short-volume data, and large block prints. The key inversion: high
   dark-pool SHORT volume = market makers hedging institutional BUYS, so HIGH DIX = ACCUMULATING / bullish tilt (SqueezeMetrics "Short is Long").
   Read DIX as trailing-252-session percentile, not fixed 45/40 bands: our backtest
-  (backtests/dix_backtest.py) shows fixed bands died after the 2022 level shift. Trigger
+  (backtests/dix/dix_backtest.py) shows fixed bands died after the 2022 level shift. Trigger
   phrases: "dark pool activity", "DIX read", "are institutions accumulating
   off-exchange", "dark pool index", "block prints on TICKER", "is smart money
   buying in dark pools", "off-exchange volume signal". DIX is index-level (S&P
@@ -62,7 +62,7 @@ naked short selling or bearish accumulation.**
 
 SqueezeMetrics documents this empirically in "Short is Long" (2018): DIX at or above ~45% was associated
 with positive forward S&P 500 returns over the following 1–3 months. **Our backtest
-(`backtests/dix_backtest.py`, results `backtests/results/dix_summary.txt`, run 2026-12-15 on
+(`backtests/dix/dix_backtest.py`, results `backtests/dix/results/dix_summary.txt`, run 2026-12-15 on
 2011-05-02..2026-12-14) reproduced the paper in its sample** (>=45%: mean +5.36% next 60 sessions,
 90.1% hit, vs +2.42% base, 2011-2018) **and found the fixed bands dead after the 2022 level shift**
 (median DIX 39.5% in 2014 -> 47.3% in 2025; 2022+ >=45% mean +2.90% vs +2.91% base, <=40% occurred
