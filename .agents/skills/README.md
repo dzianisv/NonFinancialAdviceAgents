@@ -724,7 +724,7 @@ Run notification-first; paper-trade before live; hard caps in code outside the L
 
 ---
 
-## Migrated from dzianisv/skills (2026-12-14)
+## Migrated from dzianisv/skills (2026-12-14, overlaps consolidated same day)
 
 Canonical home for the financial-analyst and crypto skills below is now this repo
 (`.agents/skills/`). The `dzianisv/skills` copies are removed; do not re-add them there.
@@ -738,8 +738,8 @@ Canonical home for the financial-analyst and crypto skills below is now this rep
 | `analyst-hedgefund` | Lynch-first WHAT, momentum/options/dips WHEN, collars bound downside | `stocks-advisor` is the 6-seat panel; this is the Lynch-veto entry/hedge path |
 | `analyst-crypto` | Lynch valuation for tokens: protocol revenue, P/S, buybacks/staking counted once | `analyse-comprehensive-crypto` orchestrates seats; this values the token |
 | `stocks-report` | Weekly Trump/Pelosi/Berkshire/Bridgewater watchlist, Lynch-analysed | `smart-money-weekly` is the filings digest; this is the watchlist report |
-| `smart-money-signals` | Canonical smart-money sources, price rules, warning definitions, weighting | `analyse-smartmoney*` are conductor + spokes; this is the shared rulebook |
-| `stocks-dip-alert` | Holdings/VOO/QQQ −15% dip alert + Form 4 insider-selling warning | `dip-scanner` is S&P 100/crypto −20–30%, regime-gated |
+| `analyse-smartmoney` (rulebook) | `smart-money-signals` absorbed into `references/signals-rulebook.md`: sources, price rules, warning definitions, weighting, BUY recipe | Spokes fetch/interpret; rulebook wins on conflict |
+| `dip-scanner` (watchlist mode) | `stocks-dip-alert` absorbed into `references/watchlist-dip-alert.md` + `scripts/build_dip_chart.py`: holdings/VOO/QQQ −15%, action-only notify | Universe scan stays S&P 100/crypto, regime/F&G-gated; watchlist mode uses BUY recipe, no RISK_ON gate |
 | `whale-options-flow` | Daily whale call/put premium, strikes/expiries, implied price | `analyse-smartmoney-options` is the panel spoke |
 | `tradingview-news` | Verified per-ticker news, cross-checked | `read-news` is the broad feed front door |
 | `crypto-portfolio-sentry` | DeFi broken-story watch: depegs, collateral, pool/vault health | Supersedes `defi-pnl` / `crypto-portfolio` (see PR #98, rework to point here) |
