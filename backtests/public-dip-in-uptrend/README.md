@@ -57,6 +57,23 @@ filter working, not a bug.
 No ETF beats SMH on CAGR. MDY/RSP are better risk-adjusted (half the
 drawdown, two-thirds the return).
 
+## Semiconductor ETFs (dip-in-uptrend)
+
+| ETF | Trades | Win | CAGR | Max DD | Buy-hold CAGR |
+|---|---|---|---|---|---|
+| SMH | 49 | 71% | +14.4% | -18.7% | +27.7% |
+| FTXL | 53 | 66% | +14.4% | -30.6% | +22.4% |
+| SOXX | 53 | 64% | +9.4% | -31.1% | +25.1% |
+| XSD | 53 | 66% | +8.5% | -21.4% | +21.8% |
+| PSI | 51 | 59% | +6.3% | -36.2% | +21.7% |
+| SOXQ (from 2021) | 27 | 63% | +5.5% | -29.1% | +22.3% |
+| SOXL (3x) | 70 | 59% | +3.4% | -60.9% | +16.2% |
+| USD (2x) | 68 | 57% | +2.5% | -47.1% | +36.0% |
+
+SMH is the best semiconductor ETF for this strategy: same CAGR as FTXL with
+far less drawdown. Leveraged versions (USD, SOXL) destroy the strategy —
+volatility triggers the -10% stop constantly.
+
 ## Mag7 single names (dip-in-uptrend)
 
 | Stock | Trades | Win | CAGR | Max DD | Above 200EMA 2026-12-15 |
