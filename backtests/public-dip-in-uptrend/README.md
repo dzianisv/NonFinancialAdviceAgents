@@ -41,15 +41,48 @@ State on 2026-12-15: SMH, QQQ, VOO, GOOG, TSM all below their 200-day EMA.
 The uptrend filter blocks all buys until the trend recovers. That is the
 filter working, not a bug.
 
+## ETF sweep (46 ETFs, dip-in-uptrend, top by CAGR/DD)
+
+| ETF | Trades | Win | CAGR | Max DD | CAGR/DD |
+|---|---|---|---|---|---|
+| MDY | 44 | 66% | +9.3% | -11.4% | 0.82 |
+| SMH | 49 | 71% | +14.4% | -18.7% | 0.77 |
+| RSP | 45 | 69% | +8.5% | -11.7% | 0.73 |
+| IWM | 41 | 68% | +7.3% | -12.4% | 0.59 |
+| VGT | 42 | 64% | +10.1% | -17.9% | 0.56 |
+| SPY | 43 | 81% | +7.6% | -14.6% | 0.52 |
+| PPA | 44 | 70% | +9.7% | -19.0% | 0.51 |
+| QQQ | 42 | 74% | +8.3% | -20.0% | 0.42 |
+
+No ETF beats SMH on CAGR. MDY/RSP are better risk-adjusted (half the
+drawdown, two-thirds the return).
+
+## Mag7 single names (dip-in-uptrend)
+
+| Stock | Trades | Win | CAGR | Max DD | Above 200EMA 2026-12-15 |
+|---|---|---|---|---|---|
+| NVDA | 56 | 68% | +21.7% | -27.8% | no |
+| MSFT | 41 | 68% | +8.3% | -27.0% | no |
+| GOOG | 45 | 60% | +7.9% | -35.6% | no |
+| AMZN | 49 | 55% | +4.9% | -28.3% | yes |
+| META | 42 | 62% | +4.2% | -40.0% | yes |
+| AAPL | 43 | 53% | +3.7% | -33.5% | yes |
+| TSLA | 50 | 56% | -0.9% | -67.3% | no |
+
+Only NVDA beats SMH; the rest are worse, TSLA negative. Single-name risk
+without single-name return.
+
 ## Template comparison (same exit framework)
 
-SMH: dip-in-uptrend +14.4% CAGR / -18.7% DD; grid -5%/+5% +13.7% / -32.3%;
-basic dip -3% day +10.3% / -40.8%; RSI<30 +6.7% / -15.3%; Bollinger lower
-+2.1%; cross below 200SMA -0.9%; buy-close/sell-open +0.1%.
-
-QQQ: dip-in-uptrend +8.3% / -20.0%; RSI<30 +7.8% / -20.0%; grid +4.3%;
-basic dip +1.6%; Bollinger +1.5%; cross below 200SMA -3.1%;
-buy-close/sell-open -12.1% CAGR.
+| Template | SMH CAGR | SMH DD | QQQ CAGR | QQQ DD |
+|---|---|---|---|---|
+| Dip-in-uptrend | +14.4% | -18.7% | +8.3% | -20.0% |
+| Grid -5%/+5% | +13.7% | -32.3% | +4.3% | -27.6% |
+| Basic dip -3% day | +10.3% | -40.8% | +1.6% | -27.1% |
+| RSI<30 buy | +6.7% | -15.3% | +7.8% | -20.0% |
+| Bollinger lower band | +2.1% | -28.4% | +1.5% | -25.1% |
+| Cross below 200SMA | -0.9% | -29.8% | -3.1% | -31.1% |
+| Buy close / sell open | +0.1% | — | -12.1% | — |
 
 Dip-in-uptrend is the best template tested on both assets. The prior live
 agent rule (TSM -3% day and VOO -2% day, buy $100) backtested +53.6% total,
