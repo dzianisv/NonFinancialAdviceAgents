@@ -721,3 +721,30 @@ robinhood-connector ───── Robinhood agentic MCP (notification → live
 
 Backtest evidence in `../research/` and `../backtests/`. Strategy written up in `../strategy/` (v3 current).
 Run notification-first; paper-trade before live; hard caps in code outside the LLM.
+
+---
+
+## Migrated from dzianisv/skills (2026-12-14)
+
+Canonical home for the financial-analyst and crypto skills below is now this repo
+(`.agents/skills/`). The `dzianisv/skills` copies are removed; do not re-add them there.
+
+| Skill | Job | Closest existing skill — why both stay |
+|---|---|---|
+| `alert-stocks-uptrend` | VOO/QQQ falling-knife / interest-returned: VIX fade + weekly close location + dollar vs 10-week average; 30-week MA reclaim | `regime-detection` sets exposure; this is the index knife alert |
+| `alert-crypto-uptrend` | BTC knife / interest / capitulation states + hourly premium/volume signal | `dip-scanner` screens drawdowns; this is the BTC state monitor |
+| `analyst-peter-lynch` | Canonical Lynch framework + category checklists | `analyse-fundamental` is valuation context; Lynch is the stock-picking lens |
+| `analyst-weinstein` | Weinstein stage analysis + `stage_check.py` | `analyse-technical` is the general technical lens |
+| `analyst-hedgefund` | Lynch-first WHAT, momentum/options/dips WHEN, collars bound downside | `stocks-advisor` is the 6-seat panel; this is the Lynch-veto entry/hedge path |
+| `analyst-crypto` | Lynch valuation for tokens: protocol revenue, P/S, buybacks/staking counted once | `analyse-comprehensive-crypto` orchestrates seats; this values the token |
+| `stocks-report` | Weekly Trump/Pelosi/Berkshire/Bridgewater watchlist, Lynch-analysed | `smart-money-weekly` is the filings digest; this is the watchlist report |
+| `smart-money-signals` | Canonical smart-money sources, price rules, warning definitions, weighting | `analyse-smartmoney*` are conductor + spokes; this is the shared rulebook |
+| `stocks-dip-alert` | Holdings/VOO/QQQ −15% dip alert + Form 4 insider-selling warning | `dip-scanner` is S&P 100/crypto −20–30%, regime-gated |
+| `whale-options-flow` | Daily whale call/put premium, strikes/expiries, implied price | `analyse-smartmoney-options` is the panel spoke |
+| `tradingview-news` | Verified per-ticker news, cross-checked | `read-news` is the broad feed front door |
+| `crypto-portfolio-sentry` | DeFi broken-story watch: depegs, collateral, pool/vault health | Supersedes `defi-pnl` / `crypto-portfolio` (see PR #98, rework to point here) |
+| `protocol-exposure-scan` | Every protocol/contract wallets touched; yield + entry/exit terms | `analyse-onchain` is the lens; this is the exposure inventory |
+
+Not migrated (backtest copy already canonical, newer/larger): `macro-panel`,
+`stocks-advisor-fast`. `hedge-analyst` was already only a MOVED pointer to
+`analyst-hedgefund` and is not carried over.
