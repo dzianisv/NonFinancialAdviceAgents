@@ -22,6 +22,10 @@ This skill owns what happens below that: a named ticker, specific strikes, indiv
 multi-seat quorum, route aggregate reads to positioning and named-ticker flow reads here; do not
 assign both seats to the same signal.
 
+## Daily whale-flow method — `references/whale-flow-daily.md` (absorbed from whale-options-flow)
+
+For daily per-ticker pulls (premium bought by strike/expiry, implied price, walls, max pain, straddle), follow `references/whale-flow-daily.md`: live bid/ask-mid chain only, degraded-chain refusal, one share class, one options-check file per run. Volume/OI = activity, never direction (Easley-O'Hara-Srinivas). No separate `whale-options-flow` skill — do not point at it.
+
 ## Worldview
 
 The core thesis is weak and must be stated plainly: **a single large print is rarely informative.**

@@ -740,7 +740,7 @@ Canonical home for the financial-analyst and crypto skills below is now this rep
 | `stocks-report` | Weekly Trump/Pelosi/Berkshire/Bridgewater watchlist, Lynch-analysed | `smart-money-weekly` is the filings digest; this is the watchlist report |
 | `analyse-smartmoney` (rulebook) | `smart-money-signals` absorbed into `references/signals-rulebook.md`: sources, price rules, warning definitions, weighting, BUY recipe | Spokes fetch/interpret; rulebook wins on conflict |
 | `dip-scanner` (watchlist mode) | `stocks-dip-alert` absorbed into `references/watchlist-dip-alert.md` + `scripts/build_dip_chart.py`: holdings/VOO/QQQ −15%, action-only notify | Universe scan stays S&P 100/crypto, regime/F&G-gated; watchlist mode uses BUY recipe, no RISK_ON gate |
-| `whale-options-flow` | Daily whale call/put premium, strikes/expiries, implied price | `analyse-smartmoney-options` is the panel spoke |
+| `analyse-smartmoney-options` whale-flow reference | Daily whale call/put premium, strikes/expiries, implied price | `analyse-smartmoney-options` is the panel spoke |
 | `tradingview-news` | Verified per-ticker news, cross-checked | `read-news` is the broad feed front door |
 | `crypto-portfolio-sentry` | DeFi broken-story watch: depegs, collateral, pool/vault health | Supersedes `defi-pnl` / `crypto-portfolio` (see PR #98, rework to point here) |
 | `protocol-exposure-scan` | Every protocol/contract wallets touched; yield + entry/exit terms | `analyse-onchain` is the lens; this is the exposure inventory |
