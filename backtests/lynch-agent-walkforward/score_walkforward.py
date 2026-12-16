@@ -1,7 +1,16 @@
 """Suite 7 (lynch-agent-walkforward) — scorer.
 
-Scores the 120 monthly Lynch-agent verdicts (runs/2026-12-12/verdicts/)
+Scores the 120 monthly Lynch-agent verdicts (runs/<run>/verdicts/)
 against forward prices. Written AFTER the verdicts landed, per SPEC §12.
+Usage: score_walkforward.py [run-dir]  (default runs/2026-12-16, the
+v2 book-faithful run; pass runs/2026-12-12 to reproduce the v1 score).
+
+PRICE CONVENTION (v2, 2026-12-16): split-adjusted, dividend-UNadjusted
+close (yfinance auto_adjust=False) — the IDENTICAL series the bundle
+builder writes as price.close / entry_price. Forward returns are price
+returns, dividends excluded, 5 bps cost on top, for signal and random
+timing alike. (v1 scored with auto_adjust=True against raw bundle
+prices: 348/360 entry prices mismatched the scorer series.)
 
 Spec (backtests/lynch-agent-walkforward/README.md §10):
 - Signal = BUY verdicts, entry at the month-end close (bundle price.close).
@@ -39,13 +48,17 @@ Notes:
 import json
 import math
 import os
+import sys
 
 import numpy as np
 import pandas as pd
 import yfinance as yf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RUN_DIR = os.path.join(HERE, "runs", "2026-12-12")
+RUN_DIR = (sys.argv[1] if len(sys.argv) > 1
+           else os.path.join(HERE, "runs", "2026-12-16"))
+if not os.path.isabs(RUN_DIR):
+    RUN_DIR = os.path.join(HERE, RUN_DIR)
 VERDICTS_DIR = os.path.join(RUN_DIR, "verdicts")
 BUNDLES_DIR = os.path.join(RUN_DIR, "bundles")
 
@@ -168,8 +181,10 @@ def main():
     print(f"verdicts: {len(signals)} (BUY {n_buy}, DON'T BUY {n_dont})")
 
     # ---- prices --------------------------------------------------------
+    # auto_adjust=False: split-adjusted, dividend-unadjusted — the
+    # bundle price series (see module docstring). Never True here.
     data = yf.download(TICKERS, start="2016-01-01", interval="1d",
-                       auto_adjust=True, progress=False, group_by="ticker")
+                       auto_adjust=False, progress=False, group_by="ticker")
     closes = {}
     last_bar = None
     for t in TICKERS:
@@ -318,10 +333,17 @@ def main():
                 if st["median_pct"] is not None else "INCONCLUSIVE"}
     stress["dropped"] = {"cost_10bps": drop10, "fill_delay_1d": dropd}
 
+    n_buy_press_gap = sum(
+        1 for fn in sorted(os.listdir(VERDICTS_DIR))
+        if fn.endswith(".json")
+        for v in json.load(open(os.path.join(VERDICTS_DIR, fn)))["verdicts"]
+        if v["verdict"] == "BUY" and v.get("press_gap"))
     out = {
         "suite": "lynch-agent-walkforward",
-        "run": "runs/2026-12-12",
-        "frozen_bundles_commit": "98799ab7fe09789437be9085102c615c769075d7",
+        "run": os.path.relpath(RUN_DIR, HERE),
+        "price_convention": "split-adjusted, dividend-unadjusted close "
+                            "(yfinance auto_adjust=False), identical to "
+                            "bundle price.close/entry_price",
         "signal": "monthly Lynch-agent BUY verdicts (120 months, "
                   "Dec 2016-Nov 2026), entry at month-end close. "
                   "Horizons 21/42/63 trading days. 5 bps cost on signal "
@@ -335,12 +357,7 @@ def main():
                                  if v == "BUY" and me < SPLIT),
                    "buy_oos": sum(1 for _, me, v in signals
                                   if v == "BUY" and me >= SPLIT),
-                   "buy_with_press_gap": sum(
-                       1 for fn in sorted(os.listdir(VERDICTS_DIR))
-                       if fn.endswith(".json")
-                       for v in json.load(
-                           open(os.path.join(VERDICTS_DIR, fn)))["verdicts"]
-                       if v["verdict"] == "BUY" and v.get("press_gap"))},
+                   "buy_with_press_gap": n_buy_press_gap},
         "last_available_bar": str(last_bar.date()),
         "caveats": [
             "Hindsight: the 30-name universe is today's liquid leaders, "
@@ -351,9 +368,9 @@ def main():
             "Forward windows running past the last available bar are "
             "dropped (see dropped_forward_window_incomplete) — the last "
             "signal months are censored, not scored as zero.",
-            "91 of 96 BUY verdicts carry press_gap=true (GDELT tier-2 "
-            "press not fetched); the news leg for those rests on 8-Ks only "
-            "per SPEC §6.",
+            f"{n_buy_press_gap} of {n_buy} BUY verdicts carry "
+            "press_gap=true (GDELT tier-2 press not fetched); the news "
+            "leg for those rests on 8-Ks only per SPEC v2.",
         ],
         "results": results,
         "per_ticker_oos_42d_buy": per_ticker,
