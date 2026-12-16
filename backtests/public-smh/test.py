@@ -19,6 +19,9 @@ House standard (Den 2026-12-12/16):
   VOO buy-and-hold, IS and OOS separately.
   Selection-bias check: same rule on recoverable Dec 15 ETF set.
   TSM continuity: Dec 15 variants (EMA200+weekly cap; SMA200 no cap).
+  Chart (Den 2026-12-16): chart.png — strategy vs S&P 500 (VOO) vs SMH
+  buy-and-hold equity curves, same period, normalized to 1.0, log scale,
+  IS/OOS boundary marked, CAGR per line in legend.
 
 Data: Yahoo Finance chart API daily adjusted prices from 2015-01-01
 (EMA200 warmup), signals evaluated from 2016-01-01.
@@ -273,20 +276,36 @@ def main():
               f"win={out['tsm'][label]['win']:.0%} CAGR={s['cagr']:+.1%} "
               f"DD={s['maxdd']:.1%} B&H={bh['cagr']:+.1%}")
 
-    # chart
+    # Chart (Den 2026-12-16 rule): every backtest plots equity curves on one
+    # chart — backtested strategy vs S&P 500 vs buy-and-hold of the asset,
+    # same period, normalized to 1.0 at start.
     try:
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
-        fig, ax = plt.subplots(figsize=(10, 5))
+        labels = {"strategy": "Strategy (Public SMH rule, cash in SGOV)",
+                  "smh_bh": "SMH buy-and-hold",
+                  "voo_bh": "S&P 500 buy-and-hold (VOO)"}
+        fig, ax = plt.subplots(figsize=(10, 5.5))
         for name, cv in curves.items():
-            ax.plot([d for d, _ in cv], [v for _, v in cv], label=name)
+            base = cv[0][1]
+            st = out["strategy_smh"][name]
+            label = (f"{labels[name]} — CAGR full {st['full']['cagr']:+.1%}, "
+                     f"OOS {st['OOS']['cagr']:+.1%}")
+            ax.plot([d for d, _ in cv], [v / base for _, v in cv],
+                    label=label, lw=1.6)
         ax.axvline(OOS_START, color="gray", ls="--", lw=1)
-        ax.set_yscale("log"); ax.legend(); ax.grid(alpha=0.3)
-        ax.set_title("Public SMH rule vs buy-and-hold (log, 2016-2026)")
+        ax.text(OOS_START, ax.get_ylim()[0] * 1.05, " OOS start 2022-01-01",
+                va="bottom", ha="left", fontsize=8, color="gray",
+                bbox=dict(fc="white", ec="none", alpha=0.7, pad=1))
+        ax.set_yscale("log")   # SMH B&H grows ~16x; log keeps lines readable
+        ax.set_ylabel("Equity (normalized to 1.0 at 2016-01-01, log scale)")
+        ax.set_title("Public SMH strategy vs S&P 500 (VOO) vs SMH buy-and-hold")
+        ax.legend(loc="upper left", fontsize=9); ax.grid(alpha=0.3, which="both")
         fig.tight_layout()
-        fig.savefig(os.path.join(HERE, "public-smh-chart.png"), dpi=120)
-        print("chart saved")
+        for fname in ("chart.png", "public-smh-chart.png"):
+            fig.savefig(os.path.join(HERE, fname), dpi=120)
+        print("chart saved: chart.png (+ public-smh-chart.png copy)")
     except Exception as ex:
         print("chart failed", ex)
 
