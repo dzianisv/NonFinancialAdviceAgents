@@ -1,0 +1,674 @@
+index-dips backtest run log
+date: 2026-12-16
+hypothesis (before run): proven single-stock -20/-25% dip rule may transfer to VOO/QQQ; tier grid -10..-50 step 5, Mag-7 pooled + per-ticker; IS<2022 OOS>=2022 headline; verdict PASS P>=0.95+median>random+n>=20
+command: PYTHONPATH=$HOME/.local/lib/python3.12/site-packages python3 test.py
+data: yfinance adjusted close, VOO 2010-09-09.., QQQ 1999-03-10.., SPY 1993-01-29.., HYG/LQD ratio credit proxy
+trial count N=135 primary + 315 per-ticker + 45 SPY sensitivity
+--- output ---
+VOO: 2010-09-09..2026-12-16 n=4093 last=639.83
+QQQ: 1999-03-10..2026-12-16 n=6987 last=638.94
+SPY: 1993-01-29..2026-12-16 n=8529 last=696.15
+HYG: 2007-04-11..2026-12-16 n=4954 last=76.08
+LQD: 2002-07-30..2026-12-16 n=6136 last=103.65
+AAPL: 1980-12-12..2026-12-16 n=11596 last=326.57
+MSFT: 1986-03-13..2026-12-16 n=10270 last=422.29
+GOOGL: 2004-08-19..2026-12-16 n=5618 last=266.00
+AMZN: 1997-05-15..2026-12-16 n=7444 last=250.29
+NVDA: 1999-01-22..2026-12-16 n=7019 last=123.28
+META: 2012-05-18..2026-12-16 n=3666 last=677.91
+TSLA: 2010-06-29..2026-12-16 n=4143 last=363.56
+HYG/LQD 21d change last: -1.57% on 2026-12-16
+
+=== current levels ===
+VOO {'date': '2026-12-16', 'close': 639.83, 'high_252d': 716.2, 'dd_pct': -10.66, 'price_at_-15pct': 608.77, 'price_at_-20pct': 572.96, 'price_at_-25pct': 537.15}
+QQQ {'date': '2026-12-16', 'close': 638.94, 'high_252d': 759.66, 'dd_pct': -15.89, 'price_at_-15pct': 645.71, 'price_at_-20pct': 607.73, 'price_at_-25pct': 569.74}
+AAPL {'date': '2026-12-16', 'close': 326.57, 'high_252d': 358.54, 'dd_pct': -8.92, 'price_at_-15pct': 304.76, 'price_at_-20pct': 286.83, 'price_at_-25pct': 268.91}
+MSFT {'date': '2026-12-16', 'close': 422.29, 'high_252d': 554.73, 'dd_pct': -23.87, 'price_at_-15pct': 471.52, 'price_at_-20pct': 443.78, 'price_at_-25pct': 416.05}
+GOOGL {'date': '2026-12-16', 'close': 266.0, 'high_252d': 401.81, 'dd_pct': -33.8, 'price_at_-15pct': 341.54, 'price_at_-20pct': 321.45, 'price_at_-25pct': 301.36}
+AMZN {'date': '2026-12-16', 'close': 250.29, 'high_252d': 284.02, 'dd_pct': -11.88, 'price_at_-15pct': 241.42, 'price_at_-20pct': 227.22, 'price_at_-25pct': 213.01}
+NVDA {'date': '2026-12-16', 'close': 123.28, 'high_252d': 238.86, 'dd_pct': -48.39, 'price_at_-15pct': 203.03, 'price_at_-20pct': 191.09, 'price_at_-25pct': 179.14}
+META {'date': '2026-12-16', 'close': 677.91, 'high_252d': 777.0, 'dd_pct': -12.75, 'price_at_-15pct': 660.45, 'price_at_-20pct': 621.6, 'price_at_-25pct': 582.75}
+TSLA {'date': '2026-12-16', 'close': 363.56, 'high_252d': 489.88, 'dd_pct': -25.79, 'price_at_-15pct': 416.4, 'price_at_-20pct': 391.9, 'price_at_-25pct': 367.41}
+
+=== VOO ===
+-10% entries=33 decades={'2010s': 14, '2020s': 19}
+   21d OOS n=11 med=-2.97 rand=1.36 P=0.0071 FAIL | FULL n=31 med=0.84 rand=1.61 P=0.1389 FAIL
+   42d OOS n=11 med=-0.54 rand=2.66 P=0.0376 FAIL | FULL n=31 med=4.88 rand=2.92 P=0.9811 PASS
+   63d OOS n=11 med=0.23 rand=4.21 P=0.0573 FAIL | FULL n=31 med=9.48 rand=4.31 P=1.0 PASS
+  126d OOS n=11 med=-3.35 rand=8.77 P=0.0003 FAIL | FULL n=31 med=15.17 rand=8.05 P=1.0 PASS
+  252d OOS n=11 med=5.48 rand=18.24 P=0.001 FAIL | FULL n=31 med=23.18 rand=16.42 P=0.9995 PASS
+-15% entries=21 decades={'2010s': 4, '2020s': 17}
+   21d OOS n=11 med=-4.48 rand=1.36 P=0.0008 FAIL | FULL n=21 med=3.68 rand=1.61 P=0.9958 PASS
+   42d OOS n=11 med=2.98 rand=2.66 P=0.5701 INCONCLUSIVE | FULL n=21 med=6.05 rand=2.92 P=0.9982 PASS
+   63d OOS n=11 med=1.86 rand=4.21 P=0.1222 FAIL | FULL n=21 med=11.79 rand=4.31 P=1.0 PASS
+  126d OOS n=11 med=6.37 rand=8.77 P=0.1689 FAIL | FULL n=21 med=19.78 rand=8.05 P=1.0 PASS
+  252d OOS n=11 med=16.47 rand=18.24 P=0.258 FAIL | FULL n=21 med=33.32 rand=16.42 P=1.0 PASS
+-20% entries=8 decades={'2020s': 8}
+   21d OOS n=6 med=6.8 rand=1.36 P=0.9984 INCONCLUSIVE | FULL n=8 med=8.67 rand=1.61 P=1.0 INCONCLUSIVE
+   42d OOS n=6 med=5.81 rand=2.66 P=0.9216 INCONCLUSIVE | FULL n=8 med=7.28 rand=2.92 P=0.9969 INCONCLUSIVE
+   63d OOS n=6 med=3.28 rand=4.21 P=0.3701 FAIL | FULL n=8 med=7.41 rand=4.31 P=0.9457 INCONCLUSIVE
+  126d OOS n=6 med=6.27 rand=8.77 P=0.244 FAIL | FULL n=8 med=9.1 rand=8.05 P=0.671 INCONCLUSIVE
+  252d OOS n=6 med=19.1 rand=18.24 P=0.5518 INCONCLUSIVE | FULL n=8 med=19.64 rand=16.42 P=0.8344 INCONCLUSIVE
+-25% entries=4 decades={'2020s': 4}
+   21d OOS n=0 med=None rand=1.36 P=None INCONCLUSIVE | FULL n=4 med=15.78 rand=1.61 P=1.0 INCONCLUSIVE
+   42d OOS n=0 med=None rand=2.66 P=None INCONCLUSIVE | FULL n=4 med=21.42 rand=2.92 P=1.0 INCONCLUSIVE
+   63d OOS n=0 med=None rand=4.21 P=None INCONCLUSIVE | FULL n=4 med=27.93 rand=4.31 P=1.0 INCONCLUSIVE
+  126d OOS n=0 med=None rand=8.77 P=None INCONCLUSIVE | FULL n=4 med=39.69 rand=8.05 P=1.0 INCONCLUSIVE
+  252d OOS n=0 med=None rand=18.24 P=None INCONCLUSIVE | FULL n=4 med=65.59 rand=16.42 P=1.0 INCONCLUSIVE
+-30% entries=1 decades={'2020s': 1}
+   21d OOS n=0 med=None rand=1.36 P=None INCONCLUSIVE | FULL n=1 med=19.03 rand=1.61 P=None INCONCLUSIVE
+   42d OOS n=0 med=None rand=2.66 P=None INCONCLUSIVE | FULL n=1 med=29.45 rand=2.92 P=None INCONCLUSIVE
+   63d OOS n=0 med=None rand=4.21 P=None INCONCLUSIVE | FULL n=1 med=35.17 rand=4.31 P=None INCONCLUSIVE
+  126d OOS n=0 med=None rand=8.77 P=None INCONCLUSIVE | FULL n=1 med=45.43 rand=8.05 P=None INCONCLUSIVE
+  252d OOS n=0 med=None rand=18.24 P=None INCONCLUSIVE | FULL n=1 med=74.1 rand=16.42 P=None INCONCLUSIVE
+-35% entries=0 decades={}
+   21d OOS n=0 med=None rand=1.36 P=None INCONCLUSIVE | FULL n=0 med=None rand=1.61 P=None INCONCLUSIVE
+   42d OOS n=0 med=None rand=2.66 P=None INCONCLUSIVE | FULL n=0 med=None rand=2.92 P=None INCONCLUSIVE
+   63d OOS n=0 med=None rand=4.21 P=None INCONCLUSIVE | FULL n=0 med=None rand=4.31 P=None INCONCLUSIVE
+  126d OOS n=0 med=None rand=8.77 P=None INCONCLUSIVE | FULL n=0 med=None rand=8.05 P=None INCONCLUSIVE
+  252d OOS n=0 med=None rand=18.24 P=None INCONCLUSIVE | FULL n=0 med=None rand=16.42 P=None INCONCLUSIVE
+-40% entries=0 decades={}
+   21d OOS n=0 med=None rand=1.36 P=None INCONCLUSIVE | FULL n=0 med=None rand=1.61 P=None INCONCLUSIVE
+   42d OOS n=0 med=None rand=2.66 P=None INCONCLUSIVE | FULL n=0 med=None rand=2.92 P=None INCONCLUSIVE
+   63d OOS n=0 med=None rand=4.21 P=None INCONCLUSIVE | FULL n=0 med=None rand=4.31 P=None INCONCLUSIVE
+  126d OOS n=0 med=None rand=8.77 P=None INCONCLUSIVE | FULL n=0 med=None rand=8.05 P=None INCONCLUSIVE
+  252d OOS n=0 med=None rand=18.24 P=None INCONCLUSIVE | FULL n=0 med=None rand=16.42 P=None INCONCLUSIVE
+-45% entries=0 decades={}
+   21d OOS n=0 med=None rand=1.36 P=None INCONCLUSIVE | FULL n=0 med=None rand=1.61 P=None INCONCLUSIVE
+   42d OOS n=0 med=None rand=2.66 P=None INCONCLUSIVE | FULL n=0 med=None rand=2.92 P=None INCONCLUSIVE
+   63d OOS n=0 med=None rand=4.21 P=None INCONCLUSIVE | FULL n=0 med=None rand=4.31 P=None INCONCLUSIVE
+  126d OOS n=0 med=None rand=8.77 P=None INCONCLUSIVE | FULL n=0 med=None rand=8.05 P=None INCONCLUSIVE
+  252d OOS n=0 med=None rand=18.24 P=None INCONCLUSIVE | FULL n=0 med=None rand=16.42 P=None INCONCLUSIVE
+-50% entries=0 decades={}
+   21d OOS n=0 med=None rand=1.36 P=None INCONCLUSIVE | FULL n=0 med=None rand=1.61 P=None INCONCLUSIVE
+   42d OOS n=0 med=None rand=2.66 P=None INCONCLUSIVE | FULL n=0 med=None rand=2.92 P=None INCONCLUSIVE
+   63d OOS n=0 med=None rand=4.21 P=None INCONCLUSIVE | FULL n=0 med=None rand=4.31 P=None INCONCLUSIVE
+  126d OOS n=0 med=None rand=8.77 P=None INCONCLUSIVE | FULL n=0 med=None rand=8.05 P=None INCONCLUSIVE
+  252d OOS n=0 med=None rand=18.24 P=None INCONCLUSIVE | FULL n=0 med=None rand=16.42 P=None INCONCLUSIVE
+
+=== QQQ ===
+-10% entries=91 decades={'2000s': 27, '2010s': 36, '2020s': 28}
+   21d OOS n=16 med=-2.36 rand=1.44 P=0.0194 FAIL | FULL n=91 med=1.86 rand=1.48 P=0.7074 INCONCLUSIVE
+   42d OOS n=13 med=7.5 rand=3.15 P=0.9517 INCONCLUSIVE | FULL n=88 med=4.89 rand=2.75 P=0.9879 PASS
+   63d OOS n=13 med=9.06 rand=4.86 P=0.9326 INCONCLUSIVE | FULL n=88 med=7.83 rand=4.16 P=0.9997 PASS
+  126d OOS n=12 med=11.27 rand=11.58 P=0.4589 FAIL | FULL n=87 med=13.12 rand=8.71 P=0.9999 PASS
+  252d OOS n=11 med=16.66 rand=25.07 P=0.044 FAIL | FULL n=86 med=22.34 rand=16.33 P=0.9863 PASS
+-15% entries=37 decades={'2000s': 16, '2010s': 5, '2020s': 16}
+   21d OOS n=10 med=5.2 rand=1.44 P=0.9708 INCONCLUSIVE | FULL n=33 med=4.19 rand=1.48 P=0.9919 PASS
+   42d OOS n=10 med=-4.43 rand=3.15 P=0.0076 FAIL | FULL n=33 med=7.74 rand=2.75 P=0.9997 PASS
+   63d OOS n=10 med=-8.87 rand=4.86 P=0.0004 FAIL | FULL n=33 med=9.1 rand=4.16 P=0.998 PASS
+  126d OOS n=10 med=-9.67 rand=11.58 P=0.0001 FAIL | FULL n=33 med=15.46 rand=8.71 P=0.9988 PASS
+  252d OOS n=10 med=-6.12 rand=25.07 P=0.0 FAIL | FULL n=33 med=21.88 rand=16.33 P=0.8946 INCONCLUSIVE
+-20% entries=30 decades={'2000s': 14, '2010s': 1, '2020s': 15}
+   21d OOS n=11 med=0.27 rand=1.44 P=0.2489 FAIL | FULL n=30 med=2.25 rand=1.48 P=0.7365 INCONCLUSIVE
+   42d OOS n=11 med=-5.63 rand=3.15 P=0.0025 FAIL | FULL n=30 med=4.22 rand=2.75 P=0.8098 INCONCLUSIVE
+   63d OOS n=11 med=2.94 rand=4.86 P=0.2826 FAIL | FULL n=30 med=7.94 rand=4.16 P=0.9828 PASS
+  126d OOS n=11 med=-5.3 rand=11.58 P=0.002 FAIL | FULL n=30 med=-5.68 rand=8.71 P=0.0 FAIL
+  252d OOS n=11 med=18.2 rand=25.07 P=0.0794 FAIL | FULL n=30 med=-1.83 rand=16.33 P=0.0 FAIL
+-25% entries=27 decades={'2000s': 17, '2020s': 10}
+   21d OOS n=7 med=-4.26 rand=1.44 P=0.0236 FAIL | FULL n=27 med=2.92 rand=1.48 P=0.8687 INCONCLUSIVE
+   42d OOS n=7 med=-2.59 rand=3.15 P=0.055 FAIL | FULL n=27 med=4.64 rand=2.75 P=0.8573 INCONCLUSIVE
+   63d OOS n=7 med=2.72 rand=4.86 P=0.3086 FAIL | FULL n=27 med=6.86 rand=4.16 P=0.9239 INCONCLUSIVE
+  126d OOS n=7 med=-2.1 rand=11.58 P=0.0307 FAIL | FULL n=27 med=-4.89 rand=8.71 P=0.0 FAIL
+  252d OOS n=7 med=26.42 rand=25.07 P=0.6231 INCONCLUSIVE | FULL n=27 med=10.21 rand=16.33 P=0.1191 FAIL
+-30% entries=21 decades={'2000s': 11, '2020s': 10}
+   21d OOS n=10 med=1.87 rand=1.44 P=0.5714 INCONCLUSIVE | FULL n=21 med=-3.38 rand=1.48 P=0.0017 FAIL
+   42d OOS n=10 med=6.28 rand=3.15 P=0.8632 INCONCLUSIVE | FULL n=21 med=0.6 rand=2.75 P=0.1252 FAIL
+   63d OOS n=10 med=5.8 rand=4.86 P=0.6221 INCONCLUSIVE | FULL n=21 med=-2.18 rand=4.16 P=0.0103 FAIL
+  126d OOS n=10 med=14.29 rand=11.58 P=0.737 INCONCLUSIVE | FULL n=21 med=1.04 rand=8.71 P=0.0199 FAIL
+  252d OOS n=10 med=33.42 rand=25.07 P=0.9556 INCONCLUSIVE | FULL n=21 med=12.18 rand=16.33 P=0.2334 FAIL
+-35% entries=21 decades={'2000s': 19, '2020s': 2}
+   21d OOS n=2 med=9.9 rand=1.44 P=0.9808 INCONCLUSIVE | FULL n=21 med=-0.25 rand=1.48 P=0.1008 FAIL
+   42d OOS n=2 med=5.22 rand=3.15 P=0.6712 INCONCLUSIVE | FULL n=21 med=0.61 rand=2.75 P=0.1277 FAIL
+   63d OOS n=2 med=12.48 rand=4.86 P=0.884 INCONCLUSIVE | FULL n=21 med=6.31 rand=4.16 P=0.8399 INCONCLUSIVE
+  126d OOS n=2 med=23.71 rand=11.58 P=0.9484 INCONCLUSIVE | FULL n=21 med=12.72 rand=8.71 P=0.9387 INCONCLUSIVE
+  252d OOS n=2 med=42.38 rand=25.07 P=0.973 INCONCLUSIVE | FULL n=21 med=30.6 rand=16.33 P=0.9979 PASS
+-40% entries=25 decades={'2000s': 25}
+   21d OOS n=0 med=None rand=1.44 P=None INCONCLUSIVE | FULL n=25 med=-5.06 rand=1.48 P=0.0001 FAIL
+   42d OOS n=0 med=None rand=3.15 P=None INCONCLUSIVE | FULL n=25 med=-4.71 rand=2.75 P=0.0001 FAIL
+   63d OOS n=0 med=None rand=4.86 P=None INCONCLUSIVE | FULL n=25 med=-6.68 rand=4.16 P=0.0 FAIL
+  126d OOS n=0 med=None rand=11.58 P=None INCONCLUSIVE | FULL n=25 med=-1.89 rand=8.71 P=0.0024 FAIL
+  252d OOS n=0 med=None rand=25.07 P=None INCONCLUSIVE | FULL n=25 med=29.21 rand=16.33 P=0.9983 PASS
+-45% entries=18 decades={'2000s': 18}
+   21d OOS n=0 med=None rand=1.44 P=None INCONCLUSIVE | FULL n=18 med=-4.11 rand=1.48 P=0.0007 FAIL
+   42d OOS n=0 med=None rand=3.15 P=None INCONCLUSIVE | FULL n=18 med=-2.83 rand=2.75 P=0.006 FAIL
+   63d OOS n=0 med=None rand=4.86 P=None INCONCLUSIVE | FULL n=18 med=-1.22 rand=4.16 P=0.0246 FAIL
+  126d OOS n=0 med=None rand=11.58 P=None INCONCLUSIVE | FULL n=18 med=4.85 rand=8.71 P=0.1312 FAIL
+  252d OOS n=0 med=None rand=25.07 P=None INCONCLUSIVE | FULL n=18 med=31.9 rand=16.33 P=0.9994 INCONCLUSIVE
+-50% entries=10 decades={'2000s': 10}
+   21d OOS n=0 med=None rand=1.44 P=None INCONCLUSIVE | FULL n=10 med=12.25 rand=1.48 P=1.0 INCONCLUSIVE
+   42d OOS n=0 med=None rand=3.15 P=None INCONCLUSIVE | FULL n=10 med=-1.93 rand=2.75 P=0.0559 FAIL
+   63d OOS n=0 med=None rand=4.86 P=None INCONCLUSIVE | FULL n=10 med=-0.1 rand=4.16 P=0.1117 FAIL
+  126d OOS n=0 med=None rand=11.58 P=None INCONCLUSIVE | FULL n=10 med=-2.17 rand=8.71 P=0.0275 FAIL
+  252d OOS n=0 med=None rand=25.07 P=None INCONCLUSIVE | FULL n=10 med=6.47 rand=16.33 P=0.0991 FAIL
+
+=== SPY ===
+-10% entries=70 decades={'1990s': 7, '2000s': 22, '2010s': 23, '2020s': 18}
+   21d OOS n=11 med=-2.93 rand=1.35 P=0.0075 FAIL | FULL n=68 med=0.87 rand=1.4 P=0.1446 FAIL
+   42d OOS n=11 med=-0.56 rand=2.66 P=0.0374 FAIL | FULL n=68 med=1.31 rand=2.46 P=0.0583 FAIL
+   63d OOS n=11 med=0.3 rand=4.19 P=0.0576 FAIL | FULL n=68 med=3.7 rand=3.83 P=0.4436 FAIL
+  126d OOS n=11 med=-3.34 rand=8.71 P=0.0003 FAIL | FULL n=68 med=10.87 rand=7.05 P=0.9997 PASS
+  252d OOS n=11 med=5.44 rand=18.17 P=0.0009 FAIL | FULL n=68 med=17.54 rand=14.77 P=0.96 PASS
+-15% entries=51 decades={'1990s': 4, '2000s': 21, '2010s': 8, '2020s': 18}
+   21d OOS n=11 med=-4.48 rand=1.35 P=0.0007 FAIL | FULL n=51 med=3.64 rand=1.4 P=1.0 PASS
+   42d OOS n=11 med=2.98 rand=2.66 P=0.5736 INCONCLUSIVE | FULL n=51 med=5.02 rand=2.46 P=0.9991 PASS
+   63d OOS n=11 med=1.86 rand=4.19 P=0.1174 FAIL | FULL n=51 med=5.38 rand=3.83 P=0.9591 PASS
+  126d OOS n=11 med=6.38 rand=8.71 P=0.1706 FAIL | FULL n=51 med=6.38 rand=7.05 P=0.3094 FAIL
+  252d OOS n=11 med=16.39 rand=18.17 P=0.258 FAIL | FULL n=51 med=16.39 rand=14.77 P=0.7953 INCONCLUSIVE
+-20% entries=28 decades={'2000s': 20, '2020s': 8}
+   21d OOS n=7 med=5.07 rand=1.35 P=0.9856 INCONCLUSIVE | FULL n=28 med=-2.17 rand=1.4 P=0.0003 FAIL
+   42d OOS n=7 med=5.92 rand=2.66 P=0.9303 INCONCLUSIVE | FULL n=28 med=-2.7 rand=2.46 P=0.0001 FAIL
+   63d OOS n=7 med=1.25 rand=4.19 P=0.1375 FAIL | FULL n=28 med=-4.87 rand=3.83 P=0.0 FAIL
+  126d OOS n=7 med=7.24 rand=8.71 P=0.3059 FAIL | FULL n=28 med=0.32 rand=7.05 P=0.0015 FAIL
+  252d OOS n=7 med=18.51 rand=18.17 P=0.5308 INCONCLUSIVE | FULL n=28 med=10.32 rand=14.77 P=0.0725 FAIL
+-25% entries=17 decades={'2000s': 14, '2020s': 3}
+   21d OOS n=0 med=None rand=1.35 P=None INCONCLUSIVE | FULL n=17 med=5.46 rand=1.4 P=1.0 INCONCLUSIVE
+   42d OOS n=0 med=None rand=2.66 P=None INCONCLUSIVE | FULL n=17 med=5.84 rand=2.46 P=0.9912 INCONCLUSIVE
+   63d OOS n=0 med=None rand=4.19 P=None INCONCLUSIVE | FULL n=17 med=5.9 rand=3.83 P=0.9095 INCONCLUSIVE
+  126d OOS n=0 med=None rand=8.71 P=None INCONCLUSIVE | FULL n=17 med=3.98 rand=7.05 P=0.1171 FAIL
+  252d OOS n=0 med=None rand=18.17 P=None INCONCLUSIVE | FULL n=17 med=12.18 rand=14.77 P=0.2491 FAIL
+-30% entries=11 decades={'2000s': 10, '2020s': 1}
+   21d OOS n=0 med=None rand=1.35 P=None INCONCLUSIVE | FULL n=11 med=8.47 rand=1.4 P=1.0 INCONCLUSIVE
+   42d OOS n=0 med=None rand=2.66 P=None INCONCLUSIVE | FULL n=11 med=12.54 rand=2.46 P=1.0 INCONCLUSIVE
+   63d OOS n=0 med=None rand=4.19 P=None INCONCLUSIVE | FULL n=11 med=13.92 rand=3.83 P=1.0 INCONCLUSIVE
+  126d OOS n=0 med=None rand=8.71 P=None INCONCLUSIVE | FULL n=11 med=14.18 rand=7.05 P=0.9904 INCONCLUSIVE
+  252d OOS n=0 med=None rand=18.17 P=None INCONCLUSIVE | FULL n=11 med=22.76 rand=14.77 P=0.9659 INCONCLUSIVE
+-35% entries=8 decades={'2000s': 8}
+   21d OOS n=0 med=None rand=1.35 P=None INCONCLUSIVE | FULL n=8 med=-1.62 rand=1.4 P=0.0422 FAIL
+   42d OOS n=0 med=None rand=2.66 P=None INCONCLUSIVE | FULL n=8 med=-3.8 rand=2.46 P=0.0043 FAIL
+   63d OOS n=0 med=None rand=4.19 P=None INCONCLUSIVE | FULL n=8 med=-5.73 rand=3.83 P=0.0019 FAIL
+  126d OOS n=0 med=None rand=8.71 P=None INCONCLUSIVE | FULL n=8 med=-1.7 rand=7.05 P=0.0189 FAIL
+  252d OOS n=0 med=None rand=18.17 P=None INCONCLUSIVE | FULL n=8 med=24.18 rand=14.77 P=0.9736 INCONCLUSIVE
+-40% entries=15 decades={'2000s': 15}
+   21d OOS n=0 med=None rand=1.35 P=None INCONCLUSIVE | FULL n=15 med=-0.19 rand=1.4 P=0.0902 FAIL
+   42d OOS n=0 med=None rand=2.66 P=None INCONCLUSIVE | FULL n=15 med=-1.37 rand=2.46 P=0.0092 FAIL
+   63d OOS n=0 med=None rand=4.19 P=None INCONCLUSIVE | FULL n=15 med=-2.83 rand=3.83 P=0.0024 FAIL
+  126d OOS n=0 med=None rand=8.71 P=None INCONCLUSIVE | FULL n=15 med=6.76 rand=7.05 P=0.4643 FAIL
+  252d OOS n=0 med=None rand=18.17 P=None INCONCLUSIVE | FULL n=15 med=31.26 rand=14.77 P=1.0 INCONCLUSIVE
+-45% entries=3 decades={'2000s': 3}
+   21d OOS n=0 med=None rand=1.35 P=None INCONCLUSIVE | FULL n=3 med=8.84 rand=1.4 P=0.9986 INCONCLUSIVE
+   42d OOS n=0 med=None rand=2.66 P=None INCONCLUSIVE | FULL n=3 med=12.42 rand=2.46 P=0.9972 INCONCLUSIVE
+   63d OOS n=0 med=None rand=4.19 P=None INCONCLUSIVE | FULL n=3 med=17.44 rand=3.83 P=0.9987 INCONCLUSIVE
+  126d OOS n=0 med=None rand=8.71 P=None INCONCLUSIVE | FULL n=3 med=35.87 rand=7.05 P=0.9999 INCONCLUSIVE
+  252d OOS n=0 med=None rand=18.17 P=None INCONCLUSIVE | FULL n=3 med=47.25 rand=14.77 P=0.9998 INCONCLUSIVE
+-50% entries=2 decades={'2000s': 2}
+   21d OOS n=0 med=None rand=1.35 P=None INCONCLUSIVE | FULL n=2 med=19.88 rand=1.4 P=1.0 INCONCLUSIVE
+   42d OOS n=0 med=None rand=2.66 P=None INCONCLUSIVE | FULL n=2 med=29.41 rand=2.46 P=1.0 INCONCLUSIVE
+   63d OOS n=0 med=None rand=4.19 P=None INCONCLUSIVE | FULL n=2 med=37.31 rand=3.83 P=1.0 INCONCLUSIVE
+  126d OOS n=0 med=None rand=8.71 P=None INCONCLUSIVE | FULL n=2 med=47.48 rand=7.05 P=1.0 INCONCLUSIVE
+  252d OOS n=0 med=None rand=18.17 P=None INCONCLUSIVE | FULL n=2 med=66.89 rand=14.77 P=1.0 INCONCLUSIVE
+
+=== AAPL ===
+-10% entries=232 decades={'1980s': 38, '1990s': 45, '2000s': 47, '2010s': 57, '2020s': 45}
+   21d OOS n=35 med=3.06 rand=1.72 P=0.8005 INCONCLUSIVE | FULL n=232 med=1.52 rand=2.18 P=0.2186 FAIL
+   42d OOS n=35 med=2.93 rand=3.22 P=0.4798 FAIL | FULL n=232 med=4.65 rand=4.79 P=0.4533 FAIL
+   63d OOS n=35 med=8.56 rand=4.43 P=0.9274 INCONCLUSIVE | FULL n=232 med=5.84 rand=6.71 P=0.319 FAIL
+  126d OOS n=30 med=3.07 rand=8.42 P=0.0762 FAIL | FULL n=227 med=7.08 rand=13.36 P=0.0045 FAIL
+  252d OOS n=25 med=16.92 rand=20.71 P=0.2277 FAIL | FULL n=222 med=11.53 rand=25.18 P=0.0006 FAIL
+-15% entries=166 decades={'1980s': 28, '1990s': 55, '2000s': 37, '2010s': 13, '2020s': 33}
+   21d OOS n=16 med=-2.46 rand=1.72 P=0.0439 FAIL | FULL n=166 med=-0.02 rand=2.18 P=0.0137 FAIL
+   42d OOS n=16 med=-1.1 rand=3.22 P=0.1011 FAIL | FULL n=166 med=3.48 rand=4.79 P=0.1879 FAIL
+   63d OOS n=16 med=-0.82 rand=4.43 P=0.0869 FAIL | FULL n=166 med=5.16 rand=6.71 P=0.211 FAIL
+  126d OOS n=16 med=7.86 rand=8.42 P=0.4607 FAIL | FULL n=166 med=4.7 rand=13.36 P=0.0015 FAIL
+  252d OOS n=16 med=16.33 rand=20.71 P=0.2373 FAIL | FULL n=166 med=15.07 rand=25.18 P=0.0187 FAIL
+-20% entries=133 decades={'1980s': 23, '1990s': 46, '2000s': 34, '2010s': 9, '2020s': 21}
+   21d OOS n=16 med=-0.53 rand=1.72 P=0.1522 FAIL | FULL n=133 med=1.55 rand=2.18 P=0.2837 FAIL
+   42d OOS n=16 med=5.01 rand=3.22 P=0.6909 INCONCLUSIVE | FULL n=133 med=4.99 rand=4.79 P=0.5356 INCONCLUSIVE
+   63d OOS n=16 med=6.92 rand=4.43 P=0.732 INCONCLUSIVE | FULL n=133 med=4.88 rand=6.71 P=0.1964 FAIL
+  126d OOS n=16 med=24.24 rand=8.42 P=0.9972 INCONCLUSIVE | FULL n=133 med=5.12 rand=13.36 P=0.0042 FAIL
+  252d OOS n=16 med=30.75 rand=20.71 P=0.986 INCONCLUSIVE | FULL n=133 med=22.62 rand=25.18 P=0.307 FAIL
+-25% entries=127 decades={'1980s': 34, '1990s': 45, '2000s': 23, '2010s': 16, '2020s': 9}
+   21d OOS n=6 med=6.27 rand=1.72 P=0.9118 INCONCLUSIVE | FULL n=127 med=0.43 rand=2.18 P=0.0662 FAIL
+   42d OOS n=6 med=5.53 rand=3.22 P=0.6792 INCONCLUSIVE | FULL n=127 med=6.59 rand=4.79 P=0.828 INCONCLUSIVE
+   63d OOS n=6 med=11.83 rand=4.43 P=0.8702 INCONCLUSIVE | FULL n=127 med=6.93 rand=6.71 P=0.5415 INCONCLUSIVE
+  126d OOS n=6 med=32.56 rand=8.42 P=0.998 INCONCLUSIVE | FULL n=127 med=13.52 rand=13.36 P=0.5091 INCONCLUSIVE
+  252d OOS n=6 med=39.6 rand=20.71 P=0.9956 INCONCLUSIVE | FULL n=127 med=16.59 rand=25.18 P=0.0619 FAIL
+-30% entries=79 decades={'1980s': 22, '1990s': 28, '2000s': 20, '2010s': 5, '2020s': 4}
+   21d OOS n=3 med=14.49 rand=1.72 P=0.997 INCONCLUSIVE | FULL n=79 med=-0.77 rand=2.18 P=0.0228 FAIL
+   42d OOS n=3 med=16.94 rand=3.22 P=0.985 INCONCLUSIVE | FULL n=79 med=6.73 rand=4.79 P=0.7898 INCONCLUSIVE
+   63d OOS n=3 med=28.96 rand=4.43 P=0.9989 INCONCLUSIVE | FULL n=79 med=8.4 rand=6.71 P=0.7082 INCONCLUSIVE
+  126d OOS n=3 med=53.76 rand=8.42 P=1.0 INCONCLUSIVE | FULL n=79 med=8.39 rand=13.36 P=0.1051 FAIL
+  252d OOS n=3 med=51.68 rand=20.71 P=0.9983 INCONCLUSIVE | FULL n=79 med=4.42 rand=25.18 P=0.0015 FAIL
+-35% entries=88 decades={'1980s': 16, '1990s': 41, '2000s': 22, '2010s': 9}
+   21d OOS n=0 med=None rand=1.72 P=None INCONCLUSIVE | FULL n=88 med=-1.45 rand=2.18 P=0.0049 FAIL
+   42d OOS n=0 med=None rand=3.22 P=None INCONCLUSIVE | FULL n=88 med=-1.27 rand=4.79 P=0.0021 FAIL
+   63d OOS n=0 med=None rand=4.43 P=None INCONCLUSIVE | FULL n=88 med=1.48 rand=6.71 P=0.0172 FAIL
+  126d OOS n=0 med=None rand=8.42 P=None INCONCLUSIVE | FULL n=88 med=13.74 rand=13.36 P=0.5382 INCONCLUSIVE
+  252d OOS n=0 med=None rand=20.71 P=None INCONCLUSIVE | FULL n=88 med=21.48 rand=25.18 P=0.2752 FAIL
+-40% entries=58 decades={'1980s': 18, '1990s': 24, '2000s': 14, '2010s': 2}
+   21d OOS n=0 med=None rand=1.72 P=None INCONCLUSIVE | FULL n=58 med=1.33 rand=2.18 P=0.3091 FAIL
+   42d OOS n=0 med=None rand=3.22 P=None INCONCLUSIVE | FULL n=58 med=-3.36 rand=4.79 P=0.0008 FAIL
+   63d OOS n=0 med=None rand=4.43 P=None INCONCLUSIVE | FULL n=58 med=-0.05 rand=6.71 P=0.0121 FAIL
+  126d OOS n=0 med=None rand=8.42 P=None INCONCLUSIVE | FULL n=58 med=5.67 rand=13.36 P=0.053 FAIL
+  252d OOS n=0 med=None rand=20.71 P=None INCONCLUSIVE | FULL n=58 med=37.21 rand=25.18 P=0.9285 INCONCLUSIVE
+-45% entries=58 decades={'1980s': 18, '1990s': 17, '2000s': 23}
+   21d OOS n=0 med=None rand=1.72 P=None INCONCLUSIVE | FULL n=58 med=0.66 rand=2.18 P=0.1893 FAIL
+   42d OOS n=0 med=None rand=3.22 P=None INCONCLUSIVE | FULL n=58 med=2.03 rand=4.79 P=0.1508 FAIL
+   63d OOS n=0 med=None rand=4.43 P=None INCONCLUSIVE | FULL n=58 med=1.0 rand=6.71 P=0.0283 FAIL
+  126d OOS n=0 med=None rand=8.42 P=None INCONCLUSIVE | FULL n=58 med=18.6 rand=13.36 P=0.8924 INCONCLUSIVE
+  252d OOS n=0 med=None rand=20.71 P=None INCONCLUSIVE | FULL n=58 med=56.11 rand=25.18 P=0.9999 PASS
+-50% entries=48 decades={'1980s': 19, '1990s': 22, '2000s': 7}
+   21d OOS n=0 med=None rand=1.72 P=None INCONCLUSIVE | FULL n=48 med=0.78 rand=2.18 P=0.2298 FAIL
+   42d OOS n=0 med=None rand=3.22 P=None INCONCLUSIVE | FULL n=48 med=-1.58 rand=4.79 P=0.0133 FAIL
+   63d OOS n=0 med=None rand=4.43 P=None INCONCLUSIVE | FULL n=48 med=-0.76 rand=6.71 P=0.0143 FAIL
+  126d OOS n=0 med=None rand=8.42 P=None INCONCLUSIVE | FULL n=48 med=4.24 rand=13.36 P=0.0414 FAIL
+  252d OOS n=0 med=None rand=20.71 P=None INCONCLUSIVE | FULL n=48 med=33.8 rand=25.18 P=0.8406 INCONCLUSIVE
+
+=== MSFT ===
+-10% entries=228 decades={'1980s': 14, '1990s': 77, '2000s': 44, '2010s': 53, '2020s': 40}
+   21d OOS n=27 med=-0.81 rand=0.77 P=0.1848 FAIL | FULL n=227 med=2.55 rand=1.88 P=0.8733 INCONCLUSIVE
+   42d OOS n=27 med=-0.41 rand=1.74 P=0.1526 FAIL | FULL n=227 med=4.02 rand=3.64 P=0.6666 INCONCLUSIVE
+   63d OOS n=27 med=-1.64 rand=2.07 P=0.0835 FAIL | FULL n=227 med=5.8 rand=5.29 P=0.6921 INCONCLUSIVE
+  126d OOS n=26 med=-1.91 rand=7.69 P=0.0427 FAIL | FULL n=226 med=12.08 rand=11.42 P=0.6321 INCONCLUSIVE
+  252d OOS n=25 med=15.11 rand=14.27 P=0.5255 INCONCLUSIVE | FULL n=225 med=23.35 rand=20.76 P=0.7779 INCONCLUSIVE
+-15% entries=138 decades={'1980s': 11, '1990s': 44, '2000s': 37, '2010s': 25, '2020s': 21}
+   21d OOS n=15 med=-3.49 rand=0.77 P=0.028 FAIL | FULL n=136 med=1.98 rand=1.88 P=0.5502 INCONCLUSIVE
+   42d OOS n=15 med=5.43 rand=1.74 P=0.8816 INCONCLUSIVE | FULL n=136 med=3.14 rand=3.64 P=0.3411 FAIL
+   63d OOS n=15 med=3.99 rand=2.07 P=0.6639 INCONCLUSIVE | FULL n=136 med=5.7 rand=5.29 P=0.6221 INCONCLUSIVE
+  126d OOS n=15 med=7.63 rand=7.69 P=0.4861 FAIL | FULL n=136 med=14.58 rand=11.42 P=0.9317 INCONCLUSIVE
+  252d OOS n=12 med=3.23 rand=14.27 P=0.0711 FAIL | FULL n=133 med=20.62 rand=20.76 P=0.4874 FAIL
+-20% entries=88 decades={'1980s': 16, '1990s': 29, '2000s': 22, '2010s': 5, '2020s': 16}
+   21d OOS n=12 med=1.62 rand=0.77 P=0.6462 INCONCLUSIVE | FULL n=87 med=1.8 rand=1.88 P=0.4533 FAIL
+   42d OOS n=12 med=10.13 rand=1.74 P=0.9867 INCONCLUSIVE | FULL n=87 med=5.48 rand=3.64 P=0.9091 INCONCLUSIVE
+   63d OOS n=12 med=11.66 rand=2.07 P=0.9694 INCONCLUSIVE | FULL n=87 med=8.15 rand=5.29 P=0.9546 PASS
+  126d OOS n=12 med=19.79 rand=7.69 P=0.9359 INCONCLUSIVE | FULL n=87 med=13.8 rand=11.42 P=0.7987 INCONCLUSIVE
+  252d OOS n=9 med=23.63 rand=14.27 P=0.7928 INCONCLUSIVE | FULL n=84 med=24.68 rand=20.76 P=0.7697 INCONCLUSIVE
+-25% entries=78 decades={'1980s': 18, '1990s': 8, '2000s': 32, '2010s': 1, '2020s': 19}
+   21d OOS n=15 med=-2.01 rand=0.77 P=0.1056 FAIL | FULL n=78 med=-0.01 rand=1.88 P=0.0315 FAIL
+   42d OOS n=15 med=1.42 rand=1.74 P=0.4752 FAIL | FULL n=78 med=1.92 rand=3.64 P=0.115 FAIL
+   63d OOS n=15 med=1.6 rand=2.07 P=0.4201 FAIL | FULL n=78 med=2.29 rand=5.29 P=0.0556 FAIL
+  126d OOS n=15 med=5.85 rand=7.69 P=0.4221 FAIL | FULL n=78 med=3.45 rand=11.42 P=0.0037 FAIL
+  252d OOS n=11 med=35.66 rand=14.27 P=0.9932 INCONCLUSIVE | FULL n=74 med=13.06 rand=20.76 P=0.0811 FAIL
+-30% entries=47 decades={'1980s': 18, '1990s': 2, '2000s': 20, '2020s': 7}
+   21d OOS n=7 med=4.68 rand=0.77 P=0.8821 INCONCLUSIVE | FULL n=47 med=5.24 rand=1.88 P=0.9964 PASS
+   42d OOS n=7 med=4.57 rand=1.74 P=0.7347 INCONCLUSIVE | FULL n=47 med=5.66 rand=3.64 P=0.8566 INCONCLUSIVE
+   63d OOS n=7 med=1.71 rand=2.07 P=0.47 FAIL | FULL n=47 med=2.39 rand=5.29 P=0.1189 FAIL
+  126d OOS n=6 med=27.74 rand=7.69 P=0.9843 INCONCLUSIVE | FULL n=46 med=6.48 rand=11.42 P=0.1023 FAIL
+  252d OOS n=5 med=41.5 rand=14.27 P=0.9808 INCONCLUSIVE | FULL n=45 med=5.57 rand=20.76 P=0.003 FAIL
+-35% entries=24 decades={'1980s': 9, '2000s': 14, '2020s': 1}
+   21d OOS n=1 med=16.14 rand=0.77 P=None INCONCLUSIVE | FULL n=24 med=4.38 rand=1.88 P=0.9334 INCONCLUSIVE
+   42d OOS n=1 med=4.33 rand=1.74 P=None INCONCLUSIVE | FULL n=24 med=3.49 rand=3.64 P=0.4822 FAIL
+   63d OOS n=1 med=17.66 rand=2.07 P=None INCONCLUSIVE | FULL n=24 med=5.65 rand=5.29 P=0.5433 INCONCLUSIVE
+  126d OOS n=1 med=41.84 rand=7.69 P=None INCONCLUSIVE | FULL n=24 med=12.67 rand=11.42 P=0.6031 INCONCLUSIVE
+  252d OOS n=1 med=61.79 rand=14.27 P=None INCONCLUSIVE | FULL n=24 med=16.25 rand=20.76 P=0.3202 FAIL
+-40% entries=24 decades={'1980s': 7, '2000s': 17}
+   21d OOS n=0 med=None rand=0.77 P=None INCONCLUSIVE | FULL n=24 med=0.82 rand=1.88 P=0.2743 FAIL
+   42d OOS n=0 med=None rand=1.74 P=None INCONCLUSIVE | FULL n=24 med=11.88 rand=3.64 P=0.9988 PASS
+   63d OOS n=0 med=None rand=2.07 P=None INCONCLUSIVE | FULL n=24 med=9.33 rand=5.29 P=0.8993 INCONCLUSIVE
+  126d OOS n=0 med=None rand=7.69 P=None INCONCLUSIVE | FULL n=24 med=19.18 rand=11.42 P=0.9564 PASS
+  252d OOS n=0 med=None rand=14.27 P=None INCONCLUSIVE | FULL n=24 med=18.77 rand=20.76 P=0.4176 FAIL
+-45% entries=18 decades={'1980s': 2, '2000s': 16}
+   21d OOS n=0 med=None rand=0.77 P=None INCONCLUSIVE | FULL n=18 med=2.13 rand=1.88 P=0.5555 INCONCLUSIVE
+   42d OOS n=0 med=None rand=1.74 P=None INCONCLUSIVE | FULL n=18 med=3.3 rand=3.64 P=0.4571 FAIL
+   63d OOS n=0 med=None rand=2.07 P=None INCONCLUSIVE | FULL n=18 med=12.74 rand=5.29 P=0.9765 INCONCLUSIVE
+  126d OOS n=0 med=None rand=7.69 P=None INCONCLUSIVE | FULL n=18 med=17.56 rand=11.42 P=0.8774 INCONCLUSIVE
+  252d OOS n=0 med=None rand=14.27 P=None INCONCLUSIVE | FULL n=18 med=43.24 rand=20.76 P=0.979 INCONCLUSIVE
+-50% entries=9 decades={'1980s': 1, '2000s': 8}
+   21d OOS n=0 med=None rand=0.77 P=None INCONCLUSIVE | FULL n=9 med=9.36 rand=1.88 P=0.9916 INCONCLUSIVE
+   42d OOS n=0 med=None rand=1.74 P=None INCONCLUSIVE | FULL n=9 med=22.35 rand=3.64 P=1.0 INCONCLUSIVE
+   63d OOS n=0 med=None rand=2.07 P=None INCONCLUSIVE | FULL n=9 med=23.06 rand=5.29 P=0.9975 INCONCLUSIVE
+  126d OOS n=0 med=None rand=7.69 P=None INCONCLUSIVE | FULL n=9 med=17.52 rand=11.42 P=0.795 INCONCLUSIVE
+  252d OOS n=0 med=None rand=14.27 P=None INCONCLUSIVE | FULL n=9 med=19.6 rand=20.76 P=0.4653 FAIL
+
+=== GOOGL ===
+-10% entries=112 decades={'2000s': 17, '2010s': 61, '2020s': 34}
+   21d OOS n=25 med=-1.14 rand=1.42 P=0.1026 FAIL | FULL n=112 med=0.76 rand=1.79 P=0.1145 FAIL
+   42d OOS n=25 med=-2.63 rand=3.06 P=0.0479 FAIL | FULL n=112 med=2.22 rand=3.56 P=0.1792 FAIL
+   63d OOS n=25 med=-2.61 rand=4.59 P=0.0777 FAIL | FULL n=112 med=7.64 rand=5.19 P=0.8861 INCONCLUSIVE
+  126d OOS n=21 med=9.19 rand=11.05 P=0.3 FAIL | FULL n=108 med=12.7 rand=10.13 P=0.9102 INCONCLUSIVE
+  252d OOS n=15 med=22.88 rand=36.83 P=0.1017 FAIL | FULL n=102 med=25.39 rand=21.88 P=0.8343 INCONCLUSIVE
+-15% entries=77 decades={'2000s': 10, '2010s': 32, '2020s': 35}
+   21d OOS n=30 med=1.38 rand=1.42 P=0.4765 FAIL | FULL n=77 med=2.59 rand=1.79 P=0.7654 INCONCLUSIVE
+   42d OOS n=29 med=1.32 rand=3.06 P=0.277 FAIL | FULL n=76 med=5.29 rand=3.56 P=0.8292 INCONCLUSIVE
+   63d OOS n=25 med=5.39 rand=4.59 P=0.5832 INCONCLUSIVE | FULL n=72 med=9.44 rand=5.19 P=0.9632 PASS
+  126d OOS n=19 med=9.75 rand=11.05 P=0.3523 FAIL | FULL n=66 med=15.06 rand=10.13 P=0.9709 PASS
+  252d OOS n=18 med=46.61 rand=36.83 P=0.8952 INCONCLUSIVE | FULL n=65 med=27.46 rand=21.88 P=0.8963 INCONCLUSIVE
+-20% entries=43 decades={'2000s': 12, '2010s': 12, '2020s': 19}
+   21d OOS n=16 med=-2.18 rand=1.42 P=0.0737 FAIL | FULL n=43 med=0.29 rand=1.79 P=0.1417 FAIL
+   42d OOS n=14 med=0.83 rand=3.06 P=0.3075 FAIL | FULL n=41 med=7.7 rand=3.56 P=0.9617 PASS
+   63d OOS n=14 med=7.85 rand=4.59 P=0.7087 INCONCLUSIVE | FULL n=41 med=8.96 rand=5.19 P=0.8788 INCONCLUSIVE
+  126d OOS n=13 med=25.04 rand=11.05 P=0.9391 INCONCLUSIVE | FULL n=40 med=22.29 rand=10.13 P=0.9994 PASS
+  252d OOS n=12 med=64.22 rand=36.83 P=0.9943 INCONCLUSIVE | FULL n=39 med=32.05 rand=21.88 P=0.983 PASS
+-25% entries=33 decades={'2000s': 11, '2010s': 5, '2020s': 17}
+   21d OOS n=13 med=3.73 rand=1.42 P=0.7561 INCONCLUSIVE | FULL n=33 med=4.94 rand=1.79 P=0.9798 PASS
+   42d OOS n=12 med=6.41 rand=3.06 P=0.7475 INCONCLUSIVE | FULL n=32 med=8.5 rand=3.56 P=0.9719 PASS
+   63d OOS n=12 med=9.87 rand=4.59 P=0.7887 INCONCLUSIVE | FULL n=32 med=13.45 rand=5.19 P=0.9937 PASS
+  126d OOS n=12 med=11.45 rand=11.05 P=0.52 INCONCLUSIVE | FULL n=32 med=30.01 rand=10.13 P=1.0 PASS
+  252d OOS n=12 med=35.9 rand=36.83 P=0.4864 FAIL | FULL n=32 med=15.92 rand=21.88 P=0.1797 FAIL
+-30% entries=15 decades={'2000s': 5, '2010s': 1, '2020s': 9}
+   21d OOS n=4 med=-6.38 rand=1.42 P=0.0532 FAIL | FULL n=11 med=-6.22 rand=1.79 P=0.0032 FAIL
+   42d OOS n=3 med=-7.06 rand=3.06 P=0.1136 FAIL | FULL n=10 med=-8.53 rand=3.56 P=0.0012 FAIL
+   63d OOS n=3 med=-7.67 rand=4.59 P=0.1491 FAIL | FULL n=10 med=12.44 rand=5.19 P=0.9044 INCONCLUSIVE
+  126d OOS n=3 med=-1.3 rand=11.05 P=0.1828 FAIL | FULL n=10 med=-2.59 rand=10.13 P=0.0279 FAIL
+  252d OOS n=3 med=34.25 rand=36.83 P=0.4568 FAIL | FULL n=10 med=4.31 rand=21.88 P=0.0399 FAIL
+-35% entries=19 decades={'2000s': 9, '2020s': 10}
+   21d OOS n=10 med=-3.79 rand=1.42 P=0.052 FAIL | FULL n=19 med=-1.24 rand=1.79 P=0.0756 FAIL
+   42d OOS n=10 med=3.38 rand=3.06 P=0.5167 INCONCLUSIVE | FULL n=19 med=0.88 rand=3.56 P=0.2128 FAIL
+   63d OOS n=10 med=-4.78 rand=4.59 P=0.0888 FAIL | FULL n=19 med=-5.51 rand=5.19 P=0.0029 FAIL
+  126d OOS n=10 med=27.14 rand=11.05 P=0.9543 INCONCLUSIVE | FULL n=19 med=10.5 rand=10.13 P=0.5416 INCONCLUSIVE
+  252d OOS n=10 med=43.8 rand=36.83 P=0.7567 INCONCLUSIVE | FULL n=19 med=38.4 rand=21.88 P=0.9928 INCONCLUSIVE
+-40% entries=11 decades={'2000s': 6, '2020s': 5}
+   21d OOS n=5 med=13.66 rand=1.42 P=0.9934 INCONCLUSIVE | FULL n=11 med=10.15 rand=1.79 P=0.9974 INCONCLUSIVE
+   42d OOS n=5 med=3.01 rand=3.06 P=0.4963 FAIL | FULL n=11 med=3.74 rand=3.56 P=0.5149 INCONCLUSIVE
+   63d OOS n=5 med=16.83 rand=4.59 P=0.8663 INCONCLUSIVE | FULL n=11 med=16.83 rand=5.19 P=0.9863 INCONCLUSIVE
+  126d OOS n=5 med=35.6 rand=11.05 P=0.9602 INCONCLUSIVE | FULL n=11 med=21.34 rand=10.13 P=0.9405 INCONCLUSIVE
+  252d OOS n=5 med=56.37 rand=36.83 P=0.8912 INCONCLUSIVE | FULL n=11 med=48.39 rand=21.88 P=0.9947 INCONCLUSIVE
+-45% entries=3 decades={'2000s': 3}
+   21d OOS n=0 med=None rand=1.42 P=None INCONCLUSIVE | FULL n=3 med=-3.27 rand=1.79 P=0.1639 FAIL
+   42d OOS n=0 med=None rand=3.06 P=None INCONCLUSIVE | FULL n=3 med=-23.39 rand=3.56 P=0.0006 FAIL
+   63d OOS n=0 med=None rand=4.59 P=None INCONCLUSIVE | FULL n=3 med=-17.76 rand=5.19 P=0.0084 FAIL
+  126d OOS n=0 med=None rand=11.05 P=None INCONCLUSIVE | FULL n=3 med=-5.35 rand=10.13 P=0.1033 FAIL
+  252d OOS n=0 med=None rand=36.83 P=None INCONCLUSIVE | FULL n=3 med=30.8 rand=21.88 P=0.7047 INCONCLUSIVE
+-50% entries=5 decades={'2000s': 5}
+   21d OOS n=0 med=None rand=1.42 P=None INCONCLUSIVE | FULL n=5 med=-1.14 rand=1.79 P=0.2335 FAIL
+   42d OOS n=0 med=None rand=3.06 P=None INCONCLUSIVE | FULL n=5 med=-12.99 rand=3.56 P=0.0034 FAIL
+   63d OOS n=0 med=None rand=4.59 P=None INCONCLUSIVE | FULL n=5 med=-6.99 rand=5.19 P=0.0473 FAIL
+  126d OOS n=0 med=None rand=11.05 P=None INCONCLUSIVE | FULL n=5 med=7.13 rand=10.13 P=0.3789 FAIL
+  252d OOS n=0 med=None rand=36.83 P=None INCONCLUSIVE | FULL n=5 med=51.87 rand=21.88 P=0.9742 INCONCLUSIVE
+
+=== AMZN ===
+-10% entries=184 decades={'1990s': 18, '2000s': 50, '2010s': 51, '2020s': 65}
+   21d OOS n=33 med=2.46 rand=2.04 P=0.5718 INCONCLUSIVE | FULL n=181 med=2.46 rand=2.47 P=0.492 FAIL
+   42d OOS n=32 med=3.29 rand=3.76 P=0.4305 FAIL | FULL n=180 med=5.49 rand=4.12 P=0.8629 INCONCLUSIVE
+   63d OOS n=29 med=2.92 rand=4.57 P=0.291 FAIL | FULL n=177 med=8.46 rand=6.32 P=0.8744 INCONCLUSIVE
+  126d OOS n=24 med=15.21 rand=8.45 P=0.8291 INCONCLUSIVE | FULL n=172 med=15.06 rand=10.72 P=0.9267 INCONCLUSIVE
+  252d OOS n=21 med=29.13 rand=16.35 P=0.8921 INCONCLUSIVE | FULL n=169 med=30.88 rand=23.18 P=0.9348 INCONCLUSIVE
+-15% entries=97 decades={'1990s': 10, '2000s': 33, '2010s': 31, '2020s': 23}
+   21d OOS n=18 med=3.76 rand=2.04 P=0.781 INCONCLUSIVE | FULL n=97 med=3.65 rand=2.47 P=0.8482 INCONCLUSIVE
+   42d OOS n=17 med=9.99 rand=3.76 P=0.9583 INCONCLUSIVE | FULL n=96 med=4.58 rand=4.12 P=0.602 INCONCLUSIVE
+   63d OOS n=17 med=10.97 rand=4.57 P=0.9247 INCONCLUSIVE | FULL n=96 med=9.81 rand=6.32 P=0.9241 INCONCLUSIVE
+  126d OOS n=14 med=14.81 rand=8.45 P=0.7657 INCONCLUSIVE | FULL n=93 med=16.31 rand=10.72 P=0.9245 INCONCLUSIVE
+  252d OOS n=12 med=26.18 rand=16.35 P=0.7718 INCONCLUSIVE | FULL n=91 med=39.8 rand=23.18 P=0.9897 PASS
+-20% entries=96 decades={'1990s': 9, '2000s': 33, '2010s': 40, '2020s': 14}
+   21d OOS n=12 med=5.64 rand=2.04 P=0.9265 INCONCLUSIVE | FULL n=96 med=2.29 rand=2.47 P=0.4392 FAIL
+   42d OOS n=12 med=11.71 rand=3.76 P=0.9762 INCONCLUSIVE | FULL n=96 med=5.68 rand=4.12 P=0.8228 INCONCLUSIVE
+   63d OOS n=12 med=12.57 rand=4.57 P=0.9389 INCONCLUSIVE | FULL n=96 med=6.55 rand=6.32 P=0.5405 INCONCLUSIVE
+  126d OOS n=12 med=17.65 rand=8.45 P=0.8555 INCONCLUSIVE | FULL n=96 med=15.1 rand=10.72 P=0.8604 INCONCLUSIVE
+  252d OOS n=10 med=-9.22 rand=16.35 P=0.0005 FAIL | FULL n=94 med=31.95 rand=23.18 P=0.9099 INCONCLUSIVE
+-25% entries=83 decades={'1990s': 15, '2000s': 36, '2010s': 21, '2020s': 11}
+   21d OOS n=11 med=4.4 rand=2.04 P=0.7968 INCONCLUSIVE | FULL n=83 med=1.54 rand=2.47 P=0.2504 FAIL
+   42d OOS n=11 med=16.1 rand=3.76 P=0.9983 INCONCLUSIVE | FULL n=83 med=6.85 rand=4.12 P=0.9283 INCONCLUSIVE
+   63d OOS n=11 med=-0.56 rand=4.57 P=0.1352 FAIL | FULL n=83 med=6.59 rand=6.32 P=0.5416 INCONCLUSIVE
+  126d OOS n=11 med=-8.3 rand=8.45 P=0.0144 FAIL | FULL n=83 med=5.71 rand=10.72 P=0.0513 FAIL
+  252d OOS n=11 med=-2.93 rand=16.35 P=0.0004 FAIL | FULL n=83 med=18.2 rand=23.18 P=0.2384 FAIL
+-30% entries=55 decades={'1990s': 10, '2000s': 39, '2010s': 2, '2020s': 4}
+   21d OOS n=4 med=-7.1 rand=2.04 P=0.0445 FAIL | FULL n=55 med=8.61 rand=2.47 P=1.0 PASS
+   42d OOS n=4 med=-17.15 rand=3.76 P=0.0066 FAIL | FULL n=55 med=6.11 rand=4.12 P=0.8138 INCONCLUSIVE
+   63d OOS n=4 med=-9.68 rand=4.57 P=0.0548 FAIL | FULL n=55 med=-1.62 rand=6.32 P=0.0054 FAIL
+  126d OOS n=4 med=-20.52 rand=8.45 P=0.0045 FAIL | FULL n=55 med=3.82 rand=10.72 P=0.0432 FAIL
+  252d OOS n=4 med=10.61 rand=16.35 P=0.2263 FAIL | FULL n=55 med=18.81 rand=23.18 P=0.3178 FAIL
+-35% entries=55 decades={'1990s': 14, '2000s': 34, '2020s': 7}
+   21d OOS n=7 med=-7.83 rand=2.04 P=0.0175 FAIL | FULL n=55 med=4.05 rand=2.47 P=0.8568 INCONCLUSIVE
+   42d OOS n=7 med=-2.26 rand=3.76 P=0.1337 FAIL | FULL n=55 med=5.9 rand=4.12 P=0.7866 INCONCLUSIVE
+   63d OOS n=7 med=2.15 rand=4.57 P=0.3502 FAIL | FULL n=55 med=4.47 rand=6.32 P=0.3029 FAIL
+  126d OOS n=7 med=-15.41 rand=8.45 P=0.0048 FAIL | FULL n=55 med=5.83 rand=10.72 P=0.0998 FAIL
+  252d OOS n=7 med=10.39 rand=16.35 P=0.1782 FAIL | FULL n=55 med=10.39 rand=23.18 P=0.0195 FAIL
+-40% entries=41 decades={'1990s': 13, '2000s': 18, '2020s': 10}
+   21d OOS n=10 med=-1.88 rand=2.04 P=0.1259 FAIL | FULL n=41 med=7.04 rand=2.47 P=0.993 PASS
+   42d OOS n=10 med=2.64 rand=3.76 P=0.4011 FAIL | FULL n=41 med=8.71 rand=4.12 P=0.9517 PASS
+   63d OOS n=10 med=8.28 rand=4.57 P=0.748 INCONCLUSIVE | FULL n=41 med=23.26 rand=6.32 P=1.0 PASS
+  126d OOS n=10 med=-10.27 rand=8.45 P=0.0066 FAIL | FULL n=41 med=0.34 rand=10.72 P=0.0194 FAIL
+  252d OOS n=10 med=20.98 rand=16.35 P=0.6198 INCONCLUSIVE | FULL n=41 med=15.46 rand=23.18 P=0.1913 FAIL
+-45% entries=25 decades={'1990s': 10, '2000s': 11, '2020s': 4}
+   21d OOS n=4 med=10.66 rand=2.04 P=0.9768 INCONCLUSIVE | FULL n=25 med=6.46 rand=2.47 P=0.9576 PASS
+   42d OOS n=4 med=13.1 rand=3.76 P=0.9308 INCONCLUSIVE | FULL n=25 med=10.67 rand=4.12 P=0.9646 PASS
+   63d OOS n=4 med=28.19 rand=4.57 P=0.9993 INCONCLUSIVE | FULL n=25 med=25.64 rand=6.32 P=0.9999 PASS
+  126d OOS n=4 med=26.95 rand=8.45 P=0.9529 INCONCLUSIVE | FULL n=25 med=46.49 rand=10.72 P=1.0 PASS
+  252d OOS n=4 med=64.48 rand=16.35 P=0.9928 INCONCLUSIVE | FULL n=25 med=50.9 rand=23.18 P=0.9839 PASS
+-50% entries=20 decades={'1990s': 4, '2000s': 12, '2020s': 4}
+   21d OOS n=4 med=15.2 rand=2.04 P=0.997 INCONCLUSIVE | FULL n=20 med=11.65 rand=2.47 P=0.9998 PASS
+   42d OOS n=4 med=11.43 rand=3.76 P=0.888 INCONCLUSIVE | FULL n=20 med=6.84 rand=4.12 P=0.769 INCONCLUSIVE
+   63d OOS n=4 med=16.57 rand=4.57 P=0.9289 INCONCLUSIVE | FULL n=20 med=16.57 rand=6.32 P=0.9804 PASS
+  126d OOS n=4 med=53.05 rand=8.45 P=1.0 INCONCLUSIVE | FULL n=20 med=44.99 rand=10.72 P=1.0 PASS
+  252d OOS n=4 med=79.21 rand=16.35 P=0.9993 INCONCLUSIVE | FULL n=20 med=54.16 rand=23.18 P=0.9872 PASS
+
+=== NVDA ===
+-10% entries=164 decades={'2000s': 54, '2010s': 44, '2020s': 66}
+   21d OOS n=37 med=2.8 rand=3.04 P=0.4464 FAIL | FULL n=164 med=2.68 rand=2.81 P=0.4405 FAIL
+   42d OOS n=35 med=3.85 rand=6.08 P=0.2624 FAIL | FULL n=162 med=3.49 rand=5.98 P=0.0742 FAIL
+   63d OOS n=34 med=6.83 rand=10.28 P=0.2703 FAIL | FULL n=161 med=7.19 rand=9.24 P=0.1904 FAIL
+  126d OOS n=29 med=23.18 rand=21.79 P=0.5344 INCONCLUSIVE | FULL n=156 med=19.59 rand=19.59 P=0.4994 FAIL
+  252d OOS n=21 med=43.45 rand=63.66 P=0.159 FAIL | FULL n=148 med=19.27 rand=36.79 P=0.0007 FAIL
+-15% entries=115 decades={'2000s': 57, '2010s': 18, '2020s': 40}
+   21d OOS n=25 med=4.59 rand=3.04 P=0.7269 INCONCLUSIVE | FULL n=115 med=0.84 rand=2.81 P=0.0869 FAIL
+   42d OOS n=23 med=9.87 rand=6.08 P=0.7899 INCONCLUSIVE | FULL n=113 med=7.08 rand=5.98 P=0.6594 INCONCLUSIVE
+   63d OOS n=23 med=15.81 rand=10.28 P=0.7756 INCONCLUSIVE | FULL n=113 med=10.53 rand=9.24 P=0.6661 INCONCLUSIVE
+  126d OOS n=21 med=31.91 rand=21.79 P=0.7592 INCONCLUSIVE | FULL n=111 med=25.16 rand=19.59 P=0.8959 INCONCLUSIVE
+  252d OOS n=17 med=54.65 rand=63.66 P=0.3793 FAIL | FULL n=107 med=30.24 rand=36.79 P=0.1459 FAIL
+-20% entries=86 decades={'2000s': 48, '2010s': 16, '2020s': 22}
+   21d OOS n=17 med=0.5 rand=3.04 P=0.2196 FAIL | FULL n=86 med=2.22 rand=2.81 P=0.3609 FAIL
+   42d OOS n=16 med=6.42 rand=6.08 P=0.5217 INCONCLUSIVE | FULL n=85 med=3.25 rand=5.98 P=0.1162 FAIL
+   63d OOS n=16 med=20.71 rand=10.28 P=0.8729 INCONCLUSIVE | FULL n=85 med=4.52 rand=9.24 P=0.0611 FAIL
+  126d OOS n=16 med=28.98 rand=21.79 P=0.6647 INCONCLUSIVE | FULL n=85 med=11.53 rand=19.59 P=0.0345 FAIL
+  252d OOS n=15 med=50.91 rand=63.66 P=0.3383 FAIL | FULL n=84 med=18.98 rand=36.79 P=0.0039 FAIL
+-25% entries=81 decades={'2000s': 45, '2010s': 18, '2020s': 18}
+   21d OOS n=16 med=0.88 rand=3.04 P=0.252 FAIL | FULL n=81 med=1.33 rand=2.81 P=0.1989 FAIL
+   42d OOS n=15 med=20.93 rand=6.08 P=0.9695 INCONCLUSIVE | FULL n=80 med=2.18 rand=5.98 P=0.0498 FAIL
+   63d OOS n=15 med=33.29 rand=10.28 P=0.9729 INCONCLUSIVE | FULL n=80 med=4.88 rand=9.24 P=0.0827 FAIL
+  126d OOS n=15 med=51.03 rand=21.79 P=0.8934 INCONCLUSIVE | FULL n=80 med=17.65 rand=19.59 P=0.3337 FAIL
+  252d OOS n=15 med=73.9 rand=63.66 P=0.5585 INCONCLUSIVE | FULL n=80 med=30.87 rand=36.79 P=0.2013 FAIL
+-30% entries=53 decades={'2000s': 26, '2010s': 17, '2020s': 10}
+   21d OOS n=8 med=15.08 rand=3.04 P=0.9762 INCONCLUSIVE | FULL n=53 med=-2.11 rand=2.81 P=0.0088 FAIL
+   42d OOS n=7 med=24.02 rand=6.08 P=0.9335 INCONCLUSIVE | FULL n=52 med=-0.65 rand=5.98 P=0.0121 FAIL
+   63d OOS n=7 med=-15.88 rand=10.28 P=0.0099 FAIL | FULL n=52 med=-6.25 rand=9.24 P=0.0 FAIL
+  126d OOS n=7 med=-20.33 rand=21.79 P=0.0027 FAIL | FULL n=52 med=2.32 rand=19.59 P=0.0016 FAIL
+  252d OOS n=7 med=14.66 rand=63.66 P=0.0045 FAIL | FULL n=52 med=17.95 rand=36.79 P=0.0149 FAIL
+-35% entries=51 decades={'2000s': 27, '2010s': 11, '2020s': 13}
+   21d OOS n=8 med=10.55 rand=3.04 P=0.905 INCONCLUSIVE | FULL n=48 med=-9.25 rand=2.81 P=0.0 FAIL
+   42d OOS n=8 med=-17.04 rand=6.08 P=0.0017 FAIL | FULL n=48 med=-5.64 rand=5.98 P=0.0002 FAIL
+   63d OOS n=8 med=-14.04 rand=10.28 P=0.0075 FAIL | FULL n=48 med=1.59 rand=9.24 P=0.0216 FAIL
+  126d OOS n=8 med=-37.72 rand=21.79 P=0.0 FAIL | FULL n=48 med=9.46 rand=19.59 P=0.0394 FAIL
+  252d OOS n=8 med=28.26 rand=63.66 P=0.0439 FAIL | FULL n=48 med=28.22 rand=36.79 P=0.1716 FAIL
+-40% entries=51 decades={'2000s': 27, '2010s': 19, '2020s': 5}
+   21d OOS n=3 med=-0.36 rand=3.04 P=0.3185 FAIL | FULL n=49 med=-0.45 rand=2.81 P=0.0679 FAIL
+   42d OOS n=3 med=-15.88 rand=6.08 P=0.0433 FAIL | FULL n=49 med=4.53 rand=5.98 P=0.3358 FAIL
+   63d OOS n=3 med=0.74 rand=10.28 P=0.2664 FAIL | FULL n=49 med=17.18 rand=9.24 P=0.951 PASS
+  126d OOS n=3 med=-28.79 rand=21.79 P=0.0164 FAIL | FULL n=49 med=35.55 rand=19.59 P=0.9753 PASS
+  252d OOS n=3 med=54.79 rand=63.66 P=0.4457 FAIL | FULL n=49 med=54.79 rand=36.79 P=0.9056 INCONCLUSIVE
+-45% entries=67 decades={'2000s': 29, '2010s': 27, '2020s': 11}
+   21d OOS n=8 med=-18.62 rand=3.04 P=0.0 FAIL | FULL n=64 med=-2.63 rand=2.81 P=0.0016 FAIL
+   42d OOS n=8 med=-5.21 rand=6.08 P=0.0502 FAIL | FULL n=64 med=7.3 rand=5.98 P=0.6474 INCONCLUSIVE
+   63d OOS n=8 med=-10.66 rand=10.28 P=0.0177 FAIL | FULL n=64 med=8.98 rand=9.24 P=0.4723 FAIL
+  126d OOS n=8 med=17.88 rand=21.79 P=0.3441 FAIL | FULL n=64 med=38.73 rand=19.59 P=0.994 PASS
+  252d OOS n=8 med=137.8 rand=63.66 P=0.7965 INCONCLUSIVE | FULL n=64 med=59.53 rand=36.79 P=0.9654 PASS
+-50% entries=44 decades={'2000s': 22, '2010s': 12, '2020s': 10}
+   21d OOS n=9 med=4.12 rand=3.04 P=0.6034 INCONCLUSIVE | FULL n=43 med=10.79 rand=2.81 P=0.9986 PASS
+   42d OOS n=9 med=2.32 rand=6.08 P=0.2783 FAIL | FULL n=43 med=19.52 rand=5.98 P=0.9991 PASS
+   63d OOS n=9 med=6.58 rand=10.28 P=0.3695 FAIL | FULL n=43 med=21.54 rand=9.24 P=0.9903 PASS
+  126d OOS n=9 med=16.89 rand=21.79 P=0.3232 FAIL | FULL n=43 med=31.89 rand=19.59 P=0.9269 INCONCLUSIVE
+  252d OOS n=9 med=177.81 rand=63.66 P=0.9123 INCONCLUSIVE | FULL n=43 med=70.61 rand=36.79 P=0.9844 PASS
+
+=== META ===
+-10% entries=70 decades={'2010s': 32, '2020s': 38}
+   21d OOS n=18 med=5.47 rand=2.34 P=0.8327 INCONCLUSIVE | FULL n=70 med=2.78 rand=2.53 P=0.6063 INCONCLUSIVE
+   42d OOS n=17 med=0.6 rand=3.06 P=0.245 FAIL | FULL n=69 med=6.07 rand=4.42 P=0.8083 INCONCLUSIVE
+   63d OOS n=17 med=9.0 rand=5.06 P=0.768 INCONCLUSIVE | FULL n=69 med=11.62 rand=6.46 P=0.9941 PASS
+  126d OOS n=17 med=22.15 rand=14.26 P=0.8293 INCONCLUSIVE | FULL n=69 med=19.89 rand=12.73 P=0.9961 PASS
+  252d OOS n=16 med=36.55 rand=40.17 P=0.4209 FAIL | FULL n=68 med=32.51 rand=29.55 P=0.7983 INCONCLUSIVE
+-15% entries=49 decades={'2010s': 17, '2020s': 32}
+   21d OOS n=17 med=-7.47 rand=2.34 P=0.0035 FAIL | FULL n=48 med=0.91 rand=2.53 P=0.1007 FAIL
+   42d OOS n=16 med=-2.75 rand=3.06 P=0.0702 FAIL | FULL n=47 med=6.42 rand=4.42 P=0.806 INCONCLUSIVE
+   63d OOS n=16 med=-0.83 rand=5.06 P=0.1449 FAIL | FULL n=47 med=8.13 rand=6.46 P=0.7483 INCONCLUSIVE
+  126d OOS n=15 med=-8.31 rand=14.26 P=0.0141 FAIL | FULL n=46 med=7.94 rand=12.73 P=0.0454 FAIL
+  252d OOS n=9 med=-2.06 rand=40.17 P=0.0179 FAIL | FULL n=40 med=17.16 rand=29.55 P=0.0193 FAIL
+-20% entries=32 decades={'2010s': 11, '2020s': 21}
+   21d OOS n=18 med=0.2 rand=2.34 P=0.265 FAIL | FULL n=31 med=3.09 rand=2.53 P=0.652 INCONCLUSIVE
+   42d OOS n=15 med=1.2 rand=3.06 P=0.3016 FAIL | FULL n=28 med=4.88 rand=4.42 P=0.5516 INCONCLUSIVE
+   63d OOS n=15 med=6.87 rand=5.06 P=0.6279 INCONCLUSIVE | FULL n=28 med=11.9 rand=6.46 P=0.9574 PASS
+  126d OOS n=14 med=3.64 rand=14.26 P=0.1587 FAIL | FULL n=27 med=6.92 rand=12.73 P=0.0611 FAIL
+  252d OOS n=10 med=-0.4 rand=40.17 P=0.0161 FAIL | FULL n=23 med=8.71 rand=29.55 P=0.0104 FAIL
+-25% entries=26 decades={'2010s': 9, '2020s': 17}
+   21d OOS n=14 med=12.29 rand=2.34 P=0.9976 INCONCLUSIVE | FULL n=25 med=11.36 rand=2.53 P=0.9999 PASS
+   42d OOS n=14 med=23.64 rand=3.06 P=0.9994 INCONCLUSIVE | FULL n=25 med=16.48 rand=4.42 P=1.0 PASS
+   63d OOS n=14 med=16.49 rand=5.06 P=0.9631 INCONCLUSIVE | FULL n=25 med=13.98 rand=6.46 P=0.9874 PASS
+  126d OOS n=10 med=31.52 rand=14.26 P=0.9248 INCONCLUSIVE | FULL n=21 med=19.57 rand=12.73 P=0.9208 INCONCLUSIVE
+  252d OOS n=7 med=11.18 rand=40.17 P=0.1985 FAIL | FULL n=18 med=16.29 rand=29.55 P=0.0734 FAIL
+-30% entries=16 decades={'2010s': 4, '2020s': 12}
+   21d OOS n=8 med=16.71 rand=2.34 P=0.9993 INCONCLUSIVE | FULL n=16 med=14.71 rand=2.53 P=1.0 INCONCLUSIVE
+   42d OOS n=8 med=33.06 rand=3.06 P=0.9997 INCONCLUSIVE | FULL n=16 med=35.76 rand=4.42 P=1.0 INCONCLUSIVE
+   63d OOS n=8 med=27.76 rand=5.06 P=0.985 INCONCLUSIVE | FULL n=16 med=42.69 rand=6.46 P=1.0 INCONCLUSIVE
+  126d OOS n=5 med=40.78 rand=14.26 P=0.9075 INCONCLUSIVE | FULL n=13 med=41.95 rand=12.73 P=0.9997 INCONCLUSIVE
+  252d OOS n=4 med=22.7 rand=40.17 P=0.2897 FAIL | FULL n=12 med=53.82 rand=29.55 P=0.9913 INCONCLUSIVE
+-35% entries=4 decades={'2010s': 3, '2020s': 1}
+   21d OOS n=1 med=-21.2 rand=2.34 P=None FAIL | FULL n=4 med=0.59 rand=2.53 P=0.3247 FAIL
+   42d OOS n=1 med=-2.54 rand=3.06 P=None FAIL | FULL n=4 med=10.71 rand=4.42 P=0.8252 INCONCLUSIVE
+   63d OOS n=1 med=-12.45 rand=5.06 P=None FAIL | FULL n=4 med=16.31 rand=6.46 P=0.8824 INCONCLUSIVE
+  126d OOS n=1 med=-29.76 rand=14.26 P=None FAIL | FULL n=4 med=33.23 rand=12.73 P=0.9382 INCONCLUSIVE
+  252d OOS n=1 med=-21.79 rand=40.17 P=None FAIL | FULL n=4 med=42.13 rand=29.55 P=0.7979 INCONCLUSIVE
+-40% entries=5 decades={'2010s': 1, '2020s': 4}
+   21d OOS n=4 med=-11.93 rand=2.34 P=0.0211 FAIL | FULL n=5 med=-11.79 rand=2.53 P=0.0037 FAIL
+   42d OOS n=4 med=-9.3 rand=3.06 P=0.0714 FAIL | FULL n=5 med=-6.16 rand=4.42 P=0.0537 FAIL
+   63d OOS n=4 med=-19.86 rand=5.06 P=0.0069 FAIL | FULL n=5 med=-16.2 rand=6.46 P=0.0056 FAIL
+  126d OOS n=4 med=-31.44 rand=14.26 P=0.0029 FAIL | FULL n=5 med=-25.12 rand=12.73 P=0.0033 FAIL
+  252d OOS n=4 med=-12.76 rand=40.17 P=0.0079 FAIL | FULL n=5 med=-7.03 rand=29.55 P=0.029 FAIL
+-45% entries=5 decades={'2020s': 5}
+   21d OOS n=5 med=-4.61 rand=2.34 P=0.1394 FAIL | FULL n=5 med=-4.61 rand=2.53 P=0.0609 FAIL
+   42d OOS n=5 med=-17.38 rand=3.06 P=0.0094 FAIL | FULL n=5 med=-17.38 rand=4.42 P=0.0015 FAIL
+   63d OOS n=5 med=-8.66 rand=5.06 P=0.0989 FAIL | FULL n=5 med=-8.66 rand=6.46 P=0.0318 FAIL
+  126d OOS n=5 med=-33.57 rand=14.26 P=0.0022 FAIL | FULL n=5 med=-33.57 rand=12.73 P=0.0014 FAIL
+  252d OOS n=5 med=3.62 rand=40.17 P=0.1339 FAIL | FULL n=5 med=3.62 rand=29.55 P=0.0926 FAIL
+-50% entries=8 decades={'2020s': 8}
+   21d OOS n=8 med=-6.61 rand=2.34 P=0.0396 FAIL | FULL n=8 med=-6.61 rand=2.53 P=0.0091 FAIL
+   42d OOS n=8 med=-11.45 rand=3.06 P=0.0126 FAIL | FULL n=8 med=-11.45 rand=4.42 P=0.002 FAIL
+   63d OOS n=8 med=-9.06 rand=5.06 P=0.0392 FAIL | FULL n=8 med=-9.06 rand=6.46 P=0.0074 FAIL
+  126d OOS n=8 med=-36.35 rand=14.26 P=0.0 FAIL | FULL n=8 med=-36.35 rand=12.73 P=0.0 FAIL
+  252d OOS n=8 med=31.59 rand=40.17 P=0.3708 FAIL | FULL n=8 med=31.59 rand=29.55 P=0.594 INCONCLUSIVE
+
+=== TSLA ===
+-10% entries=107 decades={'2010s': 67, '2020s': 40}
+   21d OOS n=24 med=-3.93 rand=-0.68 P=0.1911 FAIL | FULL n=107 med=-3.54 rand=2.05 P=0.0016 FAIL
+   42d OOS n=24 med=-7.27 rand=0.31 P=0.0731 FAIL | FULL n=107 med=-7.47 rand=3.38 P=0.0 FAIL
+   63d OOS n=24 med=-6.68 rand=-0.21 P=0.0867 FAIL | FULL n=107 med=-5.06 rand=4.7 P=0.0003 FAIL
+  126d OOS n=24 med=-10.71 rand=-0.05 P=0.1222 FAIL | FULL n=107 med=-5.78 rand=10.54 P=0.0 FAIL
+  252d OOS n=17 med=-9.43 rand=10.58 P=0.0224 FAIL | FULL n=100 med=4.37 rand=21.11 P=0.0022 FAIL
+-15% entries=110 decades={'2010s': 55, '2020s': 55}
+   21d OOS n=31 med=-8.35 rand=-0.68 P=0.0091 FAIL | FULL n=109 med=-3.56 rand=2.05 P=0.0016 FAIL
+   42d OOS n=31 med=-8.79 rand=0.31 P=0.0209 FAIL | FULL n=109 med=-2.67 rand=3.38 P=0.013 FAIL
+   63d OOS n=31 med=-6.05 rand=-0.21 P=0.0746 FAIL | FULL n=109 med=-0.65 rand=4.7 P=0.0381 FAIL
+  126d OOS n=29 med=-19.34 rand=-0.05 P=0.0057 FAIL | FULL n=107 med=1.94 rand=10.54 P=0.0306 FAIL
+  252d OOS n=23 med=-4.38 rand=10.58 P=0.0604 FAIL | FULL n=101 med=19.89 rand=21.11 P=0.394 FAIL
+-20% entries=106 decades={'2010s': 59, '2020s': 47}
+   21d OOS n=29 med=0.73 rand=-0.68 P=0.636 INCONCLUSIVE | FULL n=105 med=0.73 rand=2.05 P=0.2451 FAIL
+   42d OOS n=27 med=-4.96 rand=0.31 P=0.1516 FAIL | FULL n=103 med=0.03 rand=3.38 P=0.1306 FAIL
+   63d OOS n=27 med=-5.19 rand=-0.21 P=0.1147 FAIL | FULL n=103 med=0.56 rand=4.7 P=0.096 FAIL
+  126d OOS n=25 med=-8.59 rand=-0.05 P=0.1866 FAIL | FULL n=101 med=4.2 rand=10.54 P=0.0892 FAIL
+  252d OOS n=18 med=7.22 rand=10.58 P=0.3997 FAIL | FULL n=94 med=23.17 rand=21.11 P=0.6538 INCONCLUSIVE
+-25% entries=95 decades={'2010s': 50, '2020s': 45}
+   21d OOS n=31 med=4.93 rand=-0.68 P=0.9604 PASS | FULL n=93 med=4.28 rand=2.05 P=0.8826 INCONCLUSIVE
+   42d OOS n=30 med=8.76 rand=0.31 P=0.922 INCONCLUSIVE | FULL n=92 med=7.6 rand=3.38 P=0.9039 INCONCLUSIVE
+   63d OOS n=28 med=-1.74 rand=-0.21 P=0.3747 FAIL | FULL n=90 med=7.64 rand=4.7 P=0.7696 INCONCLUSIVE
+  126d OOS n=24 med=-4.62 rand=-0.05 P=0.3193 FAIL | FULL n=86 med=16.71 rand=10.54 P=0.8597 INCONCLUSIVE
+  252d OOS n=22 med=-10.38 rand=10.58 P=0.0082 FAIL | FULL n=84 med=23.57 rand=21.11 P=0.6669 INCONCLUSIVE
+-30% entries=56 decades={'2010s': 27, '2020s': 29}
+   21d OOS n=22 med=4.54 rand=-0.68 P=0.915 INCONCLUSIVE | FULL n=56 med=5.93 rand=2.05 P=0.9439 INCONCLUSIVE
+   42d OOS n=22 med=2.55 rand=0.31 P=0.6201 INCONCLUSIVE | FULL n=56 med=16.35 rand=3.38 P=0.9985 PASS
+   63d OOS n=22 med=-1.37 rand=-0.21 P=0.4187 FAIL | FULL n=56 med=15.92 rand=4.7 P=0.9846 PASS
+  126d OOS n=21 med=3.26 rand=-0.05 P=0.639 INCONCLUSIVE | FULL n=55 med=24.34 rand=10.54 P=0.9694 PASS
+  252d OOS n=21 med=1.06 rand=10.58 P=0.1993 FAIL | FULL n=55 med=18.5 rand=21.11 P=0.3563 FAIL
+-35% entries=37 decades={'2010s': 13, '2020s': 24}
+   21d OOS n=19 med=4.98 rand=-0.68 P=0.9184 INCONCLUSIVE | FULL n=37 med=8.25 rand=2.05 P=0.9745 PASS
+   42d OOS n=19 med=6.31 rand=0.31 P=0.789 INCONCLUSIVE | FULL n=37 med=17.17 rand=3.38 P=0.9952 PASS
+   63d OOS n=19 med=17.1 rand=-0.21 P=0.9703 INCONCLUSIVE | FULL n=37 med=26.29 rand=4.7 P=0.9993 PASS
+  126d OOS n=18 med=16.35 rand=-0.05 P=0.9152 INCONCLUSIVE | FULL n=36 med=42.7 rand=10.54 P=0.9991 PASS
+  252d OOS n=18 med=28.29 rand=10.58 P=0.8961 INCONCLUSIVE | FULL n=36 med=35.06 rand=21.11 P=0.8635 INCONCLUSIVE
+-40% entries=30 decades={'2010s': 6, '2020s': 24}
+   21d OOS n=23 med=1.53 rand=-0.68 P=0.699 INCONCLUSIVE | FULL n=30 med=4.14 rand=2.05 P=0.7377 INCONCLUSIVE
+   42d OOS n=23 med=6.52 rand=0.31 P=0.8119 INCONCLUSIVE | FULL n=30 med=13.73 rand=3.38 P=0.9643 PASS
+   63d OOS n=23 med=20.34 rand=-0.21 P=0.9915 PASS | FULL n=30 med=23.1 rand=4.7 P=0.9926 PASS
+  126d OOS n=23 med=35.55 rand=-0.05 P=0.9983 PASS | FULL n=30 med=48.29 rand=10.54 P=0.9993 PASS
+  252d OOS n=23 med=41.44 rand=10.58 P=0.9882 PASS | FULL n=30 med=45.22 rand=21.11 P=0.9344 INCONCLUSIVE
+-45% entries=19 decades={'2010s': 2, '2020s': 17}
+   21d OOS n=14 med=10.73 rand=-0.68 P=0.9847 INCONCLUSIVE | FULL n=19 med=14.95 rand=2.05 P=0.9975 INCONCLUSIVE
+   42d OOS n=14 med=23.32 rand=0.31 P=0.995 INCONCLUSIVE | FULL n=19 med=29.28 rand=3.38 P=0.9997 INCONCLUSIVE
+   63d OOS n=14 med=24.92 rand=-0.21 P=0.9912 INCONCLUSIVE | FULL n=19 med=30.95 rand=4.7 P=0.9957 INCONCLUSIVE
+  126d OOS n=14 med=17.17 rand=-0.05 P=0.9043 INCONCLUSIVE | FULL n=19 med=33.12 rand=10.54 P=0.9583 INCONCLUSIVE
+  252d OOS n=14 med=21.79 rand=10.58 P=0.7573 INCONCLUSIVE | FULL n=19 med=41.0 rand=21.11 P=0.8435 INCONCLUSIVE
+-50% entries=15 decades={'2010s': 2, '2020s': 13}
+   21d OOS n=11 med=6.71 rand=-0.68 P=0.9003 INCONCLUSIVE | FULL n=15 med=10.47 rand=2.05 P=0.9584 INCONCLUSIVE
+   42d OOS n=11 med=18.86 rand=0.31 P=0.97 INCONCLUSIVE | FULL n=15 med=28.16 rand=3.38 P=0.9967 INCONCLUSIVE
+   63d OOS n=11 med=35.39 rand=-0.21 P=0.9973 INCONCLUSIVE | FULL n=15 med=35.39 rand=4.7 P=0.9961 INCONCLUSIVE
+  126d OOS n=11 med=35.14 rand=-0.05 P=0.979 INCONCLUSIVE | FULL n=15 med=56.14 rand=10.54 P=0.9953 INCONCLUSIVE
+  252d OOS n=11 med=12.65 rand=10.58 P=0.5473 INCONCLUSIVE | FULL n=15 med=64.98 rand=21.11 P=0.9619 INCONCLUSIVE
+
+=== MAG7 pooled ===
+-10% entries=1097 decades={'1980s': 52, '1990s': 140, '2000s': 212, '2010s': 365, '2020s': 328}
+   21d OOS n=199 med=0.89 rand=1.58 P=0.1991 FAIL | FULL n=1093 med=1.87 rand=2.17 P=0.1893 FAIL
+   42d OOS n=195 med=1.85 rand=3.1 P=0.1618 FAIL | FULL n=1089 med=3.53 rand=4.24 P=0.0741 FAIL
+   63d OOS n=191 med=2.66 rand=4.28 P=0.1427 FAIL | FULL n=1085 med=6.59 rand=6.21 P=0.704 INCONCLUSIVE
+  126d OOS n=171 med=8.94 rand=10.43 P=0.279 FAIL | FULL n=1065 med=13.02 rand=12.51 P=0.7041 INCONCLUSIVE
+  252d OOS n=140 med=21.72 rand=25.41 P=0.1416 FAIL | FULL n=1034 med=22.84 rand=24.99 P=0.0898 FAIL
+-15% entries=752 decades={'1980s': 39, '1990s': 109, '2000s': 174, '2010s': 191, '2020s': 239}
+   21d OOS n=152 med=-1.66 rand=1.58 P=0.0001 FAIL | FULL n=748 med=0.72 rand=2.17 P=0.0002 FAIL
+   42d OOS n=147 med=-0.05 rand=3.1 P=0.0128 FAIL | FULL n=743 med=3.39 rand=4.24 P=0.0805 FAIL
+   63d OOS n=143 med=2.58 rand=4.28 P=0.1601 FAIL | FULL n=739 med=6.62 rand=6.21 P=0.6836 INCONCLUSIVE
+  126d OOS n=129 med=5.86 rand=10.43 P=0.0497 FAIL | FULL n=725 med=10.36 rand=12.51 P=0.0319 FAIL
+  252d OOS n=107 med=16.93 rand=25.41 P=0.0184 FAIL | FULL n=703 med=23.78 rand=24.99 P=0.2559 FAIL
+-20% entries=584 decades={'1980s': 39, '1990s': 84, '2000s': 149, '2010s': 152, '2020s': 160}
+   21d OOS n=120 med=0.53 rand=1.58 P=0.1571 FAIL | FULL n=581 med=1.93 rand=2.17 P=0.3095 FAIL
+   42d OOS n=112 med=4.04 rand=3.1 P=0.7165 INCONCLUSIVE | FULL n=573 med=4.61 rand=4.24 P=0.7008 INCONCLUSIVE
+   63d OOS n=112 med=3.54 rand=4.28 P=0.352 FAIL | FULL n=573 med=5.95 rand=6.21 P=0.3853 FAIL
+  126d OOS n=108 med=6.49 rand=10.43 P=0.0907 FAIL | FULL n=569 med=10.58 rand=12.51 P=0.0721 FAIL
+  252d OOS n=90 med=23.13 rand=25.41 P=0.2973 FAIL | FULL n=551 med=23.73 rand=24.99 P=0.2727 FAIL
+-25% entries=523 decades={'1980s': 52, '1990s': 68, '2000s': 147, '2010s': 120, '2020s': 136}
+   21d OOS n=106 med=4.67 rand=1.58 P=0.9977 PASS | FULL n=520 med=1.85 rand=2.17 P=0.259 FAIL
+   42d OOS n=103 med=8.74 rand=3.1 P=0.9992 PASS | FULL n=517 med=5.49 rand=4.24 P=0.9483 INCONCLUSIVE
+   63d OOS n=101 med=7.34 rand=4.28 P=0.9244 INCONCLUSIVE | FULL n=515 med=6.93 rand=6.21 P=0.7599 INCONCLUSIVE
+  126d OOS n=93 med=7.47 rand=10.43 P=0.1746 FAIL | FULL n=507 med=12.58 rand=12.51 P=0.5092 INCONCLUSIVE
+  252d OOS n=84 med=24.39 rand=25.41 P=0.3985 FAIL | FULL n=498 med=16.88 rand=24.99 P=0.0005 FAIL
+-30% entries=321 decades={'1980s': 40, '1990s': 40, '2000s': 110, '2010s': 56, '2020s': 75}
+   21d OOS n=56 med=6.74 rand=1.58 P=0.9993 PASS | FULL n=317 med=4.15 rand=2.17 P=0.9991 PASS
+   42d OOS n=54 med=5.87 rand=3.1 P=0.8811 INCONCLUSIVE | FULL n=315 med=6.73 rand=4.24 P=0.9918 PASS
+   63d OOS n=54 med=2.26 rand=4.28 P=0.2221 FAIL | FULL n=315 med=8.4 rand=6.21 P=0.9535 PASS
+  126d OOS n=49 med=16.73 rand=10.43 P=0.9174 INCONCLUSIVE | FULL n=310 med=9.83 rand=12.51 P=0.0661 FAIL
+  252d OOS n=47 med=21.66 rand=25.41 P=0.254 FAIL | FULL n=308 med=13.34 rand=24.99 P=0.0001 FAIL
+-35% entries=278 decades={'1980s': 25, '1990s': 55, '2000s': 106, '2010s': 36, '2020s': 56}
+   21d OOS n=46 med=-0.09 rand=1.58 P=0.166 FAIL | FULL n=275 med=0.65 rand=2.17 P=0.0151 FAIL
+   42d OOS n=46 med=-0.53 rand=3.1 P=0.0672 FAIL | FULL n=275 med=4.03 rand=4.24 P=0.4103 FAIL
+   63d OOS n=46 med=-0.9 rand=4.28 P=0.0402 FAIL | FULL n=275 med=5.43 rand=6.21 P=0.2763 FAIL
+  126d OOS n=45 med=14.77 rand=10.43 P=0.8163 INCONCLUSIVE | FULL n=274 med=15.73 rand=12.51 P=0.9593 PASS
+  252d OOS n=45 med=30.79 rand=25.41 P=0.8145 INCONCLUSIVE | FULL n=274 med=21.95 rand=24.99 P=0.1752 FAIL
+-40% entries=220 decades={'1980s': 25, '1990s': 37, '2000s': 82, '2010s': 28, '2020s': 48}
+   21d OOS n=45 med=0.83 rand=1.58 P=0.3259 FAIL | FULL n=218 med=1.99 rand=2.17 P=0.4103 FAIL
+   42d OOS n=45 med=2.67 rand=3.1 P=0.4335 FAIL | FULL n=218 med=6.35 rand=4.24 P=0.96 PASS
+   63d OOS n=45 med=16.7 rand=4.28 P=0.9997 PASS | FULL n=218 med=15.26 rand=6.21 P=1.0 PASS
+  126d OOS n=45 med=21.34 rand=10.43 P=0.9886 PASS | FULL n=218 med=16.04 rand=12.51 P=0.9549 PASS
+  252d OOS n=45 med=38.46 rand=25.41 P=0.9788 PASS | FULL n=218 med=34.04 rand=24.99 P=0.9962 PASS
+-45% entries=195 decades={'1980s': 20, '1990s': 27, '2000s': 82, '2020s': 37, '2010s': 29}
+   21d OOS n=31 med=2.46 rand=1.58 P=0.6568 INCONCLUSIVE | FULL n=192 med=1.18 rand=2.17 P=0.1138 FAIL
+   42d OOS n=31 med=4.47 rand=3.1 P=0.6741 INCONCLUSIVE | FULL n=192 med=5.77 rand=4.24 P=0.8826 INCONCLUSIVE/home/hatch/workspace/backtest/backtests/index-dips/test.py:536: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  fig.tight_layout()
+
+   63d OOS n=31 med=16.6 rand=4.28 P=0.9987 PASS | FULL n=192 med=9.11 rand=6.21 P=0.9614 PASS
+  126d OOS n=31 med=6.61 rand=10.43 P=0.2406 FAIL | FULL n=192 med=24.82 rand=12.51 P=1.0 PASS
+  252d OOS n=31 med=41.0 rand=25.41 P=0.9728 PASS | FULL n=192 med=48.23 rand=24.99 P=1.0 PASS
+-50% entries=149 decades={'1980s': 20, '1990s': 26, '2000s': 54, '2020s': 35, '2010s': 14}
+   21d OOS n=32 med=3.49 rand=1.58 P=0.8237 INCONCLUSIVE | FULL n=148 med=6.44 rand=2.17 P=1.0 PASS
+   42d OOS n=32 med=1.87 rand=3.1 P=0.3378 FAIL | FULL n=148 med=8.89 rand=4.24 P=0.9996 PASS
+   63d OOS n=32 med=10.42 rand=4.28 P=0.934 INCONCLUSIVE | FULL n=148 med=9.99 rand=6.21 P=0.9782 PASS
+  126d OOS n=32 med=28.37 rand=10.43 P=0.999 PASS | FULL n=148 med=24.43 rand=12.51 P=1.0 PASS
+  252d OOS n=32 med=57.69 rand=25.41 P=0.9998 PASS | FULL n=148 med=46.92 rand=24.99 P=1.0 PASS
+
+=== credit split (HYG/LQD 21d<0 = widening) ===
+VOO -10% {'widening': {'63d': {'n': 20, 'median_pct': 9.87}, '126d': {'n': 20, 'median_pct': 16.54}, '252d': {'n': 20, 'median_pct': 24.02}}, 'narrowing': {'63d': {'n': 11, 'median_pct': 0.23}, '126d': {'n': 11, 'median_pct': -3.35}, '252d': {'n': 11, 'median_pct': 5.48}}}
+VOO -15% {'widening': {'63d': {'n': 16, 'median_pct': 12.34}, '126d': {'n': 16, 'median_pct': 22.03}, '252d': {'n': 16, 'median_pct': 33.97}}, 'narrowing': {'63d': {'n': 5, 'median_pct': 3.72}, '126d': {'n': 5, 'median_pct': -0.15}, '252d': {'n': 5, 'median_pct': 16.47}}}
+QQQ -10% {'widening': {'63d': {'n': 45, 'median_pct': 10.39}, '126d': {'n': 45, 'median_pct': 17.02}, '252d': {'n': 45, 'median_pct': 23.16}}, 'narrowing': {'63d': {'n': 23, 'median_pct': 9.06}, '126d': {'n': 22, 'median_pct': 17.97}, '252d': {'n': 21, 'median_pct': 28.21}}}
+QQQ -15% {'widening': {'63d': {'n': 14, 'median_pct': 14.54}, '126d': {'n': 14, 'median_pct': 25.64}, '252d': {'n': 14, 'median_pct': 32.9}}, 'narrowing': {'63d': {'n': 8, 'median_pct': -9.73}, '126d': {'n': 8, 'median_pct': -16.39}, '252d': {'n': 8, 'median_pct': -12.5}}}
+QQQ -20% {'widening': {'63d': {'n': 12, 'median_pct': 19.16}, '126d': {'n': 12, 'median_pct': 29.17}, '252d': {'n': 12, 'median_pct': 44.32}}, 'narrowing': {'63d': {'n': 10, 'median_pct': 1.87}, '126d': {'n': 10, 'median_pct': -6.26}, '252d': {'n': 10, 'median_pct': 10.28}}}
+MAG7 -10% {'widening': {'63d': {'n': 350, 'median_pct': 8.85}, '126d': {'n': 347, 'median_pct': 14.35}, '252d': {'n': 335, 'median_pct': 27.54}}, 'narrowing': {'63d': {'n': 386, 'median_pct': 5.34}, '126d': {'n': 369, 'median_pct': 12.93}, '252d': {'n': 350, 'median_pct': 23.09}}}
+MAG7 -15% {'widening': {'63d': {'n': 231, 'median_pct': 9.24}, '126d': {'n': 227, 'median_pct': 11.72}, '252d': {'n': 220, 'median_pct': 31.49}}, 'narrowing': {'63d': {'n': 225, 'median_pct': 5.51}, '126d': {'n': 215, 'median_pct': 10.83}, '252d': {'n': 200, 'median_pct': 25.31}}}
+MAG7 -20% {'widening': {'63d': {'n': 176, 'median_pct': 10.91}, '126d': {'n': 175, 'median_pct': 14.61}, '252d': {'n': 171, 'median_pct': 31.52}}, 'narrowing': {'63d': {'n': 157, 'median_pct': -0.47}, '126d': {'n': 154, 'median_pct': 1.77}, '252d': {'n': 140, 'median_pct': 17.42}}}
+MAG7 -25% {'widening': {'63d': {'n': 156, 'median_pct': 15.11}, '126d': {'n': 156, 'median_pct': 24.85}, '252d': {'n': 153, 'median_pct': 36.34}}, 'narrowing': {'63d': {'n': 135, 'median_pct': 4.85}, '126d': {'n': 127, 'median_pct': 3.5}, '252d': {'n': 121, 'median_pct': 11.35}}}
+MAG7 -30% {'widening': {'63d': {'n': 82, 'median_pct': 15.92}, '126d': {'n': 80, 'median_pct': 25.16}, '252d': {'n': 80, 'median_pct': 22.86}}, 'narrowing': {'63d': {'n': 75, 'median_pct': 1.71}, '126d': {'n': 72, 'median_pct': 7.53}, '252d': {'n': 70, 'median_pct': 14.36}}}
+MAG7 -35% {'widening': {'63d': {'n': 52, 'median_pct': 7.0}, '126d': {'n': 52, 'median_pct': 24.19}, '252d': {'n': 52, 'median_pct': 32.25}}, 'narrowing': {'63d': {'n': 67, 'median_pct': 4.63}, '126d': {'n': 66, 'median_pct': 15.26}, '252d': {'n': 66, 'median_pct': 34.63}}}
+MAG7 -40% {'widening': {'63d': {'n': 50, 'median_pct': 12.19}, '126d': {'n': 50, 'median_pct': 23.64}, '252d': {'n': 50, 'median_pct': 52.5}}, 'narrowing': {'63d': {'n': 53, 'median_pct': 13.73}, '126d': {'n': 53, 'median_pct': 23.29}, '252d': {'n': 53, 'median_pct': 37.06}}}
+MAG7 -45% {'widening': {'63d': {'n': 45, 'median_pct': 15.81}, '126d': {'n': 45, 'median_pct': 34.26}, '252d': {'n': 45, 'median_pct': 60.51}}, 'narrowing': {'63d': {'n': 45, 'median_pct': 3.71}, '126d': {'n': 45, 'median_pct': 2.54}, '252d': {'n': 45, 'median_pct': 24.05}}}
+MAG7 -50% {'widening': {'63d': {'n': 52, 'median_pct': 14.19}, '126d': {'n': 52, 'median_pct': 29.02}, '252d': {'n': 52, 'median_pct': 71.74}}, 'narrowing': {'63d': {'n': 20, 'median_pct': 12.28}, '126d': {'n': 20, 'median_pct': 27.15}, '252d': {'n': 20, 'median_pct': 48.97}}}
+
+=== strategy: waiting for dip vs buy-and-hold (VOO) ===
+wait -15%: entry 2011-09-22 00:00:00 CAGR 13.67% maxDD -34.0% beta/alpha full (0.92, 0.78) OOS (1.0, -0.01)
+wait -20%: entry 2020-03-12 00:00:00 CAGR 7.21% maxDD -24.5% beta/alpha full (0.53, -0.01) OOS (1.0, -0.01)
+VOO buy-and-hold: CAGR 13.98% maxDD -34.0% (2010-09-09..2026-12-16)
+QQQ buy-and-hold: CAGR 10.21% maxDD -83.0% (1999-03-10..2026-12-16)
+VOO DCA 5y: CAGR 7.83% maxDD -34.0% (2010-09-09..2026-12-16)
+
+wrote results.json + img/chart.webp
