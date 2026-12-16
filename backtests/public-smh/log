@@ -1,0 +1,61 @@
+=== public-smh backtest run ===
+command: python3 test.py
+run_utc: 2026-12-16T21:40:53.120790+00:00
+parameters: COST=0.0005 TP=0.08 SL=-0.1 MAXDAYS=30 EVAL_START=2016-01-01 OOS_START=2022-01-01
+rule: signal close crosses below EMA20 while above EMA200, max 1/ISO week; entry next open; exit +8%/-10%/30 sessions; one position; idle cash SGOV (0% before SGOV data)
+data: Yahoo adjusted daily from 2015-01-01 (warmup), signals evaluated from 2016-01-01; benchmark S&P 500 = VOO
+=== output ===
+SMH 2015-01-02..2026-12-16 n=3007 SGOV from 2020-06-01
+
+== Signal test SMH (134 entries) ==
+SMH IS 21d n=75 med=+4.97% random=+3.33% P=0.983 PASS
+SMH IS 42d n=75 med=+6.19% random=+5.86% P=0.619 INCONCLUSIVE
+SMH IS 63d n=75 med=+8.44% random=+8.41% P=0.503 INCONCLUSIVE
+SMH OOS 21d n=59 med=+1.00% random=+1.91% P=0.238 FAIL
+SMH OOS 42d n=58 med=+1.29% random=+4.79% P=0.061 FAIL
+SMH OOS 63d n=57 med=+3.52% random=+8.68% P=0.066 FAIL
+
+== Strategy SMH: trades=58 win=76% time_in_market=45% exits={'tp': 26, 'sl': 11, 'time': 21}
+strategy full: CAGR=+18.6% total=+548.0% maxDD=-24.2%
+strategy IS: CAGR=+28.3% total=+345.5% maxDD=-20.6%
+strategy OOS: CAGR=+7.4% total=+42.3% maxDD=-24.2%
+smh_bh full: CAGR=+30.2% total=+1700.2% maxDD=-45.3%
+smh_bh IS: CAGR=+35.9% total=+527.2% maxDD=-33.6%
+smh_bh OOS: CAGR=+23.2% total=+180.8% maxDD=-45.1%
+voo_bh full: CAGR=+13.9% total=+314.8% maxDD=-34.0%
+voo_bh IS: CAGR=+17.7% total=+164.8% maxDD=-34.0%
+voo_bh OOS: CAGR=+9.4% total=+55.7% maxDD=-24.5%
+
+== Beta/alpha vs S&P 500 (VOO, daily, rf=0) ==
+full: beta=0.49 alpha_ann=+12.0% n_days=2754
+IS: beta=0.50 alpha_ann=+17.8% n_days=1510
+OOS: beta=0.48 alpha_ann=+4.8% n_days=1244
+trades IS: n=34 win=82% avg=+4.33%
+trades OOS: n=24 win=67% avg=+1.96%
+
+== Selection-bias check (same rule, full period) ==
+SPY: trades=52 CAGR=+9.6% DD=-18.9% B&H_CAGR=+13.8%
+QQQ: trades=50 CAGR=+10.8% DD=-20.9% B&H_CAGR=+18.3%
+VOO: trades=52 CAGR=+8.5% DD=-18.9% B&H_CAGR=+13.9%
+SMH: trades=58 CAGR=+18.6% DD=-24.2% B&H_CAGR=+30.2%
+SOXX: trades=62 CAGR=+15.9% DD=-39.2% B&H_CAGR=+28.4%
+XLK: trades=51 CAGR=+11.1% DD=-25.8% B&H_CAGR=+21.3%
+XLF: trades=47 CAGR=+5.3% DD=-24.8% B&H_CAGR=+11.9%
+XLE: trades=52 CAGR=+2.7% DD=-35.6% B&H_CAGR=+10.2%
+GLD: trades=50 CAGR=+5.6% DD=-22.5% B&H_CAGR=+11.4%
+TLT: trades=34 CAGR=-0.7% DD=-26.5% B&H_CAGR=-0.8%
+MDY: trades=53 CAGR=+11.4% DD=-19.2% B&H_CAGR=+10.2%
+RSP: trades=53 CAGR=+8.7% DD=-14.9% B&H_CAGR=+11.5%
+IWM: trades=49 CAGR=+8.4% DD=-20.8% B&H_CAGR=+9.5%
+VGT: trades=51 CAGR=+13.6% DD=-22.5% B&H_CAGR=+21.5%
+PPA: trades=52 CAGR=+12.0% DD=-23.4% B&H_CAGR=+15.6%
+FTXL: trades=54 CAGR=+14.6% DD=-38.3% B&H_CAGR=+25.0%
+XSD: trades=64 CAGR=+13.7% DD=-24.6% B&H_CAGR=+23.6%
+PSI: trades=61 CAGR=+13.5% DD=-39.9% B&H_CAGR=+26.6%
+SMH rank 1/18 by CAGR; median ETF CAGR=+11.0%
+
+== TSM continuity ==
+TSM ema200_weekly: trades=58 win=66% CAGR=+13.1% DD=-21.8% B&H=+31.4%
+TSM sma200_nocap: trades=56 win=64% CAGR=+11.5% DD=-27.2% B&H=+31.4%
+chart saved: img/chart.webp (+ chart.png copies)
+results.json saved
