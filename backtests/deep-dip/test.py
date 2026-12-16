@@ -334,5 +334,177 @@ def main():
     for e in episodes: print(e)
     print("\nDen",den)
 
-if __name__=="__main__":
+if __name__=="__main__" and "--chart" not in __import__("sys").argv:
     main()
+
+
+# --- Chart/log/beta-alpha (backtest skill layout, Den Dec 16 2026) ---
+# Run: python3 test.py --chart  -> img/chart.webp + prints beta/alpha/CAGR
+# Strategy line: equal-weight portfolio of open signal positions (fully
+# invested when >=1 position open, cash 0% otherwise), entry at signal
+# close, held HOLD trading days, 5bps cost per entry. Buy-and-hold line:
+# equal-weight universe, daily rebalanced. S&P 500 line: VOO.
+CHART_CONFIG = {'kind': 'dip', 'level': 0.3, 'hold': 126, 'tickers': ['NVDA', 'MSFT', 'AAPL', 'AVGO', 'GOOGL', 'META', 'AMZN', 'NFLX', 'JPM', 'BAC', 'GS', 'UNH', 'JNJ', 'LLY', 'CAT', 'HON', 'GE', 'HD', 'WMT', 'PG', 'PEP', 'XOM', 'CVX', 'LIN', 'NEE', 'AMGN', 'CRM', 'ORCL', 'ADBE', 'COST'], 'start': '2015-01-01', 'chart_start': '2016-01-01', 'strategy_label': 'Strategy: buy -30% dip, hold 126d', 'bh_label': 'Buy-and-hold: 30-name universe equal-weight', 'title': 'Deep-dip: -30% tier vs buy-and-hold vs S&P 500'}
+
+def _chart_entries(closes):
+    """Return list of (ticker, entry_index) for the chart strategy."""
+    kind = CHART_CONFIG["kind"]
+    entries = []
+    if kind in ("dip", "dip_credit"):
+        lv = CHART_CONFIG["level"]
+        ratio_chg = None
+        if kind == "dip_credit":
+            import yfinance as _yf
+            _d = _yf.download(["HYG", "LQD"], period="12y", interval="1d",
+                              auto_adjust=True, progress=False,
+                              group_by="ticker")
+            _h = _d[("HYG", "Close")].dropna()
+            _l = _d[("LQD", "Close")].dropna()
+            _h.index = pd.to_datetime(_h.index).tz_localize(None)
+            _l.index = pd.to_datetime(_l.index).tz_localize(None)
+            _r = (_h / _l).dropna()
+            ratio_chg = _r / _r.shift(21) - 1
+        for t, close in closes.items():
+            dd = close / close.rolling(252, min_periods=252).max() - 1.0
+            for i in range(1, len(close)):
+                if pd.isna(dd.iloc[i]) or pd.isna(dd.iloc[i - 1]):
+                    continue
+                if dd.iloc[i - 1] > -lv and dd.iloc[i] <= -lv:
+                    if ratio_chg is not None:
+                        chg = ratio_chg.asof(close.index[i])
+                        if pd.isna(chg) or chg >= 0:
+                            continue
+                    entries.append((t, i))
+    elif kind == "weinstein_base":
+        for t, close in closes.items():
+            w = weekly_frame(close)
+            wc = w["Close"].to_numpy(dtype=float)
+            wma = w["MA30"].to_numpy(dtype=float)
+            wslope = w["slope"].to_numpy(dtype=float)
+            for k in range(1, len(w)):
+                if w.index[k] < SIGNAL_START:
+                    continue
+                if wc[k] > wma[k] and wc[k - 1] < wma[k - 1] \
+                        and wslope[k] > -FLAT_BAND:
+                    streak, j = 0, k - 1
+                    while j >= 0 and wc[j] < wma[j]:
+                        streak += 1
+                        j -= 1
+                    if streak >= 4:
+                        ex = int(close.index.searchsorted(
+                            w.index[k], side="right"))
+                        if ex < len(close):
+                            entries.append((t, ex))
+    elif kind == "insider_officer":
+        ciks = issuer_ciks()
+        df = load_form4(ciks)
+        signals = find_officer_buys(df)
+        for t, close in closes.items():
+            for sd in signals.get(t, []):
+                i = int(close.index.searchsorted(sd, side="right"))
+                if i < len(close):
+                    entries.append((t, i))
+    return entries
+
+def _equity_from_entries(closes, entries, hold, index):
+    """Daily strategy returns on `index` from equal-weight open positions."""
+    pos = pd.Series(0.0, index=index)
+    cnt = pd.Series(0.0, index=index)
+    for t, i in entries:
+        close = closes[t]
+        rets = close.pct_change()
+        for j in range(i + 1, min(i + hold + 1, len(close))):
+            d = close.index[j]
+            if d in pos.index:
+                pos[d] += float(rets.iloc[j]) - (0.0005 if j == i + 1 else 0.0)
+                cnt[d] += 1
+    strat = (pos / cnt.replace(0, np.nan)).fillna(0.0)
+    return strat
+
+def _cagr(curve):
+    yrs = (curve.index[-1] - curve.index[0]).days / 365.25
+    return float(curve.iloc[-1] ** (1 / yrs) - 1) if yrs > 0 else float("nan")
+
+def _beta_alpha(strat_ret, bench_ret, mask):
+    s, b = strat_ret[mask], bench_ret[mask]
+    df = pd.concat([s, b], axis=1).dropna()
+    if len(df) < 30 or df.iloc[:, 1].var() == 0:
+        return float("nan"), float("nan"), len(df)
+    beta = float(df.cov().iloc[0, 1] / df.iloc[:, 1].var())
+    alpha_d = float(df.iloc[:, 0].mean() - beta * df.iloc[:, 1].mean())
+    return beta, alpha_d * 252, len(df)
+
+def make_chart():
+    import os
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import yfinance as _yf
+    cfg = CHART_CONFIG
+    tickers = cfg["tickers"]
+    data = _yf.download(tickers + ["VOO"], start=cfg["start"],
+                        interval="1d", auto_adjust=True, progress=False,
+                        group_by="ticker")
+    closes = {}
+    for t in tickers:
+        try:
+            c = data[(t, "Close")].dropna()
+        except KeyError:
+            continue
+        c.index = pd.to_datetime(c.index).tz_localize(None)
+        if len(c) > 300:
+            closes[t] = c
+    voo = data[("VOO", "Close")].dropna()
+    voo.index = pd.to_datetime(voo.index).tz_localize(None)
+    entries = _chart_entries(closes)
+    start = pd.Timestamp(cfg["chart_start"])
+    index = voo.index[voo.index >= start]
+    strat_ret = _equity_from_entries(closes, entries, cfg["hold"], index)
+    uni_ret = pd.concat([c.pct_change() for c in closes.values()],
+                        axis=1).reindex(index).mean(axis=1).fillna(0.0)
+    voo_ret = voo.pct_change().reindex(index).fillna(0.0)
+    curves = {
+        cfg["strategy_label"]: (1 + strat_ret).cumprod(),
+        cfg["bh_label"]: (1 + uni_ret).cumprod(),
+        "S&P 500 (VOO)": (1 + voo_ret).cumprod(),
+    }
+    split = pd.Timestamp("2022-01-01")
+    fig, ax = plt.subplots(figsize=(12, 6.5))
+    for label, curve in curves.items():
+        ax.plot(curve.index, curve.values,
+                label=f"{label}  CAGR {_cagr(curve):+.1%}")
+    ax.axvline(split, color="gray", linestyle="--", linewidth=1)
+    ax.text(split, ax.get_ylim()[1], " OOS →", va="top", fontsize=9)
+    ax.set_yscale("log")
+    ax.set_title(cfg["title"])
+    ax.set_ylabel("Growth of $1 (log scale)")
+    ax.grid(True, which="both", alpha=0.3)
+    ax.legend(loc="upper left")
+    _bf, _af, _ = _beta_alpha(strat_ret, voo_ret, index >= index[0])
+    _bo, _ao, _ = _beta_alpha(strat_ret, voo_ret, index >= split)
+    ax.text(0.98, 0.04,
+            f"Beta vs S&P 500 (VOO): full {_bf:.2f}, OOS {_bo:.2f}\n"
+            f"Alpha (ann., rf=0): full {_af:+.1%}, OOS {_ao:+.1%}",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=10,
+            bbox=dict(fc="white", ec="gray", alpha=0.85, pad=4))
+    fig.tight_layout()
+    here = os.path.dirname(os.path.abspath(__file__))
+    os.makedirs(os.path.join(here, "img"), exist_ok=True)
+    out = os.path.join(here, "img", "chart.webp")
+    fig.savefig(out, format="webp", dpi=130)
+    plt.close(fig)
+    n_oos = sum(1 for t, i in entries if closes[t].index[i] >= split)
+    print(f"chart: {out}")
+    print(f"entries total={len(entries)} oos={n_oos} hold={cfg['hold']}d")
+    for label, curve in curves.items():
+        oos_curve = curve[curve.index >= split]
+        oos_curve = oos_curve / oos_curve.iloc[0]
+        print(f"{label}: CAGR full {_cagr(curve):+.2%} "
+              f"OOS {_cagr(oos_curve):+.2%} final ${curve.iloc[-1]:.2f}")
+    for name, mask in (("full", index >= index[0]), ("OOS", index >= split)):
+        beta, alpha, n = _beta_alpha(strat_ret, voo_ret, mask)
+        print(f"beta/alpha vs VOO ({name}, daily, rf=0, n={n}): "
+              f"beta {beta:.3f} alpha {alpha:+.2%}/yr")
+
+if __name__ == "__main__" and "--chart" in __import__("sys").argv:
+    make_chart()
