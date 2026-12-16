@@ -1,6 +1,6 @@
 === public-smh backtest run ===
 command: python3 test.py
-run_utc: 2026-12-16T21:40:53.120790+00:00
+run_utc: 2026-12-16T21:47:04.256686+00:00
 parameters: COST=0.0005 TP=0.08 SL=-0.1 MAXDAYS=30 EVAL_START=2016-01-01 OOS_START=2022-01-01
 rule: signal close crosses below EMA20 while above EMA200, max 1/ISO week; entry next open; exit +8%/-10%/30 sessions; one position; idle cash SGOV (0% before SGOV data)
 data: Yahoo adjusted daily from 2015-01-01 (warmup), signals evaluated from 2016-01-01; benchmark S&P 500 = VOO
