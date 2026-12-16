@@ -84,3 +84,31 @@ signal barely exists in this universe.
   (AVGO/LIN pre-2018) are not covered, so early-period insider
   activity for those names is missing.
 - Evidence only — no buy/sell advice.
+
+## Chart, beta/alpha (backtest skill layout, Dec 16 2026)
+
+![Equity curves](img/chart.webp)
+
+Strategy line: officer open-market buy >=$500K, hold 42d. Pooled suites: equal-weight portfolio of open
+signal positions (fully invested when >=1 position open, cash 0%
+otherwise), entry at signal close, 5bps per entry. Buy-and-hold line:
+30-name universe equal-weight, daily rebalanced (SMH itself for public-smh suites).
+S&P 500 line: VOO. Log scale, IS/OOS boundary 2022-01-01 marked.
+Hindsight universe caveat applies to all three lines' levels; alpha vs
+VOO partly reflects universe tilt, not only signal skill.
+
+| Line | CAGR full | CAGR OOS |
+|---|---:|---:|
+| Strategy: officer buy >=$500K, hold 42d | +3.21% | +5.71% |
+| Buy-and-hold: 30-name universe equal-weight | +20.69% | +15.44% |
+| S&P 500 (VOO) | +13.73% | +9.35% |
+
+### Beta/alpha vs S&P 500 (VOO, daily returns, rf=0)
+
+| Period | Beta | Alpha (ann.) | Days |
+|---|---:|---:|---:|
+| Full | 0.607 | -3.53% | 2755 |
+| OOS | 0.460 | +2.18% | 1244 |
+
+Run: `python3 test.py` (results) / `python3 test.py --chart`
+(img/chart.webp + beta/alpha). Run input/output in `log`.
