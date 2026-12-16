@@ -300,11 +300,13 @@ enddatetime bounds publication, seendate is ingestion lag, `ciks`-only
 8-K queries, AVGO/LIN pre-2018 predecessor-CIK gap, XOM CIK 34088).
 GDELT is fetched for candidate names only — pre-screen (Muse
 operationalization): div-adj PEG ≤ 1.5, or P/E ≤ own 5y median, or
-cyclical `trough_level`. Coverage counts at the v2 freeze are recorded
-in `runs/2026-12-16/bundles/FREEZE.md` and the README freeze note
-below: fetched / rate_limited / failed / not_fetched of 3,600
-name-months, 8-K totals, missing EPS/revenue counts. Tier-1 8-Ks are
-complete for every name-month except the labeled AVGO/LIN pre-2018 gap.
+cyclical `trough_level`. **Coverage at the v2 freeze (2026-12-16,
+counted from the frozen files, `runs/2026-12-16/bundles/FREEZE.md`):**
+GDELT fetched 525 / rate_limited 609 / failed 2 / not_fetched 2,464 of
+3,600 name-months (26,200 articles); 49,110 trailing-12m 8-K entries;
+missing TTM EPS 70, missing TTM revenue 79 (predecessor/series-start
+gaps, §V2.9). Tier-1 8-Ks are complete for every name-month except
+the labeled AVGO/LIN pre-2018 gap.
 
 ## V2.8 Bundle format, price convention, builder fixes
 
