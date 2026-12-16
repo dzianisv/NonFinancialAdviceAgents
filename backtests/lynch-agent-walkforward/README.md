@@ -1,5 +1,431 @@
 # Suite 7 — lynch-agent-walkforward: SPEC
 
+**Status: v2 (book-faithful) frozen 2026-12-16. v2 supersedes v1
+(2026-12-12, kept below for provenance — do NOT run agents on v1).**
+News is REQUIRED (Den, 2026-12-12): Lynch reads news, so the backtest
+includes it — EDGAR 8-Ks (tier 1, complete) + GDELT press (tier 2,
+supplementary, best-effort, §V2.7).
+
+**Why v2 exists.** The Dec 12 run (120 monthly agents, 96 BUY) tested an
+invented conjunctive gate, not Lynch's method. The Dec 13, 2026 audits
+(bundle data quality + agent fidelity) proved, with numbers:
+
+- v1 §4 required ALL conditions to pass, including gates Lynch never
+  set: P/E ≤ own 5y median / 40th percentile, growth > 10% in each of
+  3 years, FCF/NI ≥ 0.8, yield ≥ 3%, payout < 70%, trough ≥ 20%,
+  asset-play net cash ≥ 80% of price, turnaround cash > total debt.
+  Two were falsely labeled "Book rule" (stalwart P/E ≤ 5y p40; div-adj
+  PEG ≤ 1.0 as a hard gate). The book's PEG is a scale, not a gate
+  (§V2.4), and the category checklists are weighted characteristics
+  with sell triggers — one weak item does not veto a name.
+- Builder data bugs corrupted inputs: unadjusted EDGAR per-share data
+  fabricated phantom split quarters (GOOGL Q4 2022 EPS −22.33, NVDA
+  Q4 FY25 −4.49; 46 name-months with negative TTM EPS and positive net
+  income); the fp=FY resolver fabricated JNJ Q4 2016 EPS −2.97 and
+  froze JNJ fundamentals 22 months (2017-06 TTM EPS 1.60 vs true 5.95);
+  NEE revenue was frozen at $14.881B (2013 tag) for 120/120 months and
+  XOM inventory constant $15.158B (2012 tag) — the yfinance fallback
+  could never engage (wrong statement/row names in the map); YoY
+  growth across a negative EPS base reported CVX Feb 2022 as
+  "−375% YoY" and 10 of 12 cyclical BUYs were buys into recovered,
+  near-record earnings — the exact trap the cyclical checklist warns
+  against; bundle entry prices were raw while the scorer used
+  dividend-adjusted prices (348/360 mismatched).
+- v2 fixes the builder (§V2.8), rewrites the decision rule to the
+  book's procedure (§V2.3–V2.6), and rebuilds/freezes the bundles
+  (`runs/2026-12-16/bundles/`). Universe, months, isolation, verdict
+  schema, horizons, benchmark and PASS/FAIL rule are unchanged, so v1
+  and v2 verdicts stay comparable. Any further rule change re-runs the
+  gate from SPEC and is a new version, never a silent edit.
+
+**Question tested (unchanged):** does the full Peter Lynch analysis —
+classify, then the category checklist, then the story test, with news
+as the story/risk check — applied once a month, in isolation, pick
+entries that beat buying the same stock on a random day? Suite 2 showed
+trailing-PEG < 1.0 alone FAILS at every horizon. This suite tests the
+whole method, not the single ratio.
+
+**Gate:** `strategy-discovery-backtest` — SPEC → DATA → BACKTEST →
+WALK-FWD → DEFLATE → REGIMES → STRESS → VERDICT. This file is SPEC.
+DATA is `build_bundles.py` + the frozen bundles. The 120 monthly runs
+ARE the walk-forward (each month out-of-sample vs its own past).
+
+---
+
+## V2.1 Universe (unchanged)
+
+The plan's 30 high-volume names (same as suites 1–3):
+
+NVDA, MSFT, AAPL, AVGO, GOOGL, META, AMZN, NFLX, JPM, BAC, GS, UNH, JNJ, LLY,
+CAT, HON, GE, HD, WMT, PG, PEP, XOM, CVX, LIN, NEE, AMGN, CRM, ORCL, ADBE, COST.
+
+**Hindsight caveat (state on every output):** today's liquid leaders,
+not a point-in-time universe. Survivorship inflates returns; the verdict
+is about *relative* edge (signal vs random timing on the same names).
+
+## V2.2 The monthly run contract (unchanged, schema frozen)
+
+- 120 runs, one per month-end M, Dec 2016 – Nov 2026, oldest first.
+- Each run is a **separate agent** receiving **only**: its own bundle
+  (`runs/2026-12-16/bundles/YYYY-MM.json`) + the canonical Lynch skill
+  (`analyst-peter-lynch/SKILL.md` + `references/lynch-framework.md`) +
+  this v2 SPEC section. No live data, no web, no other bundle, no
+  forward prices, no v1 rules.
+- Per name: **BUY** or **DON'T BUY** + reason. Entry test only: buy at
+  the month-end close or not. No holds/trims/exits are judged.
+- **Den set no levels.** No price here is Den's decision; only the
+  score can promote a signal to a decision.
+- Verdict schema (identical keys to v1 verdicts, so old and new runs
+  diff cleanly):
+
+```json
+{"month": "2017-01", "month_end": "2017-01-31",
+ "bundle": "runs/2026-12-16/bundles/2017-01.json",
+ "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md",
+ "verdicts": [{"ticker": "NVDA", "verdict": "BUY|DON'T BUY",
+   "category": "slow_grower|stalwart|fast_grower|cyclical|turnaround|asset_play",
+   "entry": "<bundle price.entry_price, copied exactly>",
+   "reason": "one line: the deciding characteristics, values cited",
+   "checklist": {"passed": ["characteristic: bundle value"],
+                 "failed": ["weak/failed characteristic: bundle value"]},
+   "story": "2-3 sentences: what it does, why it makes more money, what kills it",
+   "news_cited": ["8-K 2017-01-15 items 2.02", "press title, domain"],
+   "press_gap": true}]}
+```
+
+`checklist.passed/failed` records the weighted characteristics (§V2.4),
+not gate results: a BUY may carry failed items (the tolerated weak
+item, named in `reason`), and a DON'T BUY may carry passed items.
+
+## V2.3 Classification — the book's first step
+
+Classify before valuing: the same metric means different things per
+category (a low P/E is a bargain signal in a stalwart, a danger signal
+in a cyclical). Six categories, per the book/skill: **slow grower**
+(~2–4% growth, dividend is the return), **stalwart** (10–12%, big and
+established), **fast grower** (20–25%+, tenbagger candidates),
+**cyclical** (profits rise/fall with the cycle), **turnaround**
+(troubled, reviving), **asset play** (value hidden in assets).
+
+- The bundle's `category`/`category_rule` is a **Muse operationalization**
+  (deterministic builder rule, below) — a starting classification, not
+  a book rule and not binding. The agent confirms it from the name's
+  own bundle evidence (EPS/revenue pattern, dividend, balance sheet)
+  or reclassifies and says why in `reason`. Never classify by analogy
+  to another name. The recorded `category` is the agent's final one.
+- Builder rule (operationalization, frozen for reproducibility):
+  cyclical fixed set {NVDA, AVGO, XOM, CVX, CAT, HON, GE, LIN} first;
+  then turnaround if TTM net income ≤ 0 or TTM EPS down ≥ 50% YoY
+  (sign-guarded growth, §V2.8 — a sign flip never triggers this);
+  then growth bands on sustainable growth (median of last 3 annual
+  TTM-EPS growth rates): ≥ 20% fast grower; 10–20% fast grower if the
+  latest year exceeds the median else stalwart; 5–10% stalwart;
+  < 5% with yield ≥ 2% slow grower; < 5% otherwise stalwart;
+  asset-play flag if net cash/share ≥ 50% of price (category only if
+  also no earnings growth). Banks (JPM, BAC, GS) classify by growth
+  bands; `debt`/`inventory` are n/a for banks.
+- **Cyclical peer set (explicit, operationalization):** energy
+  {XOM, CVX}; semiconductors {NVDA, AVGO}; industrials {CAT, HON, GE};
+  chemicals {LIN} — LIN has no peer in this universe, so the peer
+  inventory leg is n/a for LIN and the agent says so. Peer comparisons
+  (inventories cleaned out industry-wide) use ONLY the peer set, never
+  all cyclicals (v1 ambiguity: agents split both ways).
+- A growth year > 50% is a spike, not a run rate (`growth_spike` flag):
+  judge PEG on sustainable (median) growth and say so. Growth above
+  ~50% sustained is the book's danger zone, not a PEG input.
+
+## V2.4 What counts as BUY — weighted characteristics, not a gate
+
+The agent works the book's procedure: category checklist + story test
+(§V2.5) + news risk check (§V2.6), then weighs the characteristics.
+**No single ratio and no single weak item decides.** Specifically:
+
+- **PEG on Lynch's scale (book rule, correctly stated).** PEG =
+  P/E ÷ growth%; dividend-adjusted PEGY = P/E ÷ (growth% + yield%).
+  PEGY ≤ 0.5 — equivalently (growth+yield)/P/E ≥ 2, the bundle's
+  `lynch_ratio_growth_yield_over_pe` — is what Lynch sought ("twice as
+  much growth as P/E"); ~0.5 very positive, ~1.0 fair, ~2.0 very
+  negative. It is a scale for weighing, not a pass/fail gate: a name
+  at PEGY 1.2 with a strong story and clean balance sheet can be a
+  BUY; a name at PEGY 0.4 whose story is cracking is a DON'T BUY.
+  For dividend payers the yield belongs in the denominator; for a slow
+  grower PEGY is the operative measure. PEG is only as honest as the
+  growth in it — spike growth flatters it (§V2.3).
+- **P/E is relative, never absolute (book).** Judge it against the
+  name's own history (`pe_5y_median`/`pe_5y_p40` are context, not
+  gates) and its industry/peers. No percentile or median cutoff.
+- **Removed v1 gates (Muse inventions, not Lynch):** P/E ≤ 5y
+  median/p40; growth > 10% each of 3 years; FCF/NI ≥ 0.8; yield ≥ 3%;
+  payout < 70%; trough ≥ 20% as a requirement; asset-play net cash
+  ≥ 80% of price; turnaround cash > total debt. None of these vetoes
+  a BUY in v2. The underlying quantities remain characteristics to
+  weigh (payout climbing toward 100% is a cut warning; earnings that
+  never become cash are a warning; etc.).
+- **One weak item is tolerated.** A BUY verdict names its weakest
+  characteristic and why the rest outweighs it. What blocks a BUY is
+  a **sell trigger / story break** (below), an unresolved news risk
+  (§V2.6), or a story the agent cannot write (§V2.5) — not a missed
+  threshold.
+- **Missing data is unknown, not zero and not an automatic fail.** It
+  weighs against the name in proportion to how central it is: no
+  survival arithmetic possible → no turnaround BUY; no asset value
+  computable → no asset-play BUY; a missing secondary field (e.g.
+  gross margin) is noted and weighed lightly. `coverage.gaps` and
+  `stale_fields_dropped` say what is missing and why.
+
+Category characteristics (book/skill checklists; weigh, don't gate)
+and the sell triggers that block a BUY:
+
+- **Slow grower:** yield high enough to be the reason to own it;
+  payout covered by earnings with room to spare; dividend never cut,
+  raised regularly; share count shrinking supports the dividend.
+  *Blocks:* dividend cut (or long freeze), payout unsustainable,
+  balance sheet deteriorating, debt-funded acquisitions.
+- **Stalwart:** P/E at the low end of its own range, in line with
+  industry; PEGY near/below 1 weighs positive; dividend history and
+  payout sound; no diworseification (acquisitions outside the core,
+  especially debt-funded — read the 8-Ks/press). *Blocks:* P/E
+  stretched well above the earnings line (PEGY toward 2), diworseifying
+  acquisition, story cracking. (Selling after a 30–50% run is the
+  book's exit rule; this is an entry test, so it enters only as
+  "price already ran" context via `ret_1y_pct`/52w-high distance.)
+- **Fast grower:** growth 20–25% sweet spot, steady not one spike;
+  PEG near 1 (paying far above the growth rate is how tenbaggers die);
+  balance sheet strong (more debt than cash is a red flag); room to
+  expand — format still cloneable, market not saturated; share count
+  shrinking. *Blocks:* growth slowing toward stalwart rates while the
+  price carries a fast-grower multiple, PEG silly (toward 2+), story
+  broken, debt-funded growth.
+- **Cyclical (inverted):** buy when times are bad. Trough earnings in
+  LEVELS (`trough_level`: TTM EPS ≤ 0, or down ≥ 20% from a positive
+  prior year — never a percentage across a negative base; recovered
+  record earnings at a low P/E are the danger zone, the proven way to
+  lose half the money); inventories cleaned out company AND peer set
+  (`inv_minus_rev_pp` < 0 for the name and its peers); product prices
+  firming (bundle WTI/SOX + 8-K/press commentary); no major new
+  capacity announced, weak competitors dying is bullish; balance sheet
+  survives the bottom (low debt, real cash — strongest in the
+  industry, never the weakest "cheapest"); dividend held through the
+  downturn. *Blocks:* record earnings + low P/E, inventories building,
+  product prices falling, capacity expansions announced, dividend cut
+  signalling deep trouble, weak balance sheet. NVDA additionally: the
+  agreed cycle signals (hyperscaler capex in bundle, TSM revenue proxy
+  where present, NVDA inventory vs revenue, margin) — a price fall
+  with signals green is multiple compression, not a broken cycle.
+- **Turnaround:** balance sheet FIRST — cash vs debt survival
+  arithmetic (can it live until the fix works?); cause identifiable
+  and fixable, not a broken core in a shrinking industry; concrete
+  recovery plan with named actions/numbers in filings/press; debt
+  going down quarter by quarter. No PEG until earnings return.
+  *Blocks:* survival arithmetic fails or cannot be established, plan
+  absent/stalled, debt rising.
+- **Asset play:** hidden asset value per share vs price (net cash per
+  share is the computable floor in the bundle; other assets only as
+  evidenced in filings/press, never invented); a catalyst that makes
+  the market notice (buyback, outside stake, spin-off, asset sale).
+  PEG does not apply. *Blocks:* price already at asset value, company
+  spending/burning the hidden asset, no catalyst and no way to value
+  the assets from the bundle.
+
+General characteristics (all categories): earnings drive the price;
+rising long-term debt is a red flag; inventories growing faster than
+sales warn in every category; FCF vs reported earnings; buybacks
+(shrinking share count) support, issuance dilutes. Insider buying and
+institutional ownership are NOT in the bundle (§V2.9) — never invent
+them, never treat absence as a signal.
+
+## V2.5 Story test and judgment items
+
+- **Story test (all categories):** 2–3 sentences from bundle evidence —
+  what the company does, why it will make more money, what could kill
+  the thesis. Cannot write it → DON'T BUY, reason `story test fails`.
+- Judgment items, each cited to a bundle item (8-K date/item, press
+  title/date, or bundle field): room to expand (fast growers),
+  diworseification (stalwarts), capacity + product prices (cyclicals),
+  recovery plan (turnarounds), catalyst (asset plays).
+- The agent states the weakest characteristic on every BUY and the
+  strongest counter-consideration on every DON'T BUY that was close.
+  Ambiguity in the skill/SPEC is recorded in `reason`, never silently
+  resolved into a rule.
+
+## V2.6 News leg — story/risk check, 8-K item codes are evidence
+
+Role: check the story and the risks behind a cheap price. Read news
+for names the characteristics would otherwise buy; a name rejected on
+fundamentals needs no news read (bundle still carries it).
+
+- **Tier 1 — EDGAR 8-Ks (complete, binding).** Trailing 12m per name:
+  file_date, items, accession, description, `risk_relevant_items`.
+  **The item code itself establishes what happened**, even when the
+  description is just "FORM 8-K" (v1 inconsistency: the same XOM 8-K
+  read as no-risk by one agent, risk by another). Item meanings the
+  agent applies: 1.01 material agreement entered; **1.02 material
+  agreement terminated**; **1.03 bankruptcy/receivership**; 2.01
+  acquisition/disposition completed; 2.02 earnings release; **2.03
+  new material debt obligation**; **2.04 obligation triggered/
+  accelerated**; **2.05 exit/disposal costs**; **2.06 material
+  impairment**; **3.01 delisting notice / listing-rule failure**;
+  3.02 unregistered securities sale; 4.01 auditor change; **4.02
+  prior financials not to be relied on (restatement)**; 5.02 officer/
+  director departure or appointment; 5.07 shareholder vote; 7.01/8.01
+  other material events (read description/press). Bold = flagged in
+  `risk_relevant_items`. A flagged item is evidence to weigh in
+  context (a 5.02 planned retirement ≠ an abrupt CFO exit; 2.03 debt
+  for a buyback ≠ distress borrowing), not an automatic block — but
+  it may never be ignored as "no establishable risk" when the code
+  itself establishes the event class.
+- **Tier 2 — GDELT press (supplementary, best-effort).** Trailing 90d
+  where fetched: title, domain, seendate (audit only; the query's
+  enddatetime bounds publication date — do NOT filter on seendate,
+  §V2.7). Press adds product news, lawsuits, recalls, competitor news.
+- **RISK items block a BUY if unresolved at M:** fraud/investigation/
+  SEC probe, material lawsuit, product recall, guidance cut, dividend
+  cut, bankruptcy/distress, restatement (4.02), abrupt CEO/CFO
+  departure, major customer loss, regulatory ban, delisting (3.01),
+  impairment signalling story break (2.06). Cite source + date;
+  verdict DON'T BUY, reason `news risk: <item>`.
+- **STORY items support, never suffice alone:** earnings beat + raised
+  guidance, buyback announced, dividend raised, new product/contract.
+  For cyclicals, capacity expansion at the peak is a sell signal, not
+  support.
+- **Press absence does NOT block a BUY** (8-K leg is binding); press
+  presence of a RISK item DOES. Missing press → `press_gap: true`,
+  verdict rests on 8-Ks + fundamentals. Never invent news. Nothing
+  after M is in the bundle.
+
+## V2.7 News-source validation and coverage at freeze
+
+GDELT DOC API and EDGAR FTS validation from v1 §7 stands (rate limits,
+enddatetime bounds publication, seendate is ingestion lag, `ciks`-only
+8-K queries, AVGO/LIN pre-2018 predecessor-CIK gap, XOM CIK 34088).
+GDELT is fetched for candidate names only — pre-screen (Muse
+operationalization): div-adj PEG ≤ 1.5, or P/E ≤ own 5y median, or
+cyclical `trough_level`. Coverage counts at the v2 freeze are recorded
+in `runs/2026-12-16/bundles/FREEZE.md` and the README freeze note
+below: fetched / rate_limited / failed / not_fetched of 3,600
+name-months, 8-K totals, missing EPS/revenue counts. Tier-1 8-Ks are
+complete for every name-month except the labeled AVGO/LIN pre-2018 gap.
+
+## V2.8 Bundle format, price convention, builder fixes
+
+One JSON per month-end, frozen at `runs/2026-12-16/bundles/`
+(working copies in `bundles/`). Per name: category + rule, price
+(close, entry_price, series label, 52w/returns/MA/stage context),
+fundamentals (TTM EPS + prior-year level + sign-guarded YoY + level
+change + sign-flip flag + trough_level; sustainable growth + growth_3y
+with nulls for sign-flip years + spike flag; P/E + 5y median/p40
+context; PEG, PEGY, lynch_ratio; yield, payout, dividend-cut flags;
+cash, debt, net cash, net cash/share, debt/equity, debt YoY; inventory
++ YoY, revenue TTM + YoY, inv−rev pp; FCF, net income, FCF/NI
+(positive-NI only); share CAGR, gross margin; TSM proxy, hyperscaler
+capex), news_8k (with risk_relevant_items), news_gdelt
+(status/reason/articles), coverage (fundamentals_asof, field_ends,
+field_sources, stale_fields_dropped, gaps). Fractions are fractions
+(0.20 = 20%) for growth/yield/payout/YoY fields.
+
+**Price convention (one series everywhere):** bundle `price.close` /
+`entry_price` is the **split-adjusted, dividend-unadjusted** close
+(yfinance `auto_adjust=False`); EDGAR per-share data (EPS, DPS, shares)
+is split-adjusted to the same scale, so P/E, PEG, yield and payout are
+point-in-time correct at every month-end while absolute price/EPS
+levels sit on the latest split scale. The scorer uses the identical
+series: forward returns are price returns, dividends excluded, 5 bps
+cost, signal and random alike. Entry = month-end close of that series.
+
+Builder fixes in v2 (each maps to an audit finding): split adjustment
+by filed date (no phantom split quarters); duration-based annual
+resolver + fiscal-year spill rule (no fp=FY comparative phantom Q4, no
+22-month JNJ freeze); correct EDGAR tags (NEE regulated operating
+revenue, JNJ sales-revenue-goods, restricted-cash, noncurrent debt,
+XOM inventory = energy-related + parts components, diluted shares,
+continuing-operations OCF) and a working yfinance fallback (correct
+statement/row names, 45-day report lag, labeled `yfinance` in
+`field_sources`); stale fields (>9mo) dropped to null and labeled
+instead of frozen; sign-guarded growth (null + levels on sign flip,
+level-based trough); TTM span/dedupe guard; GDELT cache merged on
+pass-1 rebuild; prices from Dec 2011 so 5y P/E history is real.
+
+Isolation (auditable): prices ≤ M; fundamentals from EDGAR points
+filed ≤ M, earliest-filed per period (no restatements; split scaling
+uses only the split calendar, a corporate-action fact, and preserves
+every ratio the agent could compute at M); 8-K file_date ≤ M; GDELT
+enddatetime = M. The builder never writes or reconstructs news.
+
+## V2.9 Known gaps (labeled, not hidden)
+
+- Insider buying/selling (Form 4), institutional ownership, analyst
+  coverage: not in bundle. Agent does not use them.
+- TSMC monthly revenue: not available free; quarterly proxy only,
+  mostly a gap. NVDA cycle read rests on capex + inventory + margin.
+- GDELT press: partial by design (§V2.7); press-gap rule governs.
+  Residual mis-parsed-publication-date leak risk noted, seendate is
+  the audit trail.
+- AVGO/LIN pre-2018 8-Ks: predecessor entities, tier-1 leg empty,
+  labeled per month.
+- XOM revenue TTM null until 2018-08 (tag starts 2017-03-31 quarter);
+  XOM/NEE EDGAR companyfacts end at 2026-03-31 in the source as of the
+  freeze, so late-2026 months for those names rest on labeled yfinance
+  fallback (revenue/NI) or null EPS — see freeze note. Other residual
+  nulls are counted in the freeze note; a null is "unknown", never 0.
+- Universe hindsight: §V2.1. Split-scale price levels: §V2.8 (ratios
+  exact, absolute levels on latest split scale — an agent must not
+  read a $2.73 NVDA Jan-2017 close as "cheap because low-priced").
+
+## V2.10 Scoring (unchanged rule, one price series)
+
+Signal = BUY verdicts at month-end M. Forward returns 21/42/63 trading
+days from the month-end close (split-adjusted, dividend-unadjusted —
+§V2.8), **net of 5 bps**. Benchmark = same stock, random day, same
+horizon. Confidence = bootstrap P (10,000 resamples, batched 1,000):
+fraction where random timing's median is below the signal's. Plus
+win-rate and up/down vs random. **IS < 2022-01-01 / OOS ≥ 2022-01-01;
+OOS is the headline.** Mechanical verdict: **PASS** if P ≥ 0.95 AND
+OOS median > random median AND OOS n ≥ 20; **FAIL** if P ≤ 0.50 OR
+OOS median < random median; else **INCONCLUSIVE**. n < 20 OOS can
+never PASS. Negative control: score DON'T BUYs the same way. Regimes
+(2020 COVID, 2022 bear, 2023–24 bull, 2025 drawdown) and stress
+(10 bps; +1d fill delay) reported as in v1 §10.
+
+**DEFLATE — operationalizations are Muse's, not Lynch's** (count them
+against the verdict): builder classification bands + cyclical fixed
+set + peer set; sustainable growth = median-of-3; trough_level 20%
+level definition; GDELT pre-screen thresholds; 8-K 12m / GDELT 90d
+windows; stale-field 9mo rule; yfinance fallback 45d lag. The book's
+own numbers (PEG scale 0.5/1/2, growth bands 2–4/10–12/20–25, spike
+>50%) are Lynch's, not free parameters. No tuning on OOS: v2 was
+written from the book + audits, before any v2 monthly run.
+
+## V2.11 Run plan
+
+1. Phase 1 (2026-12-16): builder fixes + this SPEC + rebuilt bundles
+   frozen to `runs/2026-12-16/bundles/` with freeze note. No agents,
+   no scoring.
+2. Phase 2: 120 monthly agents, one per frozen bundle, v2 SPEC + Lynch
+   skill only, verdicts to `runs/2026-12-16/verdicts/`.
+3. Phase 3: `score_walkforward.py runs/2026-12-16` per §V2.10;
+   results + charts; verdict by the mechanical rule.
+4. Commit + push at each phase boundary; PLAN.md status updated.
+
+## V2.12 Files
+
+- `README.md` — this SPEC (v2 above, v1 below for provenance).
+- `build_bundles.py` — bundle builder (v2 fixes §V2.8).
+- `score_walkforward.py` — scorer (§V2.10, run-dir argument).
+- `bundles/` — working bundles + `inventory.json`.
+- `runs/2026-12-12/` — v1 frozen bundles, verdicts, results (provenance).
+- `runs/2026-12-16/bundles/` — v2 frozen bundles + `FREEZE.md`.
+- `data/` — coverage probes; `data/cache/` local except GDELT cache.
+
+---
+
+## v1 SPEC (2026-12-12) — SUPERSEDED by v2 above, provenance only
+
+Do not run agents on the rules below. Corrections to v1 labels: the
+"Book rule" tags in v1 §4.1/§4.2 are false — div-adj PEG ≤ 1.0 as a
+hard gate and stalwart P/E ≤ 5y p40 are Muse inventions, as are the
+other §4 thresholds listed in the v2 header. v1 §9 gap notes (NEE/XOM
+tags, missing counts) describe the v1 builder, not v2.
+
 **Status: SPEC frozen 2026-12-12.** Written before any monthly run. Any change to
 the rules below re-runs the strategy-discovery-backtest gate from SPEC.
 **News is REQUIRED (Den, voice call 2026-12-12): Lynch reads news, so the
