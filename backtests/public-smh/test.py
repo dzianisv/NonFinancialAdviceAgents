@@ -19,9 +19,10 @@ House standard (Den 2026-12-12/16):
   VOO buy-and-hold, IS and OOS separately.
   Selection-bias check: same rule on recoverable Dec 15 ETF set.
   TSM continuity: Dec 15 variants (EMA200+weekly cap; SMA200 no cap).
-  Chart (Den 2026-12-16): chart.png — strategy vs S&P 500 (VOO) vs SMH
-  buy-and-hold equity curves, same period, normalized to 1.0, log scale,
-  IS/OOS boundary marked, CAGR per line in legend.
+  Chart (Den 2026-12-16): img/chart.webp — strategy vs S&P 500 (VOO) vs
+  SMH buy-and-hold equity curves, same period, normalized to 1.0, log
+  scale, IS/OOS boundary marked, CAGR per line in legend.
+  Storage layout: test.py, readme.md, log (run input+output), img/chart.webp.
 
 Data: Yahoo Finance chart API daily adjusted prices from 2015-01-01
 (EMA200 warmup), signals evaluated from 2016-01-01.
@@ -185,6 +186,26 @@ def seg_stats(curve, lo, hi):
     return {"cagr": (1 + total) ** (1 / years) - 1, "total": total,
             "maxdd": mdd, "years": years}
 
+def beta_alpha(strat_curve, bench_curve, lo, hi):
+    """CAPM beta/alpha of strategy daily returns vs benchmark (S&P 500/VOO),
+    rf=0 (labeled). Alpha annualized as intercept*252."""
+    bench = dict(bench_curve)
+    xs, ys = [], []
+    prev_s = prev_b = None
+    for d, v in strat_curve:
+        b = bench.get(d)
+        if b is not None and prev_s is not None and prev_b is not None \
+                and lo <= d < hi:
+            xs.append(b / prev_b - 1); ys.append(v / prev_s - 1)
+        if b is not None:
+            prev_s, prev_b = v, b
+    n = len(xs)
+    mx, my = statistics.mean(xs), statistics.mean(ys)
+    var = sum((x - mx) ** 2 for x in xs)
+    beta = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / var
+    alpha_d = my - beta * mx
+    return {"n_days": n, "beta": beta, "alpha_ann": alpha_d * 252}
+
 def bh_curve(rows):
     start_i = next(i for i, r in enumerate(rows) if r["date"] >= EVAL_START)
     base = rows[start_i]["adj"]
@@ -222,6 +243,16 @@ def main():
             out["strategy_smh"][name][period] = s
             print(f"{name} {period}: CAGR={s['cagr']:+.1%} total={s['total']:+.1%} "
                   f"maxDD={s['maxdd']:.1%}")
+    # beta/alpha vs S&P 500 (VOO), daily returns, rf=0
+    out["beta_alpha_vs_sp500"] = {}
+    print("\n== Beta/alpha vs S&P 500 (VOO, daily, rf=0) ==")
+    for period, lo, hi in [("full", EVAL_START, datetime.date(2100, 1, 1)),
+                           ("IS", EVAL_START, OOS_START),
+                           ("OOS", OOS_START, datetime.date(2100, 1, 1))]:
+        ba = beta_alpha(curve, curves["voo_bh"], lo, hi)
+        out["beta_alpha_vs_sp500"][period] = ba
+        print(f"{period}: beta={ba['beta']:.2f} alpha_ann={ba['alpha_ann']:+.1%} "
+              f"n_days={ba['n_days']}")
     for period, lo, hi in [("IS", EVAL_START, OOS_START),
                            ("OOS", OOS_START, datetime.date(2100, 1, 1))]:
         sub = [t for t in trades if lo <= t["entry"] < hi]
@@ -295,7 +326,7 @@ def main():
             ax.plot([d for d, _ in cv], [v / base for _, v in cv],
                     label=label, lw=1.6)
         ax.axvline(OOS_START, color="gray", ls="--", lw=1)
-        ax.text(OOS_START, ax.get_ylim()[0] * 1.05, " OOS start 2022-01-01",
+        ax.text(OOS_START, 1.15, " OOS start 2022-01-01",
                 va="bottom", ha="left", fontsize=8, color="gray",
                 bbox=dict(fc="white", ec="none", alpha=0.7, pad=1))
         ax.set_yscale("log")   # SMH B&H grows ~16x; log keeps lines readable
@@ -303,9 +334,11 @@ def main():
         ax.set_title("Public SMH strategy vs S&P 500 (VOO) vs SMH buy-and-hold")
         ax.legend(loc="upper left", fontsize=9); ax.grid(alpha=0.3, which="both")
         fig.tight_layout()
+        os.makedirs(os.path.join(HERE, "img"), exist_ok=True)
+        fig.savefig(os.path.join(HERE, "img", "chart.webp"), dpi=120)
         for fname in ("chart.png", "public-smh-chart.png"):
             fig.savefig(os.path.join(HERE, fname), dpi=120)
-        print("chart saved: chart.png (+ public-smh-chart.png copy)")
+        print("chart saved: img/chart.webp (+ chart.png copies)")
     except Exception as ex:
         print("chart failed", ex)
 
@@ -315,5 +348,28 @@ def main():
         json.dump(out, f, indent=1, default=default)
     print("results.json saved")
 
+class _Tee:
+    """Write stdout to terminal and to `log` (run input + output, Den spec)."""
+    def __init__(self, path):
+        self.term = __import__("sys").stdout
+        self.file = open(path, "w")
+    def write(self, s):
+        self.term.write(s); self.file.write(s)
+    def flush(self):
+        self.term.flush(); self.file.flush()
+
 if __name__ == "__main__":
+    import sys
+    sys.stdout = _Tee(os.path.join(HERE, "log"))
+    print("=== public-smh backtest run ===")
+    print(f"command: python3 {' '.join(sys.argv)}")
+    print(f"run_utc: {datetime.datetime.now(datetime.timezone.utc).isoformat()}")
+    print(f"parameters: COST={COST} TP={TP} SL={SL} MAXDAYS={MAXDAYS} "
+          f"EVAL_START={EVAL_START} OOS_START={OOS_START}")
+    print("rule: signal close crosses below EMA20 while above EMA200, "
+          "max 1/ISO week; entry next open; exit +8%/-10%/30 sessions; "
+          "one position; idle cash SGOV (0% before SGOV data)")
+    print("data: Yahoo adjusted daily from 2015-01-01 (warmup), "
+          "signals evaluated from 2016-01-01; benchmark S&P 500 = VOO")
+    print("=== output ===")
     main()
