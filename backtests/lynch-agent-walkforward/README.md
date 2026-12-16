@@ -6,6 +6,16 @@ News is REQUIRED (Den, 2026-12-12): Lynch reads news, so the backtest
 includes it — EDGAR 8-Ks (tier 1, complete) + GDELT press (tier 2,
 supplementary, best-effort, §V2.7).
 
+**Results — v2 rerun scored 2026-12-16 (phase 3): no proven OOS edge.**
+567 BUY/3,600 (15.75%, vs v1 2.7%). OOS BUY vs same-stock random:
+21d n=245 median +0.96% vs +0.96% P=0.5291 INCONCLUSIVE; 42d n=238
++2.10% vs +2.04% P=0.5344 INCONCLUSIVE; 63d n=229 +2.92% vs +3.15%
+P=0.5496 FAIL (median below random). IS P=0.96–0.98. Monthly BUY-basket
+equity ends 8.735× vs universe buy-and-hold 6.810× vs SPY 3.279×
+(concentrated-mean compounding, hindsight universe — not a median PASS).
+Full recap: `readme.md`; scorer `test.py`; numbers
+`runs/2026-12-16/results.json`; chart `img/chart.webp`; run+audit `log`.
+
 **Why v2 exists.** The Dec 12 run (120 monthly agents, 96 BUY) tested an
 invented conjunctive gate, not Lynch's method. The Dec 13, 2026 audits
 (bundle data quality + agent fidelity) proved, with numbers:
@@ -412,7 +422,10 @@ written from the book + audits, before any v2 monthly run.
 
 - `README.md` — this SPEC (v2 above, v1 below for provenance).
 - `build_bundles.py` — bundle builder (v2 fixes §V2.8).
-- `score_walkforward.py` — scorer (§V2.10, run-dir argument).
+- `test.py` — final scorer (§V2.10 + equity/beta/chart, run-dir argument);
+  `score_walkforward.py` is its phase-1 predecessor.
+- `readme.md` — v2 final recap; `log` — run + independent-audit output;
+  `img/chart.webp` — equity curves; `runs/2026-12-16/results.json`.
 - `bundles/` — working bundles + `inventory.json`.
 - `runs/2026-12-12/` — v1 frozen bundles, verdicts, results (provenance).
 - `runs/2026-12-16/bundles/` — v2 frozen bundles + `FREEZE.md`.
