@@ -34,11 +34,11 @@ returns above random timing.
 
 | Hor | Split | n | Median % | Random % | P | Verdict |
 |---|---|---|---|---|---|---|
-| 21d | IS | 8 | 1.83 | 1.93 | 0.6998 | — |
-| 21d | OOS | 4 | −2.29 | 1.12 | 0.2152 | FAIL |
-| 42d | IS | 8 | 7.00 | 3.77 | 0.9104 | — |
+| 21d | IS | 8 | 1.83 | 1.94 | 0.6992 | — |
+| 21d | OOS | 4 | −2.29 | 1.12 | 0.2153 | FAIL |
+| 42d | IS | 8 | 7.00 | 3.78 | 0.9115 | — |
 | 42d | OOS | 4 | −3.20 | 2.35 | 0.2202 | FAIL |
-| 63d | IS | 8 | −2.59 | 5.41 | 0.2356 | — |
+| 63d | IS | 8 | −2.59 | 5.42 | 0.2379 | — |
 | 63d | OOS | 4 | −5.49 | 3.61 | 0.1174 | FAIL |
 
 Clusters found in only 6 of 30 names (GE 6, NEE 2, AVGO/UNH/LLY/LIN 1
@@ -49,11 +49,11 @@ signal barely exists in this universe.
 
 | Hor | Split | n | Median % | Random % | P | Verdict |
 |---|---|---|---|---|---|---|
-| 21d | IS | 16 | 2.99 | 1.93 | 0.8863 | — |
+| 21d | IS | 16 | 2.99 | 1.94 | 0.8848 | — |
 | 21d | OOS | 11 | 2.53 | 1.12 | 0.7493 | INCONCLUSIVE |
-| 42d | IS | 16 | 4.24 | 3.77 | 0.8510 | — |
+| 42d | IS | 16 | 4.24 | 3.78 | 0.8475 | — |
 | 42d | OOS | 11 | 4.98 | 2.35 | 0.7996 | INCONCLUSIVE |
-| 63d | IS | 16 | 4.60 | 5.41 | 0.8150 | — |
+| 63d | IS | 16 | 4.60 | 5.42 | 0.8138 | — |
 | 63d | OOS | 11 | −3.05 | 3.61 | 0.1205 | FAIL |
 
 ## Reading
@@ -80,4 +80,7 @@ signal barely exists in this universe.
   recent years); earlier planned buys contaminate the sample.
 - SEC dataset ends 2026-03-31 (2026Q2/Q3 unpublished at run time).
 - Pooled across tickers; GE dominates both signals.
+- Universe mapped by current issuer CIK; predecessor entities
+  (AVGO/LIN pre-2018) are not covered, so early-period insider
+  activity for those names is missing.
 - Evidence only — no buy/sell advice.
