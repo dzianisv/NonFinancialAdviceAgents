@@ -139,6 +139,21 @@ Noted for later (not adopted, with reason):
 - Full CPCV/PBO machinery (CSCV over all split combinations): correct but heavy for agent-packet suites (120 subagent runs per path); adopt for script-based rule suites when a PASS would move real money. Until then, trial count + DSR + sub-period table is the control.
 - Synthetic-data backtesting (AFML ch. 13) and triple-barrier labeling (ch. 3): useful for rule calibration, out of scope for skill-verdict suites.
 
+## Out-of-sample limits — a filter, not a certificate (Den, Dec 16, 2026)
+
+Test window vs split: the full window (e.g. 2016–2026) is always tested and reported. Inside it, IS (<2022) is design/tuning data and OOS (≥2022) is the judge. Full-period numbers are context, never evidence: reporting full-period CAGR as proof a strategy works is the Public SMH mistake (full +18.6% CAGR looked good; OOS +7.4%, below S&P 500 — FAIL). Verdicts rest on OOS; full-period tables sit beside them, labeled.
+
+OOS 2022–2026 catches memorized/fake rules — a rule tuned on 2016–2021 usually dies there. It does not certify real ones. Limits, stated in every readme.md:
+
+- **One macro era.** Post-COVID, high rates, AI capex boom; contains a bear market (2022), AI bull (2023–24), drawdown (2025), crash (2026), but no 2008-type crisis and no long calm bull. A rule can pass this era and fail the next.
+- **Entries cluster.** Signal entries concentrate in crashes/selloffs, so effective independent sample is far below entry count. n=300 clustered entries is not 300 independent tests.
+- **Overlapping forward windows** (21/42/63d horizons on nearby entries) inflate n and make bootstrap P optimistic; treat P as an upper bound on confidence.
+- **One split = one draw.** A lucky rule can pass 2022–2026 by chance, especially after many variants were tried — which is why trial count N + deflation (above) is mandatory, not optional.
+
+Mitigations already required by this skill, cross-referenced: OOS sub-period/regime consistency table (verdict not carried by one sub-period), trial count N + deflation of any selected winner, parameter plateau not peak, purge/embargo at the IS/OOS boundary. These narrow the gap; they do not close it.
+
+Escalation when a PASS would move real money: walk-forward evaluation (rolling design window, rolling test window, refit only on past), longer history where data allows (e.g. Weinstein suite ran 2010–2026), and CPCV/PBO machinery (noted for later above). Until then: OOS PASS = passed the filter, sized and monitored as unproven.
+
 ## How to write a correct, valid backtest (procedure)
 
 Grounded in López de Prado, *Advances in Financial Machine Learning* (Wiley, 2018), Part 3 (ch. 11 dangers, ch. 12 backtesting through cross-validation, ch. 14 backtest statistics) and the author's papers below. Full book text is not legitimately free; the papers cover the same material. Core stance: a backtest is one historical simulation, not an experiment — its job is to discard bad models, not to improve them. Research first, backtest last; tuning a rule against its own backtest is the failure mode (AFML ch. 11).
@@ -167,6 +182,7 @@ A backtest is **valid** only if all hold:
 - Purge/embargo applied at IS/OOS boundary for overlapping horizons.
 - Costs in, turnover stated, 2× cost sensitivity for high turnover.
 - Three benchmarks reported; beta/alpha full + OOS in readme and on chart.
+- OOS limits stated in readme (one macro era, clustered entries/effective sample, overlapping-window P optimism, one split = one draw); full-period numbers labeled context, verdict on OOS.
 - Storage layout complete (`test.py`, `readme.md`, `log`, `img/chart.webp`), pushed, origin-verified.
 - Headline cells independently recomputed; readme = JSON = log numbers.
 
@@ -191,6 +207,7 @@ Anything else is FAIL or INCONCLUSIVE per the mechanical verdict rule, and is wa
 - [ ] Benchmarks present: random-day, buy-and-hold, S&P 500 — in tables and on chart
 - [ ] Beta/alpha vs S&P 500 (full + OOS, rf stated) in readme table AND annotated on `img/chart.webp`
 - [ ] OOS sub-period/regime table present; verdict not carried by one sub-period
+- [ ] OOS limits stated in readme (macro era, clustered entries/effective sample, overlapping-window P optimism, one split = one draw); full-period numbers labeled context, not evidence
 - [ ] Parameter neighbors shown if tuned; plateau, not peak
 - [ ] Deflation applied to any selected winner (DSR or N + median trial); verdict label mechanical, not judgment
 - [ ] Independent recomputation of headline cells by second code path; discrepancies resolved
