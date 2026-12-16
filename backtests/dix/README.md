@@ -34,6 +34,26 @@ Full output: [`results/dix_summary.txt`](results/dix_summary.txt)
 | GEX<0 -> next 21 sessions | Robust: median realized vol 20.8% vs 11.5% (GEX>=0), higher mean return (rebound days) |
 | Latest reading in run | 2026-12-14 DIX 43.00%, 17th percentile (252d), GEX -$0.34B |
 
+## Conclusion
+
+**Don't use DIX >=45% as a buy signal anymore. It worked before 2022, then stopped.**
+
+- High DIX used to mean institutions buying, and the market rose after
+  (2011-2018: +5.36% over 60 sessions, 90.1% positive). Since 2022 high DIX
+  means nothing (+2.90% vs +2.91% for an average day), because the DIX level
+  itself drifted up (median 39.5% in 2014, 47.3% in 2025): 45% used to be
+  high, now it is ordinary.
+- Low DIX is now the interesting side: since 2022, bottom-quintile DIX
+  (lowest 20% of the last year) preceded bounces (+4.27% over 60 sessions,
+  88.2% positive), while top-quintile DIX gave +0.97% (57.0% positive).
+- Negative GEX still works, for volatility: next-21-session realized vol
+  20.8% vs 11.5% when GEX is positive. Expect large moves, either direction.
+- Reading at run time (2026-12-14): DIX 43.00% = 17th percentile (low),
+  GEX -$0.34B. Plain read: bounce possible, volatility high. Not bearish,
+  not a buy trigger.
+- DIX/GEX is background context only. It never overrides a ticker-level
+  decision (earnings, thesis, price triggers).
+
 ## Verdict applied to the skill
 
 `analyse-smartmoney-darkpool` now reads DIX percentile-first, caps conviction
