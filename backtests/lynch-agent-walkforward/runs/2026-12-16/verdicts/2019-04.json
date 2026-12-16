@@ -1,0 +1,792 @@
+{
+  "month": "2019-04",
+  "month_end": "2019-04-30",
+  "bundle": "runs/2026-12-16/bundles/2019-04.json",
+  "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md",
+  "verdicts": [
+    {
+      "ticker": "NVDA",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 4.525000095367432,
+      "reason": "DON'T BUY: cyclical not at trough earnings (low P/E after recovered earnings is danger); spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: PEGY 0.31 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 3.27.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.31 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 3.27",
+          "P/E 27.3 vs 5y median 32.9",
+          "revenue YoY 20.6%",
+          "yield 0.3% payout 9.35% div_cut_5y=False"
+        ],
+        "failed": [
+          "growth spike flag: growth_3y [38, 89, 136]% \u2014 PEG flattered, judged on sustainable/latest",
+          "FCF/NI 0.79",
+          "share CAGR 4.0%/yr",
+          "cyclical trough_level=False EPS YoY 37.55% inv-rev 77.25pp"
+        ]
+      },
+      "story": "GPUs/accelerators for gaming and data centers; earnings follow the chip/hyperscaler capex cycle. Inventory building far faster than revenue kills the trough-buy thesis until the channel clears.",
+      "news_cited": [
+        "8-K 2018-05-21 items 5.02,5.07,9.01 risk 5.02",
+        "8-K 2019-03-11 items 5.02,9.01 risk 5.02",
+        "8-K 2019-04-01 items 5.02 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "MSFT",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 130.60000610351562,
+      "reason": "DON'T BUY: spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: PEGY 0.36 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 2.78.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.36 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 2.78",
+          "P/E 29.0 vs 5y median 30.0",
+          "revenue YoY 18.0%",
+          "FCF/NI 0.96",
+          "share CAGR -0.9%/yr",
+          "yield 1.3% payout 39.11% div_cut_5y=False"
+        ],
+        "failed": [
+          "growth spike flag: growth_3y [150, -20, 79]% \u2014 PEG flattered, judged on sustainable/latest"
+        ]
+      },
+      "story": "Software and cloud subscriptions; revenue growth and cash conversion drive earnings. Kill risk is paying a high multiple after a run for growth that normalizes.",
+      "news_cited": [
+        "8-K 2018-09-19 items 5.02,9.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AAPL",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 50.16749954223633,
+      "reason": "BUY: PEGY 0.92 fair, -14% from 52w high, FCF/NI 1.04, shares -4.8%/yr; weakest: P/E 16.5 slightly above 5y median 15.9, outweighed by dip+buybacks.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.92 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 1.09",
+          "revenue YoY 9.4%",
+          "FCF/NI 1.04",
+          "share CAGR -4.8%/yr",
+          "yield 1.5% payout 24.01% div_cut_5y=False"
+        ],
+        "failed": [
+          "P/E 16.5 vs 5y median 15.9"
+        ]
+      },
+      "story": "iPhones plus services; buybacks and cash flow lift EPS even with modest revenue growth. Kill risk is handset demand/margin pressure and net debt.",
+      "news_cited": [
+        "8-K 2019-02-06 items 5.02 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AVGO",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 31.84000015258789,
+      "reason": "DON'T BUY: cyclical not at trough earnings (low P/E after recovered earnings is danger); P/E 21.5 above own 5y median 20.9. Strongest counter: FCF/NI 1.36.",
+      "checklist": {
+        "passed": [
+          "FCF/NI 1.36",
+          "yield 3.3% payout 71.28% div_cut_5y=False"
+        ],
+        "failed": [
+          "PEGY unknown (growth/EPS missing or negative sustainable growth)",
+          "P/E 21.5 vs 5y median 20.9",
+          "cyclical trough_level=False EPS YoY unknown inv-rev unknown"
+        ]
+      },
+      "story": "Semiconductors and infrastructure software; earnings follow chip demand and acquisitions. Kill risk is debt-funded deals and missing cycle/inventory evidence in bundle.",
+      "news_cited": [
+        "8-K 2018-12-06 items 2.02,5.02,8.01,9.01 risk 5.02",
+        "8-K 2019-01-09 items 5.02 risk 5.02",
+        "8-K 2019-01-14 items 5.02 risk 5.02",
+        "8-K 2019-04-05 items 1.01,2.03,9.01 risk 2.03"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GOOGL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 59.948001861572266,
+      "reason": "DON'T BUY: PEGY 2.53 toward/above very-negative 2.0. Strongest counter: P/E 30.1 vs 5y median 31.7.",
+      "checklist": {
+        "passed": [
+          "P/E 30.1 vs 5y median 31.7",
+          "revenue YoY 21.1%",
+          "FCF/NI 0.92"
+        ],
+        "failed": [
+          "PEGY 2.53 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.39",
+          "share CAGR 0.4%/yr"
+        ]
+      },
+      "story": "Search advertising and cloud; revenue growth drives earnings with a strong balance sheet. Kill risk is paying PEGY well above 2 for ~12% growth.",
+      "news_cited": [
+        "8-K 2018-06-08 items 5.02,5.07,9.01 risk 5.02",
+        "8-K 2019-04-30 items 5.02,8.01,9.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "META",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 193.39999389648438,
+      "reason": "DON'T BUY: spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: PEGY 0.39 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 2.54.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.39 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 2.54",
+          "P/E 28.7 vs 5y median 54.7",
+          "revenue YoY 32.2%",
+          "FCF/NI 0.81",
+          "share CAGR -0.2%/yr"
+        ],
+        "failed": [
+          "growth spike flag: growth_3y [11, 73, 114]% \u2014 PEG flattered, judged on sustainable/latest"
+        ]
+      },
+      "story": "Social advertising; revenue still grows fast but EPS growth slowed to ~11% YoY. Kill risk is a fast-grower multiple on slowing earnings.",
+      "news_cited": [
+        "8-K 2018-05-08 items 5.02 risk 5.02",
+        "8-K 2018-05-08 items 5.02,8.01,9.01 risk 5.02",
+        "8-K 2019-03-14 items 5.02 risk 5.02",
+        "8-K 2019-04-15 items 5.02,5.03,9.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMZN",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 96.32599639892578,
+      "reason": "DON'T BUY: spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: PEGY 0.68 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 1.48.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.68 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 1.48",
+          "P/E 80.4 vs 5y median 211.2",
+          "revenue YoY 25.0%"
+        ],
+        "failed": [
+          "growth spike flag: growth_3y [202, 49, 119]% \u2014 PEG flattered, judged on sustainable/latest",
+          "share CAGR 1.4%/yr"
+        ]
+      },
+      "story": "E-commerce and AWS; revenue growth is strong but EPS growth is spike-like. Kill risk is an 70-80x P/E assuming unsustainable EPS growth.",
+      "news_cited": [
+        "8-K 2019-02-04 items 5.02 risk 5.02",
+        "8-K 2019-02-25 items 5.02 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "NFLX",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 37.05400085449219,
+      "reason": "DON'T BUY: spike growth flatters PEG; sustainable/latest growth does not support price; FCF/NI -2.39 negative. Strongest counter: P/E 132.3 vs 5y median 211.4.",
+      "checklist": {
+        "passed": [
+          "P/E 132.3 vs 5y median 211.4",
+          "revenue YoY 30.2%"
+        ],
+        "failed": [
+          "PEGY 1.38 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.73",
+          "growth spike flag: growth_3y [88, 96, 162]% \u2014 PEG flattered, judged on sustainable/latest",
+          "FCF/NI -2.39",
+          "share CAGR 0.7%/yr",
+          "debt YoY +57.5%"
+        ]
+      },
+      "story": "Streaming subscriptions; revenue grows ~30% but content debt and negative FCF fund it. Kill risk is debt-funded growth at >120x earnings.",
+      "news_cited": [
+        "8-K 2018-10-26 items 1.01,2.03,8.01,9.01 risk 2.03",
+        "8-K 2018-12-28 items 5.02 risk 5.02",
+        "8-K 2019-01-07 items 5.02,9.01 risk 5.02",
+        "8-K 2019-04-29 items 1.01,2.03,8.01,9.01 risk 2.03"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "JPM",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 116.05000305175781,
+      "reason": "DON'T BUY: PEGY 1.73 toward/above very-negative 2.0. Strongest counter: P/E 12.9 vs 5y median 13.2.",
+      "checklist": {
+        "passed": [
+          "P/E 12.9 vs 5y median 13.2",
+          "revenue YoY 9.4%",
+          "share CAGR -4.0%/yr",
+          "yield 2.6% payout 32.89% div_cut_5y=False"
+        ],
+        "failed": [
+          "PEGY 1.73 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.58"
+        ]
+      },
+      "story": "Diversified bank; earnings from lending, markets and fees, supported by buybacks. Kill risk is credit cycle turning while payout/valuation offer no cushion.",
+      "news_cited": [
+        "8-K 2018-05-16 items 5.02 risk 5.02",
+        "8-K 2019-01-17 items 5.02 risk 5.02",
+        "8-K 2019-04-17 items 5.02,9.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "BAC",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 30.579999923706055,
+      "reason": "BUY: P/E 11.4 vs median 15.8, PEGY 0.57 near very-positive, yield 1.9% payout 21%, buybacks; weakest: revenue +3.3% and spike EPS year.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.57 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 1.75",
+          "P/E 11.4 vs 5y median 15.8",
+          "share CAGR -2.7%/yr",
+          "yield 1.9% payout 21.19% div_cut_5y=False"
+        ],
+        "failed": [
+          "growth spike flag: growth_3y [52, 18, 15]% \u2014 PEG flattered, judged on sustainable/latest",
+          "revenue YoY 3.3%"
+        ]
+      },
+      "story": "Large US bank; rate/loan earnings plus buybacks drive EPS. Kill risk is credit losses and weak revenue growth.",
+      "news_cited": [
+        "8-K 2018-10-24 items 5.02,9.01 risk 5.02",
+        "8-K 2018-10-26 items 5.02,9.01 risk 5.02",
+        "8-K 2019-04-24 items 5.02,5.07,9.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GS",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 205.9199981689453,
+      "reason": "DON'T BUY: cyclical not at trough earnings (low P/E after recovered earnings is danger); spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: PEGY 0.23 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 4.39.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.23 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 4.39",
+          "P/E 8.1 vs 5y median 12.5",
+          "revenue YoY 14.2%",
+          "FCF/NI 1.19",
+          "share CAGR -4.3%/yr",
+          "yield 1.6% payout 12.66% div_cut_5y=False"
+        ],
+        "failed": [
+          "growth spike flag: growth_3y [180, -45, 34]% \u2014 PEG flattered, judged on sustainable/latest",
+          "cyclical trough_level=False EPS YoY 180.47% inv-rev unknown"
+        ]
+      },
+      "story": "Investment bank/trading; earnings swing violently year to year, so a low P/E can mark peak earnings. Kill risk is buying peak cyclical earnings.",
+      "news_cited": [
+        "8-K 2018-09-14 items 5.02,9.01 risk 5.02",
+        "8-K 2018-12-19 items 5.02,9.01 risk 5.02",
+        "8-K 2018-12-21 items 5.02,9.01 risk 5.02",
+        "8-K 2019-03-01 items 5.02,8.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "UNH",
+      "verdict": "BUY",
+      "category": "fast_grower",
+      "entry": 233.07000732421875,
+      "reason": "BUY: PEGY 0.86, P/E 19.1 below median 21.3, rev +12.5%, FCF/NI 1.14, -19% from high; weakest: debt +15.3% YoY.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.86 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 1.16",
+          "P/E 19.1 vs 5y median 21.3",
+          "revenue YoY 12.5%",
+          "FCF/NI 1.14",
+          "yield 1.5% payout 29.53% div_cut_5y=False"
+        ],
+        "failed": [
+          "share CAGR 0.2%/yr",
+          "debt YoY +15.3%"
+        ]
+      },
+      "story": "Health insurance and Optum services; steady revenue/EPS growth drives value. Kill risk is medical-cost/regulatory pressure and rising debt.",
+      "news_cited": [
+        "8-K 2018-06-08 items 5.02,5.07 risk 5.02",
+        "8-K 2018-11-13 items 5.02 risk 5.02",
+        "8-K 2019-02-19 items 5.02,9.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "JNJ",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 141.1999969482422,
+      "reason": "DON'T BUY: news risk weighed: 8-K 2019-04-01 items 1.02,8.01,9.01 risk 1.02; PEGY 2.61 toward/above very-negative 2.0; spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: revenue YoY 6.7%.",
+      "checklist": {
+        "passed": [
+          "revenue YoY 6.7%",
+          "FCF/NI 1.21",
+          "share CAGR -1.0%/yr",
+          "yield 2.5% payout 64.17% div_cut_5y=False"
+        ],
+        "failed": [
+          "PEGY 2.61 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.38",
+          "P/E 25.2 vs 5y median 21.1",
+          "growth spike flag: growth_3y [1338, -93, 7]% \u2014 PEG flattered, judged on sustainable/latest"
+        ]
+      },
+      "story": "Pharma, devices and consumer health; dividend and steady earnings are the case. Kill risk is paying PEGY >2 above its own P/E median.",
+      "news_cited": [
+        "8-K 2018-06-22 items 5.02,7.01,9.01 risk 5.02",
+        "8-K 2019-04-01 items 1.02,8.01,9.01 risk 1.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "LLY",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 117.04000091552734,
+      "reason": "DON'T BUY: PEGY 1.79 toward/above very-negative 2.0; spike growth flatters PEG; sustainable/latest growth does not support price; P/E 37.4 above own 5y median 35.8. Strongest counter: revenue YoY 5.2%.",
+      "checklist": {
+        "passed": [
+          "revenue YoY 5.2%",
+          "share CAGR -0.9%/yr",
+          "yield 2.0% payout 74.57% div_cut_5y=False"
+        ],
+        "failed": [
+          "PEGY 1.79 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.56",
+          "P/E 37.4 vs 5y median 35.8",
+          "growth spike flag: growth_3y [195, -59, 19]% \u2014 PEG flattered, judged on sustainable/latest"
+        ]
+      },
+      "story": "Pharmaceuticals; earnings are volatile in bundle with spike years. Kill risk is one-off EPS flattering the multiple while debt rises.",
+      "news_cited": [
+        "8-K 2018-05-11 items 5.02 risk 5.02",
+        "8-K 2018-10-16 items 5.02 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CAT",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 139.4199981689453,
+      "reason": "DON'T BUY: cyclical not at trough earnings (low P/E after recovered earnings is danger); spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: PEGY 0.02 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 52.31.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.02 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 52.31",
+          "P/E 13.6 vs 5y median 20.8",
+          "revenue YoY 20.4%",
+          "share CAGR -0.4%/yr",
+          "yield 2.5% payout 33.66% div_cut_5y=False"
+        ],
+        "failed": [
+          "growth spike flag: growth_3y [711, None, None]% \u2014 PEG flattered, judged on sustainable/latest",
+          "cyclical trough_level=False EPS YoY 711.11% inv-rev -5.29pp"
+        ]
+      },
+      "story": "Construction/mining machinery; earnings are at a recovered high with low P/E, the cyclical danger zone. Kill risk is cycle downturn from peak earnings.",
+      "news_cited": [
+        "8-K 2018-09-12 items 1.01,2.03,9.01 risk 2.03",
+        "8-K 2018-12-14 items 5.02 risk 5.02",
+        "8-K 2019-02-15 items 5.02 risk 5.02",
+        "8-K 2019-02-19 items 5.02,8.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "HON",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 171.6282196044922,
+      "reason": "DON'T BUY: cyclical not at trough earnings (low P/E after recovered earnings is danger); PEGY 4.42 toward/above very-negative 2.0; spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: FCF/NI 0.83.",
+      "checklist": {
+        "passed": [
+          "FCF/NI 0.83",
+          "share CAGR -0.6%/yr",
+          "yield 1.8% payout 34.65% div_cut_5y=False"
+        ],
+        "failed": [
+          "PEGY 4.42 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.23",
+          "P/E 19.6 vs 5y median 18.8",
+          "growth spike flag: growth_3y [309, -64, 3]% \u2014 PEG flattered, judged on sustainable/latest",
+          "revenue YoY -2.8%",
+          "cyclical trough_level=False EPS YoY 308.74% inv-rev -1.82pp"
+        ]
+      },
+      "story": "Industrial/aerospace conglomerate; revenue shrinking in bundle. Kill risk is paying PEGY >4 with no trough setup.",
+      "news_cited": [
+        "8-K 2018-05-31 items 5.02 risk 5.02",
+        "8-K 2018-06-19 items 5.02 risk 5.02",
+        "8-K 2018-08-02 items 5.02 risk 5.02",
+        "8-K 2019-04-29 items 1.01,2.03,9.01 risk 2.03"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GE",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 50.68865203857422,
+      "reason": "DON'T BUY: characteristics weighed do not make a genuine buy at this price (see checklist). Strongest counter: share CAGR -1.1%/yr.",
+      "checklist": {
+        "passed": [
+          "share CAGR -1.1%/yr",
+          "yield 2.5% payout 0.00% div_cut_5y=True"
+        ],
+        "failed": [
+          "PEGY unknown (growth/EPS missing or negative sustainable growth)",
+          "revenue YoY -1.5%"
+        ]
+      },
+      "story": "Industrial conglomerate in distress; TTM EPS negative and dividend cut. Kill risk is survival arithmetic: large net debt and no concrete plan evidenced in bundle news.",
+      "news_cited": [
+        "8-K 2018-12-10 items 5.02 risk 5.02",
+        "8-K 2019-01-14 items 5.02 risk 5.02",
+        "8-K 2019-02-21 items 5.02 risk 5.02",
+        "8-K 2019-04-01 items 5.02 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "HD",
+      "verdict": "BUY",
+      "category": "fast_grower",
+      "entry": 203.6999969482422,
+      "reason": "BUY: PEGY 1.03 fair, P/E 20.9 below median 23.1, yield 2.2% payout 46%, shares -4.1%; weakest: debt +10.5% YoY/negative equity.",
+      "checklist": {
+        "passed": [
+          "PEGY 1.03 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.97",
+          "P/E 20.9 vs 5y median 23.1",
+          "revenue YoY 7.2%",
+          "share CAGR -4.1%/yr",
+          "yield 2.2% payout 45.73% div_cut_5y=False"
+        ],
+        "failed": [
+          "debt YoY +10.5%"
+        ]
+      },
+      "story": "Home-improvement retail; steady sales, buybacks and dividend drive EPS. Kill risk is housing slowdown and leverage/negative equity.",
+      "news_cited": [
+        "8-K 2018-10-09 items 5.02,9.01 risk 5.02",
+        "8-K 2019-03-04 items 5.02,5.03,9.01 risk 5.02",
+        "8-K 2019-04-30 items 5.02,9.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "WMT",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 34.279998779296875,
+      "reason": "DON'T BUY: P/E 45.1 above own 5y median 16.6. Strongest counter: FCF/NI 2.61.",
+      "checklist": {
+        "passed": [
+          "FCF/NI 2.61",
+          "share CAGR -2.9%/yr",
+          "yield 2.0% payout 91.67% div_cut_5y=False"
+        ],
+        "failed": [
+          "PEGY unknown (growth/EPS missing or negative sustainable growth)",
+          "P/E 45.1 vs 5y median 16.6",
+          "revenue YoY 2.8%",
+          "debt YoY +34.4%"
+        ]
+      },
+      "story": "Discount retail; dividend is the return but payout >90% and EPS falling. Kill risk is unsustainable payout and rising debt.",
+      "news_cited": [
+        "8-K 2019-02-11 items 5.02,9.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "PG",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 106.4800033569336,
+      "reason": "DON'T BUY: PEGY 1.76 toward/above very-negative 2.0; spike growth flatters PEG; sustainable/latest growth does not support price; P/E 25.4 above own 5y median 23.3. Strongest counter: FCF/NI 1.07.",
+      "checklist": {
+        "passed": [
+          "FCF/NI 1.07",
+          "share CAGR -2.4%/yr",
+          "yield 2.7% payout 68.98% div_cut_5y=False"
+        ],
+        "failed": [
+          "PEGY 1.76 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.57",
+          "P/E 25.4 vs 5y median 23.3",
+          "growth spike flag: growth_3y [12, -31, 72]% \u2014 PEG flattered, judged on sustainable/latest",
+          "revenue YoY 1.0%"
+        ]
+      },
+      "story": "Consumer staples; dividend and modest growth are the case. Kill risk is price run +47% in a year to PEGY ~1.7.",
+      "news_cited": [
+        "8-K 2018-06-13 items 5.02,9.01 risk 5.02",
+        "8-K 2018-06-20 items 5.02 risk 5.02",
+        "8-K 2018-12-27 items 5.02 risk 5.02",
+        "8-K 2019-02-13 items 5.02 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "PEP",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 128.0500030517578,
+      "reason": "DON'T BUY: news risk weighed: 8-K 2019-02-15 items 2.02,2.05,2.06,9.01 risk 2.05,2.06; spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: PEGY 0.41 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 2.43.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.41 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 2.43",
+          "P/E 14.5 vs 5y median 24.7",
+          "share CAGR -1.1%/yr",
+          "yield 2.9% payout 41.99% div_cut_5y=False"
+        ],
+        "failed": [
+          "growth spike flag: growth_3y [159, -26, 32]% \u2014 PEG flattered, judged on sustainable/latest",
+          "revenue YoY 1.5%"
+        ]
+      },
+      "story": "Beverages/snacks; revenue growth only ~1.5% while EPS spike flatters PEG. Kill risk is impairment/exit charges and earnings not coming from sales.",
+      "news_cited": [
+        "8-K 2019-01-10 items 5.02 risk 5.02",
+        "8-K 2019-02-15 items 2.02,2.05,2.06,9.01 risk 2.05,2.06",
+        "8-K 2019-03-07 items 5.02 risk 5.02",
+        "8-K 2019-03-18 items 5.02 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "XOM",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 80.27999877929688,
+      "reason": "DON'T BUY: cyclical not at trough earnings (low P/E after recovered earnings is danger); PEGY 1.73 toward/above very-negative 2.0; spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: P/E 16.5 vs 5y median 16.7.",
+      "checklist": {
+        "passed": [
+          "P/E 16.5 vs 5y median 16.7",
+          "yield 4.1% payout 67.21% div_cut_5y=False"
+        ],
+        "failed": [
+          "PEGY 1.73 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.58",
+          "growth spike flag: growth_3y [5, 146, -51]% \u2014 PEG flattered, judged on sustainable/latest",
+          "FCF/NI 0.79",
+          "share CAGR 0.6%/yr",
+          "cyclical trough_level=False EPS YoY 5.40% inv-rev unknown"
+        ]
+      },
+      "story": "Integrated oil; earnings follow oil price, yield supports. Kill risk is buying before trough earnings with payout climbing.",
+      "news_cited": [
+        "8-K 2018-06-08 items 5.02 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CVX",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 120.05999755859375,
+      "reason": "DON'T BUY: cyclical not at trough earnings (low P/E after recovered earnings is danger); spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: PEGY 0.24 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 4.09.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.24 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 4.09",
+          "P/E 15.5 vs 5y median 18.7",
+          "revenue YoY 17.4%",
+          "yield 3.8% payout 58.79% div_cut_5y=False"
+        ],
+        "failed": [
+          "growth spike flag: growth_3y [60, None, None]% \u2014 PEG flattered, judged on sustainable/latest",
+          "share CAGR 0.7%/yr",
+          "cyclical trough_level=False EPS YoY 59.59% inv-rev -15.24pp"
+        ]
+      },
+      "story": "Integrated oil; earnings recovered strongly, low P/E is cyclical danger not bargain. Kill risk is oil downturn from recovered earnings.",
+      "news_cited": [
+        "8-K 2018-12-06 items 5.02,9.01 risk 5.02",
+        "8-K 2019-02-04 items 5.02,9.01 risk 5.02",
+        "8-K 2019-02-05 items 5.02 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "LIN",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 180.25999450683594,
+      "reason": "DON'T BUY: news risk weighed: 8-K 2018-10-31 items 2.01,3.01,3.03,5.01,5.02,5.03,7.01,8.01,9.01 risk 3.01,5.02; cyclical not at trough earnings (low P/E after recovered earnings is danger). Strongest counter: yield 1.9% payout 0.00% div_cut_5y=False.",
+      "checklist": {
+        "passed": [
+          "yield 1.9% payout 0.00% div_cut_5y=False"
+        ],
+        "failed": [
+          "PEGY unknown (growth/EPS missing or negative sustainable growth)",
+          "cyclical trough_level=False EPS YoY unknown inv-rev unknown"
+        ]
+      },
+      "story": "Industrial gases; bundle lacks EPS growth/revenue/inventory evidence (Apr EPS missing). Kill risk is unknown cycle position; peer inventory leg n/a per SPEC.",
+      "news_cited": [
+        "8-K 2018-10-31 items 2.01,3.01,3.03,5.01,5.02,5.03,7.01,8.01,9.01 risk 3.01,5.02",
+        "8-K 2019-01-25 items 5.02,9.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "NEE",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 48.61000061035156,
+      "reason": "DON'T BUY: spike growth flatters PEG; sustainable/latest growth does not support price; P/E 32.2 above own 5y median 18.6. Strongest counter: yield 2.4% payout 75.95% div_cut_5y=False.",
+      "checklist": {
+        "passed": [
+          "yield 2.4% payout 75.95% div_cut_5y=False"
+        ],
+        "failed": [
+          "PEGY 1.16 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.87",
+          "P/E 32.2 vs 5y median 18.6",
+          "growth spike flag: growth_3y [-65, 131, 26]% \u2014 PEG flattered, judged on sustainable/latest",
+          "revenue YoY -0.8%",
+          "share CAGR 1.3%/yr",
+          "debt YoY +24.9%"
+        ]
+      },
+      "story": "Regulated utility/renewables; dividend case but EPS down 65%, payout high, debt rising. Kill risk is payout/debt, not growth.",
+      "news_cited": [
+        "8-K 2018-10-16 items 5.02 risk 5.02",
+        "8-K 2019-01-02 items 2.03,8.01 risk 2.03",
+        "8-K 2019-01-28 items 5.02 risk 5.02",
+        "8-K 2019-02-20 items 5.02 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMGN",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 179.32000732421875,
+      "reason": "BUY: P/E 14.2 vs median 19.0, PEGY 0.74, yield 3.0% payout 43%, FCF/NI 1.26, shares -5.8%; weakest: revenue +3.5% only.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.74 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 1.34",
+          "P/E 14.2 vs 5y median 19.0",
+          "FCF/NI 1.26",
+          "share CAGR -5.8%/yr",
+          "yield 3.0% payout 42.94% div_cut_5y=False"
+        ],
+        "failed": [
+          "growth spike flag: growth_3y [316, -71, 16]% \u2014 PEG flattered, judged on sustainable/latest",
+          "revenue YoY 3.5%"
+        ]
+      },
+      "story": "Biotech; cash flow, dividend and buybacks support EPS despite slow revenue. Kill risk is pipeline/product concentration and leverage.",
+      "news_cited": [
+        "8-K 2018-07-26 items 5.02,9.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CRM",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 165.35000610351562,
+      "reason": "DON'T BUY: spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: PEGY 0.32 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 3.09.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.32 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 3.09",
+          "P/E 114.8 vs 5y median 240.0",
+          "revenue YoY 26.7%",
+          "FCF/NI 3.36"
+        ],
+        "failed": [
+          "growth spike flag: growth_3y [747, -37, None]% \u2014 PEG flattered, judged on sustainable/latest",
+          "share CAGR 4.7%/yr",
+          "debt YoY +84.7%"
+        ]
+      },
+      "story": "CRM software; revenue grows fast but P/E >100 on spike EPS. Kill risk is paying for >50% growth indefinitely and share issuance.",
+      "news_cited": [
+        "8-K 2018-06-13 items 5.02,5.03,5.07,9.01 risk 5.02",
+        "8-K 2018-08-08 items 5.02,5.03,9.01 risk 5.02",
+        "8-K 2019-03-28 items 5.02 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "ORCL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 55.33000183105469,
+      "reason": "DON'T BUY: PEGY 3.67 toward/above very-negative 2.0; spike growth flatters PEG; sustainable/latest growth does not support price; P/E 19.9 above own 5y median 19.8. Strongest counter: FCF/NI 1.22.",
+      "checklist": {
+        "passed": [
+          "FCF/NI 1.22",
+          "share CAGR -6.1%/yr",
+          "yield 1.5% payout 29.14% div_cut_5y=False"
+        ],
+        "failed": [
+          "PEGY 3.67 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.27",
+          "P/E 19.9 vs 5y median 19.8",
+          "growth spike flag: growth_3y [235, -60, 4]% \u2014 PEG flattered, judged on sustainable/latest",
+          "revenue YoY 0.4%"
+        ]
+      },
+      "story": "Enterprise software/cloud; buybacks and net cash support, revenue flat. Kill risk is PEGY >3 for ~4% sustainable growth.",
+      "news_cited": [
+        "8-K 2018-05-11 items 5.02,9.01 risk 5.02",
+        "8-K 2018-09-28 items 5.02 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "ADBE",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 289.25,
+      "reason": "DON'T BUY: spike growth flatters PEG; sustainable/latest growth does not support price. Strongest counter: P/E 53.6 vs 5y median 58.5.",
+      "checklist": {
+        "passed": [
+          "P/E 53.6 vs 5y median 58.5",
+          "revenue YoY 24.1%",
+          "FCF/NI 1.42",
+          "share CAGR -0.8%/yr"
+        ],
+        "failed": [
+          "PEGY 1.23 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.81",
+          "growth spike flag: growth_3y [44, 44, 67]% \u2014 PEG flattered, judged on sustainable/latest",
+          "debt YoY +120.3%"
+        ]
+      },
+      "story": "Creative/document software subscriptions; high margin, strong FCF, revenue +24%. Kill risk is PEG >1.15 at/near high with debt doubling.",
+      "news_cited": [
+        "8-K 2018-11-19 items 5.02 risk 5.02",
+        "8-K 2019-01-24 items 5.02,9.01 risk 5.02",
+        "8-K 2019-01-28 items 5.02,9.01 risk 5.02",
+        "8-K 2019-04-12 items 5.02,5.07,9.01 risk 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "COST",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 245.52999877929688,
+      "reason": "DON'T BUY: PEGY 1.83 toward/above very-negative 2.0; P/E 31.5 above own 5y median 29.4. Strongest counter: revenue YoY 8.3%.",
+      "checklist": {
+        "passed": [
+          "revenue YoY 8.3%",
+          "yield 0.9% payout 29.23% div_cut_5y=True"
+        ],
+        "failed": [
+          "PEGY 1.83 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.55",
+          "P/E 31.5 vs 5y median 29.4",
+          "FCF/NI 0.77",
+          "share CAGR 0.2%/yr"
+        ]
+      },
+      "story": "Warehouse retail; steady sales/EPS growth. Kill risk is PEGY ~1.8 and P/E above own median near high.",
+      "news_cited": [
+        "8-K 2018-10-26 items 5.02,9.01 risk 5.02"
+      ],
+      "press_gap": true
+    }
+  ]
+}

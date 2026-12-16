@@ -1,0 +1,750 @@
+{
+ "month": "2019-09",
+ "month_end": "2019-09-30",
+ "bundle": "runs/2026-12-16/bundles/2019-09.json",
+ "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md",
+ "verdicts": [
+  {
+   "ticker": "NVDA",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 4.351749897003174,
+   "reason": "Close: trough EPS -35% YoY, price -40% 1y, strong BS, div held; but inventories not cleaned (inv-rev +24.7pp, rev -14%) - cyclical signal #1 fails, wait.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.416",
+     "shares_cagr_3y_pct=-0.00799",
+     "trough_level=True"
+    ],
+    "failed": [
+     "pe_ttm=39.3 vs pe_5y_median=38.6",
+     "revenue_yoy_pct=-0.142",
+     "debt_yoy_pct=0.00101",
+     "inv_minus_rev_pp=24.7",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "GPU maker riding datacenter/gaming capex cycles. Earnings recover when hyperscaler/gaming demand returns and channel inventory clears. Kill: inventory overhang persists and product prices fall.",
+   "news_cited": [
+    "8-K 2019-04-01 items 5.02",
+    "8-K 2019-06-17 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "MSFT",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 139.02999877929688,
+   "reason": "Reclass stalwart (rev +14%, spike EPS +140% flatters sust 32%/PEGY 0.82); P/E 27.2 not low vs own range for stalwart growth, price +23% 1y. Strong BS/FCF is counter.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.83",
+     "pe_ttm=27.4 vs pe_5y_median=30.2",
+     "revenue_yoy_pct=0.14",
+     "shares_cagr_3y_pct=-0.00709",
+     "debt_yoy_pct=-0.0533",
+     "inv_minus_rev_pp=-36.5"
+    ],
+    "failed": [
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Software/cloud stalwart; Azure/Office subscriptions compound earnings. Kill: cloud growth slows while multiple stays fast-grower-like.",
+   "news_cited": [
+    "8-K 2019-09-19 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AAPL",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 55.99250030517578,
+   "reason": "PEGY 2.3-2.5 very negative on sust growth ~6%+1.4% yield; P/E above 5y median; rev +1.5%. Buyback -5.6%/yr is counter.",
+   "checklist": {
+    "passed": [
+     "revenue_yoy_pct=0.0147",
+     "shares_cagr_3y_pct=-0.0564",
+     "debt_yoy_pct=-0.0405",
+     "inv_minus_rev_pp=-45"
+    ],
+    "failed": [
+     "peg_div_adj=2.48",
+     "pe_ttm=19.1 vs pe_5y_median=16.5"
+    ]
+   },
+   "story": "iPhone/services ecosystem; services mix and buybacks lift EPS. Kill: hardware saturation with no growth offset at this multiple.",
+   "news_cited": [
+    "8-K 2019-02-06 items 5.02",
+    "8-K 2019-09-13 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AVGO",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 27.60700035095215,
+   "reason": "No trough (EPS growth unknown), P/E above 5y median, debt +113% YoY, payout >100%, D/E 1.7; acquisition-debt cyclical at full price.",
+   "checklist": {
+    "passed": [],
+    "failed": [
+     "pe_ttm=38.8 vs pe_5y_median=34.9",
+     "debt_yoy_pct=1.13"
+    ]
+   },
+   "story": "Semiconductor/software roll-up; earnings grow via deals and chip cycles. Kill: debt-funded deals meet a chip downturn.",
+   "news_cited": [
+    "8-K 2019-06-13 items 5.02",
+    "8-K 2019-09-13 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "GOOGL",
+   "verdict": "BUY",
+   "category": "fast_grower",
+   "entry": 61.05699920654297,
+   "reason": "P/E ~24 below 5y median ~30, rev +20%, net cash, D/E 0.02, FCF/NI 0.80; weakest: sust growth 53% is spike-flattered so true PEG ~1.2 on rev growth, tolerated vs BS/price. 5.02s only, no risk block.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.468",
+     "pe_ttm=24.6 vs pe_5y_median=29.3",
+     "revenue_yoy_pct=0.197",
+     "debt_yoy_pct=-0.251"
+    ],
+    "failed": [
+     "shares_cagr_3y_pct=0.00352",
+     "inv_minus_rev_pp=18.4",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Search/ads plus cloud/YouTube; ad volume and cloud scale drive earnings. Kill: regulation/ad recession breaks the core ad engine.",
+   "news_cited": [
+    "8-K 2019-04-30 items 5.02",
+    "8-K 2019-06-21 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "META",
+   "verdict": "BUY",
+   "category": "fast_grower",
+   "entry": 178.0800018310547,
+   "reason": "P/E ~30-31 well below 5y median ~40-42, rev +29%, FCF/NI 1.05, buybacks; weakest: EPS -9% YoY on spending, tolerated as rev growth intact. 5.02s only.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.758",
+     "pe_ttm=30.2 vs pe_5y_median=39.8",
+     "revenue_yoy_pct=0.291",
+     "shares_cagr_3y_pct=-0.00334"
+    ],
+    "failed": [
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Social ads (Facebook/Instagram); user/ad growth monetizes. Kill: privacy/regulation or engagement loss cuts ad pricing.",
+   "news_cited": [
+    "8-K 2019-03-14 items 5.02",
+    "8-K 2019-04-15 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMZN",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 86.79550170898438,
+   "reason": "P/E ~72-74; sust 91% is spike, rev +21% implies PEG >3 - paying far above growth. Room to expand is counter.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.791",
+     "pe_ttm=72 vs pe_5y_median=189",
+     "revenue_yoy_pct=0.211"
+    ],
+    "failed": [
+     "shares_cagr_3y_pct=0.0139",
+     "debt_yoy_pct=0.012",
+     "inv_minus_rev_pp=4.23",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "E-commerce + AWS; cloud margins and retail scale drive EPS. Kill: growth slows to stalwart rate at a fast-grower multiple.",
+   "news_cited": [
+    "8-K 2019-02-25 items 5.02",
+    "8-K 2019-08-01 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "NFLX",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 26.761999130249023,
+   "reason": "P/E >100, FCF/NI -2.66, debt +51% YoY, D/E 2.06; growth debt-funded, PEG on spike sust meaningless. Rev +27% counter.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.672",
+     "pe_ttm=105 vs pe_5y_median=211",
+     "revenue_yoy_pct=0.27"
+    ],
+    "failed": [
+     "shares_cagr_3y_pct=0.00703",
+     "debt_yoy_pct=0.51",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Streaming subscriptions; member growth and pricing drive earnings. Kill: content debt and competition stall member growth.",
+   "news_cited": [
+    "8-K 2019-01-07 items 5.02",
+    "8-K 2019-04-29 items 2.03"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "JPM",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 117.69000244140625,
+   "reason": "Reclass stalwart: P/E 11.2-12.0 below 5y median 12.5, PEGY 0.65-0.70, yield ~3%, payout 33%, shares -4%/yr; weakest: bank earnings cyclical, tolerated at low multiple. 5.02s only.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.702",
+     "pe_ttm=12 vs pe_5y_median=12.5",
+     "revenue_yoy_pct=0.0588",
+     "shares_cagr_3y_pct=-0.0384"
+    ],
+    "failed": []
+   },
+   "story": "Largest US bank; lending, cards and markets fees compound with economy. Kill: credit cycle losses overwhelm earnings.",
+   "news_cited": [
+    "8-K 2019-04-17 items 5.02",
+    "8-K 2019-05-24 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "BAC",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 29.170000076293945,
+   "reason": "Reclass stalwart: P/E 9.8-10.4 vs 5y median ~14.5-14.9, yield ~2.4%, payout ~21-23%, buybacks; weakest: sust 44% spike-flattered, tolerated as price already low vs history. 5.02s only.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.224",
+     "pe_ttm=10.4 vs pe_5y_median=14.5",
+     "revenue_yoy_pct=0.0408",
+     "shares_cagr_3y_pct=-0.0294"
+    ],
+    "failed": [
+     "debt_yoy_pct=0.0504",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Money-center bank; deposit franchise and rates drive EPS recovery. Kill: recession credit losses / rate cuts compress earnings.",
+   "news_cited": [
+    "8-K 2019-04-24 items 5.02",
+    "8-K 2019-07-25 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "GS",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 207.22999572753906,
+   "reason": "Close: P/E 8.6 vs median 12.5 cheap, but EPS +86% spike, rev ~0%, earnings lumpy/trading-driven - cheap on peak-ish EPS. Buyback/yield counter.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.108",
+     "pe_ttm=8.69 vs pe_5y_median=12.5",
+     "shares_cagr_3y_pct=-0.0393",
+     "debt_yoy_pct=-0.032"
+    ],
+    "failed": [
+     "revenue_yoy_pct=-0.00427",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Investment bank; deal/trading cycles drive volatile earnings. Kill: capital-markets freeze cuts revenue with fixed comp costs.",
+   "news_cited": [
+    "8-K 2019-09-03 items 5.02",
+    "8-K 2019-09-16 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "UNH",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 217.32000732421875,
+   "reason": "Reclass stalwart/fast: P/E 16.3-17.6 below 5y median 21.3, PEGY 0.51-0.55, EPS +11%, rev +10%, payout ~28-30%, price down 1y; weakest: debt +21% YoY, tolerated vs earnings/FCF. 5.02s only.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.509",
+     "pe_ttm=16.3 vs pe_5y_median=21.3",
+     "revenue_yoy_pct=0.104",
+     "shares_cagr_3y_pct=-0.00105"
+    ],
+    "failed": [
+     "debt_yoy_pct=0.206"
+    ]
+   },
+   "story": "Health insurer + Optum services; membership and services growth compound. Kill: medical-cost surge or regulation squeezes margins.",
+   "news_cited": [
+    "8-K 2019-02-19 items 5.02",
+    "8-K 2019-06-28 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "JNJ",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 129.3800048828125,
+   "reason": "PEGY ~1.5, P/E ~21.4 at median, rev +1%, payout 61%; yield ~2.9% counter but no low-end-of-range entry.",
+   "checklist": {
+    "passed": [
+     "pe_ttm=21.5 vs pe_5y_median=21.7",
+     "revenue_yoy_pct=0.00794",
+     "shares_cagr_3y_pct=-0.0124",
+     "debt_yoy_pct=-0.168"
+    ],
+    "failed": [
+     "peg_div_adj=1.52",
+     "inv_minus_rev_pp=4.35",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Diversified pharma/devices/consumer stalwart; dividend growth is return. Kill: litigation/patent losses erode earnings base.",
+   "news_cited": [
+    "8-K 2019-04-01 items 1.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "LLY",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 111.83000183105469,
+   "reason": "Sust growth ~0%, rev -3%, D/E 5.68, debt +29%, PEGY ~7.8-8.0; low P/E vs median reflects depressed/odd EPS, not dividend case (yield ~2%).",
+   "checklist": {
+    "passed": [
+     "pe_ttm=14 vs pe_5y_median=35.8",
+     "shares_cagr_3y_pct=-0.0446",
+     "inv_minus_rev_pp=-20.7"
+    ],
+    "failed": [
+     "peg_div_adj=7.78",
+     "revenue_yoy_pct=-0.027",
+     "debt_yoy_pct=0.292"
+    ]
+   },
+   "story": "Pharma; new drugs must replace maturing portfolio. Kill: pipeline failure with levered balance sheet.",
+   "news_cited": [
+    "8-K 2018-10-16 items 5.02",
+    "8-K 2019-07-11 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CAT",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 126.30999755859375,
+   "reason": "Cyclical trap: EPS +109% recovered, P/E ~11 low on high earnings, no trough; inv-rev -2.25pp counter but record-earnings zone is sell area.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.106",
+     "pe_ttm=11.8 vs pe_5y_median=20.8",
+     "revenue_yoy_pct=0.0893",
+     "shares_cagr_3y_pct=-0.0125",
+     "inv_minus_rev_pp=-2.25"
+    ],
+    "failed": [
+     "debt_yoy_pct=0.0483",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Construction/mining equipment; cycle drives orders and pricing. Kill: global capex downturn cuts earnings from peak.",
+   "news_cited": [
+    "8-K 2019-02-19 items 5.02",
+    "8-K 2019-09-10 items 2.03"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "HON",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 167.24928283691406,
+   "reason": "EPS +356% spike, sust 3%, PEGY ~3.8-4.0, rev -9%, inv-rev +4.6pp; no trough, expensive on sustainable growth.",
+   "checklist": {
+    "passed": [
+     "pe_ttm=18.1 vs pe_5y_median=18.8",
+     "shares_cagr_3y_pct=-0.0077",
+     "debt_yoy_pct=-0.00095"
+    ],
+    "failed": [
+     "peg_div_adj=3.99",
+     "revenue_yoy_pct=-0.0865",
+     "inv_minus_rev_pp=4.64",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Industrial conglomerate; aerospace/automation cycles drive earnings. Kill: industrial downturn plus portfolio complexity.",
+   "news_cited": [
+    "8-K 2019-07-26 items 5.02",
+    "8-K 2019-08-08 items 2.03"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "GE",
+   "verdict": "DON'T BUY",
+   "category": "turnaround",
+   "entry": 44.55816650390625,
+   "reason": "Trough/loss, dividend cut last 12m, D/E 2.48, rev -4%; survival arithmetic not established from bundle, no concrete plan cited. Debt -11% counter.",
+   "checklist": {
+    "passed": [
+     "debt_yoy_pct=-0.111",
+     "trough_level=True"
+    ],
+    "failed": [
+     "revenue_yoy_pct=-0.0378",
+     "shares_cagr_3y_pct=0.00426",
+     "inv_minus_rev_pp=1.33"
+    ]
+   },
+   "story": "Troubled industrial conglomerate; asset sales/cost cuts could revive it. Kill: cash/debt burden before fix works.",
+   "news_cited": [
+    "8-K 2019-04-01 items 5.02",
+    "8-K 2019-07-31 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "HD",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 232.02000427246094,
+   "reason": "Close: growth 18%, PEGY 1.13-1.14, buybacks, payout sound; but P/E ~23 at 5y median not low end, debt +16% YoY - stalwart entry not cheap enough.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=1.13",
+     "pe_ttm=23.1 vs pe_5y_median=23.2",
+     "revenue_yoy_pct=0.0546",
+     "shares_cagr_3y_pct=-0.0393",
+     "inv_minus_rev_pp=-0.495"
+    ],
+    "failed": [
+     "debt_yoy_pct=0.162"
+    ]
+   },
+   "story": "Home-improvement retailer; housing/remodel demand and buybacks lift EPS. Kill: housing downturn at full multiple.",
+   "news_cited": [
+    "8-K 2019-04-30 items 5.02",
+    "8-K 2019-05-29 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "WMT",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 39.560001373291016,
+   "reason": "Sust growth -11%, P/E well above 5y median, payout 48-73%, debt up; yield ~2% counter, price already ran.",
+   "checklist": {
+    "passed": [
+     "revenue_yoy_pct=0.0153",
+     "shares_cagr_3y_pct=-0.0275"
+    ],
+    "failed": [
+     "pe_ttm=26.7 vs pe_5y_median=17.5",
+     "debt_yoy_pct=0.0598",
+     "inv_minus_rev_pp=3.58",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Discount retail stalwart; traffic/e-commerce must restore EPS growth. Kill: margin pressure with no earnings growth.",
+   "news_cited": [
+    "8-K 2019-02-11 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "PG",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 124.37999725341797,
+   "reason": "Reclass stalwart (EPS -63% impairment year): P/E ~88-91 on depressed EPS, price +45-49% 1y, payout 215% of TTM EPS; dividend history counter, entry after run.",
+   "checklist": {
+    "passed": [
+     "revenue_yoy_pct=0.0127",
+     "shares_cagr_3y_pct=-0.0371",
+     "debt_yoy_pct=-0.0382",
+     "trough_level=True"
+    ],
+    "failed": [
+     "pe_ttm=91.5 vs pe_5y_median=23.7",
+     "inv_minus_rev_pp=4.61",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Consumer staples stalwart; pricing/volume and buybacks drive slow EPS growth. Kill: paying peak price for slow growth.",
+   "news_cited": [
+    "8-K 2018-12-27 items 5.02",
+    "8-K 2019-02-13 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "PEP",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 137.10000610351562,
+   "reason": "Close but EPS +179% spike makes P/E 15.2 phantom-cheap; sust ~3% (Sep) PEGY 2.52, rev +1%, inv-rev +12.8pp, 8-K 2019-02-15 items 2.05/2.06 impairment. Yield ~3.1%/payout 42% counter.",
+   "checklist": {
+    "passed": [
+     "pe_ttm=15.2 vs pe_5y_median=24.7",
+     "revenue_yoy_pct=0.0143",
+     "shares_cagr_3y_pct=-0.00997",
+     "debt_yoy_pct=-0.0955"
+    ],
+    "failed": [
+     "peg_div_adj=2.52",
+     "inv_minus_rev_pp=12.8",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Beverages/snacks slow grower; dividend is the return. Kill: volume stagnation and impairments erode dividend cover.",
+   "news_cited": [
+    "8-K 2019-03-18 items 5.02",
+    "8-K 2019-06-11 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "XOM",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 70.61000061035156,
+   "reason": "Close: inv cleaned -3.26pp, yield ~5%, D/E 0.24; but EPS only -15% (no trough), payout 81%, WTI flat-to-down 3m - times not bad enough. No risk 8-Ks counter.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=1.16",
+     "pe_ttm=17 vs pe_5y_median=17.1",
+     "revenue_yoy_pct=0.0517",
+     "inv_minus_rev_pp=-3.26"
+    ],
+    "failed": [
+     "shares_cagr_3y_pct=0.00671",
+     "debt_yoy_pct=0.0965",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Integrated oil major; crude price and refining drive cycle earnings. Kill: oil price fall with high payout commitments.",
+   "news_cited": [
+    "8-K trailing 12m: no risk-relevant items"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CVX",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 118.5999984741211,
+   "reason": "EPS +22% recovered (no trough), P/E 15.3-15.4, sust 64% spike-flattered; inv cleaned/yield ~4% counter but cyclical buy needs bad times.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.227",
+     "pe_ttm=15.4 vs pe_5y_median=18.7",
+     "revenue_yoy_pct=0.0427",
+     "debt_yoy_pct=-0.125",
+     "inv_minus_rev_pp=-1.79"
+    ],
+    "failed": [
+     "shares_cagr_3y_pct=0.00549",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Integrated oil; crude cycle drives earnings and dividend. Kill: oil downturn from recovered earnings base.",
+   "news_cited": [
+    "8-K 2019-05-10 items 1.02",
+    "8-K 2019-06-03 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "LIN",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 193.72000122070312,
+   "reason": "Growth/inventory/revenue unknown in bundle, P/E ~16-16.5 at/above median, no trough evidence; missing central cyclical data weighs against. D/E 0.25 counter.",
+   "checklist": {
+    "passed": [],
+    "failed": [
+     "pe_ttm=16.5 vs pe_5y_median=16.1"
+    ]
+   },
+   "story": "Industrial gases; contract volumes/pricing drive steadier cyclical earnings. Kill: industrial downturn with no cheap entry.",
+   "news_cited": [
+    "8-K 2018-10-31 items 3.01,5.02",
+    "8-K 2019-01-25 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "NEE",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 58.247501373291016,
+   "reason": "Reclass slow grower: P/E 31.5-33.5 vs median 18.6, price +29-39% 1y, debt +28%, payout 70%; yield ~2% not the return at this price.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.781",
+     "revenue_yoy_pct=0.0659",
+     "trough_level=True"
+    ],
+    "failed": [
+     "pe_ttm=33.5 vs pe_5y_median=18.6",
+     "shares_cagr_3y_pct=0.0121",
+     "debt_yoy_pct=0.281",
+     "inv_minus_rev_pp=16.5",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Regulated utility + renewables; rate-base growth drives EPS/dividend. Kill: rates/regulation squeeze a richly priced utility.",
+   "news_cited": [
+    "8-K 2019-06-24 items 2.03",
+    "8-K 2019-07-16 items 2.03"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMGN",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 193.50999450683594,
+   "reason": "Close: yield ~3%, payout 45%, buybacks, PEGY ~1.0-1.1; but EPS +251% spike inflates TTM EPS so P/E 15.3-16.5 understates, rev +2%, D/E 2.84.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=1.02",
+     "pe_ttm=15.3 vs pe_5y_median=17.4",
+     "revenue_yoy_pct=0.0161",
+     "shares_cagr_3y_pct=-0.0701",
+     "debt_yoy_pct=-0.113"
+    ],
+    "failed": [
+     "inv_minus_rev_pp=2.08",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Biotech stalwart; mature drugs plus buybacks/dividend return cash. Kill: biosimilar erosion of core products.",
+   "news_cited": [
+    "8-K trailing 12m: no risk-relevant items"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CRM",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 148.44000244140625,
+   "reason": "P/E ~125-131, PEGY ~7.0-7.4 on 18% growth, shares +5%/yr diluting; rev +25%/FCF counter but price far above growth.",
+   "checklist": {
+    "passed": [
+     "pe_ttm=125 vs pe_5y_median=221",
+     "revenue_yoy_pct=0.246",
+     "debt_yoy_pct=-0.19"
+    ],
+    "failed": [
+     "peg_div_adj=7",
+     "shares_cagr_3y_pct=0.0453"
+    ]
+   },
+   "story": "CRM cloud software; seat expansion drives revenue. Kill: growth slows while multiple assumes perfection.",
+   "news_cited": [
+    "8-K 2019-03-28 items 5.02",
+    "8-K 2019-06-07 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "ORCL",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 55.029998779296875,
+   "reason": "PEGY 1.64-2.08, rev -1%, EPS spike +219-230%; buybacks -7%/yr and P/E below median counter, but no earnings growth story at this PEGY.",
+   "checklist": {
+    "passed": [
+     "pe_ttm=18.2 vs pe_5y_median=19.8",
+     "shares_cagr_3y_pct=-0.0706",
+     "inv_minus_rev_pp=-18.8"
+    ],
+    "failed": [
+     "peg_div_adj=1.64",
+     "revenue_yoy_pct=-0.00768",
+     "debt_yoy_pct=0.201",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Enterprise software/database; cloud transition must restore growth. Kill: legacy decline outruns cloud.",
+   "news_cited": [
+    "8-K 2019-07-10 items 5.02",
+    "8-K 2019-09-11 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "ADBE",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 276.25,
+   "reason": "P/E 49-53, sust 52% spike, rev +24% implies PEG ~2; debt +121% YoY. FCF/NI 1.36-1.45 counter.",
+   "checklist": {
+    "passed": [
+     "peg_div_adj=0.949",
+     "pe_ttm=49.1 vs pe_5y_median=56",
+     "revenue_yoy_pct=0.242",
+     "shares_cagr_3y_pct=-0.0082"
+    ],
+    "failed": [
+     "debt_yoy_pct=1.21",
+     "growth_spike=True (sust growth spike-flattered)"
+    ]
+   },
+   "story": "Creative/document cloud subscriptions; seat/price growth compounds. Kill: growth halves at a 50x multiple.",
+   "news_cited": [
+    "8-K 2019-01-28 items 5.02",
+    "8-K 2019-04-12 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "COST",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 288.1099853515625,
+   "reason": "PEGY 1.86-1.90, P/E 35.4-36.2 above 5y median 29.6, price +23-26% 1y; steady 18-20% EPS growth counter but already priced.",
+   "checklist": {
+    "passed": [
+     "revenue_yoy_pct=0.0728",
+     "debt_yoy_pct=-0.0171",
+     "inv_minus_rev_pp=-0.898"
+    ],
+    "failed": [
+     "peg_div_adj=1.86",
+     "pe_ttm=35.4 vs pe_5y_median=29.6",
+     "shares_cagr_3y_pct=0.00324"
+    ]
+   },
+   "story": "Warehouse retail; membership/traffic growth compounds steadily. Kill: multiple compression on any growth wobble.",
+   "news_cited": [
+    "8-K 2018-10-26 items 5.02"
+   ],
+   "press_gap": true
+  }
+ ]
+}

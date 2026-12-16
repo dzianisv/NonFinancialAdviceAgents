@@ -1,0 +1,703 @@
+{
+  "month": "2018-06",
+  "month_end": "2018-06-30",
+  "bundle": "runs/2026-12-16/bundles/2018-06.json",
+  "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md",
+  "verdicts": [
+    {
+      "ticker": "NVDA",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 5.922500133514404,
+      "reason": "Cyclical at record earnings: EPS +99.7% spike, P/E 39.4 vs 29.6 median; PEGY 0.39 is spike-flattered, not a trough buy.",
+      "checklist": {
+        "passed": [
+          "inventory cleaned out: inv-rev -48.6pp",
+          "FCF/NI 1.16, GM 61.4%",
+          "hyperscaler capex in bundle (MSFT/GOOGL/META)"
+        ],
+        "failed": [
+          "trough_level false, EPS +99.7%",
+          "shares +3.3%/yr diluting"
+        ]
+      },
+      "story": "Sells graphics/AI chips into PC, gaming and datacenter demand. Revenue +45.6% and 61.4% gross margin show the upcycle; a demand or inventory turn in this cyclical would cut earnings fast.",
+      "news_cited": [
+        "8-K 2018-05-10 items 2.02",
+        "8-K 2017-11-09 items 1.02",
+        "8-K 2017-12-15 items 2.03"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "MSFT",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 98.61000061035156,
+      "reason": "Stalwart priced for perfection: P/E 54.8 vs 28.5 median after +43.1% 1y run, TTM EPS -20.4%; strongest counter: rev +18.7%, FCF/NI 2.36.",
+      "checklist": {
+        "passed": [
+          "revenue +18.7%",
+          "FCF/NI 2.36",
+          "shares -1.8%/yr"
+        ],
+        "failed": [
+          "P/E 54.8 vs 5y median 28.5",
+          "payout 91.7% of depressed EPS"
+        ]
+      },
+      "story": "Sells software and cloud services to businesses and consumers. Revenue +18.7% with FCF far above reported NI supports earnings power; the kill risk is paying a stretched multiple for that growth.",
+      "news_cited": [
+        "8-K 2018-04-26 items 2.02",
+        "8-K 2018-06-04 items 7.01,8.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AAPL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 46.27750015258789,
+      "reason": "Reclassified stalwart (mature, gsus 11.1%): PEGY 1.42 and P/E 17.9 above 15.3 median is not the low end Lynch buys; close call on quality.",
+      "checklist": {
+        "passed": [
+          "EPS +21.2%, revenue +12.2%",
+          "FCF/NI 1.02, payout 25.3%",
+          "shares -5.0%/yr"
+        ],
+        "failed": [
+          "PEGY 1.42, P/E above own median",
+          "debt +24.1% YoY, inv-rev +151.1pp"
+        ]
+      },
+      "story": "Sells phones, computers and services. EPS +21.2%, revenue +12.2% and a shrinking share count drive per-share value; dependence on the phone cycle and rising debt are the risks.",
+      "news_cited": [
+        "8-K 2018-05-01 items 2.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AVGO",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 24.263999938964844,
+      "reason": "Central data unknown: no TTM EPS/revenue/P/E/PEG in bundle, so cyclical position and value cannot be established.",
+      "checklist": {
+        "passed": [
+          "yield 4.0%, no div cut",
+          "cash $8.2B"
+        ],
+        "failed": [
+          "EPS/revenue/P/E all null",
+          "net debt $9.4B, D/E 0.55"
+        ]
+      },
+      "story": "Sells semiconductor and infrastructure software products. The bundle has no TTM EPS, revenue or P/E, so neither the cycle position nor the price of earnings can be judged; that unknown is the thesis killer.",
+      "news_cited": [
+        "8-K 2018-06-07 items 2.02",
+        "8-K 2018-04-09 items 1.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GOOGL",
+      "verdict": "BUY",
+      "category": "fast_grower",
+      "entry": 56.45949935913086,
+      "reason": "Fast grower at P/E 31.7 below 35.1 own median with rev +23.7%, FCF/NI 1.27 and net cash; weakest item: EPS growth/PEG unknown in bundle, outweighed by revenue growth and balance sheet.",
+      "checklist": {
+        "passed": [
+          "revenue +23.7%",
+          "P/E 31.7 < 5y median 35.1",
+          "net cash $7.4B, D/E 0.03, FCF/NI 1.27"
+        ],
+        "failed": [
+          "growth_sustainable/PEG null (unknown)",
+          "inventory +127% YoY (small base)"
+        ]
+      },
+      "story": "Sells search and online advertising plus cloud services. Revenue growing above 23% with FCF above NI and net cash funds expansion; ad-market or regulatory shocks and a high multiple are the risks.",
+      "news_cited": [
+        "8-K 2018-04-23 items 2.02",
+        "8-K 2018-06-08 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "META",
+      "verdict": "BUY",
+      "category": "fast_grower",
+      "entry": 194.32000732421875,
+      "reason": "PEGY 0.55 (spike-flattered; even haircut growth leaves ~1) with rev +47.2%, EPS +50.6%, FCF/NI 1.05, P/E 32.2 far below 73.1 median; weakest: growth >50% danger zone and debt unknown (stale field).",
+      "checklist": {
+        "passed": [
+          "revenue +47.2%, EPS +50.6%",
+          "P/E 32.2 vs 5y median 73.1",
+          "FCF/NI 1.05, cash $12.1B"
+        ],
+        "failed": [
+          "growth_spike true, gsus 58.3%",
+          "lt_debt stale/null, shares +1.3%/yr"
+        ]
+      },
+      "story": "Runs social networks and sells targeted advertising. Revenue growth above 46% and EPS growth near 40-50% with FCF roughly equal to NI show real earnings power; ad saturation, regulation and growth slowing from spike rates are the risks.",
+      "news_cited": [
+        "8-K 2018-04-25 items 2.02",
+        "8-K 2018-05-08 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMZN",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 84.98999786376953,
+      "reason": "P/E 214.1, PEGY 2.55 even on spike growth, debt +182.5%; price pays for growth not yet earned.",
+      "checklist": {
+        "passed": [
+          "revenue +35.5%",
+          "EPS +49.2%"
+        ],
+        "failed": [
+          "P/E 214.1, PEGY 2.55",
+          "debt +182.5%, FCF/NI unknown"
+        ]
+      },
+      "story": "Runs e-commerce and cloud computing. Revenue +35-39% shows the format still expanding; thin reported earnings, rising debt and a triple-digit P/E leave no margin if growth slows.",
+      "news_cited": [
+        "8-K 2018-04-26 items 2.02",
+        "8-K 2018-04-27 items 2.03"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "NFLX",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 39.143001556396484,
+      "reason": "P/E 262.7, PEGY 2.74 on spike growth, FCF/NI -2.74 and debt +94.4% after +162% 1y run.",
+      "checklist": {
+        "passed": [
+          "revenue +34.1%"
+        ],
+        "failed": [
+          "P/E 262.7, PEGY 2.74",
+          "FCF/NI -2.74, D/E 1.63, debt +94.4%"
+        ]
+      },
+      "story": "Sells streaming video subscriptions worldwide. Revenue +34-36% shows subscriber expansion; negative FCF, rising debt and a triple-digit P/E mean the story must keep growing fast to justify the price.",
+      "news_cited": [
+        "8-K 2018-04-16 items 2.02",
+        "8-K 2018-04-26 items 2.03"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "JPM",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 104.19999694824219,
+      "reason": "Stalwart bank, PEGY 1.42 and P/E 14.8 above 12.9 median; quality name, not a bargain entry. Close call.",
+      "checklist": {
+        "passed": [
+          "EPS growth steady 8.3/10.0/8.1%",
+          "yield 2.1%, payout 31.0%",
+          "shares -2.5%/yr"
+        ],
+        "failed": [
+          "PEGY 1.42",
+          "P/E above own median"
+        ]
+      },
+      "story": "Large diversified bank earning from lending, markets and fees. Steady 8-10% EPS growth, 2% yield and buybacks support value; credit losses in a downturn are the kill risk.",
+      "news_cited": [
+        "8-K 2018-04-13 items 2.02",
+        "8-K 2018-05-16 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "BAC",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 28.190000534057617,
+      "reason": "Reclassified stalwart bank: PEGY 0.42 rests on spike recovery growth (gsus 36.0%) while latest EPS +4.1% and rev +2.1%; P/E 15.9 not cheap for that.",
+      "checklist": {
+        "passed": [
+          "yield 1.7%, payout 27.1%",
+          "shares -1.1%/yr, P/E below 17.2 median"
+        ],
+        "failed": [
+          "latest EPS growth 4.1%, revenue +2.1%",
+          "growth_spike true"
+        ]
+      },
+      "story": "Large consumer and commercial bank. EPS recovering with a 1.6-1.7% yield, low payout and buybacks support value; revenue is barely growing and credit costs can reverse bank earnings.",
+      "news_cited": [
+        "8-K 2018-04-16 items 2.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GS",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 220.57000732421875,
+      "reason": "EPS -42.4% trough but P/E 20.4 vs 11.8 median and FCF/NI -3.96; depressed earnings are not yet cheap.",
+      "checklist": {
+        "passed": [
+          "-19.3% from 52w high",
+          "payout 28.2%, shares -4.4%/yr"
+        ],
+        "failed": [
+          "P/E 20.4 vs median 11.8",
+          "FCF/NI -3.96"
+        ]
+      },
+      "story": "Investment bank earning from markets, advisory and asset management. Buybacks and a covered dividend help; volatile trading earnings, down 42.4% TTM, are the core risk.",
+      "news_cited": [
+        "8-K 2018-04-17 items 2.02",
+        "8-K 2018-05-14 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "UNH",
+      "verdict": "BUY",
+      "category": "fast_grower",
+      "entry": 245.33999633789062,
+      "reason": "PEGY 0.80 (lynch ratio 1.24) on gsus 25.6%, rev +9.8%, FCF/NI 1.20, payout 27.7%; weakest: P/E 21.6 above 19.9 median near 52w high, outweighed by growth/PEG.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.80, gsus 25.6%",
+          "FCF/NI 1.20, payout 27.7%",
+          "revenue +9.8%"
+        ],
+        "failed": [
+          "P/E 21.6 > median 19.9, -4.2% from high",
+          "shares +0.3%/yr"
+        ]
+      },
+      "story": "Health insurer and health-services provider. Revenue +9.8%, median EPS growth 25.6%, FCF/NI 1.20 and a 28% payout show compounding; medical-cost inflation or regulation could break it.",
+      "news_cited": [
+        "8-K 2018-04-17 items 2.02",
+        "8-K 2018-06-08 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "JNJ",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 121.33999633789062,
+      "reason": "Reclassified stalwart: TTM EPS -93.6% makes P/E 319 meaningless and normalized multiple only fair; 2.05 exit costs Apr 2018. Close call on quality/FCF.",
+      "checklist": {
+        "passed": [
+          "revenue +9.0%, GM 66.2%",
+          "FCF $18.4B vs NI $1.2B",
+          "yield 2.8%, -18.1% from high"
+        ],
+        "failed": [
+          "TTM EPS 0.38, payout 900% (distorted)",
+          "PEGY 264 (meaningless)"
+        ]
+      },
+      "story": "Diversified health-care company: drugs, devices and consumer products. Revenue +9.0%, 66.2% gross margin and FCF far above depressed NI show the core intact; the TTM EPS collapse makes the true multiple uncertain.",
+      "news_cited": [
+        "8-K 2018-04-17 items 2.02,2.05",
+        "8-K 2018-06-22 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "LLY",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 85.33000183105469,
+      "reason": "Slow grower failing dividend math: EPS -48.8%, payout 204.3%, P/E 80.5 vs 34.8 median.",
+      "checklist": {
+        "passed": [
+          "revenue +8.1%",
+          "yield 2.5%, no cut"
+        ],
+        "failed": [
+          "EPS -48.8%, payout 204.3%",
+          "P/E 80.5 vs median 34.8, debt +14.2%"
+        ]
+      },
+      "story": "Pharmaceutical company selling branded medicines. Revenue +8% supports the dividend story; TTM EPS down about half (negative by July) and payout above earnings put the dividend case in question.",
+      "news_cited": [
+        "8-K 2018-04-24 items 2.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CAT",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 135.6699981689453,
+      "reason": "Cyclical recovered (sign flip to EPS 3.68, rev +24.7%) at P/E 36.9 vs 17.6 median; not trough, payout 84.8%.",
+      "checklist": {
+        "passed": [
+          "revenue +24.7%",
+          "inv-rev -4.1pp",
+          "yield 2.3% held"
+        ],
+        "failed": [
+          "trough_level false, P/E 36.9 vs median 17.6",
+          "payout 84.8%, FCF unknown"
+        ]
+      },
+      "story": "Sells construction and mining machinery. Revenue +24.7% after a loss year shows the cycle recovering; buying a cyclical after earnings have snapped back, at 37-39x, is the classic peak trap.",
+      "news_cited": [
+        "8-K 2018-04-24 items 2.02",
+        "8-K 2017-09-12 items 2.03"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "HON",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 136.47286987304688,
+      "reason": "Cyclical with EPS -64.1% but P/E 63.7 vs 18.8 median, payout 128.3% and repeated 2.03 new debt; trough earnings already priced as recovery.",
+      "checklist": {
+        "passed": [
+          "revenue +5.5%, FCF/NI 2.92",
+          "inv-rev -3.1pp"
+        ],
+        "failed": [
+          "P/E 63.7, PEGY 13.61",
+          "payout 128.3%, repeated 2.03s"
+        ]
+      },
+      "story": "Diversified industrial: aerospace, automation and materials. Revenue +5-7% and FCF above NI help; TTM EPS down ~65%, repeated new-debt 8-Ks and a 64-75x P/E block a cyclical buy.",
+      "news_cited": [
+        "8-K 2018-04-20 items 2.02",
+        "8-K 2018-04-27 items 2.03",
+        "8-K 2018-06-19 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GE",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 65.2250747680664,
+      "reason": "Reclassified turnaround: NI -$7.6B, cash $32.1B vs debt $105.1B, dividend cut in 12m, new debt 2.03 Jun 26; survival arithmetic and plan not established.",
+      "checklist": {
+        "passed": [
+          "cash $32.1B, FCF $3.8B",
+          "-50.4% from 52w high"
+        ],
+        "failed": [
+          "debt $105.1B, D/E 1.88, debt +5.5%",
+          "div_cut_last_12m true, EPS -4.46"
+        ]
+      },
+      "story": "Troubled industrial conglomerate with negative TTM earnings. Cash is large but debt is roughly 3-4x cash and the dividend was cut; without a proven recovery plan in the bundle, survival arithmetic fails Lynch's first turnaround test.",
+      "news_cited": [
+        "8-K 2018-04-20 items 2.02",
+        "8-K 2018-06-26 items 2.03",
+        "8-K 2018-01-16 items 2.03"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "HD",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 195.10000610351562,
+      "reason": "Quality stalwart, full price: PEGY 1.46, P/E 25.4 vs 23.0 median, D/E 14.37; close call, wait for dip.",
+      "checklist": {
+        "passed": [
+          "EPS growth 15.1/17.4/15.4%",
+          "payout 49.9%, shares -3.9%/yr",
+          "inv-rev -0.5pp"
+        ],
+        "failed": [
+          "PEGY 1.46",
+          "D/E 14.37, debt +8.3%, FCF unknown"
+        ]
+      },
+      "story": "Home-improvement retailer. Steady 15-17% EPS growth, 49.9% payout and buybacks compound value; high leverage from buybacks and a full multiple are the risks.",
+      "news_cited": [
+        "8-K 2018-05-15 items 2.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "WMT",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 28.549999237060547,
+      "reason": "Slow grower at P/E 28.6 vs 15.5 median with EPS -32.2% and yield only 2.4%; dividend case too thin at this price.",
+      "checklist": {
+        "passed": [
+          "debt -16.1%, shares -2.9%/yr",
+          "FCF/NI 2.04"
+        ],
+        "failed": [
+          "EPS -32.2%, gsus -9.1%",
+          "P/E 28.6 vs median 15.5, payout 68.9%"
+        ]
+      },
+      "story": "Giant discount retailer. Revenue +3.7%, debt down 16.1% and buybacks support the dividend; EPS down 32.2% and a 29-30x P/E are wrong for a slow grower.",
+      "news_cited": [
+        "8-K 2018-05-17 items 2.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "PG",
+      "verdict": "BUY",
+      "category": "slow_grower",
+      "entry": 78.05999755859375,
+      "reason": "Slow grower on dip: yield 3.6%, P/E 20.8 below 21.8 median, -17.3% from high, FCF/NI 1.03, buybacks; weakest: payout 74.1%, debt +16.1% and inv-rev +7.5pp, tolerated for covered-by-FCF dividend.",
+      "checklist": {
+        "passed": [
+          "yield 3.6%, no div cut",
+          "FCF/NI 1.03, shares -2.8%/yr",
+          "P/E below own median, price -10.4% 1y"
+        ],
+        "failed": [
+          "payout 74.1% of depressed EPS",
+          "debt +16.1%, inv-rev +7.5pp, rev +2.0%"
+        ]
+      },
+      "story": "Sells household and personal-care staples. The 3.5-3.6% yield, FCF/NI 1.03 and shrinking share count are the return; slow 2.0% revenue growth, 74% payout and rising debt/inventory are the weak items.",
+      "news_cited": [
+        "8-K 2018-04-19 items 2.02",
+        "8-K 2018-06-20 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "PEP",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 108.87000274658203,
+      "reason": "Slow grower: P/E 31.9 vs 23.1 median, payout 98.0%, D/E 3.44; plus 3.01 listing notice Dec 2017 and 1.02/2.03 Jun 2018 to weigh.",
+      "checklist": {
+        "passed": [
+          "yield 3.1%, no cut",
+          "GM 54.5%"
+        ],
+        "failed": [
+          "payout 98.0%, EPS -26.3%",
+          "P/E above median, D/E 3.44"
+        ]
+      },
+      "story": "Sells beverages and snack foods. A ~3% yield is the case; payout near/above 100% of depressed EPS, high leverage and a 32-36x P/E break the slow-grower math.",
+      "news_cited": [
+        "8-K 2018-04-26 items 2.02",
+        "8-K 2017-12-08 items 3.01",
+        "8-K 2018-06-05 items 1.02,2.03"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "XOM",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 82.7300033569336,
+      "reason": "Cyclical mid-recovery, not trough: EPS +98.7%, P/E 17.3 above 16.4 median, inventory +21.3% with revenue unknown; close call on yield/balance sheet.",
+      "checklist": {
+        "passed": [
+          "yield 3.8% held, payout 65.6%",
+          "D/E 0.22, debt -4.2%",
+          "WTI +14.2% 3m"
+        ],
+        "failed": [
+          "trough_level false",
+          "revenue/inv-rev unknown, FCF/NI 0.72"
+        ]
+      },
+      "story": "Integrated oil major. EPS recovering (+98.7%), 3.8% yield held, debt falling and WTI firming support it; this is mid-recovery, not trough, and oil price reversal is the kill risk.",
+      "news_cited": [
+        "8-K 2018-04-27 items 2.02",
+        "8-K 2018-06-08 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CVX",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 126.43000030517578,
+      "reason": "Cyclical recovery priced: P/E 23.7 vs 12.6 median, payout 82.4%; PEGY 0.19 is spike-growth arithmetic, not value.",
+      "checklist": {
+        "passed": [
+          "inv-rev -14.0pp, debt -18.4%",
+          "yield 3.5% held, rev +17.5%"
+        ],
+        "failed": [
+          "P/E nearly 2x own median",
+          "payout 82.4%, FCF unknown"
+        ]
+      },
+      "story": "Integrated oil major. EPS rebounding from trough levels, inventories cleaned out and debt down 18.4%; P/E 23.6x is nearly double its 5y median and payout is 82%, so the recovery is already priced.",
+      "news_cited": [
+        "8-K 2018-04-27 items 2.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "LIN",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 158.14999389648438,
+      "reason": "No fundamentals in bundle (EPS/revenue/P/E/debt null, no 8-Ks); story and cycle cannot be established.",
+      "checklist": {
+        "passed": [
+          "yield 2.0%"
+        ],
+        "failed": [
+          "all central fields null",
+          "no 8-K news leg"
+        ]
+      },
+      "story": "Industrial gases producer. The bundle has essentially no fundamentals (no EPS, revenue, P/E or debt) and no 8-Ks, so the cycle and price cannot be judged at all.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "NEE",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 41.75749969482422,
+      "reason": "Reclassified slow grower: PEGY 0.34/P/E 9.6 rest on EPS +130.6% spike vs rev +4.9%; utility growth does not support it, debt $32.2B.",
+      "checklist": {
+        "passed": [
+          "yield 2.5%, payout 24.1%",
+          "debt -4.9%"
+        ],
+        "failed": [
+          "growth_spike true, gsus 25.5% not utility-like",
+          "cash $0.6B vs debt $32.2B, shares +2.0%/yr"
+        ]
+      },
+      "story": "Regulated electric utility with renewables. Yield 2.5% and 24% payout look safe, but EPS +121-131% on flat-to-5% revenue is a spike/one-off, not utility growth; debt is $32B against minimal cash.",
+      "news_cited": [
+        "8-K 2018-04-24 items 2.02",
+        "8-K 2017-11-03 items 1.02",
+        "8-K 2017-09-29 items 2.03"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMGN",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 184.58999633789062,
+      "reason": "Reclassified stalwart: rev +0.0%, P/E 60.9 on EPS -71.2%, PEGY 4.36, D/E 2.28; normalized value only fair. Close call on FCF/buyback.",
+      "checklist": {
+        "passed": [
+          "FCF $10.9B vs NI $2.2B",
+          "yield 2.7%, shares -4.3%/yr"
+        ],
+        "failed": [
+          "revenue +0.0%",
+          "payout 163.0% distorted, D/E 2.28"
+        ]
+      },
+      "story": "Biotechnology company selling branded medicines. Revenue flat, FCF far above depressed NI, buybacks and 2.5-2.7% yield support value; leverage (D/E ~2.3) and no revenue growth cap the story.",
+      "news_cited": [
+        "8-K 2018-04-24 items 2.02",
+        "8-K 2017-10-31 items 1.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CRM",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 136.39999389648438,
+      "reason": "Fast grower at P/E 213.1; PEGY 0.97 only on 220% spike growth, shares +4.3%/yr, debt-funded deals (2.03 Apr 2018).",
+      "checklist": {
+        "passed": [
+          "revenue +25.2%, GM 74.0%",
+          "net cash $2.7B, FCF $2.5B"
+        ],
+        "failed": [
+          "P/E 213.1, growth_spike true",
+          "shares +4.3%/yr diluting"
+        ]
+      },
+      "story": "Sells cloud customer-relationship software. Revenue +25.2%, 74% gross margin and strong FCF show expansion room; 213x earnings, diluting share count and debt-funded deals price in perfection.",
+      "news_cited": [
+        "8-K 2018-05-29 items 2.02",
+        "8-K 2018-04-30 items 2.03",
+        "8-K 2018-05-02 items 2.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "ORCL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 44.060001373291016,
+      "reason": "Reclassified stalwart: rev +5.6%, P/E 49.0 on EPS -59.3%, payout 84.4%; net cash/FCF strong but normalized multiple not cheap.",
+      "checklist": {
+        "passed": [
+          "net cash $17.1B, D/E 0.10",
+          "FCF $13.7B vs NI $3.8B, debt -54.2%"
+        ],
+        "failed": [
+          "EPS -59.3%, gsus -6.3%",
+          "inv-rev +27.1pp"
+        ]
+      },
+      "story": "Sells enterprise database and cloud software. Net cash, FCF far above depressed NI, debt down 54.2% and buybacks support value; revenue +5.6% is stalwart-slow and the normalized multiple is not cheap.",
+      "news_cited": [
+        "8-K 2018-06-19 items 2.02",
+        "8-K 2018-05-11 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "ADBE",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 243.80999755859375,
+      "reason": "Excellent fast grower, silly price: P/E 56.2, PEGY 0.87 only on 64.2% spike growth; haircut to 25% growth PEG >2.",
+      "checklist": {
+        "passed": [
+          "revenue +24.5%, GM 86.8%",
+          "net cash, FCF/NI 1.51, D/E 0.22"
+        ],
+        "failed": [
+          "P/E 56.2 after +72.4% 1y",
+          "growth_spike true"
+        ]
+      },
+      "story": "Sells creative and document software subscriptions. Revenue +24.5%, 86.8% gross margin, net cash and FCF/NI 1.51 are excellent; 56x earnings pays far above even fast-grower growth.",
+      "news_cited": [
+        "8-K 2018-06-14 items 2.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "COST",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 208.97999572753906,
+      "reason": "Stalwart at PEGY 3.11, P/E 30.6 vs 28.3 median, debt +66.1%, div_cut flag true; growth already paid for.",
+      "checklist": {
+        "passed": [
+          "EPS +18.2%, rev +13.1%",
+          "FCF/NI 1.12, payout 30.4%"
+        ],
+        "failed": [
+          "PEGY 3.11",
+          "debt +66.1%, yield 1.0%"
+        ]
+      },
+      "story": "Membership warehouse retailer. Revenue +13.1% and EPS +18.2% with FCF/NI 1.12 compound; PEGY above 3 and debt +66.1% mean the price already assumes years of growth.",
+      "news_cited": [
+        "8-K 2018-06-01 items 2.02"
+      ],
+      "press_gap": true
+    }
+  ]
+}

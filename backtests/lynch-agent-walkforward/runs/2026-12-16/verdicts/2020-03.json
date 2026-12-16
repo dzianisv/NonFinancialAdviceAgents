@@ -1,0 +1,813 @@
+{
+ "month": "2020-03",
+ "month_end": "2020-03-31",
+ "bundle": "runs/2026-12-16/bundles/2020-03.json",
+ "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md",
+ "verdicts": [
+  {
+   "ticker": "NVDA",
+   "verdict": "BUY",
+   "category": "cyclical",
+   "entry": 6.590000152587891,
+   "reason": "BUY cyclical: weighed characteristics favor entry (PEGY 1.54, P/E 58.3 vs median 40.8, EPS YoY -31.8%, rev YoY -6.8%); weakest tolerated: PEGY 1.54 (ratio 0.65, sust growth 37.6%, yield 0.2%).",
+   "checklist": {
+    "passed": [
+     "cyclical trough level: EPS 0.11, YoY -31.8%",
+     "inv-rev -31.0pp, rev YoY -6.8%",
+     "payout 14.2%, yield 0.2%, cut12m False",
+     "FCF/NI 1.53",
+     "debt YoY 0.2%, D/E 0.16"
+    ],
+    "failed": [
+     "PEGY 1.54 (ratio 0.65, sust growth 37.6%, yield 0.2%)",
+     "P/E 58.3 vs 5y median 40.8",
+     "share CAGR 1.5%",
+     "growth spike in 3y ['-31.8%', '37.6%', '89.0%']; PEG on median only",
+     "8-K 2020-03-31 risk items 2.03"
+    ]
+   },
+   "story": "GPU/accelerator maker whose earnings swing with the chip capex cycle. Trough EPS with inventories cleaned out vs revenue leaves recovery leverage if demand firms. Kill: product prices/demand keep falling and inventories rebuild.",
+   "news_cited": [
+    "8-K 2020-03-10 items 5.02,9.01",
+    "8-K 2020-03-31 items 1.01,2.03,9.01",
+    "8-K 2020-03-31 risk 2.03"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "MSFT",
+   "verdict": "BUY",
+   "category": "fast_grower",
+   "entry": 157.7100067138672,
+   "reason": "BUY fast_grower: weighed characteristics favor entry (PEGY 0.80, P/E 27.5 vs median 30.2, EPS YoY 33.2%, rev YoY 13.3%); weakest tolerated: growth spike in 3y ['33.2%', '195.2%', '-31.1%']; PEG on median only.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.80 (ratio 1.25, sust growth 33.2%, yield 1.2%)",
+     "P/E 27.5 vs 5y median 30.2",
+     "inv-rev -20.4pp, rev YoY 13.3%",
+     "payout 33.8%, yield 1.2%, cut12m False",
+     "FCF/NI 0.92",
+     "share CAGR -0.5%",
+     "debt YoY -4.9%, D/E 0.63"
+    ],
+    "failed": [
+     "growth spike in 3y ['33.2%', '195.2%', '-31.1%']; PEG on median only"
+    ]
+   },
+   "story": "Software/cloud stalwart-fast grower monetizing enterprise subscriptions. Revenue and EPS still growing double-digit with strong FCF and buybacks. Kill: cloud growth slows to stalwart rate at a fast-grower multiple.",
+   "news_cited": [
+    "8-K 2020-03-13 items 5.02,9.01",
+    "8-K 2020-03-31 items 7.01,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AAPL",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 63.5724983215332,
+   "reason": "BUY stalwart: weighed characteristics favor entry (PEGY 1.13, P/E 20.1 vs median 16.6, EPS YoY 4.1%, rev YoY 2.3%); weakest tolerated: P/E 20.1 vs 5y median 16.6.",
+   "checklist": {
+    "passed": [
+     "PEGY 1.13 (ratio 0.88, sust growth 16.5%, yield 1.2%)",
+     "inv-rev -20.2pp, rev YoY 2.3%",
+     "payout 24.3%, yield 1.2%, cut12m False",
+     "FCF/NI 1.11",
+     "share CAGR -5.9%",
+     "debt YoY 0.5%, D/E 1.15"
+    ],
+    "failed": [
+     "P/E 20.1 vs 5y median 16.6"
+    ]
+   },
+   "story": "Consumer hardware plus services, huge buybacks shrinking share count. Earnings growth has slowed to low single digits, so return rests on services mix and repurchases. Kill: hardware demand falls and multiple stays above own history.",
+   "news_cited": [
+    "8-K 2020-02-18 items 7.01,9.01",
+    "8-K 2020-02-27 items 5.07"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AVGO",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 23.709999084472656,
+   "reason": "DON'T BUY cyclical: deciding weakness PEGY unknown (growth missing/negative); PEGY unknown, P/E 39.1 vs median 38.8, EPS YoY -59.1%, rev YoY 6.4% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "cyclical trough level: EPS 0.61, YoY -59.1%",
+     "inv-rev -18.5pp, rev YoY 6.4%",
+     "FCF/NI 3.58"
+    ],
+    "failed": [
+     "PEGY unknown (growth missing/negative)",
+     "P/E 39.1 vs 5y median 38.8",
+     "payout 194.7%, yield 5.0%, cut12m False",
+     "debt YoY 18.8%, D/E 1.79",
+     "8-K 2019-05-07 risk items 1.02,2.03",
+     "8-K 2019-11-04 risk items 2.03"
+    ]
+   },
+   "story": "Semiconductor/software roll-up, cyclical chip earnings plus acquisitions. FCF is strong but debt-funded deals load the balance sheet. Kill: debt service and a chip downturn hit together, dividend uncovered by GAAP EPS.",
+   "news_cited": [
+    "8-K 2020-03-12 items 2.02,8.01,9.01",
+    "8-K 2020-03-31 items 5.07",
+    "8-K 2019-11-04 risk 2.03"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "GOOGL",
+   "verdict": "BUY",
+   "category": "fast_grower",
+   "entry": 58.09749984741211,
+   "reason": "BUY fast_grower: weighed characteristics favor entry (PEGY 0.78, P/E 23.6 vs median 28.3, EPS YoY 12.5%, rev YoY 18.3%); weakest tolerated: no major weak item in bundle.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.78 (ratio 1.28, sust growth 30.2%, yield 0.0%)",
+     "P/E 23.6 vs 5y median 28.3",
+     "inv-rev -28.1pp, rev YoY 18.3%",
+     "payout 0.0%, yield 0.0%, cut12m False",
+     "FCF/NI 0.90",
+     "share CAGR -0.1%",
+     "debt YoY 0.2%, D/E 0.02"
+    ],
+    "failed": [
+     "no major weak item in bundle"
+    ]
+   },
+   "story": "Search/ads and cloud with net cash and double-digit revenue growth. More ad/cloud volume converts to EPS if costs stay controlled. Kill: ad slowdown or regulatory action breaks growth.",
+   "news_cited": [
+    "8-K 2020-01-10 items 5.02",
+    "8-K 2020-02-03 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "META",
+   "verdict": "BUY",
+   "category": "fast_grower",
+   "entry": 166.8000030517578,
+   "reason": "BUY fast_grower: weighed characteristics favor entry (PEGY 0.64, P/E 25.9 vs median 36.8, EPS YoY -15.1%, rev YoY 26.6%); weakest tolerated: growth spike in 3y ['-15.1%', '40.4%', '54.4%']; PEG on median only.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.64 (ratio 1.56, sust growth 40.4%, yield 0.0%)",
+     "P/E 25.9 vs 5y median 36.8",
+     "payout 0.0%, yield 0.0%, cut12m False",
+     "FCF/NI 1.15",
+     "share CAGR -0.6%"
+    ],
+    "failed": [
+     "growth spike in 3y ['-15.1%', '40.4%', '54.4%']; PEG on median only"
+    ]
+   },
+   "story": "Social advertising platform with fast revenue growth and strong FCF. EPS dipped one year while revenue grew, so margin recovery is the earnings lever. Kill: ad pricing/privacy/regulatory hit to targeting.",
+   "news_cited": [
+    "8-K 2020-03-13 items 5.02,9.01",
+    "8-K 2020-03-26 items 5.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMZN",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 97.48600006103516,
+   "reason": "DON'T BUY fast_grower: deciding weakness PEGY 3.36 (ratio 0.30, sust growth 25.3%, yield 0.0%); PEGY 3.36, P/E 84.7 vs median 181.3, EPS YoY 14.3%, rev YoY 20.5% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "P/E 84.7 vs 5y median 181.3",
+     "inv-rev -1.1pp, rev YoY 20.5%",
+     "payout 0.0%, yield 0.0%, cut12m False",
+     "debt YoY -0.6%, D/E 0.40"
+    ],
+    "failed": [
+     "PEGY 3.36 (ratio 0.30, sust growth 25.3%, yield 0.0%)",
+     "share CAGR 1.4%",
+     "growth spike in 3y ['14.3%', '227.3%', '25.3%']; PEG on median only"
+    ]
+   },
+   "story": "E-commerce and AWS; revenue grows ~20% but EPS multiple is extreme. Earnings must grow for years to justify price. Kill: growth slows before margins expand.",
+   "news_cited": [
+    "8-K 2019-11-19 items 5.04",
+    "8-K 2020-01-30 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "NFLX",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 37.54999923706055,
+   "reason": "DON'T BUY fast_grower: deciding weakness FCF/NI -1.68; PEGY 0.79, P/E 90.9 vs median 211.4, EPS YoY 54.1%, rev YoY 27.6% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.79 (ratio 1.26, sust growth 114.4%, yield 0.0%)",
+     "P/E 90.9 vs 5y median 211.4",
+     "payout 0.0%, yield 0.0%, cut12m False"
+    ],
+    "failed": [
+     "FCF/NI -1.68",
+     "share CAGR 0.7%",
+     "debt YoY 42.5%, D/E 1.95",
+     "growth spike in 3y ['54.1%', '114.4%', '197.6%']; PEG on median only",
+     "8-K 2019-04-29 risk items 2.03",
+     "8-K 2019-10-25 risk items 2.03"
+    ]
+   },
+   "story": "Streaming subscriptions growing revenue fast. Content debt and negative FCF mean earnings quality is weak. Kill: subscriber growth slows while content costs/debt rise.",
+   "news_cited": [
+    "8-K 2019-12-23 items 5.02",
+    "8-K 2020-01-21 items 2.02,9.01",
+    "8-K 2019-10-25 risk 2.03"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "JPM",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 90.02999877929688,
+   "reason": "BUY stalwart: weighed characteristics favor entry (PEGY 0.37, P/E 8.4 vs median 12.7, EPS YoY 19.1%, rev YoY 6.1%); weakest tolerated: no major weak item in bundle.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.37 (ratio 2.73, sust growth 19.1%, yield 3.8%)",
+     "P/E 8.4 vs 5y median 12.7",
+     "payout 31.7%, yield 3.8%, cut12m False",
+     "share CAGR -4.7%"
+    ],
+    "failed": [
+     "no major weak item in bundle"
+    ]
+   },
+   "story": "Largest US bank, stalwart earnings, dividend and buybacks. Cheap P/E vs own history with payout covered. Kill: credit losses in a downturn erase EPS and dividend cover.",
+   "news_cited": [
+    "8-K 2020-03-19 items 5.02,9.01",
+    "8-K 2020-03-24 items 8.01,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "BAC",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 21.229999542236328,
+   "reason": "BUY stalwart: weighed characteristics favor entry (PEGY 0.90, P/E 7.7 vs median 13.4, EPS YoY 5.4%, rev YoY -0.0%); weakest tolerated: debt YoY 5.0%, D/E 0.91.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.90 (ratio 1.12, sust growth 5.4%, yield 3.3%)",
+     "P/E 7.7 vs 5y median 13.4",
+     "payout 25.1%, yield 3.3%, cut12m False",
+     "share CAGR -4.2%"
+    ],
+    "failed": [
+     "debt YoY 5.0%, D/E 0.91",
+     "growth spike in 3y ['5.4%', '67.3%', '4.0%']; PEG on median only"
+    ]
+   },
+   "story": "Large bank with buybacks and covered dividend, slow EPS/revenue growth. Value case is low multiple plus capital return. Kill: credit cycle turns and earnings fall.",
+   "news_cited": [
+    "8-K 2020-01-24 items 3.03,5.03,8.01,9.01",
+    "8-K 2020-02-07 items 8.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "GS",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 154.58999633789062,
+   "reason": "BUY stalwart: weighed characteristics favor entry (PEGY unknown, P/E 7.4 vs median 12.5, EPS YoY -16.8%, rev YoY -0.2%); weakest tolerated: PEGY unknown (growth missing/negative).",
+   "checklist": {
+    "passed": [
+     "P/E 7.4 vs 5y median 12.5",
+     "payout 21.9%, yield 3.0%, cut12m False",
+     "FCF/NI 1.82",
+     "share CAGR -4.0%",
+     "debt YoY -3.1%, D/E 2.53"
+    ],
+    "failed": [
+     "PEGY unknown (growth missing/negative)",
+     "growth spike in 3y ['-16.8%', '180.5%', '-44.7%']; PEG on median only"
+    ]
+   },
+   "story": "Investment bank, cyclical capital-markets earnings, covered dividend and shrinking shares. Cheap multiple compensates if earnings stabilize. Kill: markets revenue collapses and EPS keeps falling.",
+   "news_cited": [
+    "8-K 2020-03-19 items 9.01",
+    "8-K 2020-03-30 items 9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "UNH",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 249.3800048828125,
+   "reason": "BUY stalwart: weighed characteristics favor entry (PEGY 0.90, P/E 17.4 vs median 21.3, EPS YoY 17.6%, rev YoY 7.0%); weakest tolerated: debt YoY 11.3%, D/E unknown.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.90 (ratio 1.11, sust growth 17.6%, yield 1.7%)",
+     "P/E 17.4 vs 5y median 21.3",
+     "payout 30.1%, yield 1.7%, cut12m False",
+     "FCF/NI 1.18",
+     "share CAGR -0.1%"
+    ],
+    "failed": [
+     "debt YoY 11.3%, D/E unknown"
+    ]
+   },
+   "story": "Health insurer/services stalwart with steady double-digit EPS growth. Enrollment and services mix drive earnings. Kill: medical cost inflation or regulation compresses margins.",
+   "news_cited": [
+    "8-K 2020-01-15 items 2.02,9.01",
+    "8-K 2020-03-10 items 7.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "JNJ",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 131.1300048828125,
+   "reason": "DON'T BUY slow_grower: deciding weakness PEGY 7.16 (ratio 0.14, sust growth 0.4%, yield 2.9%); PEGY 7.16, P/E 23.3 vs median 22.3, EPS YoY 0.4%, rev YoY 0.6% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "payout 67.5%, yield 2.9%, cut12m False",
+     "FCF/NI 1.32",
+     "share CAGR -1.3%",
+     "debt YoY -9.2%, D/E unknown"
+    ],
+    "failed": [
+     "PEGY 7.16 (ratio 0.14, sust growth 0.4%, yield 2.9%)",
+     "P/E 23.3 vs 5y median 22.3",
+     "inv-rev 4.3pp, rev YoY 0.6%",
+     "growth spike in 3y ['0.4%', '1338.5%', '-93.4%']; PEG on median only",
+     "8-K 2019-04-01 risk items 1.02"
+    ]
+   },
+   "story": "Diversified health slow grower; dividend is the return. EPS flat and PEGY very high, so price already pays for safety. Kill: litigation/product issues and payout pressure.",
+   "news_cited": [
+    "8-K 2020-01-22 items 2.02,9.01",
+    "8-K 2020-02-13 items 7.01",
+    "8-K 2019-04-01 risk 1.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "LLY",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 138.72000122070312,
+   "reason": "DON'T BUY fast_grower: deciding weakness debt YoY 19.9%, D/E 5.88; PEGY 0.09, P/E 15.8 vs median 35.8, EPS YoY 179.9%, rev YoY -9.1% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.09 (ratio 11.48, sust growth 179.9%, yield 1.9%)",
+     "P/E 15.8 vs 5y median 35.8",
+     "inv-rev -13.3pp, rev YoY -9.1%",
+     "payout 30.5%, yield 1.9%, cut12m False",
+     "share CAGR -4.1%"
+    ],
+    "failed": [
+     "debt YoY 19.9%, D/E 5.88",
+     "growth spike in 3y ['179.9%', 'unknown', 'unknown']; PEG on median only"
+    ]
+   },
+   "story": "Pharma with pipeline-driven earnings; bundle EPS spike is not a run rate and revenue fell. Debt/equity high in bundle. Kill: spike reverses, growth not proven steady.",
+   "news_cited": [
+    "8-K 2019-12-20 items 5.03,9.01",
+    "8-K 2020-01-30 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CAT",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 116.04000091552734,
+   "reason": "DON'T BUY cyclical: EPS still +5% not trough, P/E 10.8 low on peak earnings, revenue -2%.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.03 (ratio 33.35, sust growth 358.0%, yield 3.4%)",
+     "P/E 10.8 vs 5y median 20.8",
+     "inv-rev -0.6pp, rev YoY -1.7%",
+     "payout 36.9%, yield 3.4%, cut12m False",
+     "share CAGR -2.1%"
+    ],
+    "failed": [
+     "debt YoY 5.1%, D/E unknown",
+     "growth spike in 3y ['4.8%', '711.1%', 'unknown']; PEG on median only",
+     "8-K 2019-09-10 risk items 2.03"
+    ]
+   },
+   "story": "Construction/mining equipment cyclical. EPS still near high with low P/E is the classic peak-earnings trap as revenue slips. Kill: cycle turns, EPS falls faster than price.",
+   "news_cited": [
+    "8-K 2020-03-12 items 7.01,9.01",
+    "8-K 2020-03-26 items 8.01,9.01",
+    "8-K 2019-09-10 risk 2.03"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "HON",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 132.24752807617188,
+   "reason": "DON'T BUY cyclical: deciding weakness PEGY unknown (growth missing/negative); PEGY unknown, P/E 15.9 vs median 19.4, EPS YoY -3.8%, rev YoY -12.2% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "P/E 15.9 vs 5y median 19.4",
+     "payout 40.9%, yield 2.6%, cut12m False",
+     "FCF/NI 0.99",
+     "share CAGR -0.8%",
+     "debt YoY -1.1%, D/E 0.68"
+    ],
+    "failed": [
+     "PEGY unknown (growth missing/negative)",
+     "inv-rev 14.4pp, rev YoY -12.2%",
+     "growth spike in 3y ['-3.8%', '338.7%', '-66.0%']; PEG on median only",
+     "8-K 2020-03-10 risk items 2.03",
+     "8-K 2020-03-31 risk items 2.03"
+    ]
+   },
+   "story": "Industrial cyclical/aerospace; revenue and EPS falling, inventories building vs sales. Kill: downturn deepens with inventory overhang.",
+   "news_cited": [
+    "8-K 2020-03-10 items 2.03,9.01",
+    "8-K 2020-03-31 items 1.01,2.03,9.01",
+    "8-K 2020-03-31 risk 2.03"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "GE",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 39.574031829833984,
+   "reason": "DON'T BUY cyclical: deciding weakness PEGY unknown (growth missing/negative); PEGY unknown, P/E unknown vs median 27.5, EPS YoY unknown, rev YoY -21.7% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "cyclical trough level: EPS -3.14, YoY unknown",
+     "inv-rev -5.1pp, rev YoY -21.7%",
+     "debt YoY -29.5%, D/E 2.37"
+    ],
+    "failed": [
+     "PEGY unknown (growth missing/negative)",
+     "share CAGR 1.3%"
+    ]
+   },
+   "story": "Troubled industrial turnaround/cyclical, negative TTM EPS, revenue falling, dividend cut. Debt falling helps survival but no earnings proof. Kill: cash burn/debt prevents recovery.",
+   "news_cited": [
+    "8-K 2020-01-29 items 2.02,9.01",
+    "8-K 2020-02-20 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "HD",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 186.7100067138672,
+   "reason": "BUY stalwart: weighed characteristics favor entry (PEGY 1.15, P/E 18.2 vs median 22.7, EPS YoY 5.3%, rev YoY 1.9%); weakest tolerated: inv-rev 2.5pp, rev YoY 1.9%.",
+   "checklist": {
+    "passed": [
+     "PEGY 1.15 (ratio 0.87, sust growth 12.9%, yield 3.0%)",
+     "P/E 18.2 vs 5y median 22.7",
+     "payout 54.4%, yield 3.0%, cut12m False",
+     "share CAGR -3.6%"
+    ],
+    "failed": [
+     "inv-rev 2.5pp, rev YoY 1.9%",
+     "debt YoY 10.0%, D/E -9.47"
+    ]
+   },
+   "story": "Home-improvement retailer stalwart, buybacks, covered dividend. Housing/repair demand drives EPS. Kill: housing downturn, inventory build, debt-funded buybacks.",
+   "news_cited": [
+    "8-K 2020-03-02 items 5.02,9.01",
+    "8-K 2020-03-30 items 8.01,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "WMT",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 37.87333297729492,
+   "reason": "DON'T BUY stalwart: deciding weakness PEGY unknown (growth missing/negative); PEGY unknown, P/E 21.9 vs median 19.9, EPS YoY 127.6%, rev YoY 1.9% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "inv-rev -1.5pp, rev YoY 1.9%",
+     "payout 41.0%, yield 1.9%, cut12m False",
+     "FCF/NI 0.98",
+     "share CAGR -2.7%"
+    ],
+    "failed": [
+     "PEGY unknown (growth missing/negative)",
+     "P/E 21.9 vs 5y median 19.9",
+     "debt YoY 8.1%, D/E 0.66",
+     "growth spike in 3y ['127.6%', '-30.3%', '-25.5%']; PEG on median only"
+    ]
+   },
+   "story": "Retail stalwart/slow grower, thin growth, P/E above own median. Kill: margin pressure with no growth to offset multiple.",
+   "news_cited": [
+    "8-K 2019-11-22 items 8.01",
+    "8-K 2020-02-18 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "PG",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 110.0,
+   "reason": "DON'T BUY stalwart: deciding weakness PEGY unknown (growth missing/negative); PEGY unknown, P/E 65.1 vs median 24.3, EPS YoY -58.9%, rev YoY 4.0% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "cyclical trough level: EPS 1.69, YoY -58.9%",
+     "FCF/NI 2.66",
+     "share CAGR -1.3%",
+     "debt YoY -16.3%, D/E unknown"
+    ],
+    "failed": [
+     "PEGY unknown (growth missing/negative)",
+     "P/E 65.1 vs 5y median 24.3",
+     "inv-rev 0.5pp, rev YoY 4.0%",
+     "payout 176.6%, yield 2.7%, cut12m False"
+    ]
+   },
+   "story": "Consumer staples stalwart mis-tagged turnaround on EPS drop; payout > earnings in bundle and P/E extreme on depressed EPS. Kill: EPS does not normalize.",
+   "news_cited": [
+    "8-K 2020-03-23 items 8.01",
+    "8-K 2020-03-26 items 8.01,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "PEP",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 120.0999984741211,
+   "reason": "DON'T BUY slow_grower: deciding weakness PEGY unknown (growth missing/negative); PEGY unknown, P/E 23.1 vs median 24.8, EPS YoY -40.9%, rev YoY 3.9% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "P/E 23.1 vs 5y median 24.8",
+     "cyclical trough level: EPS 5.19, YoY -40.9%",
+     "share CAGR -1.0%",
+     "debt YoY -0.8%, D/E 2.17"
+    ],
+    "failed": [
+     "PEGY unknown (growth missing/negative)",
+     "inv-rev 2.8pp, rev YoY 3.9%",
+     "payout 73.6%, yield 3.2%, cut12m False",
+     "growth spike in 3y ['-40.9%', '159.8%', '-22.5%']; PEG on median only"
+    ]
+   },
+   "story": "Beverage/snack slow grower; EPS down sharply, payout high. Dividend case needs EPS recovery. Kill: payout unsustainable, debt high.",
+   "news_cited": [
+    "8-K 2020-03-10 items 5.02",
+    "8-K 2020-03-19 items 8.01,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "XOM",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 37.970001220703125,
+   "reason": "DON'T BUY cyclical: trough and 9% yield but WTI -66.5% 3m to 20.48, payout 104%, FCF/NI 0.37 \u2014 falling product price blocks.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.78 (ratio 1.29, sust growth 5.4%, yield 9.2%)",
+     "P/E 11.3 vs 5y median 17.3",
+     "cyclical trough level: EPS 3.36, YoY -31.1%"
+    ],
+    "failed": [
+     "inv-rev 2.9pp, rev YoY -5.2%",
+     "payout 103.6%, yield 9.2%, cut12m False",
+     "FCF/NI 0.37",
+     "share CAGR 0.7%",
+     "debt YoY 24.1%, D/E 0.24",
+     "growth spike in 3y ['-31.1%', '5.4%', '146.3%']; PEG on median only"
+    ]
+   },
+   "story": "Integrated oil cyclical at trough EPS, high yield but payout > EPS and WTI falling hard. Kill: oil price stays low, FCF cannot cover dividend/debt.",
+   "news_cited": [
+    "8-K 2020-03-03 items 5.03,7.01,9.01",
+    "8-K 2020-03-19 items 8.01,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CVX",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 72.45999908447266,
+   "reason": "DON'T BUY cyclical: EPS -80%, 2.06 impairment 2019-12-10, payout 316%, inv-rev +14.4pp, WTI collapsing.",
+   "checklist": {
+    "passed": [
+     "cyclical trough level: EPS 1.54, YoY -80.1%",
+     "debt YoY -19.3%, D/E 0.22"
+    ],
+    "failed": [
+     "PEGY unknown (growth missing/negative)",
+     "P/E 47.1 vs 5y median 19.3",
+     "inv-rev 14.4pp, rev YoY -11.9%",
+     "payout 315.6%, yield 6.7%, cut12m False",
+     "share CAGR 0.4%",
+     "growth spike in 3y ['-80.1%', '59.6%', 'unknown']; PEG on median only",
+     "8-K 2019-05-10 risk items 1.02",
+     "8-K 2019-12-10 risk items 2.06"
+    ]
+   },
+   "story": "Integrated oil cyclical, EPS collapsed, impairment 8-K, payout far above EPS, inventories building. Kill: low oil price forces dividend/debt stress.",
+   "news_cited": [
+    "8-K 2020-02-03 items 5.02,9.01",
+    "8-K 2020-03-24 items 7.01,8.01,9.01",
+    "8-K 2019-12-10 risk 2.06"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "LIN",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 173.0,
+   "reason": "DON'T BUY cyclical: growth unknown, P/E 41.3 vs median 15.4, payout 86% \u2014 no PEG/trough case.",
+   "checklist": {
+    "passed": [
+     "FCF/NI 1.07",
+     "debt YoY -13.0%, D/E 0.22"
+    ],
+    "failed": [
+     "PEGY unknown (growth missing/negative)",
+     "P/E 41.3 vs 5y median 15.4",
+     "payout 85.6%, yield 2.1%, cut12m False"
+    ]
+   },
+   "story": "Industrial gas cyclical; bundle EPS/PE/growth data inconsistent or missing, cannot establish PEG or trough. Kill: unknown data, price above own median P/E in Mar.",
+   "news_cited": [
+    "8-K 2020-02-13 items 2.02,9.01",
+    "8-K 2020-03-19 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "NEE",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 60.154998779296875,
+   "reason": "DON'T BUY stalwart: deciding weakness PEGY 1.26 (ratio 0.79, sust growth 22.4%, yield 2.1%); PEGY 1.26, P/E 31.0 vs median 18.7, EPS YoY -44.3%, rev YoY 14.7% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "cyclical trough level: EPS 1.94, YoY -44.3%",
+     "inv-rev -6.1pp, rev YoY 14.7%",
+     "payout 66.3%, yield 2.1%, cut12m False"
+    ],
+    "failed": [
+     "PEGY 1.26 (ratio 0.79, sust growth 22.4%, yield 2.1%)",
+     "P/E 31.0 vs 5y median 18.7",
+     "share CAGR 1.5%",
+     "debt YoY 12.9%, D/E 1.15",
+     "growth spike in 3y ['-44.3%', '22.4%', '117.0%']; PEG on median only",
+     "8-K 2019-06-24 risk items 2.03",
+     "8-K 2019-07-16 risk items 2.03"
+    ]
+   },
+   "story": "Utility with fast-grower tag but EPS down, P/E well above own median, debt rising. Kill: rate/regulatory or growth disappointment at high multiple.",
+   "news_cited": [
+    "8-K 2020-03-13 items 8.01,9.01",
+    "8-K 2020-03-27 items 8.01,9.01",
+    "8-K 2019-07-16 risk 2.03"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMGN",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 202.72999572753906,
+   "reason": "DON'T BUY slow_grower: deciding weakness PEGY 3.10 (ratio 0.32, sust growth 2.1%, yield 2.9%); PEGY 3.10, P/E 15.8 vs median 16.9, EPS YoY 2.1%, rev YoY -1.6% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "P/E 15.8 vs 5y median 16.9",
+     "payout 46.2%, yield 2.9%, cut12m False",
+     "FCF/NI 1.09",
+     "share CAGR -7.1%",
+     "debt YoY -11.9%, D/E 3.09"
+    ],
+    "failed": [
+     "PEGY 3.10 (ratio 0.32, sust growth 2.1%, yield 2.9%)",
+     "inv-rev 23.5pp, rev YoY -1.6%",
+     "growth spike in 3y ['2.1%', '390.3%', '-74.9%']; PEG on median only"
+    ]
+   },
+   "story": "Biotech slow grower, yield ~3% but growth ~2% and PEGY ~3, inventories building. Kill: product competition, no growth for multiple.",
+   "news_cited": [
+    "8-K 2020-02-21 items 1.01,9.01",
+    "8-K 2020-03-31 items 7.01,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CRM",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 143.97999572753906,
+   "reason": "DON'T BUY fast_grower: deciding weakness PEGY unknown (growth missing/negative); PEGY unknown, P/E 719.9 vs median 207.6, EPS YoY -86.1%, rev YoY 28.7% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "cyclical trough level: EPS 0.20, YoY -86.1%",
+     "payout 0.0%, yield 0.0%, cut12m False",
+     "FCF/NI 29.27",
+     "debt YoY -15.7%, D/E 0.08"
+    ],
+    "failed": [
+     "PEGY unknown (growth missing/negative)",
+     "P/E 719.9 vs 5y median 207.6",
+     "share CAGR 8.1%",
+     "growth spike in 3y ['-86.1%', '747.1%', '-37.0%']; PEG on median only"
+    ]
+   },
+   "story": "Cloud CRM, revenue fast but GAAP EPS tiny/collapsed and shares issuing. Price pays for distant earnings. Kill: dilution and margin never converts revenue to EPS.",
+   "news_cited": [
+    "8-K 2020-02-25 items 2.02,9.01",
+    "8-K 2020-03-30 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "ORCL",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 48.33000183105469,
+   "reason": "BUY stalwart: weighed characteristics favor entry (PEGY 1.03, P/E 15.4 vs median 19.8, EPS YoY 12.9%, rev YoY 0.4%); weakest tolerated: growth spike in 3y ['12.9%', '234.9%', '-60.5%']; PEG on median only.",
+   "checklist": {
+    "passed": [
+     "PEGY 1.03 (ratio 0.97, sust growth 12.9%, yield 2.0%)",
+     "P/E 15.4 vs 5y median 19.8",
+     "payout 30.6%, yield 2.0%, cut12m False",
+     "FCF/NI 1.15",
+     "share CAGR -8.4%"
+    ],
+    "failed": [
+     "growth spike in 3y ['12.9%', '234.9%', '-60.5%']; PEG on median only"
+    ]
+   },
+   "story": "Enterprise software stalwart, huge buybacks, covered dividend, P/E below own median. EPS growth partly buyback-driven as revenue flat. Kill: cloud transition stalls revenue permanently.",
+   "news_cited": [
+    "8-K 2019-12-12 items 2.02,8.01,9.01",
+    "8-K 2020-03-12 items 2.02,8.01,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "ADBE",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 318.239990234375,
+   "reason": "DON'T BUY fast_grower: deciding weakness no major weak item in bundle; PEGY 1.11, P/E 48.2 vs median 55.5, EPS YoY 22.2%, rev YoY 22.1% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "PEGY 1.11 (ratio 0.90, sust growth 43.5%, yield 0.0%)",
+     "P/E 48.2 vs 5y median 55.5",
+     "payout 0.0%, yield 0.0%, cut12m False",
+     "FCF/NI 1.33",
+     "share CAGR -0.8%",
+     "debt YoY -0.4%, D/E 0.39"
+    ],
+    "failed": [
+     "no major weak item in bundle"
+    ]
+   },
+   "story": "Creative/cloud software fast grower, high gross margin, revenue >20%. Multiple demands sustained fast EPS growth; latest EPS growth slower than sustainable median. Kill: growth slows to stalwart rate at ~50x.",
+   "news_cited": [
+    "8-K 2020-02-03 items 1.01,9.01",
+    "8-K 2020-03-12 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "COST",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 285.1300048828125,
+   "reason": "DON'T BUY stalwart: deciding weakness PEGY 2.06 (ratio 0.48, sust growth 16.2%, yield 0.9%); PEGY 2.06, P/E 35.4 vs median 30.1, EPS YoY 3.3%, rev YoY -0.7% do not outweigh it.",
+   "checklist": {
+    "passed": [
+     "payout 32.3%, yield 0.9%, cut12m False",
+     "debt YoY -13.8%, D/E 0.34"
+    ],
+    "failed": [
+     "PEGY 2.06 (ratio 0.48, sust growth 16.2%, yield 0.9%)",
+     "P/E 35.4 vs 5y median 30.1",
+     "inv-rev 5.0pp, rev YoY -0.7%",
+     "FCF/NI 0.58",
+     "share CAGR 0.2%"
+    ]
+   },
+   "story": "Warehouse retail stalwart, steady but P/E far above growth+yield (PEGY ~2+). Kill: multiple compresses, inventory builds.",
+   "news_cited": [
+    "8-K 2020-01-29 items 5.03,9.01",
+    "8-K 2020-03-05 items 2.02,9.01"
+   ],
+   "press_gap": true
+  }
+ ]
+}

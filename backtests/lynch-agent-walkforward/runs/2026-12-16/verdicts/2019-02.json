@@ -1,0 +1,810 @@
+{
+  "month": "2019-02",
+  "month_end": "2019-02-28",
+  "bundle": "runs/2026-12-16/bundles/2019-02.json",
+  "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md",
+  "verdicts": [
+    {
+      "ticker": "NVDA",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 3.8564999103546143,
+      "reason": "cyclical not at trough: EPS still up YoY and inventory far ahead of revenue is the classic warning; price fall alone is not a buy",
+      "checklist": {
+        "passed": [
+          "P/E 23.3 vs 5y median 32.9",
+          "PEGY 0.30 (Lynch ratio 3.32), sustainable growth 77% spike=True",
+          "revenue YoY 21%, EPS YoY 38%, off 52w high -47%",
+          "yield 0%, payout 9%, div cut 12m=False"
+        ],
+        "failed": [
+          "FCF/NI 0.79",
+          "share CAGR 3y 2%",
+          "inventory-minus-revenue 77pp",
+          "debt YoY 0%, D/E 0.21",
+          "cyclical trough_level=False"
+        ]
+      },
+      "story": "Sells GPUs for gaming and data centers. More money if accelerator demand keeps growing; a demand downturn with bloated channel inventory kills it.",
+      "news_cited": [
+        "8-K 2018-03-13 items 5.02",
+        "8-K 2018-05-21 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "MSFT",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 112.02999877929688,
+      "reason": "weak item: near 52w high and sustainable growth is spike-flattered, but P/E below own median, revenue +20%, FCF/NI ~0.95, debt down and shares shrinking outweigh it",
+      "checklist": {
+        "passed": [
+          "P/E 26.0 vs 5y median 30.0",
+          "PEGY 0.49 (Lynch ratio 2.04), sustainable growth 51% spike=True",
+          "revenue YoY 20%, EPS YoY 195%, off 52w high -3%",
+          "FCF/NI 0.95",
+          "yield 2%, payout 41%, div cut 12m=False",
+          "share CAGR 3y -1%",
+          "inventory-minus-revenue -22pp",
+          "debt YoY -5%, D/E 0.79"
+        ],
+        "failed": []
+      },
+      "story": "Sells software and cloud services to enterprises. More money as cloud workloads and subscriptions grow; slowing enterprise spending or cloud competition kills it.",
+      "news_cited": [
+        "8-K 2018-09-19 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AAPL",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 43.287498474121094,
+      "reason": "weak item: inventory slightly ahead of revenue, but low P/E vs own median, PEGY <1, FCF/NI >1, payout low and shares shrinking fast outweigh it",
+      "checklist": {
+        "passed": [
+          "P/E 14.2 vs 5y median 15.7",
+          "PEGY 0.78 (Lynch ratio 1.28), sustainable growth 17% spike=False",
+          "revenue YoY 9%, EPS YoY 25%, off 52w high -25%",
+          "FCF/NI 1.04",
+          "yield 2%, payout 24%, div cut 12m=False",
+          "share CAGR 3y -5%",
+          "debt YoY -7%, D/E 0.87"
+        ],
+        "failed": [
+          "inventory-minus-revenue 3pp"
+        ]
+      },
+      "story": "Sells iPhones and related services. More money from the installed base, services and buybacks; a weak phone cycle or China demand shock kills it.",
+      "news_cited": [
+        "8-K 2019-02-06 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AVGO",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 27.535999298095703,
+      "reason": "central data unknown (EPS/P/E/revenue/inventory missing) plus new material debt 2.03 for acquisition; cannot judge cyclical trough or PEG",
+      "checklist": {
+        "passed": [
+          "revenue YoY unknown, EPS YoY unknown, off 52w high -3%",
+          "yield 4%, payout unknown, div cut 12m=False"
+        ],
+        "failed": [
+          "P/E unknown",
+          "PEGY unknown (growth/EPS missing)",
+          "cyclical trough_level=False"
+        ]
+      },
+      "story": "Sells semiconductor and infrastructure software products. More money if chip demand and acquired software cash flows hold; debt-funded deals and a chip downturn kill it.",
+      "news_cited": [
+        "8-K 2018-11-05 items 2.03",
+        "8-K 2018-12-06 items 5.02",
+        "8-K 2019-01-09 items 5.02",
+        "8-K 2019-01-14 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GOOGL",
+      "verdict": "BUY",
+      "category": "fast_grower",
+      "entry": 56.32749938964844,
+      "reason": "weak item: FCF/NI <1 and growth history thin/spike-like, but P/E well below own median, revenue +23%, negligible debt outweigh it",
+      "checklist": {
+        "passed": [
+          "P/E 25.8 vs 5y median 34.9",
+          "PEGY 0.54 (Lynch ratio 1.86), sustainable growth 48% spike=False",
+          "revenue YoY 23%, EPS YoY 48%, off 52w high -12%"
+        ],
+        "failed": [
+          "FCF/NI 0.74",
+          "share CAGR 3y 0%",
+          "inventory-minus-revenue 24pp",
+          "debt YoY 0%, D/E 0.02"
+        ]
+      },
+      "story": "Sells search and online advertising, plus cloud. More money as ad volume and cloud grow; regulation or ad-spending weakness kills it.",
+      "news_cited": [
+        "8-K 2018-06-08 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "META",
+      "verdict": "BUY",
+      "category": "fast_grower",
+      "entry": 161.4499969482422,
+      "reason": "weak item: FCF/NI <1 and shares rising, but P/E far below own median, revenue +37% and price well off high outweigh it",
+      "checklist": {
+        "passed": [
+          "P/E 21.3 vs 5y median 60.9",
+          "PEGY 0.39 (Lynch ratio 2.55), sustainable growth 54% spike=True",
+          "revenue YoY 37%, EPS YoY 40%, off 52w high -26%"
+        ],
+        "failed": [
+          "FCF/NI 0.69",
+          "share CAGR 3y 1%"
+        ]
+      },
+      "story": "Sells social-media advertising. More money as users and ad pricing grow; privacy regulation, user loss or ad weakness kills it.",
+      "news_cited": [
+        "8-K 2018-05-01 items 5.02",
+        "8-K 2018-05-08 items 5.02",
+        "8-K 2018-05-08 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMZN",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 81.99150085449219,
+      "reason": "P/E >80 on spike earnings; PEG flattered by tiny-base growth, FCF/NI unknown \u2014 paying far above a sustainable growth rate",
+      "checklist": {
+        "passed": [
+          "P/E 81.5 vs 5y median 239.7",
+          "PEGY 0.36 (Lynch ratio 2.79), sustainable growth 227% spike=True",
+          "revenue YoY 31%, EPS YoY 227%, off 52w high -20%",
+          "inventory-minus-revenue -24pp"
+        ],
+        "failed": [
+          "share CAGR 3y 1%",
+          "debt YoY 0%, D/E 0.57"
+        ]
+      },
+      "story": "Sells e-commerce and cloud computing. More money as retail scale and AWS grow; thin retail margins and heavy investment kill it.",
+      "news_cited": [
+        "8-K 2018-04-27 items 2.03",
+        "8-K 2019-02-04 items 5.02",
+        "8-K 2019-02-25 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "NFLX",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 35.810001373291016,
+      "reason": "P/E >130, debt rising fast (2.03 filings) and FCF deeply negative vs earnings; debt-funded fast grower",
+      "checklist": {
+        "passed": [
+          "P/E 133.6 vs 5y median 211.4",
+          "PEGY 1.17 (Lynch ratio 0.86), sustainable growth 114% spike=True",
+          "revenue YoY 35%, EPS YoY 114%, off 52w high -15%"
+        ],
+        "failed": [
+          "FCF/NI -2.36",
+          "share CAGR 3y 1%",
+          "debt YoY 59%, D/E 1.98"
+        ]
+      },
+      "story": "Sells streaming subscriptions. More money as subscribers grow worldwide; content costs, debt and competition kill it.",
+      "news_cited": [
+        "8-K 2018-09-25 items 5.02",
+        "8-K 2018-10-26 items 2.03",
+        "8-K 2018-12-28 items 5.02",
+        "8-K 2019-01-07 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "JPM",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 104.36000061035156,
+      "reason": "weak item: sustainable-growth median is depressed so PEGY looks ~2, but P/E below own median, ~3% yield, 30% payout and shrinking shares outweigh it",
+      "checklist": {
+        "passed": [
+          "P/E 11.6 vs 5y median 13.5",
+          "revenue YoY 9%, EPS YoY 43%, off 52w high -12%",
+          "yield 3%, payout 30%, div cut 12m=False",
+          "share CAGR 3y -4%"
+        ],
+        "failed": [
+          "PEGY 2.01 (Lynch ratio 0.50), sustainable growth 3% spike=False"
+        ]
+      },
+      "story": "Largest US bank: lending, cards, markets and asset management. More money from loan growth, fees and buybacks; a credit cycle kills it.",
+      "news_cited": [
+        "8-K 2018-03-20 items 5.02",
+        "8-K 2018-05-16 items 5.02",
+        "8-K 2019-01-17 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "BAC",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 29.079999923706055,
+      "reason": "weak item: revenue growth only ~4%, but P/E well below own median, PEGY <1, low payout and shrinking shares outweigh it",
+      "checklist": {
+        "passed": [
+          "P/E 11.1 vs 5y median 15.9",
+          "PEGY 0.66 (Lynch ratio 1.51), sustainable growth 15% spike=True",
+          "revenue YoY 4%, EPS YoY 67%, off 52w high -11%",
+          "yield 2%, payout 26%, div cut 12m=False",
+          "share CAGR 3y -2%"
+        ],
+        "failed": [
+          "debt YoY 1%, D/E 0.86"
+        ]
+      },
+      "story": "Large US bank earning from lending, deposits and markets. More money as rates, loans and buybacks help; credit losses kill it.",
+      "news_cited": [
+        "8-K 2018-10-24 items 5.02",
+        "8-K 2018-10-26 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GS",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 196.6999969482422,
+      "reason": "weak item: earnings are volatile/spike-like, but P/E far below own median, price well off high, low payout and shrinking shares outweigh it",
+      "checklist": {
+        "passed": [
+          "P/E 7.8 vs 5y median 12.5",
+          "PEGY 0.22 (Lynch ratio 4.60), sustainable growth 34% spike=True",
+          "revenue YoY 14%, EPS YoY 180%, off 52w high -28%",
+          "FCF/NI 1.19",
+          "yield 2%, payout 13%, div cut 12m=False",
+          "share CAGR 3y -4%"
+        ],
+        "failed": [
+          "debt YoY 4%, D/E 2.62"
+        ]
+      },
+      "story": "Investment bank earning from trading, underwriting and advisory. More money in active capital markets; a market/credit downturn kills it.",
+      "news_cited": [
+        "8-K 2018-07-17 items 5.02",
+        "8-K 2018-09-14 items 5.02",
+        "8-K 2018-12-19 items 5.02",
+        "8-K 2018-12-21 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "UNH",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 242.22000122070312,
+      "reason": "weak item: debt up double digits, but PEGY <1, P/E below own median, revenue/EPS double-digit and FCF/NI >1 outweigh it",
+      "checklist": {
+        "passed": [
+          "P/E 19.9 vs 5y median 21.3",
+          "PEGY 0.90 (Lynch ratio 1.11), sustainable growth 21% spike=False",
+          "revenue YoY 12%, EPS YoY 14%, off 52w high -15%",
+          "FCF/NI 1.14",
+          "yield 1%, payout 28%, div cut 12m=False"
+        ],
+        "failed": [
+          "share CAGR 3y 0%",
+          "debt YoY 15%, D/E unknown"
+        ]
+      },
+      "story": "Health insurer and health-services provider. More money as enrollment and Optum services grow; medical-cost inflation or regulation kills it.",
+      "news_cited": [
+        "8-K 2018-03-13 items 5.02",
+        "8-K 2018-06-08 items 5.02",
+        "8-K 2018-11-13 items 5.02",
+        "8-K 2019-02-19 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "JNJ",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 136.63999938964844,
+      "reason": "PEGY ~2.5 (very negative on Lynch scale), P/E above own median; yield does not compensate at this price",
+      "checklist": {
+        "passed": [
+          "revenue YoY 7%, EPS YoY 1338%, off 52w high -8%",
+          "FCF/NI 1.21",
+          "yield 3%, payout 64%, div cut 12m=False",
+          "share CAGR 3y -1%",
+          "inventory-minus-revenue -9pp",
+          "debt YoY -12%, D/E unknown"
+        ],
+        "failed": [
+          "P/E 24.4 vs 5y median 20.9",
+          "PEGY 2.50 (Lynch ratio 0.40), sustainable growth 7% spike=True"
+        ]
+      },
+      "story": "Diversified health-care maker: drugs, devices, consumer. More money from drug sales and dividends; litigation, patent loss or slow growth kills it.",
+      "news_cited": [
+        "8-K 2018-03-20 items 5.02",
+        "8-K 2018-04-17 items 2.05",
+        "8-K 2018-06-22 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "LLY",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 126.29000091552734,
+      "reason": "PEGY ~2.6, P/E above own median, price at high after a huge 1y run, payout ~75%",
+      "checklist": {
+        "passed": [
+          "revenue YoY 7%, EPS YoY unknown, off 52w high 0%",
+          "yield 2%, payout 75%, div cut 12m=False",
+          "share CAGR 3y -1%",
+          "inventory-minus-revenue -15pp",
+          "debt YoY -6%, D/E 1.30"
+        ],
+        "failed": [
+          "P/E 40.3 vs 5y median 35.2",
+          "PEGY 2.52 (Lynch ratio 0.40), sustainable growth 14% spike=False"
+        ]
+      },
+      "story": "Drug maker earning from diabetes and other therapies. More money if new drugs grow; patent/clinical failure and a high multiple kill it.",
+      "news_cited": [
+        "8-K 2018-05-11 items 5.02",
+        "8-K 2018-10-16 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CAT",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 137.33999633789062,
+      "reason": "cyclical with recovered/spike earnings and low P/E \u2014 the danger zone, not a trough; inventory discipline alone does not make it a buy",
+      "checklist": {
+        "passed": [
+          "P/E 13.4 vs 5y median 20.8",
+          "PEGY 0.02 (Lynch ratio 53.10), sustainable growth 711% spike=True",
+          "revenue YoY 20%, EPS YoY 711%, off 52w high -14%",
+          "yield 2%, payout 33%, div cut 12m=False",
+          "share CAGR 3y -0%",
+          "inventory-minus-revenue -5pp"
+        ],
+        "failed": [
+          "debt YoY 5%, D/E unknown",
+          "cyclical trough_level=False"
+        ]
+      },
+      "story": "Sells construction and mining machinery, a classic cyclical. More money when building/mining capex rises; a capex downturn after recovered earnings kills it.",
+      "news_cited": [
+        "8-K 2018-09-12 items 2.03",
+        "8-K 2018-12-14 items 5.02",
+        "8-K 2019-02-15 items 5.02",
+        "8-K 2019-02-19 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "HON",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 152.29371643066406,
+      "reason": "cyclical not at trough and PEGY ~5 on low sustainable growth; P/E near own median offers no bargain",
+      "checklist": {
+        "passed": [
+          "P/E 17.6 vs 5y median 18.8",
+          "revenue YoY 3%, EPS YoY 339%, off 52w high -4%",
+          "FCF/NI 0.83",
+          "yield 2%, payout 35%, div cut 12m=False",
+          "share CAGR 3y -0%",
+          "inventory-minus-revenue -9pp",
+          "debt YoY -9%, D/E 0.69"
+        ],
+        "failed": [
+          "PEGY 4.93 (Lynch ratio 0.20), sustainable growth 2% spike=True",
+          "cyclical trough_level=False"
+        ]
+      },
+      "story": "Industrial conglomerate: aerospace, automation, materials. More money with industrial/aero demand; a cyclical downturn kills it.",
+      "news_cited": [
+        "8-K 2018-05-01 items 5.02",
+        "8-K 2018-05-31 items 5.02",
+        "8-K 2018-06-19 items 5.02",
+        "8-K 2018-08-02 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GE",
+      "verdict": "DON'T BUY",
+      "category": "turnaround",
+      "entry": 51.785160064697266,
+      "reason": "turnaround survival arithmetic cannot be established: EPS unknown, dividend cut in last 12m, high debt/equity, repeated 5.02 departures",
+      "checklist": {
+        "passed": [
+          "revenue YoY -0%, EPS YoY unknown, off 52w high -29%",
+          "yield 2%, payout unknown, div cut 12m=True",
+          "share CAGR 3y -1%",
+          "inventory-minus-revenue -12pp",
+          "debt YoY -12%, D/E 3.07"
+        ],
+        "failed": [
+          "P/E unknown",
+          "PEGY unknown (growth/EPS missing)"
+        ]
+      },
+      "story": "Troubled industrial conglomerate in restructuring. More money only if asset sales and cost cuts restore earnings; debt and weak divisions kill it.",
+      "news_cited": [
+        "8-K 2018-11-02 items 5.02",
+        "8-K 2018-12-10 items 5.02",
+        "8-K 2019-01-14 items 5.02",
+        "8-K 2019-02-21 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "HD",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 185.13999938964844,
+      "reason": "weak item: inventory slightly ahead of revenue and equity thin from buybacks, but P/E below own median, PEGY ~1, steady EPS growth and shrinking shares outweigh it",
+      "checklist": {
+        "passed": [
+          "P/E 20.2 vs 5y median 23.1",
+          "PEGY 1.08 (Lynch ratio 0.93), sustainable growth 17% spike=False",
+          "revenue YoY 6%, EPS YoY 27%, off 52w high -13%",
+          "yield 2%, payout 45%, div cut 12m=False",
+          "share CAGR 3y -4%",
+          "debt YoY -4%, D/E 17.68"
+        ],
+        "failed": [
+          "inventory-minus-revenue 4pp"
+        ]
+      },
+      "story": "Home-improvement retailer. More money as housing, repair demand and pro sales grow; a housing downturn kills it.",
+      "news_cited": [
+        "8-K 2018-10-09 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "WMT",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 32.996665954589844,
+      "reason": "EPS down sharply, payout >90-100% of depressed earnings, P/E far above own median and debt rising; story intact but price/earnings do not work",
+      "checklist": {
+        "passed": [
+          "revenue YoY 3%, EPS YoY -54%, off 52w high -6%",
+          "FCF/NI 3.57",
+          "yield 2%, payout 120%, div cut 12m=False",
+          "share CAGR 3y -3%",
+          "inventory-minus-revenue -3pp"
+        ],
+        "failed": [
+          "P/E 56.9 vs 5y median 16.2",
+          "PEGY unknown (growth/EPS missing)",
+          "debt YoY 22%, D/E 0.64"
+        ]
+      },
+      "story": "Largest retailer, adding e-commerce. More money from traffic, groceries and online sales; margin pressure from investment kills it.",
+      "news_cited": [
+        "8-K 2018-04-04 items 5.02",
+        "8-K 2019-02-11 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "PG",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 98.55000305175781,
+      "reason": "PEGY ~1.9-2.0, P/E above own median, price near high after strong run; slow growth priced as more",
+      "checklist": {
+        "passed": [
+          "revenue YoY 2%, EPS YoY 10%, off 52w high -2%",
+          "FCF/NI 1.07",
+          "yield 3%, payout 70%, div cut 12m=False",
+          "share CAGR 3y -3%",
+          "debt YoY -11%, D/E unknown"
+        ],
+        "failed": [
+          "P/E 24.0 vs 5y median 23.2",
+          "PEGY 1.87 (Lynch ratio 0.53), sustainable growth 10% spike=True",
+          "inventory-minus-revenue 1pp"
+        ]
+      },
+      "story": "Consumer staples maker. More money from pricing, volume and dividends; slow category growth at a full multiple kills it.",
+      "news_cited": [
+        "8-K 2018-06-13 items 5.02",
+        "8-K 2018-06-20 items 5.02",
+        "8-K 2018-12-27 items 5.02",
+        "8-K 2019-02-13 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "PEP",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 115.63999938964844,
+      "reason": "news risk: 2.05 exit costs + 2.06 impairment 2019-02-15 (plus 1.02 terminations), revenue only +2%; cheap-looking P/E rests on spike EPS",
+      "checklist": {
+        "passed": [
+          "P/E 13.2 vs 5y median 24.7",
+          "PEGY 0.58 (Lynch ratio 1.72), sustainable growth 19% spike=True",
+          "revenue YoY 2%, EPS YoY 160%, off 52w high -5%",
+          "yield 4%, payout 51%, div cut 12m=False",
+          "share CAGR 3y -1%",
+          "debt YoY -18%, D/E 2.23"
+        ],
+        "failed": [
+          "inventory-minus-revenue 4pp"
+        ]
+      },
+      "story": "Beverage and snack maker. More money from pricing and Frito-Lay; weak soda volumes, impairments or input costs kill it.",
+      "news_cited": [
+        "8-K 2018-10-25 items 1.02",
+        "8-K 2018-12-21 items 5.02",
+        "8-K 2019-01-10 items 5.02",
+        "8-K 2019-02-15 items 2.05,2.06"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "XOM",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 79.02999877929688,
+      "reason": "cyclical not at trough: EPS up, P/E at own median, PEGY ~1.7; firming WTI is the strongest counter but Lynch buys cyclicals when times are bad",
+      "checklist": {
+        "passed": [
+          "P/E 16.2 vs 5y median 16.6",
+          "revenue YoY unknown, EPS YoY 5%, off 52w high -9%",
+          "yield 4%, payout 67%, div cut 12m=False",
+          "debt YoY -8%, D/E 0.20"
+        ],
+        "failed": [
+          "PEGY 1.70 (Lynch ratio 0.59), sustainable growth 5% spike=True",
+          "FCF/NI 0.79",
+          "share CAGR 3y 1%",
+          "cyclical trough_level=False"
+        ]
+      },
+      "story": "Integrated oil major. More money when oil prices and production rise; falling oil prices kill it.",
+      "news_cited": [
+        "8-K 2018-03-16 items 5.02",
+        "8-K 2018-06-08 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CVX",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 119.58000183105469,
+      "reason": "cyclical with recovered/spike EPS (+60%) at lowish P/E \u2014 danger-zone pattern; inventory cleaned and debt down are counters, not a trough buy",
+      "checklist": {
+        "passed": [
+          "P/E 15.4 vs 5y median 18.7",
+          "PEGY 0.24 (Lynch ratio 4.10), sustainable growth 60% spike=True",
+          "revenue YoY 17%, EPS YoY 60%, off 52w high -8%",
+          "yield 4%, payout 59%, div cut 12m=False",
+          "inventory-minus-revenue -15pp",
+          "debt YoY -19%, D/E 0.25"
+        ],
+        "failed": [
+          "share CAGR 3y 1%",
+          "cyclical trough_level=False"
+        ]
+      },
+      "story": "Integrated oil major. More money when oil prices and production rise; falling oil prices kill it.",
+      "news_cited": [
+        "8-K 2018-12-06 items 5.02",
+        "8-K 2019-02-04 items 5.02",
+        "8-K 2019-02-05 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "LIN",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 173.24000549316406,
+      "reason": "central data unknown (EPS/P/E/revenue/inventory missing) after merger; 3.01 item in merger 8-K; cannot value",
+      "checklist": {
+        "passed": [
+          "revenue YoY unknown, EPS YoY unknown, off 52w high -1%",
+          "yield 2%, payout unknown, div cut 12m=False"
+        ],
+        "failed": [
+          "P/E unknown",
+          "PEGY unknown (growth/EPS missing)",
+          "cyclical trough_level=False"
+        ]
+      },
+      "story": "Industrial gases producer after the Praxair merger. More money from contracted gas volumes and pricing; merger debt/integration and industrial downturn kill it.",
+      "news_cited": [
+        "8-K 2018-10-31 items 3.01,5.02",
+        "8-K 2019-01-25 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "NEE",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 46.93000030517578,
+      "reason": "slow grower priced near high after strong run, revenue down, yield ~2% is not by itself the return; PEGY flattered by spike growth",
+      "checklist": {
+        "passed": [
+          "P/E 13.5 vs 5y median 18.6",
+          "PEGY 0.54 (Lynch ratio 1.84), sustainable growth 22% spike=True",
+          "revenue YoY -3%, EPS YoY 22%, off 52w high -0%",
+          "yield 2%, payout 33%, div cut 12m=False",
+          "inventory-minus-revenue -1pp"
+        ],
+        "failed": [
+          "share CAGR 3y 1%",
+          "debt YoY 7%, D/E 1.10"
+        ]
+      },
+      "story": "Regulated electric utility plus renewables. More money from rate base and renewables growth; rates, regulation or debt costs kill it.",
+      "news_cited": [
+        "8-K 2018-10-16 items 5.02",
+        "8-K 2019-01-02 items 2.03",
+        "8-K 2019-01-28 items 5.02",
+        "8-K 2019-02-20 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMGN",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 190.0800018310547,
+      "reason": "weak item: revenue growth only ~4% and debt/equity high, but P/E below own median, PEGY ~1, ~3% yield, FCF/NI >1 and shares shrinking fast outweigh it",
+      "checklist": {
+        "passed": [
+          "P/E 15.1 vs 5y median 19.0",
+          "PEGY 0.96 (Lynch ratio 1.04), sustainable growth 13% spike=True",
+          "revenue YoY 4%, EPS YoY 390%, off 52w high -9%",
+          "FCF/NI 1.26",
+          "yield 3%, payout 43%, div cut 12m=False",
+          "share CAGR 3y -6%",
+          "inventory-minus-revenue -0pp",
+          "debt YoY -4%, D/E 2.71"
+        ],
+        "failed": []
+      },
+      "story": "Biotech selling established therapies. More money from new drugs, dividends and buybacks; patent competition kills it.",
+      "news_cited": [
+        "8-K 2018-07-26 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CRM",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 163.64999389648438,
+      "reason": "P/E >100 on spike/tiny-base earnings, shares diluting ~5-6%/yr; revenue growth does not justify paying this multiple",
+      "checklist": {
+        "passed": [
+          "P/E 152.9 vs 5y median 242.5",
+          "PEGY 0.03 (Lynch ratio 34.34), sustainable growth 5252% spike=True",
+          "revenue YoY 26%, EPS YoY 10600%, off 52w high 0%",
+          "FCF/NI 4.88"
+        ],
+        "failed": [
+          "share CAGR 3y 6%"
+        ]
+      },
+      "story": "Sells cloud customer-relationship software. More money as subscriptions expand; dilution, acquisition costs and a very high multiple kill it.",
+      "news_cited": [
+        "8-K 2018-04-11 items 2.03",
+        "8-K 2018-04-30 items 2.03",
+        "8-K 2018-06-13 items 5.02",
+        "8-K 2018-08-08 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "ORCL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 52.130001068115234,
+      "reason": "sustainable growth ~0-4% with PEGY far above 2 and revenue flat; cheapness vs median is absent/flattered by EPS swings",
+      "checklist": {
+        "passed": [
+          "revenue YoY 2%, EPS YoY -56%, off 52w high -2%",
+          "FCF/NI 3.46",
+          "yield 1%, payout 73%, div cut 12m=False",
+          "share CAGR 3y -5%",
+          "inventory-minus-revenue -11pp"
+        ],
+        "failed": [
+          "P/E 50.1 vs 5y median 19.8",
+          "PEGY 51.30 (Lynch ratio 0.02), sustainable growth -0% spike=False",
+          "debt YoY 159%, D/E 0.21"
+        ]
+      },
+      "story": "Sells database and enterprise software, moving to cloud. More money if cloud subscriptions replace licenses; slow transition kills it.",
+      "news_cited": [
+        "8-K 2018-05-11 items 5.02",
+        "8-K 2018-09-28 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "ADBE",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 262.5,
+      "reason": "growth >50% is spike/danger zone, P/E ~50 near high, debt more than doubled for acquisitions; PEG ~1 only on spike growth",
+      "checklist": {
+        "passed": [
+          "P/E 50.4 vs 5y median 59.3",
+          "PEGY 0.94 (Lynch ratio 1.07), sustainable growth 54% spike=True",
+          "revenue YoY 24%, EPS YoY 54%, off 52w high -5%",
+          "FCF/NI 1.45",
+          "share CAGR 3y -1%"
+        ],
+        "failed": [
+          "debt YoY 119%, D/E 0.44"
+        ]
+      },
+      "story": "Sells creative and document software subscriptions. More money as subscribers and pricing grow; slowing growth at a high multiple kills it.",
+      "news_cited": [
+        "8-K 2018-10-19 items 1.02,2.03",
+        "8-K 2018-11-19 items 5.02",
+        "8-K 2019-01-24 items 5.02",
+        "8-K 2019-01-28 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "COST",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 218.74000549316406,
+      "reason": "PEGY ~1.8-1.9, P/E at/above own median, price near high (Mar) \u2014 good story, price already pays for it; dividend-cut flag noted",
+      "checklist": {
+        "passed": [
+          "revenue YoY 9%, EPS YoY 17%, off 52w high -10%",
+          "FCF/NI 0.94",
+          "yield 1%, payout 31%, div cut 12m=True",
+          "inventory-minus-revenue -0pp",
+          "debt YoY -2%, D/E 0.49"
+        ],
+        "failed": [
+          "P/E 29.6 vs 5y median 29.3",
+          "PEGY 1.90 (Lynch ratio 0.53), sustainable growth 15% spike=False",
+          "share CAGR 3y 0%"
+        ]
+      },
+      "story": "Membership warehouse retailer. More money as members and traffic grow; a high multiple and margin pressure kill it.",
+      "news_cited": [
+        "8-K 2018-10-26 items 5.02"
+      ],
+      "press_gap": true
+    }
+  ]
+}
