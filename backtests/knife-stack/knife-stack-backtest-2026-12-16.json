@@ -1,0 +1,1230 @@
+{
+  "suite": "knife-stack",
+  "question": "Do knife-test filters add or subtract vs raw -20%/-25% drawdown-tier entry?",
+  "spec": "Base = Suite 1 crossing close at/below -20%/-25% of trailing 252d closing high, buy at crossing close. b: trailing PEG<1 (Suite 2 method). c: TTM EPS YoY >=0 point-in-time. d: no House PTR sell filing prior 45d (entries >=2020-02-16 only, cache limit). e: b+c+d. Horizons 21/42/63d, 5bps, IS<2022/OOS>=2022.",
+  "entry_counts": {
+    "a_base": {
+      "20pct": {
+        "is": 223,
+        "oos": 370
+      },
+      "25pct": {
+        "is": 139,
+        "oos": 249
+      }
+    },
+    "a2020_base_window": {
+      "20pct": {
+        "is": 114,
+        "oos": 370
+      },
+      "25pct": {
+        "is": 87,
+        "oos": 249
+      }
+    },
+    "b_cheap": {
+      "20pct": {
+        "is": 93,
+        "oos": 145
+      },
+      "25pct": {
+        "is": 56,
+        "oos": 99
+      }
+    },
+    "c_earnings": {
+      "20pct": {
+        "is": 178,
+        "oos": 310
+      },
+      "25pct": {
+        "is": 91,
+        "oos": 210
+      }
+    },
+    "d_no_congress_exit": {
+      "20pct": {
+        "is": 66,
+        "oos": 173
+      },
+      "25pct": {
+        "is": 36,
+        "oos": 109
+      }
+    },
+    "e_all_filters": {
+      "20pct": {
+        "is": 14,
+        "oos": 64
+      },
+      "25pct": {
+        "is": 6,
+        "oos": 52
+      }
+    }
+  },
+  "dropped_or_degraded": {},
+  "caveats": [
+    "Hindsight universe: today's 30 liquid leaders, returns inflated vs a 2016 picker.",
+    "Pooled across tickers, not per-ticker; entries cluster in market-wide selloffs (2022, 2025-26), so effective independence is lower than n suggests.",
+    "Congress filter uses House PTR filings only (no Senate), filing date known-date, cache from 2020-01-02; d/e restricted to entries >=2020-02-16 and compared against a2020 base on the same window.",
+    "PEG/earnings from yfinance reported (non-GAAP) EPS, Suite 2 convention; missing/invalid EPS excludes the entry from b/c/e (counts in entry_counts).",
+    "Random benchmark pool is all days in the split, including pre-2020 days for d/e IS rows."
+  ],
+  "verdict_rule": "PASS P>=0.95 + OOS median>random + n>=20; FAIL P<=0.50 or median<random; else INCONCLUSIVE.",
+  "results": {
+    "a_base": {
+      "20pct": {
+        "21d_is": {
+          "signal": {
+            "n": 223,
+            "mean_pct": 5.18,
+            "median_pct": 5.87,
+            "win_rate_pct": 70.4
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 1.88,
+            "median_pct": 1.93,
+            "win_rate_pct": 62.9
+          },
+          "confidence_P": 1.0
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 363,
+            "mean_pct": 2.12,
+            "median_pct": 2.95,
+            "win_rate_pct": 60.6
+          },
+          "random": {
+            "n": 36690,
+            "mean_pct": 1.42,
+            "median_pct": 1.12,
+            "win_rate_pct": 56.0
+          },
+          "confidence_P": 0.9974,
+          "verdict": "PASS"
+        },
+        "42d_is": {
+          "signal": {
+            "n": 223,
+            "mean_pct": 9.03,
+            "median_pct": 10.7,
+            "win_rate_pct": 75.3
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 3.84,
+            "median_pct": 3.77,
+            "win_rate_pct": 66.8
+          },
+          "confidence_P": 1.0
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 351,
+            "mean_pct": 5.89,
+            "median_pct": 6.66,
+            "win_rate_pct": 68.4
+          },
+          "random": {
+            "n": 36060,
+            "mean_pct": 3.08,
+            "median_pct": 2.35,
+            "win_rate_pct": 58.7
+          },
+          "confidence_P": 1.0,
+          "verdict": "PASS"
+        },
+        "63d_is": {
+          "signal": {
+            "n": 223,
+            "mean_pct": 14.24,
+            "median_pct": 15.28,
+            "win_rate_pct": 81.2
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 5.77,
+            "median_pct": 5.41,
+            "win_rate_pct": 69.6
+          },
+          "confidence_P": 1.0
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 342,
+            "mean_pct": 7.83,
+            "median_pct": 8.03,
+            "win_rate_pct": 67.5
+          },
+          "random": {
+            "n": 35430,
+            "mean_pct": 4.76,
+            "median_pct": 3.61,
+            "win_rate_pct": 60.6
+          },
+          "confidence_P": 0.9999,
+          "verdict": "PASS"
+        }
+      },
+      "25pct": {
+        "21d_is": {
+          "signal": {
+            "n": 139,
+            "mean_pct": 6.3,
+            "median_pct": 7.81,
+            "win_rate_pct": 67.6
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 1.88,
+            "median_pct": 1.93,
+            "win_rate_pct": 62.9
+          },
+          "confidence_P": 1.0
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 244,
+            "mean_pct": 2.12,
+            "median_pct": 2.34,
+            "win_rate_pct": 58.2
+          },
+          "random": {
+            "n": 36690,
+            "mean_pct": 1.42,
+            "median_pct": 1.12,
+            "win_rate_pct": 56.0
+          },
+          "confidence_P": 0.965,
+          "verdict": "PASS"
+        },
+        "42d_is": {
+          "signal": {
+            "n": 139,
+            "mean_pct": 10.06,
+            "median_pct": 10.1,
+            "win_rate_pct": 75.5
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 3.84,
+            "median_pct": 3.77,
+            "win_rate_pct": 66.8
+          },
+          "confidence_P": 1.0
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 240,
+            "mean_pct": 5.31,
+            "median_pct": 5.06,
+            "win_rate_pct": 60.8
+          },
+          "random": {
+            "n": 36060,
+            "mean_pct": 3.08,
+            "median_pct": 2.35,
+            "win_rate_pct": 58.7
+          },
+          "confidence_P": 0.9975,
+          "verdict": "PASS"
+        },
+        "63d_is": {
+          "signal": {
+            "n": 139,
+            "mean_pct": 16.36,
+            "median_pct": 16.35,
+            "win_rate_pct": 82.0
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 5.77,
+            "median_pct": 5.41,
+            "win_rate_pct": 69.6
+          },
+          "confidence_P": 1.0
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 234,
+            "mean_pct": 7.37,
+            "median_pct": 7.3,
+            "win_rate_pct": 62.8
+          },
+          "random": {
+            "n": 35430,
+            "mean_pct": 4.76,
+            "median_pct": 3.61,
+            "win_rate_pct": 60.6
+          },
+          "confidence_P": 0.9983,
+          "verdict": "PASS"
+        }
+      }
+    },
+    "a2020_base_window": {
+      "20pct": {
+        "21d_is": {
+          "signal": {
+            "n": 114,
+            "mean_pct": 7.63,
+            "median_pct": 7.98,
+            "win_rate_pct": 74.6
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 1.88,
+            "median_pct": 1.93,
+            "win_rate_pct": 62.9
+          },
+          "confidence_P": 1.0
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 363,
+            "mean_pct": 2.12,
+            "median_pct": 2.95,
+            "win_rate_pct": 60.6
+          },
+          "random": {
+            "n": 36690,
+            "mean_pct": 1.42,
+            "median_pct": 1.12,
+            "win_rate_pct": 56.0
+          },
+          "confidence_P": 0.9974,
+          "verdict": "PASS"
+        },
+        "42d_is": {
+          "signal": {
+            "n": 114,
+            "mean_pct": 13.8,
+            "median_pct": 14.5,
+            "win_rate_pct": 84.2
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 3.84,
+            "median_pct": 3.77,
+            "win_rate_pct": 66.8
+          },
+          "confidence_P": 1.0
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 351,
+            "mean_pct": 5.89,
+            "median_pct": 6.66,
+            "win_rate_pct": 68.4
+          },
+          "random": {
+            "n": 36060,
+            "mean_pct": 3.08,
+            "median_pct": 2.35,
+            "win_rate_pct": 58.7
+          },
+          "confidence_P": 1.0,
+          "verdict": "PASS"
+        },
+        "63d_is": {
+          "signal": {
+            "n": 114,
+            "mean_pct": 20.34,
+            "median_pct": 20.89,
+            "win_rate_pct": 87.7
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 5.77,
+            "median_pct": 5.41,
+            "win_rate_pct": 69.6
+          },
+          "confidence_P": 1.0
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 342,
+            "mean_pct": 7.83,
+            "median_pct": 8.03,
+            "win_rate_pct": 67.5
+          },
+          "random": {
+            "n": 35430,
+            "mean_pct": 4.76,
+            "median_pct": 3.61,
+            "win_rate_pct": 60.6
+          },
+          "confidence_P": 0.9999,
+          "verdict": "PASS"
+        }
+      },
+      "25pct": {
+        "21d_is": {
+          "signal": {
+            "n": 87,
+            "mean_pct": 10.27,
+            "median_pct": 12.43,
+            "win_rate_pct": 78.2
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 1.88,
+            "median_pct": 1.93,
+            "win_rate_pct": 62.9
+          },
+          "confidence_P": 1.0
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 244,
+            "mean_pct": 2.12,
+            "median_pct": 2.34,
+            "win_rate_pct": 58.2
+          },
+          "random": {
+            "n": 36690,
+            "mean_pct": 1.42,
+            "median_pct": 1.12,
+            "win_rate_pct": 56.0
+          },
+          "confidence_P": 0.965,
+          "verdict": "PASS"
+        },
+        "42d_is": {
+          "signal": {
+            "n": 87,
+            "mean_pct": 14.6,
+            "median_pct": 15.28,
+            "win_rate_pct": 80.5
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 3.84,
+            "median_pct": 3.77,
+            "win_rate_pct": 66.8
+          },
+          "confidence_P": 1.0
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 240,
+            "mean_pct": 5.31,
+            "median_pct": 5.06,
+            "win_rate_pct": 60.8
+          },
+          "random": {
+            "n": 36060,
+            "mean_pct": 3.08,
+            "median_pct": 2.35,
+            "win_rate_pct": 58.7
+          },
+          "confidence_P": 0.9975,
+          "verdict": "PASS"
+        },
+        "63d_is": {
+          "signal": {
+            "n": 87,
+            "mean_pct": 22.04,
+            "median_pct": 24.07,
+            "win_rate_pct": 86.2
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 5.77,
+            "median_pct": 5.41,
+            "win_rate_pct": 69.6
+          },
+          "confidence_P": 1.0
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 234,
+            "mean_pct": 7.37,
+            "median_pct": 7.3,
+            "win_rate_pct": 62.8
+          },
+          "random": {
+            "n": 35430,
+            "mean_pct": 4.76,
+            "median_pct": 3.61,
+            "win_rate_pct": 60.6
+          },
+          "confidence_P": 0.9983,
+          "verdict": "PASS"
+        }
+      }
+    },
+    "b_cheap": {
+      "20pct": {
+        "21d_is": {
+          "signal": {
+            "n": 93,
+            "mean_pct": 5.07,
+            "median_pct": 5.87,
+            "win_rate_pct": 72.0
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 1.88,
+            "median_pct": 1.93,
+            "win_rate_pct": 62.9
+          },
+          "confidence_P": 1.0
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 141,
+            "mean_pct": 0.8,
+            "median_pct": 0.6,
+            "win_rate_pct": 51.8
+          },
+          "random": {
+            "n": 36690,
+            "mean_pct": 1.42,
+            "median_pct": 1.12,
+            "win_rate_pct": 56.0
+          },
+          "confidence_P": 0.0969,
+          "verdict": "FAIL"
+        },
+        "42d_is": {
+          "signal": {
+            "n": 93,
+            "mean_pct": 8.15,
+            "median_pct": 9.83,
+            "win_rate_pct": 76.3
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 3.84,
+            "median_pct": 3.77,
+            "win_rate_pct": 66.8
+          },
+          "confidence_P": 1.0
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 131,
+            "mean_pct": 4.92,
+            "median_pct": 5.35,
+            "win_rate_pct": 60.3
+          },
+          "random": {
+            "n": 36060,
+            "mean_pct": 3.08,
+            "median_pct": 2.35,
+            "win_rate_pct": 58.7
+          },
+          "confidence_P": 0.834,
+          "verdict": "INCONCLUSIVE"
+        },
+        "63d_is": {
+          "signal": {
+            "n": 93,
+            "mean_pct": 11.54,
+            "median_pct": 13.04,
+            "win_rate_pct": 78.5
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 5.77,
+            "median_pct": 5.41,
+            "win_rate_pct": 69.6
+          },
+          "confidence_P": 1.0
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 128,
+            "mean_pct": 7.27,
+            "median_pct": 6.8,
+            "win_rate_pct": 60.9
+          },
+          "random": {
+            "n": 35430,
+            "mean_pct": 4.76,
+            "median_pct": 3.61,
+            "win_rate_pct": 60.6
+          },
+          "confidence_P": 0.659,
+          "verdict": "INCONCLUSIVE"
+        }
+      },
+      "25pct": {
+        "21d_is": {
+          "signal": {
+            "n": 56,
+            "mean_pct": 5.07,
+            "median_pct": 5.65,
+            "win_rate_pct": 64.3
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 1.88,
+            "median_pct": 1.93,
+            "win_rate_pct": 62.9
+          },
+          "confidence_P": 0.9984
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 94,
+            "mean_pct": 2.16,
+            "median_pct": 3.06,
+            "win_rate_pct": 59.6
+          },
+          "random": {
+            "n": 36690,
+            "mean_pct": 1.42,
+            "median_pct": 1.12,
+            "win_rate_pct": 56.0
+          },
+          "confidence_P": 0.9005,
+          "verdict": "INCONCLUSIVE"
+        },
+        "42d_is": {
+          "signal": {
+            "n": 56,
+            "mean_pct": 8.35,
+            "median_pct": 8.89,
+            "win_rate_pct": 76.8
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 3.84,
+            "median_pct": 3.77,
+            "win_rate_pct": 66.8
+          },
+          "confidence_P": 0.9959
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 90,
+            "mean_pct": 5.54,
+            "median_pct": 4.74,
+            "win_rate_pct": 57.8
+          },
+          "random": {
+            "n": 36060,
+            "mean_pct": 3.08,
+            "median_pct": 2.35,
+            "win_rate_pct": 58.7
+          },
+          "confidence_P": 0.7723,
+          "verdict": "INCONCLUSIVE"
+        },
+        "63d_is": {
+          "signal": {
+            "n": 56,
+            "mean_pct": 12.52,
+            "median_pct": 13.87,
+            "win_rate_pct": 85.7
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 5.77,
+            "median_pct": 5.41,
+            "win_rate_pct": 69.6
+          },
+          "confidence_P": 0.9998
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 88,
+            "mean_pct": 7.32,
+            "median_pct": 2.22,
+            "win_rate_pct": 55.7
+          },
+          "random": {
+            "n": 35430,
+            "mean_pct": 4.76,
+            "median_pct": 3.61,
+            "win_rate_pct": 60.6
+          },
+          "confidence_P": 0.094,
+          "verdict": "FAIL"
+        }
+      }
+    },
+    "c_earnings": {
+      "20pct": {
+        "21d_is": {
+          "signal": {
+            "n": 178,
+            "mean_pct": 6.17,
+            "median_pct": 6.06,
+            "win_rate_pct": 73.6
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 1.88,
+            "median_pct": 1.93,
+            "win_rate_pct": 62.9
+          },
+          "confidence_P": 1.0
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 305,
+            "mean_pct": 1.66,
+            "median_pct": 2.21,
+            "win_rate_pct": 57.7
+          },
+          "random": {
+            "n": 36690,
+            "mean_pct": 1.42,
+            "median_pct": 1.12,
+            "win_rate_pct": 56.0
+          },
+          "confidence_P": 0.9099,
+          "verdict": "INCONCLUSIVE"
+        },
+        "42d_is": {
+          "signal": {
+            "n": 178,
+            "mean_pct": 9.57,
+            "median_pct": 11.43,
+            "win_rate_pct": 76.4
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 3.84,
+            "median_pct": 3.77,
+            "win_rate_pct": 66.8
+          },
+          "confidence_P": 1.0
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 293,
+            "mean_pct": 5.38,
+            "median_pct": 5.88,
+            "win_rate_pct": 64.8
+          },
+          "random": {
+            "n": 36060,
+            "mean_pct": 3.08,
+            "median_pct": 2.35,
+            "win_rate_pct": 58.7
+          },
+          "confidence_P": 0.9995,
+          "verdict": "PASS"
+        },
+        "63d_is": {
+          "signal": {
+            "n": 178,
+            "mean_pct": 14.27,
+            "median_pct": 15.1,
+            "win_rate_pct": 82.0
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 5.77,
+            "median_pct": 5.41,
+            "win_rate_pct": 69.6
+          },
+          "confidence_P": 1.0
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 284,
+            "mean_pct": 7.06,
+            "median_pct": 7.0,
+            "win_rate_pct": 64.4
+          },
+          "random": {
+            "n": 35430,
+            "mean_pct": 4.76,
+            "median_pct": 3.61,
+            "win_rate_pct": 60.6
+          },
+          "confidence_P": 0.9874,
+          "verdict": "PASS"
+        }
+      },
+      "25pct": {
+        "21d_is": {
+          "signal": {
+            "n": 91,
+            "mean_pct": 7.36,
+            "median_pct": 8.82,
+            "win_rate_pct": 71.4
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 1.88,
+            "median_pct": 1.93,
+            "win_rate_pct": 62.9
+          },
+          "confidence_P": 1.0
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 205,
+            "mean_pct": 1.19,
+            "median_pct": 1.33,
+            "win_rate_pct": 55.6
+          },
+          "random": {
+            "n": 36690,
+            "mean_pct": 1.42,
+            "median_pct": 1.12,
+            "win_rate_pct": 56.0
+          },
+          "confidence_P": 0.6563,
+          "verdict": "INCONCLUSIVE"
+        },
+        "42d_is": {
+          "signal": {
+            "n": 91,
+            "mean_pct": 12.09,
+            "median_pct": 11.63,
+            "win_rate_pct": 82.4
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 3.84,
+            "median_pct": 3.77,
+            "win_rate_pct": 66.8
+          },
+          "confidence_P": 1.0
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 201,
+            "mean_pct": 4.14,
+            "median_pct": 2.65,
+            "win_rate_pct": 55.7
+          },
+          "random": {
+            "n": 36060,
+            "mean_pct": 3.08,
+            "median_pct": 2.35,
+            "win_rate_pct": 58.7
+          },
+          "confidence_P": 0.7184,
+          "verdict": "INCONCLUSIVE"
+        },
+        "63d_is": {
+          "signal": {
+            "n": 91,
+            "mean_pct": 17.4,
+            "median_pct": 16.63,
+            "win_rate_pct": 90.1
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 5.77,
+            "median_pct": 5.41,
+            "win_rate_pct": 69.6
+          },
+          "confidence_P": 1.0
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 196,
+            "mean_pct": 6.46,
+            "median_pct": 4.5,
+            "win_rate_pct": 59.2
+          },
+          "random": {
+            "n": 35430,
+            "mean_pct": 4.76,
+            "median_pct": 3.61,
+            "win_rate_pct": 60.6
+          },
+          "confidence_P": 0.8303,
+          "verdict": "INCONCLUSIVE"
+        }
+      }
+    },
+    "d_no_congress_exit": {
+      "20pct": {
+        "21d_is": {
+          "signal": {
+            "n": 66,
+            "mean_pct": 6.5,
+            "median_pct": 8.45,
+            "win_rate_pct": 69.7
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 1.88,
+            "median_pct": 1.93,
+            "win_rate_pct": 62.9
+          },
+          "confidence_P": 1.0
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 166,
+            "mean_pct": 2.46,
+            "median_pct": 3.19,
+            "win_rate_pct": 63.3
+          },
+          "random": {
+            "n": 36690,
+            "mean_pct": 1.42,
+            "median_pct": 1.12,
+            "win_rate_pct": 56.0
+          },
+          "confidence_P": 0.9859,
+          "verdict": "PASS"
+        },
+        "42d_is": {
+          "signal": {
+            "n": 66,
+            "mean_pct": 12.28,
+            "median_pct": 15.08,
+            "win_rate_pct": 81.8
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 3.84,
+            "median_pct": 3.77,
+            "win_rate_pct": 66.8
+          },
+          "confidence_P": 1.0
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 154,
+            "mean_pct": 5.98,
+            "median_pct": 8.33,
+            "win_rate_pct": 67.5
+          },
+          "random": {
+            "n": 36060,
+            "mean_pct": 3.08,
+            "median_pct": 2.35,
+            "win_rate_pct": 58.7
+          },
+          "confidence_P": 0.9999,
+          "verdict": "PASS"
+        },
+        "63d_is": {
+          "signal": {
+            "n": 66,
+            "mean_pct": 17.4,
+            "median_pct": 18.27,
+            "win_rate_pct": 84.8
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 5.77,
+            "median_pct": 5.41,
+            "win_rate_pct": 69.6
+          },
+          "confidence_P": 1.0
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 145,
+            "mean_pct": 7.1,
+            "median_pct": 7.75,
+            "win_rate_pct": 66.9
+          },
+          "random": {
+            "n": 35430,
+            "mean_pct": 4.76,
+            "median_pct": 3.61,
+            "win_rate_pct": 60.6
+          },
+          "confidence_P": 0.9862,
+          "verdict": "PASS"
+        }
+      },
+      "25pct": {
+        "21d_is": {
+          "signal": {
+            "n": 36,
+            "mean_pct": 12.66,
+            "median_pct": 14.3,
+            "win_rate_pct": 86.1
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 1.88,
+            "median_pct": 1.93,
+            "win_rate_pct": 62.9
+          },
+          "confidence_P": 1.0
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 104,
+            "mean_pct": 1.91,
+            "median_pct": 3.2,
+            "win_rate_pct": 57.7
+          },
+          "random": {
+            "n": 36690,
+            "mean_pct": 1.42,
+            "median_pct": 1.12,
+            "win_rate_pct": 56.0
+          },
+          "confidence_P": 0.949,
+          "verdict": "INCONCLUSIVE"
+        },
+        "42d_is": {
+          "signal": {
+            "n": 36,
+            "mean_pct": 18.76,
+            "median_pct": 22.56,
+            "win_rate_pct": 88.9
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 3.84,
+            "median_pct": 3.77,
+            "win_rate_pct": 66.8
+          },
+          "confidence_P": 1.0
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 100,
+            "mean_pct": 5.64,
+            "median_pct": 5.74,
+            "win_rate_pct": 60.0
+          },
+          "random": {
+            "n": 36060,
+            "mean_pct": 3.08,
+            "median_pct": 2.35,
+            "win_rate_pct": 58.7
+          },
+          "confidence_P": 0.9561,
+          "verdict": "PASS"
+        },
+        "63d_is": {
+          "signal": {
+            "n": 36,
+            "mean_pct": 25.83,
+            "median_pct": 27.89,
+            "win_rate_pct": 97.2
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 5.77,
+            "median_pct": 5.41,
+            "win_rate_pct": 69.6
+          },
+          "confidence_P": 1.0
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 94,
+            "mean_pct": 6.1,
+            "median_pct": 6.8,
+            "win_rate_pct": 58.5
+          },
+          "random": {
+            "n": 35430,
+            "mean_pct": 4.76,
+            "median_pct": 3.61,
+            "win_rate_pct": 60.6
+          },
+          "confidence_P": 0.8481,
+          "verdict": "INCONCLUSIVE"
+        }
+      }
+    },
+    "e_all_filters": {
+      "20pct": {
+        "21d_is": {
+          "signal": {
+            "n": 14,
+            "mean_pct": 7.94,
+            "median_pct": 9.45,
+            "win_rate_pct": 71.4
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 1.88,
+            "median_pct": 1.93,
+            "win_rate_pct": 62.9
+          },
+          "confidence_P": 0.9999
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 60,
+            "mean_pct": -0.7,
+            "median_pct": -1.38,
+            "win_rate_pct": 46.7
+          },
+          "random": {
+            "n": 36690,
+            "mean_pct": 1.42,
+            "median_pct": 1.12,
+            "win_rate_pct": 56.0
+          },
+          "confidence_P": 0.0108,
+          "verdict": "FAIL"
+        },
+        "42d_is": {
+          "signal": {
+            "n": 14,
+            "mean_pct": 13.22,
+            "median_pct": 12.67,
+            "win_rate_pct": 85.7
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 3.84,
+            "median_pct": 3.77,
+            "win_rate_pct": 66.8
+          },
+          "confidence_P": 0.9995
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 50,
+            "mean_pct": 1.5,
+            "median_pct": 0.92,
+            "win_rate_pct": 50.0
+          },
+          "random": {
+            "n": 36060,
+            "mean_pct": 3.08,
+            "median_pct": 2.35,
+            "win_rate_pct": 58.7
+          },
+          "confidence_P": 0.076,
+          "verdict": "FAIL"
+        },
+        "63d_is": {
+          "signal": {
+            "n": 14,
+            "mean_pct": 13.86,
+            "median_pct": 16.62,
+            "win_rate_pct": 71.4
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 5.77,
+            "median_pct": 5.41,
+            "win_rate_pct": 69.6
+          },
+          "confidence_P": 0.9996
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 47,
+            "mean_pct": 4.52,
+            "median_pct": 5.04,
+            "win_rate_pct": 59.6
+          },
+          "random": {
+            "n": 35430,
+            "mean_pct": 4.76,
+            "median_pct": 3.61,
+            "win_rate_pct": 60.6
+          },
+          "confidence_P": 0.3025,
+          "verdict": "FAIL"
+        }
+      },
+      "25pct": {
+        "21d_is": {
+          "signal": {
+            "n": 6,
+            "mean_pct": 18.08,
+            "median_pct": 21.89,
+            "win_rate_pct": 83.3
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 1.88,
+            "median_pct": 1.93,
+            "win_rate_pct": 62.9
+          },
+          "confidence_P": 1.0
+        },
+        "21d_oos": {
+          "signal": {
+            "n": 47,
+            "mean_pct": -2.03,
+            "median_pct": -1.79,
+            "win_rate_pct": 48.9
+          },
+          "random": {
+            "n": 36690,
+            "mean_pct": 1.42,
+            "median_pct": 1.12,
+            "win_rate_pct": 56.0
+          },
+          "confidence_P": 0.0237,
+          "verdict": "FAIL"
+        },
+        "42d_is": {
+          "signal": {
+            "n": 6,
+            "mean_pct": 18.8,
+            "median_pct": 21.54,
+            "win_rate_pct": 83.3
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 3.84,
+            "median_pct": 3.77,
+            "win_rate_pct": 66.8
+          },
+          "confidence_P": 1.0
+        },
+        "42d_oos": {
+          "signal": {
+            "n": 43,
+            "mean_pct": 2.77,
+            "median_pct": 2.04,
+            "win_rate_pct": 55.8
+          },
+          "random": {
+            "n": 36060,
+            "mean_pct": 3.08,
+            "median_pct": 2.35,
+            "win_rate_pct": 58.7
+          },
+          "confidence_P": 0.2754,
+          "verdict": "FAIL"
+        },
+        "63d_is": {
+          "signal": {
+            "n": 6,
+            "mean_pct": 23.3,
+            "median_pct": 25.23,
+            "win_rate_pct": 100.0
+          },
+          "random": {
+            "n": 45660,
+            "mean_pct": 5.77,
+            "median_pct": 5.41,
+            "win_rate_pct": 69.6
+          },
+          "confidence_P": 1.0
+        },
+        "63d_oos": {
+          "signal": {
+            "n": 41,
+            "mean_pct": 2.1,
+            "median_pct": -2.05,
+            "win_rate_pct": 43.9
+          },
+          "random": {
+            "n": 35430,
+            "mean_pct": 4.76,
+            "median_pct": 3.61,
+            "win_rate_pct": 60.6
+          },
+          "confidence_P": 0.0169,
+          "verdict": "FAIL"
+        }
+      }
+    }
+  }
+}
