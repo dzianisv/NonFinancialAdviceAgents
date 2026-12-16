@@ -14,13 +14,14 @@ Do the knife-test filters themselves help, hurt, or neither?
   resamples batched by 1,000, stratified by ticker.
 - Variants: (a) base; (b) base + trailing PEG < 1 at entry (Suite 2
   method, point-in-time reported EPS); (c) base + TTM EPS YoY ≥ 0 at
-  entry (point-in-time; TTM ≤ 0 or missing = not holding); (d) base +
+  entry (point-in-time; TTM ≤ 0, prior-year TTM ≤ 0, or missing =
+  not holding); (d) base +
   no House PTR member sell filing in prior 45 days (Suite 4 cache,
   entries ≥ 2020-02-16 only — cache starts 2020-01-02; OOS entries are
   all ≥ 2022 so OOS comparison vs base is same-window); (e) all filters.
 - Verdict: PASS P ≥ 0.95 + OOS median > random + n ≥ 20; FAIL P ≤ 0.50
   or median < random; else INCONCLUSIVE.
-- Script: `knife_stack_backtest.py`. Results:
+- Script: `test.py`. Results:
   `knife-stack-backtest-2026-12-16.json`. Chart:
   `report/img/knife-stack-oos-42d-median.png`.
 
