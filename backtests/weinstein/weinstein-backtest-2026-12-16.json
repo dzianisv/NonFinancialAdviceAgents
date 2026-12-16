@@ -1,0 +1,642 @@
+{
+  "suite": "weinstein",
+  "question": "Does Weinstein stage timing have edge? Powered rerun of Suite 3 (30 names, underpowered).",
+  "book": "Stan Weinstein, Secrets for Profiting in Bull and Bear Markets \u2014 stage analysis, 30-week MA.",
+  "universe": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AVGO",
+    "GOOGL",
+    "META",
+    "AMZN",
+    "NFLX",
+    "CRM",
+    "ORCL",
+    "ADBE",
+    "AMD",
+    "INTC",
+    "CSCO",
+    "IBM",
+    "QCOM",
+    "TXN",
+    "AMAT",
+    "MU",
+    "ADI",
+    "LRCX",
+    "KLAC",
+    "SNPS",
+    "CDNS",
+    "INTU",
+    "NOW",
+    "PANW",
+    "CRWD",
+    "DIS",
+    "JPM",
+    "BAC",
+    "GS",
+    "MS",
+    "WFC",
+    "C",
+    "AXP",
+    "SCHW",
+    "BLK",
+    "SPGI",
+    "CME",
+    "ICE",
+    "PGR",
+    "TRV",
+    "CB",
+    "UNH",
+    "JNJ",
+    "LLY",
+    "ABBV",
+    "MRK",
+    "PFE",
+    "AMGN",
+    "GILD",
+    "ISRG",
+    "TMO",
+    "DHR",
+    "ABT",
+    "BMY",
+    "CVS",
+    "HD",
+    "WMT",
+    "PG",
+    "PEP",
+    "COST",
+    "MCD",
+    "NKE",
+    "SBUX",
+    "LOW",
+    "TGT",
+    "TJX",
+    "BKNG",
+    "MAR",
+    "GM",
+    "F",
+    "CAT",
+    "HON",
+    "GE",
+    "RTX",
+    "UNP",
+    "UPS",
+    "DE",
+    "MMM",
+    "BA",
+    "LMT",
+    "XOM",
+    "CVX",
+    "COP",
+    "SLB",
+    "EOG",
+    "LIN",
+    "NEE",
+    "DUK",
+    "SO",
+    "WM",
+    "CMCSA",
+    "T",
+    "VZ",
+    "MA",
+    "V",
+    "PYPL",
+    "ACN"
+  ],
+  "universe_rule": "100 of today's largest/most liquid US names across sectors, long history. NOT point-in-time membership (unavailable free): survivorship/hindsight bias present, returns inflated.",
+  "missing_tickers": [],
+  "method": "Weekly W-FRI bars, MA30, slope=MA30/MA30-10w-1. stage2_base: cross above MA30 after >=4w below, slope >-0.5%. stage2_dip: same, 1-3w below. full_rule: base + breakout-week volume > prior-12w mean + 26w RS vs SPY >0 + SPY above rising MA30. stage4_exit: first weekly close below falling MA30 (slope <-0.5%) after prior week at/above. Entry next trading day close after signal week. Horizons 21/42/63/126d (126d: Weinstein is months-scale). 5bps cost both legs. IS <2022, OOS >=2022 headline. Random same-stock same-horizon benchmark, stratified bootstrap P, 10,000 resamples batched by 1,000.",
+  "verdict_rule": "Buy signals PASS P>=0.95 + median>random + n>=20 OOS; FAIL P<=0.50 or median<random; else INCONCLUSIVE. stage4_exit inverted: PASS P<=0.05 + median<random + n>=20; FAIL P>=0.50 or median>random; else INCONCLUSIVE.",
+  "entry_counts": {
+    "stage2_base": {
+      "is": 549,
+      "oos": 224
+    },
+    "stage2_dip": {
+      "is": 1218,
+      "oos": 438
+    },
+    "full_rule": {
+      "is": 26,
+      "oos": 11
+    },
+    "stage4_exit": {
+      "is": 536,
+      "oos": 403
+    }
+  },
+  "signals": {
+    "stage2_base": {
+      "21d_is": {
+        "signal": {
+          "n": 549,
+          "median_pct": 2.0,
+          "mean_pct": 1.81,
+          "win_rate_pct": 63.2
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 1.61,
+          "mean_pct": 1.61,
+          "win_rate_pct": 60.6
+        },
+        "confidence_P": 0.9229
+      },
+      "21d_oos": {
+        "signal": {
+          "n": 223,
+          "median_pct": 1.33,
+          "mean_pct": 1.7,
+          "win_rate_pct": 56.1
+        },
+        "random": {
+          "n": 122300,
+          "median_pct": 0.86,
+          "mean_pct": 1.19,
+          "win_rate_pct": 54.5
+        },
+        "confidence_P": 0.7592,
+        "verdict": "INCONCLUSIVE"
+      },
+      "42d_is": {
+        "signal": {
+          "n": 549,
+          "median_pct": 3.24,
+          "mean_pct": 3.38,
+          "win_rate_pct": 65.4
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 3.09,
+          "mean_pct": 3.25,
+          "win_rate_pct": 64.2
+        },
+        "confidence_P": 0.671
+      },
+      "42d_oos": {
+        "signal": {
+          "n": 217,
+          "median_pct": 2.54,
+          "mean_pct": 2.91,
+          "win_rate_pct": 58.5
+        },
+        "random": {
+          "n": 120200,
+          "median_pct": 1.78,
+          "mean_pct": 2.56,
+          "win_rate_pct": 56.4
+        },
+        "confidence_P": 0.7909,
+        "verdict": "INCONCLUSIVE"
+      },
+      "63d_is": {
+        "signal": {
+          "n": 549,
+          "median_pct": 4.89,
+          "mean_pct": 4.59,
+          "win_rate_pct": 68.3
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 4.63,
+          "mean_pct": 4.85,
+          "win_rate_pct": 66.8
+        },
+        "confidence_P": 0.7467
+      },
+      "63d_oos": {
+        "signal": {
+          "n": 212,
+          "median_pct": 3.15,
+          "mean_pct": 4.36,
+          "win_rate_pct": 59.0
+        },
+        "random": {
+          "n": 118100,
+          "median_pct": 2.7,
+          "mean_pct": 3.91,
+          "win_rate_pct": 58.0
+        },
+        "confidence_P": 0.6576,
+        "verdict": "INCONCLUSIVE"
+      },
+      "126d_is": {
+        "signal": {
+          "n": 549,
+          "median_pct": 8.79,
+          "mean_pct": 9.91,
+          "win_rate_pct": 74.3
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 8.48,
+          "mean_pct": 9.72,
+          "win_rate_pct": 71.8
+        },
+        "confidence_P": 0.7537
+      },
+      "126d_oos": {
+        "signal": {
+          "n": 198,
+          "median_pct": 4.36,
+          "mean_pct": 7.46,
+          "win_rate_pct": 63.1
+        },
+        "random": {
+          "n": 111800,
+          "median_pct": 6.19,
+          "mean_pct": 8.84,
+          "win_rate_pct": 63.8
+        },
+        "confidence_P": 0.0905,
+        "verdict": "FAIL"
+      }
+    },
+    "stage2_dip": {
+      "21d_is": {
+        "signal": {
+          "n": 1218,
+          "median_pct": 1.67,
+          "mean_pct": 1.3,
+          "win_rate_pct": 62.1
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 1.61,
+          "mean_pct": 1.61,
+          "win_rate_pct": 60.6
+        },
+        "confidence_P": 0.6475
+      },
+      "21d_oos": {
+        "signal": {
+          "n": 430,
+          "median_pct": 0.65,
+          "mean_pct": 0.94,
+          "win_rate_pct": 52.6
+        },
+        "random": {
+          "n": 122300,
+          "median_pct": 0.86,
+          "mean_pct": 1.19,
+          "win_rate_pct": 54.5
+        },
+        "confidence_P": 0.2922,
+        "verdict": "FAIL"
+      },
+      "42d_is": {
+        "signal": {
+          "n": 1218,
+          "median_pct": 3.33,
+          "mean_pct": 3.23,
+          "win_rate_pct": 66.3
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 3.09,
+          "mean_pct": 3.25,
+          "win_rate_pct": 64.2
+        },
+        "confidence_P": 0.8395
+      },
+      "42d_oos": {
+        "signal": {
+          "n": 420,
+          "median_pct": 2.78,
+          "mean_pct": 2.18,
+          "win_rate_pct": 58.3
+        },
+        "random": {
+          "n": 120200,
+          "median_pct": 1.78,
+          "mean_pct": 2.56,
+          "win_rate_pct": 56.4
+        },
+        "confidence_P": 0.9296,
+        "verdict": "INCONCLUSIVE"
+      },
+      "63d_is": {
+        "signal": {
+          "n": 1218,
+          "median_pct": 5.38,
+          "mean_pct": 5.01,
+          "win_rate_pct": 69.7
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 4.63,
+          "mean_pct": 4.85,
+          "win_rate_pct": 66.8
+        },
+        "confidence_P": 0.989
+      },
+      "63d_oos": {
+        "signal": {
+          "n": 411,
+          "median_pct": 3.98,
+          "mean_pct": 3.46,
+          "win_rate_pct": 59.1
+        },
+        "random": {
+          "n": 118100,
+          "median_pct": 2.7,
+          "mean_pct": 3.91,
+          "win_rate_pct": 58.0
+        },
+        "confidence_P": 0.9575,
+        "verdict": "PASS"
+      },
+      "126d_is": {
+        "signal": {
+          "n": 1218,
+          "median_pct": 9.1,
+          "mean_pct": 10.07,
+          "win_rate_pct": 75.6
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 8.48,
+          "mean_pct": 9.72,
+          "win_rate_pct": 71.8
+        },
+        "confidence_P": 0.9235
+      },
+      "126d_oos": {
+        "signal": {
+          "n": 389,
+          "median_pct": 5.52,
+          "mean_pct": 7.56,
+          "win_rate_pct": 66.1
+        },
+        "random": {
+          "n": 111800,
+          "median_pct": 6.19,
+          "mean_pct": 8.84,
+          "win_rate_pct": 63.8
+        },
+        "confidence_P": 0.2247,
+        "verdict": "FAIL"
+      }
+    },
+    "full_rule": {
+      "21d_is": {
+        "signal": {
+          "n": 26,
+          "median_pct": 1.74,
+          "mean_pct": 0.51,
+          "win_rate_pct": 65.4
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 1.61,
+          "mean_pct": 1.61,
+          "win_rate_pct": 60.6
+        },
+        "confidence_P": 0.4721
+      },
+      "21d_oos": {
+        "signal": {
+          "n": 11,
+          "median_pct": 3.37,
+          "mean_pct": 3.08,
+          "win_rate_pct": 63.6
+        },
+        "random": {
+          "n": 122300,
+          "median_pct": 0.86,
+          "mean_pct": 1.19,
+          "win_rate_pct": 54.5
+        },
+        "confidence_P": 0.7736,
+        "verdict": "INCONCLUSIVE"
+      },
+      "42d_is": {
+        "signal": {
+          "n": 26,
+          "median_pct": 0.16,
+          "mean_pct": -0.56,
+          "win_rate_pct": 53.8
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 3.09,
+          "mean_pct": 3.25,
+          "win_rate_pct": 64.2
+        },
+        "confidence_P": 0.0608
+      },
+      "42d_oos": {
+        "signal": {
+          "n": 10,
+          "median_pct": 0.88,
+          "mean_pct": 2.43,
+          "win_rate_pct": 60.0
+        },
+        "random": {
+          "n": 120200,
+          "median_pct": 1.78,
+          "mean_pct": 2.56,
+          "win_rate_pct": 56.4
+        },
+        "confidence_P": 0.4131,
+        "verdict": "FAIL"
+      },
+      "63d_is": {
+        "signal": {
+          "n": 26,
+          "median_pct": 0.56,
+          "mean_pct": 2.08,
+          "win_rate_pct": 53.8
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 4.63,
+          "mean_pct": 4.85,
+          "win_rate_pct": 66.8
+        },
+        "confidence_P": 0.0387
+      },
+      "63d_oos": {
+        "signal": {
+          "n": 9,
+          "median_pct": 2.58,
+          "mean_pct": 3.98,
+          "win_rate_pct": 66.7
+        },
+        "random": {
+          "n": 118100,
+          "median_pct": 2.7,
+          "mean_pct": 3.91,
+          "win_rate_pct": 58.0
+        },
+        "confidence_P": 0.5201,
+        "verdict": "FAIL"
+      },
+      "126d_is": {
+        "signal": {
+          "n": 26,
+          "median_pct": 5.56,
+          "mean_pct": 3.33,
+          "win_rate_pct": 57.7
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 8.48,
+          "mean_pct": 9.72,
+          "win_rate_pct": 71.8
+        },
+        "confidence_P": 0.116
+      },
+      "126d_oos": {
+        "signal": {
+          "n": 7,
+          "median_pct": 12.01,
+          "mean_pct": 10.12,
+          "win_rate_pct": 71.4
+        },
+        "random": {
+          "n": 111800,
+          "median_pct": 6.19,
+          "mean_pct": 8.84,
+          "win_rate_pct": 63.8
+        },
+        "confidence_P": 0.7021,
+        "verdict": "INCONCLUSIVE"
+      }
+    },
+    "stage4_exit": {
+      "21d_is": {
+        "signal": {
+          "n": 536,
+          "median_pct": 2.28,
+          "mean_pct": 2.93,
+          "win_rate_pct": 63.6
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 1.61,
+          "mean_pct": 1.61,
+          "win_rate_pct": 60.6
+        },
+        "confidence_P": 0.9958
+      },
+      "21d_oos": {
+        "signal": {
+          "n": 396,
+          "median_pct": -0.5,
+          "mean_pct": -0.53,
+          "win_rate_pct": 46.7
+        },
+        "random": {
+          "n": 122300,
+          "median_pct": 0.86,
+          "mean_pct": 1.19,
+          "win_rate_pct": 54.5
+        },
+        "confidence_P": 0.0124,
+        "verdict": "PASS"
+      },
+      "42d_is": {
+        "signal": {
+          "n": 536,
+          "median_pct": 5.61,
+          "mean_pct": 4.96,
+          "win_rate_pct": 69.0
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 3.09,
+          "mean_pct": 3.25,
+          "win_rate_pct": 64.2
+        },
+        "confidence_P": 1.0
+      },
+      "42d_oos": {
+        "signal": {
+          "n": 393,
+          "median_pct": 1.0,
+          "mean_pct": 1.28,
+          "win_rate_pct": 52.7
+        },
+        "random": {
+          "n": 120200,
+          "median_pct": 1.78,
+          "mean_pct": 2.56,
+          "win_rate_pct": 56.4
+        },
+        "confidence_P": 0.4007,
+        "verdict": "INCONCLUSIVE"
+      },
+      "63d_is": {
+        "signal": {
+          "n": 536,
+          "median_pct": 7.3,
+          "mean_pct": 7.16,
+          "win_rate_pct": 72.8
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 4.63,
+          "mean_pct": 4.85,
+          "win_rate_pct": 66.8
+        },
+        "confidence_P": 1.0
+      },
+      "63d_oos": {
+        "signal": {
+          "n": 384,
+          "median_pct": 1.09,
+          "mean_pct": 2.33,
+          "win_rate_pct": 54.2
+        },
+        "random": {
+          "n": 118100,
+          "median_pct": 2.7,
+          "mean_pct": 3.91,
+          "win_rate_pct": 58.0
+        },
+        "confidence_P": 0.1927,
+        "verdict": "INCONCLUSIVE"
+      },
+      "126d_is": {
+        "signal": {
+          "n": 536,
+          "median_pct": 13.09,
+          "mean_pct": 14.08,
+          "win_rate_pct": 78.2
+        },
+        "random": {
+          "n": 295496,
+          "median_pct": 8.48,
+          "mean_pct": 9.72,
+          "win_rate_pct": 71.8
+        },
+        "confidence_P": 1.0
+      },
+      "126d_oos": {
+        "signal": {
+          "n": 366,
+          "median_pct": 4.17,
+          "mean_pct": 6.01,
+          "win_rate_pct": 57.1
+        },
+        "random": {
+          "n": 111800,
+          "median_pct": 6.19,
+          "mean_pct": 8.84,
+          "win_rate_pct": 63.8
+        },
+        "confidence_P": 0.5667,
+        "verdict": "FAIL"
+      }
+    }
+  },
+  "caveats": [
+    "Hindsight/survivorship universe: today's leaders, no delisted names, not point-in-time membership.",
+    "Entries overlap in time (many names cross in the same market turn); pooled n overstates independent bets.",
+    "Random benchmark includes all market regimes in the split; signal entries cluster after bases/bear markets.",
+    "Volume/RS/market confirmations are one faithful reading of the book; the book also uses resistance, sector stage and stop placement, not tested here.",
+    "Adjusted prices (splits/dividends), yfinance."
+  ]
+}
