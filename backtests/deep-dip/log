@@ -1,0 +1,18 @@
+# deep-dip — run log
+Date: 2026-12-16 (original run + chart-layout conversion)
+Command (results): python3 test.py
+Command (chart):   python3 test.py --chart
+Strategy (chart line): buy -30% dip, hold 126d
+Universe: 30-name universe; IS < 2022-01-01, OOS >= 2022-01-01; cost 5bps;
+benchmarks: random-day (tables above/in readme), buy-and-hold, S&P 500 (VOO).
+Results JSON: deep-dip-2026-12-16.json
+Verdict/tables: readme.md (audited Dec 16; conversion changed no numbers).
+
+## Chart run output (2026-12-16)
+chart: /home/hatch/workspace/backtest/backtests/deep-dip/img/chart.webp
+entries total=285 oos=161 hold=126d
+Strategy: buy -30% dip, hold 126d: CAGR full +18.96% OOS +14.69% final $6.69
+Buy-and-hold: 30-name universe equal-weight: CAGR full +20.69% OOS +15.44% final $7.84
+S&P 500 (VOO): CAGR full +13.73% OOS +9.35% final $4.09
+beta/alpha vs VOO (full, daily, rf=0, n=2755): beta 1.095 alpha +5.61%/yr
+beta/alpha vs VOO (OOS, daily, rf=0, n=1244): beta 1.156 alpha +5.65%/yr
