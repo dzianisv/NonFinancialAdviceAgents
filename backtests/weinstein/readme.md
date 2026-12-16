@@ -148,3 +148,31 @@ and SPY stage at the signal Friday; trailing partial week dropped.
 - Volume/RS/market confirmations are one faithful reading of the book;
   resistance levels, sector stage, and stop placement are not tested.
 - Adjusted prices (splits/dividends), yfinance, downloaded Dec 16, 2026.
+
+## Chart, beta/alpha (backtest skill layout, Dec 16 2026)
+
+![Equity curves](img/chart.webp)
+
+Strategy line: Stage 2 base breakout, hold 63d. Pooled suites: equal-weight portfolio of open
+signal positions (fully invested when >=1 position open, cash 0%
+otherwise), entry at signal close, 5bps per entry. Buy-and-hold line:
+100-name universe equal-weight, daily rebalanced (SMH itself for public-smh suites).
+S&P 500 line: VOO. Log scale, IS/OOS boundary 2022-01-01 marked.
+Hindsight universe caveat applies to all three lines' levels; alpha vs
+VOO partly reflects universe tilt, not only signal skill.
+
+| Line | CAGR full | CAGR OOS |
+|---|---:|---:|
+| Strategy: Stage 2 base breakout, hold 63d | +18.19% | +13.08% |
+| Buy-and-hold: 100-name universe equal-weight | +19.23% | +13.09% |
+| S&P 500 (VOO) | +13.98% | +9.35% |
+
+### Beta/alpha vs S&P 500 (VOO, daily returns, rf=0)
+
+| Period | Beta | Alpha (ann.) | Days |
+|---|---:|---:|---:|
+| Full | 0.874 | +5.59% | 4093 |
+| OOS | 0.745 | +5.98% | 1244 |
+
+Run: `python3 test.py` (results) / `python3 test.py --chart`
+(img/chart.webp + beta/alpha). Run input/output in `log`.
