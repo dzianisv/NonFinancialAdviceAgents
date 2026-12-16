@@ -28,7 +28,7 @@ You are an evaluator that tests a financial skill by running the skill itself on
 - `universe`: tickers (default: the 30-name plan universe in `backtests/PLAN.md`).
 - `window`: months (default: 10 years = 120 monthly packets).
 - `horizons`: 21/42/63 trading days.
-- `benchmark`: buying the same stock on a random day, same horizon.
+- `benchmark`: three benchmarks, always — (a) buying the same stock on a random day, same horizon; (b) buy-and-hold of the asset; (c) S&P 500 (VOO/SPY, state which). CAGR or win-rate without benchmark is not a result and is never presented as one (Den, Dec 16, 2026, after the Public SMH mistake: a strategy presented as "works" on CAGR/win-rate alone, best-of-46 selection, no benchmark, no OOS; house-standard rerun: FAIL).
 
 ## The skill contract (record before building packets)
 
@@ -56,8 +56,10 @@ Example (stocks-report): inputs = prices, filings (13F/PTR/OGE), options chains,
              (first close after M + horizon, 5 bps cost). Random-timing benchmark.
              Bootstrap P: 10,000 resamples, batched in groups of 1,000.
 4. VERDICT   Mechanical rule from backtests/PLAN.md (below).
-5. SHIP      Results JSON + README + chart in backtests/<suite>/; push to main;
-             update the results page + the tested skill's backtest citation.
+5. SHIP      Storage layout below in backtests/<name>/ (test.py, readme.md, log,
+             img/chart.webp; results JSON beside them); commit + push to main,
+             verify origin readback; update the results page + the tested
+             skill's backtest citation.
 ```
 
 ## Packet schema
@@ -108,6 +110,15 @@ Verdict (mechanical, from `backtests/PLAN.md`): PASS if P ≥ 0.95 AND OOS media
 
 Costs: 5 bps per trade. No tuning on OOS. IS < 2022-01-01, OOS ≥ 2022-01-01, OOS is the headline.
 
+Method rules (Den, Dec 16, 2026 — no exceptions):
+
+- Benchmark always: same-asset random-day entry AND buy-and-hold of the asset AND S&P 500 (VOO/SPY, stated). A strategy that loses to buy-and-hold is failing as a return strategy whatever its win rate.
+- IS/OOS split declared before running; parameters/assets selected on IS only, judged on OOS.
+- Selection bias disclosed: if the asset or parameters were picked as best of N tried, state N and show the median of the N, not only the winner.
+- No look-ahead: signal from completed bars/filings only; entry next open/close, stated. Hindsight-universe caveat stated (today's leaders are not a point-in-time universe; returns flattered).
+- Beta and alpha vs S&P 500 computed from strategy vs index returns over the same window, reported in readme.md (full period and OOS).
+- Audit before delivery: independent recomputation of headline cells by a second code path; readme numbers match results JSON exactly.
+
 ## Rules
 
 - Isolation is the whole test. A packet containing anything published after M invalidates that month. The builder enforces the cutoff in the archive query, not in prose.
@@ -118,13 +129,21 @@ Costs: 5 bps per trade. No tuning on OOS. IS < 2022-01-01, OOS ≥ 2022-01-01, O
 - A PASS here is evidence for the `strategy-discovery-backtest` gate, not a bypass of it. Law #0 still applies: no trade reaches a live order without the gate.
 - Scripts: packet builder in Bun + TypeScript (`.agents/scripts/`, repo convention for new scripts); scoring in Python (existing `.py` backtests stay Python). Self-contained, signals on prior close only, net of costs.
 
-## Outputs
+## Outputs — storage layout (mandatory, Den Dec 16, 2026)
 
-`backtests/<skill-slug>-agent/` — `packets/` (one JSON per month), `results.json`, `README.md` (verdict tables + per-ticker + caveats), `report/img/` chart. Push to `dzianisv/NonFinancialAdviceAgents` main via the GitHub API helper. Update the results page and the tested skill's backtest citation section.
+Every backtest lives in `backtests/<name>/` in the `dzianisv/NonFinancialAdviceAgents` repo with:
+
+- `test.py` — the runnable test script (packet builder + scorer entry point; rerunning it reproduces results).
+- `readme.md` — final results recap: method, results tables (per horizon, per ticker where relevant), verdict, **beta and alpha vs S&P 500**, caveats.
+- `log` — run input and output: parameters, universe, data window, exact command, run dates, full printed output, commit hash.
+- `img/chart.webp` — **mandatory chart**: equity curves on one timeline — backtested strategy vs S&P 500 (VOO/SPY stated) vs buy-and-hold of the asset, normalized to a common start, IS/OOS boundary marked, legend with CAGR per line. The chart must show over/underperformance vs buy-and-hold and S&P 500 at a glance.
+- `results.json` may sit beside them; agent suites also keep `packets/` (one JSON per month) and verdict files.
+
+Commit and push all of it at each suite boundary via the GitHub API helper (`~/workspace/bin/commit_file.py`), verify origin readback byte-match. A backtest that exists only in chat, /tmp, or a goal folder does not count as stored. Update the results page and the tested skill's backtest citation section.
 
 ## Self-check
 
-Before finishing, verify: every packet's `as_of` is a month-end and no item in it is dated after it; every subagent saw only its packet; every verdict in the table has a forward return computed from prices after its month; the verdict rule was applied mechanically, not by judgment.
+Before finishing, verify: every packet's `as_of` is a month-end and no item in it is dated after it; every subagent saw only its packet; every verdict in the table has a forward return computed from prices after its month; the verdict rule was applied mechanically, not by judgment; benchmarks (random, buy-and-hold, S&P 500) are in the tables and on `img/chart.webp`; beta/alpha in readme.md; `log` holds run input + output; headline cells recomputed independently; all files pushed and origin-verified.
 
 ## First use (reference implementation)
 
