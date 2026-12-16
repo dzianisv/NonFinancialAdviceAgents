@@ -43,6 +43,14 @@ Loses to SMH buy-and-hold in every period, by ~16pp/year OOS. OOS it also
 loses to VOO buy-and-hold with the same drawdown. Win rate is high because
 exits cap gains at +8% while the underlying ran; cash idle 55% of the time.
 
+![Equity curves: strategy vs S&P 500 (VOO) vs SMH buy-and-hold](chart.png)
+
+Chart (`chart.png`, Den 2026-12-16 rule — strategy vs S&P 500 vs
+buy-and-hold of the asset, same period, normalized to 1.0 at 2016-01-01,
+log scale, IS/OOS boundary 2022-01-01 marked): strategy CAGR full +18.6% /
+OOS +7.4%; SMH buy-and-hold full +30.2% / OOS +23.2%; S&P 500 buy-and-hold
+(VOO) full +13.9% / OOS +9.4%.
+
 ## Selection-bias check
 
 Dec 15 46-ETF list was not saved; reran the 18 recoverable names
@@ -79,4 +87,5 @@ and cash yield, not rule change. Conclusion unchanged: far below B&H.
   (58 trades, +479.3% ex-cash vs +548.0% curve incl. SGOV) recomputed
   independently via yfinance/pandas, exact.
 
-Run: `python3 test.py` → `results.json`, `public-smh-chart.png`.
+Run: `python3 test.py` → `results.json`, `chart.png`
+(`public-smh-chart.png` is an identical copy kept for old links).
