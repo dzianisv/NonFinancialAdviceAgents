@@ -124,3 +124,31 @@ Reached within 126d of 588 episodes: −25% 326, −30% 225, −40% 75.
 - Tranche cash earns 0 (no T-bill yield), penalizing waiting;
   episodes overlap.
 - Evidence only — no buy/sell advice.
+
+## Chart, beta/alpha (backtest skill layout, Dec 16 2026)
+
+![Equity curves](img/chart.webp)
+
+Strategy line: buy -20% dip + credit widening (HYG/LQD 21d < 0), hold 126d. Pooled suites: equal-weight portfolio of open
+signal positions (fully invested when >=1 position open, cash 0%
+otherwise), entry at signal close, 5bps per entry. Buy-and-hold line:
+30-name universe equal-weight, daily rebalanced (SMH itself for public-smh suites).
+S&P 500 line: VOO. Log scale, IS/OOS boundary 2022-01-01 marked.
+Hindsight universe caveat applies to all three lines' levels; alpha vs
+VOO partly reflects universe tilt, not only signal skill.
+
+| Line | CAGR full | CAGR OOS |
+|---|---:|---:|
+| Strategy: buy -20% dip + credit widening, hold 126d | +22.38% | +35.36% |
+| Buy-and-hold: 30-name universe equal-weight | +20.25% | +15.44% |
+| S&P 500 (VOO) | +12.63% | +9.35% |
+
+### Beta/alpha vs S&P 500 (VOO, daily returns, rf=0)
+
+| Period | Beta | Alpha (ann.) | Days |
+|---|---:|---:|---:|
+| Full | 1.066 | +8.84% | 3007 |
+| OOS | 1.064 | +22.01% | 1244 |
+
+Run: `python3 test.py` (results) / `python3 test.py --chart`
+(img/chart.webp + beta/alpha). Run input/output in `log`.
