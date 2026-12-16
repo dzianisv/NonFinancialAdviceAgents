@@ -1,0 +1,18 @@
+# public-smh-improve — run log
+Date: 2026-12-16 (original run + chart-layout conversion)
+Command (results): python3 test.py
+Command (chart):   python3 test.py --chart
+Strategy (chart line): SMH dip-in-uptrend base rule (+8/-10/30 sessions, cash SGOV)
+Universe: SMH; IS < 2022-01-01, OOS >= 2022-01-01; cost 5bps;
+benchmarks: random-day (tables above/in readme), buy-and-hold, S&P 500 (VOO).
+Results JSON: results.json
+Verdict/tables: readme.md (audited Dec 16; conversion changed no numbers).
+
+## Chart run output (2026-12-16)
+chart: /home/hatch/workspace/backtest/backtests/public-smh-improve/img/chart.webp
+trades=58 time_in_market=44.9%
+beta/alpha vs VOO (full, daily, rf=0, n=2754): beta 0.491 alpha +11.97%/yr
+beta/alpha vs VOO (OOS, daily, rf=0, n=1244): beta 0.480 alpha +4.78%/yr
+Strategy: SMH dip-in-uptrend base rule: CAGR full +18.61% OOS +7.39%
+Buy-and-hold: SMH: CAGR full +30.21% OOS +23.20%
+S&P 500 (VOO): CAGR full +13.88% OOS +9.35%
