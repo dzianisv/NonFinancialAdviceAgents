@@ -1,0 +1,18 @@
+# knife-stack — run log
+Date: 2026-12-16 (original run + chart-layout conversion)
+Command (results): python3 test.py
+Command (chart):   python3 test.py --chart
+Strategy (chart line): buy -20% dip (base, no filters), hold 42d
+Universe: 30-name universe; IS < 2022-01-01, OOS >= 2022-01-01; cost 5bps;
+benchmarks: random-day (tables above/in readme), buy-and-hold, S&P 500 (VOO).
+Results JSON: knife-stack-backtest-2026-12-16.json
+Verdict/tables: readme.md (audited Dec 16; conversion changed no numbers).
+
+## Chart run output (2026-12-16)
+chart: /home/hatch/workspace/backtest/backtests/knife-stack/img/chart.webp
+entries total=634 oos=370 hold=42d
+Strategy: buy -20% dip, hold 42d (base, no filters): CAGR full +23.68% OOS +26.12% final $10.24
+Buy-and-hold: 30-name universe equal-weight: CAGR full +20.69% OOS +15.44% final $7.84
+S&P 500 (VOO): CAGR full +13.73% OOS +9.35% final $4.09
+beta/alpha vs VOO (full, daily, rf=0, n=2755): beta 1.076 alpha +9.19%/yr
+beta/alpha vs VOO (OOS, daily, rf=0, n=1244): beta 1.060 alpha +15.37%/yr
