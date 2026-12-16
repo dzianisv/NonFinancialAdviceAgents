@@ -106,3 +106,31 @@ Entry $175.1, Dec 15 close $119.22: -31.91% below entry; +46.87% needed to break
 - NVDA episode prices dividend/split-adjusted; current raw high $243.37 (Oct 6 2026) differs slightly.
 - Audit: -30% 42d OOS (n=142, median +5.32%) and conditional -25->-50% (37/388=9.5%) recomputed by independent code path, exact match.
 - Evidence only. No advice, no price prediction; distributions and history.
+
+## Chart, beta/alpha (backtest skill layout, Dec 16 2026)
+
+![Equity curves](img/chart.webp)
+
+Strategy line: buy -30% dip, hold 126d. Pooled suites: equal-weight portfolio of open
+signal positions (fully invested when >=1 position open, cash 0%
+otherwise), entry at signal close, 5bps per entry. Buy-and-hold line:
+30-name universe equal-weight, daily rebalanced (SMH itself for public-smh suites).
+S&P 500 line: VOO. Log scale, IS/OOS boundary 2022-01-01 marked.
+Hindsight universe caveat applies to all three lines' levels; alpha vs
+VOO partly reflects universe tilt, not only signal skill.
+
+| Line | CAGR full | CAGR OOS |
+|---|---:|---:|
+| Strategy: buy -30% dip, hold 126d | +18.96% | +14.69% |
+| Buy-and-hold: 30-name universe equal-weight | +20.69% | +15.44% |
+| S&P 500 (VOO) | +13.73% | +9.35% |
+
+### Beta/alpha vs S&P 500 (VOO, daily returns, rf=0)
+
+| Period | Beta | Alpha (ann.) | Days |
+|---|---:|---:|---:|
+| Full | 1.095 | +5.61% | 2755 |
+| OOS | 1.156 | +5.65% | 1244 |
+
+Run: `python3 test.py` (results) / `python3 test.py --chart`
+(img/chart.webp + beta/alpha). Run input/output in `log`.
