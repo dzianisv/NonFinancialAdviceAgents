@@ -1,0 +1,781 @@
+{
+ "month": "2022-01",
+ "month_end": "2022-01-31",
+ "bundle": "runs/2026-12-16/bundles/2022-01.json",
+ "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md",
+ "verdicts": [
+  {
+   "ticker": "NVDA",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 24.486000061035156,
+   "reason": "DON'T BUY: cyclical not at trough (EPS 0.32, YoY 112.6%, inv-rev -14.9pp) - recovered/record earnings danger zone; PEGY 1.34 spike-flattered.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 64.3%",
+     "inv-minus-rev -14.9pp",
+     "yield 0.1%, payout 4.9%, div cut 5y=False"
+    ],
+    "failed": [
+     "PEGY 1.34 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.75",
+     "P/E 75.4 vs 5y median 53.6",
+     "growth spike: sustainable 56.3%, EPS YoY 112.6% - spike not run rate",
+     "cyclical trough_level=False, TTM EPS 0.32",
+     "debt YoY 57.2%"
+    ]
+   },
+   "story": "NVDA sells GPUs/accelerators into gaming and data-center demand. It makes more money if revenue growth (64.3% YoY) converts to EPS (TTM 0.32, sustainable growth 56.3%) and cash (FCF/NI unknown). What kills it: cycle turning with inventories/product prices against it, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-03-19 items 5.02,9.01",
+    "8-K 2021-06-16 items 1.01,2.03,9.01",
+    "press: \u7c73\uff21\uff2d\uff24 \u3001 2022\u5e74\u306e\u5805\u8abf\u306a\u58f2\u4e0a\u9ad8\u898b\u901a\u3057\u793a\u3059 \u682a\u4fa1\u4e0a\u6607, jp.reuters.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "MSFT",
+   "verdict": "BUY",
+   "category": "fast_grower",
+   "entry": 310.9800109863281,
+   "reason": "BUY: PEGY 0.98 fair, P/E 33.1 at median 33.5, revenue +21%, FCF/NI 0.85, payout 24%, -9% from high; weakest: inventories +36.3pp vs revenue and growth 33% above stalwart band.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.98 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 1.02",
+     "P/E 33.1 vs 5y median 33.5",
+     "revenue YoY 20.6%",
+     "FCF/NI 0.85",
+     "yield 0.7%, payout 24.5%, div cut 5y=False"
+    ],
+    "failed": [
+     "inv-minus-rev 36.3pp"
+    ]
+   },
+   "story": "MSFT sells software and cloud services to enterprises and consumers. It makes more money if revenue growth (20.6% YoY) converts to EPS (TTM 9.39, sustainable growth 33.2%) and cash (FCF/NI 0.85). What kills it: growth slowing while the multiple (P/E 33.1) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-05-20 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AAPL",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 174.77999877929688,
+   "reason": "DON'T BUY: PEGY 1.69 toward/above Lynch very-negative 2.0, P/E 29.0 vs median 20.0, sustainable growth 16.7%.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 28.6%",
+     "FCF/NI 1.01",
+     "inv-minus-rev -10.5pp",
+     "yield 0.5%, payout 14.3%, div cut 5y=False"
+    ],
+    "failed": [
+     "PEGY 1.69 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.59",
+     "P/E 29.0 vs 5y median 20.0",
+     "growth spike: sustainable 16.7%, EPS YoY 63.3% - spike not run rate"
+    ]
+   },
+   "story": "AAPL sells iPhones, other devices and attached services. It makes more money if revenue growth (28.6% YoY) converts to EPS (TTM 6.03, sustainable growth 16.7%) and cash (FCF/NI 1.01). What kills it: growth slowing while the multiple (P/E 29.0) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-11-12 items 5.02,5.03,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AVGO",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 58.5880012512207,
+   "reason": "DON'T BUY: cyclical not at trough (EPS 1.50, YoY 138.5%, inv-rev 14.4pp) - recovered/record earnings danger zone; PEGY 0.55 spike-flattered.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.55 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 1.81",
+     "P/E 39.1 vs 5y median 44.8",
+     "revenue YoY 14.9%",
+     "FCF/NI 1.98",
+     "yield 2.5%, payout 99.3%, div cut 5y=False"
+    ],
+    "failed": [
+     "inv-minus-rev 14.4pp",
+     "growth spike: sustainable 68.1%, EPS YoY 138.5% - spike not run rate",
+     "cyclical trough_level=False, TTM EPS 1.50"
+    ]
+   },
+   "story": "AVGO sells semiconductors and infrastructure software. It makes more money if revenue growth (14.9% YoY) converts to EPS (TTM 1.50, sustainable growth 68.1%) and cash (FCF/NI 1.98). What kills it: cycle turning with inventories/product prices against it, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-06-03 items 2.02,5.02,8.01,9.01",
+    "8-K 2021-09-30 items 1.01,2.03,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "GOOGL",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 135.30349731445312,
+   "reason": "DON'T BUY close: quality/revenue +39% but PEGY 1.73 toward 2.0.",
+   "checklist": {
+    "passed": [
+     "P/E 26.1 vs 5y median 29.7",
+     "revenue YoY 39.3%",
+     "FCF/NI 0.93"
+    ],
+    "failed": [
+     "PEGY 1.73 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.58",
+     "inv-minus-rev 13.7pp",
+     "growth spike: sustainable 15.1%, EPS YoY 100.6% - spike not run rate"
+    ]
+   },
+   "story": "GOOGL sells search/advertising and cloud services. It makes more money if revenue growth (39.3% YoY) converts to EPS (TTM 5.19, sustainable growth 15.1%) and cash (FCF/NI 0.93). What kills it: growth slowing while the multiple (P/E 26.1) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-04-09 items 5.02",
+    "8-K 2021-06-04 items 5.02,5.07,9.01",
+    "8-K 2022-01-04 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "META",
+   "verdict": "BUY",
+   "category": "fast_grower",
+   "entry": 313.260009765625,
+   "reason": "BUY: PEGY 0.58, P/E 22.4 vs median 30.0, revenue +31%, FCF/NI 0.89, -18% from high; weakest: spike growth 39% and unknown balance-sheet fields.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.58 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 1.73",
+     "P/E 22.4 vs 5y median 30.0",
+     "revenue YoY 30.7%",
+     "FCF/NI 0.89"
+    ],
+    "failed": [
+     "growth spike: sustainable 38.8%, EPS YoY 38.8% - spike not run rate"
+    ]
+   },
+   "story": "META sells social-media advertising. It makes more money if revenue growth (30.7% YoY) converts to EPS (TTM 14.00, sustainable growth 38.8%) and cash (FCF/NI 0.89). What kills it: growth slowing while the multiple (P/E 22.4) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-09-22 items 5.02,9.01",
+    "8-K 2022-01-11 items 5.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMZN",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 149.57350158691406,
+   "reason": "DON'T BUY close: -20% from high, revenue +32%, but PEGY 1.21, debt +54% YoY, FCF unknown.",
+   "checklist": {
+    "passed": [
+     "P/E 58.5 vs 5y median 93.3",
+     "revenue YoY 31.6%",
+     "inv-minus-rev -1.3pp"
+    ],
+    "failed": [
+     "PEGY 1.21 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.83",
+     "debt YoY 54.3%"
+    ]
+   },
+   "story": "AMZN runs e-commerce and AWS cloud. It makes more money if revenue growth (31.6% YoY) converts to EPS (TTM 2.56, sustainable growth 48.4%) and cash (FCF/NI unknown). What kills it: growth slowing while the multiple (P/E 58.5) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-07-02 items 5.02",
+    "8-K 2021-09-20 items 5.02",
+    "8-K 2021-11-12 items 5.02",
+    "press: Smartf\u00f3nov\u00e9 \u0161ialenstvo . Ako sa zmenil svet za 15 rokov ? , ekonomika.sme.sk"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "NFLX",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 42.7140007019043,
+   "reason": "DON'T BUY: PEGY 0.70 not enough vs P/E 38.0/median 104.2, revenue 18.8%, FCF/NI -0.03, spike=True.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.70 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 1.42",
+     "P/E 38.0 vs 5y median 104.2",
+     "revenue YoY 18.8%"
+    ],
+    "failed": [
+     "FCF/NI -0.03",
+     "growth spike: sustainable 54.1%, EPS YoY 84.6% - spike not run rate"
+    ]
+   },
+   "story": "NFLX sells streaming subscriptions. It makes more money if revenue growth (18.8% YoY) converts to EPS (TTM 1.12, sustainable growth 54.1%) and cash (FCF/NI -0.03). What kills it: growth slowing while the multiple (P/E 38.0) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-06-17 items 1.01,2.03,9.01",
+    "8-K 2021-09-10 items 5.02,9.01",
+    "8-K 2021-12-21 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "JPM",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 148.60000610351562,
+   "reason": "BUY: stalwart reclassified; P/E 9.4 vs median 13.1, PEGY 0.33, payout 24%, buybacks; weakest: EPS spike +107%, revenue only +2%.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.33 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 3.00",
+     "P/E 9.4 vs 5y median 13.1",
+     "yield 2.6%, payout 24.0%, div cut 5y=False"
+    ],
+    "failed": [
+     "revenue YoY 2.4%",
+     "growth spike: sustainable 25.6%, EPS YoY 106.8% - spike not run rate"
+    ]
+   },
+   "story": "JPM is a diversified bank earning from lending, markets and fees. It makes more money if revenue growth (2.4% YoY) converts to EPS (TTM 15.82, sustainable growth 25.6%) and cash (FCF/NI unknown). What kills it: growth slowing while the multiple (P/E 9.4) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-12-15 items 5.02,9.01",
+    "8-K 2021-12-15 items 5.02,9.01",
+    "8-K 2022-01-20 items 5.02,9.01",
+    "press: Greece Has Talented People ; We Have Big Plans For The Country : JPMorgan Chase CEO, greekcitytimes.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "BAC",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 46.13999938964844,
+   "reason": "DON'T BUY: PEGY 0.48 not enough vs P/E 13.9/median 13.4, revenue -0.7%, FCF/NI unknown, spike=True.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.48 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 2.10",
+     "yield 1.7%, payout 23.4%, div cut 5y=False"
+    ],
+    "failed": [
+     "P/E 13.9 vs 5y median 13.4",
+     "revenue YoY -0.7%",
+     "growth spike: sustainable 27.4%, EPS YoY 64.0% - spike not run rate"
+    ]
+   },
+   "story": "BAC is a large consumer/commercial bank. It makes more money if revenue growth (-0.7% YoY) converts to EPS (TTM 3.33, sustainable growth 27.4%) and cash (FCF/NI unknown). What kills it: growth slowing while the multiple (P/E 13.9) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-08-26 items 5.02,9.01",
+    "8-K 2021-09-14 items 5.02",
+    "8-K 2021-10-20 items 5.02,8.01,9.01",
+    "press: A late buying drive pushes stocks higher on Wall Street, ottumwacourier.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "GS",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 354.67999267578125,
+   "reason": "DON'T BUY: PEGY 0.10 not enough vs P/E 5.8/median 11.8, revenue 36.6%, FCF/NI -0.58, spike=True.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.10 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 10.35",
+     "P/E 5.8 vs 5y median 11.8",
+     "revenue YoY 36.6%",
+     "yield 1.8%, payout 10.7%, div cut 5y=False"
+    ],
+    "failed": [
+     "FCF/NI -0.58",
+     "growth spike: sustainable 58.7%, EPS YoY 249.9% - spike not run rate"
+    ]
+   },
+   "story": "GS earns from investment banking, markets and asset management. It makes more money if revenue growth (36.6% YoY) converts to EPS (TTM 60.67, sustainable growth 58.7%) and cash (FCF/NI -0.58). What kills it: growth slowing while the multiple (P/E 5.8) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-05-24 items 5.02,9.01",
+    "8-K 2021-09-14 items 5.02,9.01",
+    "8-K 2021-10-22 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "UNH",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 472.57000732421875,
+   "reason": "DON'T BUY: PEGY 3.25 toward/above Lynch very-negative 2.0, P/E 29.3 vs median 21.5, sustainable growth 7.8%.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 10.6%",
+     "FCF/NI 1.48",
+     "yield 1.2%, payout 34.7%, div cut 5y=False"
+    ],
+    "failed": [
+     "PEGY 3.25 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.31",
+     "P/E 29.3 vs 5y median 21.5"
+    ]
+   },
+   "story": "UNH provides health insurance and health services. It makes more money if revenue growth (10.6% YoY) converts to EPS (TTM 16.12, sustainable growth 7.8%) and cash (FCF/NI 1.48). What kills it: growth slowing while the multiple (P/E 29.3) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-02-08 items 5.02,9.01",
+    "8-K 2021-02-26 items 5.02,5.03,9.01",
+    "8-K 2021-11-08 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "JNJ",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 172.2899932861328,
+   "reason": "BUY: stalwart reclassified; PEGY 1.09 near fair, yield ~2%, FCF/NI 1.26, inventories lag revenue; weakest: P/E 25.8 at median, not low-end.",
+   "checklist": {
+    "passed": [
+     "PEGY 1.09 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.92",
+     "revenue YoY 13.1%",
+     "FCF/NI 1.26",
+     "inv-minus-rev -4.9pp",
+     "yield 2.4%, payout 62.6%, div cut 5y=False"
+    ],
+    "failed": [
+     "P/E 25.8 vs 5y median 25.2",
+     "growth spike: sustainable 21.1%, EPS YoY 5.2% - spike not run rate"
+    ]
+   },
+   "story": "JNJ sells pharmaceuticals, medtech and consumer health products. It makes more money if revenue growth (13.1% YoY) converts to EPS (TTM 6.69, sustainable growth 21.1%) and cash (FCF/NI 1.26). What kills it: growth slowing while the multiple (P/E 25.8) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-08-20 items 5.02,9.01",
+    "8-K 2021-10-12 items 5.02,9.01",
+    "8-K 2022-01-06 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "LLY",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 245.38999938964844,
+   "reason": "DON'T BUY: PEGY 4.45 toward/above Lynch very-negative 2.0, P/E 37.5 vs median 33.3, sustainable growth 7.0%.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 19.6%",
+     "inv-minus-rev -9.7pp",
+     "yield 1.4%, payout 51.9%, div cut 5y=False"
+    ],
+    "failed": [
+     "PEGY 4.45 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.22",
+     "P/E 37.5 vs 5y median 33.3",
+     "growth spike: sustainable 7.0%, EPS YoY 7.0% - spike not run rate"
+    ]
+   },
+   "story": "LLY sells branded pharmaceuticals. It makes more money if revenue growth (19.6% YoY) converts to EPS (TTM 6.55, sustainable growth 7.0%) and cash (FCF/NI unknown). What kills it: growth slowing while the multiple (P/E 37.5) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-02-17 items 5.02,9.01",
+    "8-K 2021-08-17 items 5.02,9.01",
+    "8-K 2021-08-25 items 5.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CAT",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 201.55999755859375,
+   "reason": "DON'T BUY: cyclical not at trough (EPS 9.35, YoY 55.6%, inv-rev 8.4pp) - recovered/record earnings danger zone; PEGY 0.37 spike-flattered.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.37 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 2.68",
+     "P/E 21.6 vs 5y median 21.9",
+     "revenue YoY 10.9%",
+     "FCF/NI 1.34",
+     "yield 2.2%, payout 46.6%, div cut 5y=False"
+    ],
+    "failed": [
+     "inv-minus-rev 8.4pp",
+     "growth spike: sustainable 55.6%, EPS YoY 55.6% - spike not run rate",
+     "cyclical trough_level=False, TTM EPS 9.35"
+    ]
+   },
+   "story": "CAT sells construction/mining machinery. It makes more money if revenue growth (10.9% YoY) converts to EPS (TTM 9.35, sustainable growth 55.6%) and cash (FCF/NI 1.34). What kills it: cycle turning with inventories/product prices against it, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-03-03 items 5.02,9.01",
+    "8-K 2021-04-16 items 5.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "HON",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 202.12254333496094,
+   "reason": "DON'T BUY: cyclical not at trough (EPS 6.73, YoY -11.2%, inv-rev 9.1pp) - recovered/record earnings danger zone; PEGY unknown spike-flattered. News risk weighed: 2021-04-30 8-K item 3.01 delisting/listing-rule notice in trailing 12m.",
+   "checklist": {
+    "passed": [
+     "FCF/NI 1.06",
+     "yield 1.8%, payout 55.4%, div cut 5y=False"
+    ],
+    "failed": [
+     "P/E 30.0 vs 5y median 22.6",
+     "revenue YoY -3.5%",
+     "inv-minus-rev 9.1pp",
+     "growth spike: sustainable -10.4%, EPS YoY -11.2% - spike not run rate",
+     "cyclical trough_level=False, TTM EPS 6.73"
+    ]
+   },
+   "story": "HON sells industrial/aerospace equipment and automation. It makes more money if revenue growth (-3.5% YoY) converts to EPS (TTM 6.73, sustainable growth -10.4%) and cash (FCF/NI 1.06). What kills it: cycle turning with inventories/product prices against it, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-08-17 items 2.03,9.01",
+    "8-K 2022-01-05 items 5.02",
+    "8-K 2022-01-18 items 5.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "GE",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 58.862632751464844,
+   "reason": "DON'T BUY: no usable PEGY (sustainable growth unknown, EPS -0.27 YoY unknown), P/E unknown vs median 28.9 - story/valuation not buyable this month-end.",
+   "checklist": {
+    "passed": [
+     "yield 0.3%, payout unknown, div cut 5y=True",
+     "cyclical trough_level=True, TTM EPS -0.27"
+    ],
+    "failed": [
+     "revenue YoY 0.7%",
+     "inv-minus-rev 11.8pp"
+    ]
+   },
+   "story": "GE sells aviation, power and healthcare equipment. It makes more money if revenue growth (0.7% YoY) converts to EPS (TTM -0.27, sustainable growth unknown) and cash (FCF/NI unknown). What kills it: cycle turning with inventories/product prices against it, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-05-27 items 2.03,9.01",
+    "8-K 2021-06-24 items 5.02",
+    "8-K 2021-12-22 items 5.02",
+    "press: E - Health Market Next Big Thing | Major Giants - Qualcomm Life , NVIDIA , Siemens, texasguardian.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "HD",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 366.9800109863281,
+   "reason": "DON'T BUY: PEGY 1.47 toward/above Lynch very-negative 2.0, P/E 24.5 vs median 23.4, sustainable growth 14.9%.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 17.6%",
+     "yield 1.8%, payout 44.1%, div cut 5y=False"
+    ],
+    "failed": [
+     "PEGY 1.47 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.68",
+     "P/E 24.5 vs 5y median 23.4",
+     "inv-minus-rev 9.8pp"
+    ]
+   },
+   "story": "HD retails home-improvement goods. It makes more money if revenue growth (17.6% YoY) converts to EPS (TTM 14.97, sustainable growth 14.9%) and cash (FCF/NI unknown). What kills it: growth slowing while the multiple (P/E 24.5) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-10-13 items 5.02",
+    "8-K 2021-10-22 items 5.02",
+    "8-K 2022-01-27 items 5.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "WMT",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 46.60333251953125,
+   "reason": "DON'T BUY: PEGY 1.22 not enough vs P/E 48.5/median 26.8, revenue 4.2%, FCF/NI 2.13, spike=True.",
+   "checklist": {
+    "passed": [
+     "FCF/NI 2.13",
+     "yield 1.6%, payout 76.4%, div cut 5y=False"
+    ],
+    "failed": [
+     "PEGY 1.22 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.82",
+     "P/E 48.5 vs 5y median 26.8",
+     "revenue YoY 4.2%",
+     "inv-minus-rev 6.7pp",
+     "growth spike: sustainable 38.1%, EPS YoY -58.4% - spike not run rate"
+    ]
+   },
+   "story": "WMT retails groceries and general merchandise at scale. It makes more money if revenue growth (4.2% YoY) converts to EPS (TTM 0.96, sustainable growth 38.1%) and cash (FCF/NI 2.13). What kills it: growth slowing while the multiple (P/E 48.5) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-03-05 items 5.02,9.01",
+    "8-K 2021-11-29 items 5.02,9.01",
+    "press: GM Q4 sales suggest a banner 2022, finance.yahoo.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "PG",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 160.4499969482422,
+   "reason": "DON'T BUY: PEGY 3.03 toward/above Lynch very-negative 2.0, P/E 28.3 vs median 24.8, sustainable growth 7.2%.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 5.9%",
+     "FCF/NI 1.03",
+     "yield 2.2%, payout 61.4%, div cut 5y=False"
+    ],
+    "failed": [
+     "PEGY 3.03 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.33",
+     "P/E 28.3 vs 5y median 24.8",
+     "inv-minus-rev 6.1pp",
+     "growth spike: sustainable 7.2%, EPS YoY 7.2% - spike not run rate"
+    ]
+   },
+   "story": "PG sells branded household/personal-care staples. It makes more money if revenue growth (5.9% YoY) converts to EPS (TTM 5.67, sustainable growth 7.2%) and cash (FCF/NI 1.03). What kills it: growth slowing while the multiple (P/E 28.3) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-08-05 items 5.02,7.01,9.01",
+    "8-K 2021-12-10 items 5.02",
+    "8-K 2022-01-12 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "PEP",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 173.52000427246094,
+   "reason": "DON'T BUY: PEGY 1.58 toward/above Lynch very-negative 2.0, P/E 29.6 vs median 25.7, sustainable growth 16.2%.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 11.8%",
+     "inv-minus-rev -6.3pp",
+     "yield 2.4%, payout 72.4%, div cut 5y=False"
+    ],
+    "failed": [
+     "PEGY 1.58 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.63",
+     "P/E 29.6 vs 5y median 25.7",
+     "growth spike: sustainable 16.2%, EPS YoY 16.2% - spike not run rate"
+    ]
+   },
+   "story": "PEP sells beverages and snack foods. It makes more money if revenue growth (11.8% YoY) converts to EPS (TTM 5.87, sustainable growth 16.2%) and cash (FCF/NI unknown). What kills it: growth slowing while the multiple (P/E 29.6) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-08-05 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "XOM",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 75.95999908447266,
+   "reason": "DON'T BUY close: trough EPS/inventories cleaned still, but price at 52w high, +69% 1y, WTI 88.15 - cyclical recovery already priced; strongest counter: trough characteristics remain.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 20.2%",
+     "inv-minus-rev -10.5pp",
+     "yield 4.6%, payout unknown, div cut 5y=False",
+     "cyclical trough_level=True, TTM EPS -1.39"
+    ],
+    "failed": [
+     "price 0.0% from 52w high, 1y return 69.4%"
+    ]
+   },
+   "story": "XOM produces/refines oil and gas. It makes more money if revenue growth (20.2% YoY) converts to EPS (TTM -1.39, sustainable growth -57.0%) and cash (FCF/NI unknown). What kills it: cycle turning with inventories/product prices against it, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-07-22 items 5.02",
+    "8-K 2021-11-30 items 5.02",
+    "8-K 2021-12-17 items 1.02,2.04,8.01",
+    "press: A late buying drive pushes stocks higher on Wall Street, ottumwacourier.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "CVX",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 131.3300018310547,
+   "reason": "DON'T BUY: cyclical not at trough (EPS 5.18, YoY unknown, inv-rev -24.0pp) - recovered/record earnings danger zone; PEGY unknown spike-flattered.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 31.9%",
+     "inv-minus-rev -24.0pp",
+     "yield 4.0%, payout 102.5%, div cut 5y=False"
+    ],
+    "failed": [
+     "P/E 25.4 vs 5y median 23.5",
+     "cyclical trough_level=False, TTM EPS 5.18"
+    ]
+   },
+   "story": "CVX produces/refines oil and gas. It makes more money if revenue growth (31.9% YoY) converts to EPS (TTM 5.18, sustainable growth -6.2%) and cash (FCF/NI unknown). What kills it: cycle turning with inventories/product prices against it, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-08-02 items 5.02",
+    "8-K 2022-01-28 items 5.02",
+    "8-K 2022-01-31 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "LIN",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 318.67999267578125,
+   "reason": "DON'T BUY: cyclical not at trough (EPS 6.79, YoY 61.7%, inv-rev -12.3pp) - recovered/record earnings danger zone; PEGY unknown spike-flattered.",
+   "checklist": {
+    "passed": [
+     "P/E 46.9 vs 5y median 47.1",
+     "revenue YoY 10.0%",
+     "FCF/NI 1.58",
+     "inv-minus-rev -12.3pp",
+     "yield 1.3%, payout 62.4%, div cut 5y=False"
+    ],
+    "failed": [
+     "growth spike: sustainable -18.1%, EPS YoY 61.7% - spike not run rate",
+     "cyclical trough_level=False, TTM EPS 6.79"
+    ]
+   },
+   "story": "LIN sells industrial gases. It makes more money if revenue growth (10.0% YoY) converts to EPS (TTM 6.79, sustainable growth -18.1%) and cash (FCF/NI 1.58). What kills it: cycle turning with inventories/product prices against it, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-10-25 items 5.02,8.01,9.01",
+    "8-K 2021-11-18 items 5.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "NEE",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 78.12000274658203,
+   "reason": "DON'T BUY: no usable PEGY (sustainable growth -39.5%, EPS 1.20 YoY -39.5%), P/E 65.1 vs median 32.1 - story/valuation not buyable this month-end.",
+   "checklist": {
+    "passed": [
+     "yield 2.0%, payout 128.3%, div cut 5y=False"
+    ],
+    "failed": [
+     "P/E 65.1 vs 5y median 32.1",
+     "revenue YoY -9.7%",
+     "inv-minus-rev 33.1pp"
+    ]
+   },
+   "story": "NEE is a regulated utility plus renewables developer. It makes more money if revenue growth (-9.7% YoY) converts to EPS (TTM 1.20, sustainable growth -39.5%) and cash (FCF/NI unknown). What kills it: growth slowing while the multiple (P/E 65.1) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-05-25 items 5.02,5.07,9.01",
+    "8-K 2021-07-16 items 2.03",
+    "8-K 2022-01-25 items 5.02,7.01,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMGN",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 227.13999938964844,
+   "reason": "DON'T BUY: no usable PEGY (sustainable growth -4.8%, EPS 9.71 YoY -21.7%), P/E 23.4 vs median 18.5 - story/valuation not buyable this month-end.",
+   "checklist": {
+    "passed": [
+     "FCF/NI 1.40",
+     "yield 3.1%, payout 72.5%, div cut 5y=False"
+    ],
+    "failed": [
+     "P/E 23.4 vs 5y median 18.5",
+     "revenue YoY 3.1%",
+     "inv-minus-rev 2.2pp",
+     "growth spike: sustainable -4.8%, EPS YoY -21.7% - spike not run rate"
+    ]
+   },
+   "story": "AMGN sells branded biotech drugs. It makes more money if revenue growth (3.1% YoY) converts to EPS (TTM 9.71, sustainable growth -4.8%) and cash (FCF/NI 1.40). What kills it: growth slowing while the multiple (P/E 23.4) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-07-30 items 5.02,9.01",
+    "8-K 2022-01-31 items 1.01,1.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CRM",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 232.6300048828125,
+   "reason": "DON'T BUY: no usable PEGY (sustainable growth -12.1%, EPS 1.80 YoY -53.0%), P/E 129.2 vs median 135.9 - story/valuation not buyable this month-end.",
+   "checklist": {
+    "passed": [
+     "P/E 129.2 vs 5y median 135.9",
+     "revenue YoY 23.2%",
+     "FCF/NI 3.16"
+    ],
+    "failed": [
+     "growth spike: sustainable -12.1%, EPS YoY -53.0% - spike not run rate",
+     "debt YoY 296.5%"
+    ]
+   },
+   "story": "CRM sells cloud CRM software subscriptions. It makes more money if revenue growth (23.2% YoY) converts to EPS (TTM 1.80, sustainable growth -12.1%) and cash (FCF/NI 3.16). What kills it: growth slowing while the multiple (P/E 129.2) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-07-21 items 1.01,2.01,2.03,7.01,9.01",
+    "8-K 2021-08-18 items 5.02",
+    "8-K 2021-11-30 items 5.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "ORCL",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 81.16000366210938,
+   "reason": "DON'T BUY: PEGY 3.36 toward/above Lynch very-negative 2.0, P/E 23.7 vs median 19.7, sustainable growth 5.5%.",
+   "checklist": {
+    "passed": [
+     "inv-minus-rev -36.3pp",
+     "yield 1.6%, payout 37.3%, div cut 5y=False"
+    ],
+    "failed": [
+     "PEGY 3.36 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.30",
+     "P/E 23.7 vs 5y median 19.7",
+     "revenue YoY 3.6%",
+     "FCF/NI 0.70",
+     "growth spike: sustainable 5.5%, EPS YoY 4.6% - spike not run rate",
+     "debt YoY 248.0%"
+    ]
+   },
+   "story": "ORCL sells database/enterprise software and cloud. It makes more money if revenue growth (3.6% YoY) converts to EPS (TTM 3.43, sustainable growth 5.5%) and cash (FCF/NI 0.70). What kills it: growth slowing while the multiple (P/E 23.7) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-07-07 items 5.02,9.01",
+    "8-K 2021-11-12 items 5.02,5.07,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "ADBE",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 534.2999877929688,
+   "reason": "DON'T BUY: EPS YoY -8% with P/E 53.3, PEGY 3.52 very negative on sustainable 15% - growth slowing at fast-grower multiple.",
+   "checklist": {
+    "passed": [
+     "P/E 53.3 vs 5y median 53.8",
+     "revenue YoY 22.7%",
+     "FCF/NI 1.43"
+    ],
+    "failed": [
+     "PEGY 3.52 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.28",
+     "growth spike: sustainable 15.2%, EPS YoY -7.6% - spike not run rate"
+    ]
+   },
+   "story": "ADBE sells creative/document software subscriptions. It makes more money if revenue growth (22.7% YoY) converts to EPS (TTM 10.02, sustainable growth 15.2%) and cash (FCF/NI 1.43). What kills it: growth slowing while the multiple (P/E 53.3) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2022-01-10 items 5.02",
+    "8-K 2022-01-18 items 5.02,5.03,9.01",
+    "8-K 2022-01-27 items 5.02,9.01",
+    "press: 7 BestPhoto Collage Apps for Android, phandroid.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "COST",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 505.1300048828125,
+   "reason": "DON'T BUY: PEGY 2.17 toward/above Lynch very-negative 2.0, P/E 43.4 vs median 34.3, sustainable growth 19.4%.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 17.4%",
+     "FCF/NI 1.13",
+     "inv-minus-rev -3.7pp",
+     "yield 0.6%, payout 26.4%, div cut 5y=True"
+    ],
+    "failed": [
+     "PEGY 2.17 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.46",
+     "P/E 43.4 vs 5y median 34.3"
+    ]
+   },
+   "story": "COST runs membership warehouse clubs. It makes more money if revenue growth (17.4% YoY) converts to EPS (TTM 11.63, sustainable growth 19.4%) and cash (FCF/NI 1.13). What kills it: growth slowing while the multiple (P/E 43.4) assumes it continues, plus any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2021-09-03 items 5.02",
+    "8-K 2021-11-10 items 5.02,9.01",
+    "press: The Two Words That Guide This Extraordinary Founder . And , A Few Minutes With Maxi . , tasteradio.com"
+   ],
+   "press_gap": false
+  }
+ ]
+}

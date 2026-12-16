@@ -1,0 +1,825 @@
+{
+ "month": "2023-07",
+ "month_end": "2023-07-31",
+ "bundle": "runs/2026-12-16/bundles/2023-07.json",
+ "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md",
+ "verdicts": [
+  {
+   "ticker": "NVDA",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 46.729000091552734,
+   "reason": "DON'T BUY cyclical: trough=True, EPS YoY -48.6%, P/E 243.4, inv-rev 58.2pp, 1y 157.3% \u2014 not a clean buy-when-times-are-bad setup (peak/recovered earnings, building inventory, or price already ran); strongest counter is PEGY 4.18 where computable, but spike/peak earnings flatter it.",
+   "checklist": {
+    "passed": [
+     "yield 0.0%, payout 8.3%, div cut 12m False",
+     "debt YoY 0.1%",
+     "cyclical trough_level True, EPS YoY -48.6%"
+    ],
+    "failed": [
+     "PEGY 4.18 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.24",
+     "P/E 243.4 vs 5y median 68.6",
+     "revenue YoY -12.4%, TTM EPS YoY -48.6%",
+     "inventory-minus-revenue 58.2pp",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth 58.1%",
+     "price context: 1y 157.3%, vs 52w high -1.6%"
+    ]
+   },
+   "story": "NVDA is GPU/AI accelerators sold into hyperscaler capex. It makes more money if bundle revenue/EPS trends (-12.4% revenue YoY, -48.6% EPS YoY) persist at a P/E of 243.4. Killers are earnings slowing below what that multiple/PEGY 4.18 assumes, rising debt (0.1% YoY) or inventory (58.2pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-06-27 items 5.07",
+    "8-K 2023-07-24 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "MSFT",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 335.9200134277344,
+   "reason": "DON'T BUY stalwart: PEGY 1.68 on sustainable growth 19.9%, P/E 34.7 vs median 32.4, EPS YoY 0.3%, revenue 6.9%, 1y 19.7% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 6.9%, TTM EPS YoY 0.3%",
+     "yield 0.8%, payout 27.5%, div cut 12m False",
+     "FCF/NI 0.82",
+     "inventory-minus-revenue -40.1pp",
+     "debt YoY -5.1%",
+     "price context: 1y 19.7%, vs 52w high -6.6%"
+    ],
+    "failed": [
+     "PEGY 1.68 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.60",
+     "P/E 34.7 vs 5y median 32.4"
+    ]
+   },
+   "story": "MSFT is cloud, Office and Windows subscriptions. It makes more money if bundle revenue/EPS trends (6.9% revenue YoY, 0.3% EPS YoY) persist at a P/E of 34.7. Killers are earnings slowing below what that multiple/PEGY 1.68 assumes, rising debt (-5.1% YoY) or inventory (-40.1pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-07-03 items 5.03,9.01",
+    "8-K 2023-07-25 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AAPL",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 196.4499969482422,
+   "reason": "DON'T BUY stalwart: PEGY 1.77 on sustainable growth 18.4%, P/E 33.4 vs median 25.4, EPS YoY -2.6%, revenue -0.6%, 1y 20.9% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "yield 0.5%, payout 15.8%, div cut 12m False",
+     "FCF/NI 1.03",
+     "debt YoY -1.0%",
+     "price context: 1y 20.9%, vs 52w high 0.0%"
+    ],
+    "failed": [
+     "PEGY 1.77 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.57",
+     "P/E 33.4 vs 5y median 25.4",
+     "revenue YoY -0.6%, TTM EPS YoY -2.6%",
+     "inventory-minus-revenue 38.3pp",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth 18.4%"
+    ]
+   },
+   "story": "AAPL is iPhone plus services. It makes more money if bundle revenue/EPS trends (-0.6% revenue YoY, -2.6% EPS YoY) persist at a P/E of 33.4. Killers are earnings slowing below what that multiple/PEGY 1.77 assumes, rising debt (-1.0% YoY) or inventory (38.3pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-05-04 items 2.02,9.01",
+    "8-K 2023-05-10 items 8.01,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AVGO",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 89.86499786376953,
+   "reason": "DON'T BUY cyclical: trough=False, EPS YoY 58.5%, P/E 28.1, inv-rev -3.8pp, 1y 67.8% \u2014 not a clean buy-when-times-are-bad setup (peak/recovered earnings, building inventory, or price already ran); strongest counter is PEGY 0.31 where computable, but spike/peak earnings flatter it.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.31 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 3.20",
+     "P/E 28.1 vs 5y median 39.1",
+     "revenue YoY 16.8%, TTM EPS YoY 58.5%",
+     "yield 2.0%, payout 56.0%, div cut 12m False",
+     "FCF/NI 1.25",
+     "inventory-minus-revenue -3.8pp",
+     "debt YoY -4.7%"
+    ],
+    "failed": [
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth 88.0%",
+     "cyclical trough_level False, EPS YoY 58.5%",
+     "price context: 1y 67.8%, vs 52w high -2.1%"
+    ]
+   },
+   "story": "AVGO is semiconductors and infrastructure software. It makes more money if bundle revenue/EPS trends (16.8% revenue YoY, 58.5% EPS YoY) persist at a P/E of 28.1. Killers are earnings slowing below what that multiple/PEGY 0.31 assumes, rising debt (-4.7% YoY) or inventory (-3.8pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-05-23 items 7.01",
+    "8-K 2023-06-01 items 2.02,8.01,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "GOOGL",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 132.72000122070312,
+   "reason": "DON'T BUY stalwart: PEGY 1.69 on sustainable growth 16.6%, P/E 28.1 vs median 27.3, EPS YoY -12.0%, revenue 4.1%, 1y 14.1% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "P/E 28.1 vs 5y median 27.3",
+     "revenue YoY 4.1%, TTM EPS YoY -12.0%",
+     "FCF/NI 1.17",
+     "debt YoY -0.2%",
+     "price context: 1y 14.1%, vs 52w high 0.0%"
+    ],
+    "failed": [
+     "PEGY 1.69 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.59",
+     "inventory-minus-revenue 8.6pp",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth 16.6%"
+    ]
+   },
+   "story": "GOOGL is search/ads and cloud. It makes more money if bundle revenue/EPS trends (4.1% revenue YoY, -12.0% EPS YoY) persist at a P/E of 28.1. Killers are earnings slowing below what that multiple/PEGY 1.69 assumes, rising debt (-0.2% YoY) or inventory (8.6pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-06-08 items 5.02,5.07,9.01",
+    "8-K 2023-07-25 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "META",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 318.6000061035156,
+   "reason": "DON'T BUY stalwart: PEGY unknown on sustainable growth -10.7%, P/E 37.1 vs median 26.4, EPS YoY -28.7%, revenue 0.9%, 1y 100.3% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 0.9%, TTM EPS YoY -28.7%",
+     "FCF/NI 1.07"
+    ],
+    "failed": [
+     "PEGY unknown/undefined on sustainable growth -10.7%",
+     "P/E 37.1 vs 5y median 26.4",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth -10.7%",
+     "price context: 1y 100.3%, vs 52w high -2.1%"
+    ]
+   },
+   "story": "META is social-media advertising. It makes more money if bundle revenue/EPS trends (0.9% revenue YoY, -28.7% EPS YoY) persist at a P/E of 37.1. Killers are earnings slowing below what that multiple/PEGY unknown assumes, rising debt (unknown YoY) or inventory (unknownpp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-06-02 items 5.07,9.01",
+    "8-K 2023-07-26 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMZN",
+   "verdict": "DON'T BUY",
+   "category": "turnaround",
+   "entry": 133.67999267578125,
+   "reason": "DON'T BUY turnaround: EPS YoY -62.6%, P/E 319.8, net cash $-19.7B, debt YoY 9.6% \u2014 survival is not the issue, price already pays for recovery with no PEG margin; strongest counter revenue 8.0%.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 8.0%, TTM EPS YoY -62.6%",
+     "inventory-minus-revenue -18.5pp",
+     "price context: 1y -0.9%, vs 52w high -7.7%"
+    ],
+    "failed": [
+     "PEGY unknown/undefined on sustainable growth -61.1%",
+     "P/E 319.8 vs 5y median 83.0",
+     "debt YoY 9.6%",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth -61.1%"
+    ]
+   },
+   "story": "AMZN is e-commerce and AWS cloud. It makes more money if bundle revenue/EPS trends (8.0% revenue YoY, -62.6% EPS YoY) persist at a P/E of 319.8. Killers are earnings slowing below what that multiple/PEGY unknown assumes, rising debt (9.6% YoY) or inventory (-18.5pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-04-27 items 2.02,9.01",
+    "8-K 2023-05-26 items 5.07"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "NFLX",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 43.89699935913086,
+   "reason": "DON'T BUY stalwart: PEGY 2.82 on sustainable growth 16.6%, P/E 46.7 vs median 80.8, EPS YoY -16.5%, revenue 3.5%, 1y 95.2% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "P/E 46.7 vs 5y median 80.8",
+     "revenue YoY 3.5%, TTM EPS YoY -16.5%",
+     "FCF/NI 1.00",
+     "debt YoY -1.1%"
+    ],
+    "failed": [
+     "PEGY 2.82 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.35",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth 16.6%",
+     "price context: 1y 95.2%, vs 52w high -8.1%"
+    ]
+   },
+   "story": "NFLX is streaming subscriptions. It makes more money if bundle revenue/EPS trends (3.5% revenue YoY, -16.5% EPS YoY) persist at a P/E of 46.7. Killers are earnings slowing below what that multiple/PEGY 2.82 assumes, rising debt (-1.1% YoY) or inventory (unknownpp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-06-06 items 5.07",
+    "8-K 2023-07-19 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "JPM",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 157.9600067138672,
+   "reason": "DON'T BUY stalwart: PEGY 1.21 on sustainable growth 7.1%, P/E 11.6 vs median 11.6, EPS YoY 0.5%, revenue 13.5%, 1y 36.9% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "P/E 11.6 vs 5y median 11.6",
+     "revenue YoY 13.5%, TTM EPS YoY 0.5%",
+     "yield 2.5%, payout 29.5%, div cut 12m False"
+    ],
+    "failed": [
+     "PEGY 1.21 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.82",
+     "price context: 1y 36.9%, vs 52w high -0.0%"
+    ]
+   },
+   "story": "JPM is diversified banking. It makes more money if bundle revenue/EPS trends (13.5% revenue YoY, 0.5% EPS YoY) persist at a P/E of 11.6. Killers are earnings slowing below what that multiple/PEGY 1.21 assumes, rising debt (unknown YoY) or inventory (unknownpp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-07-14 items 2.02,9.01",
+    "8-K 2023-07-24 items 8.01,9.01",
+    "press: Commerce Bank Reduces Position in Elevance Health , Inc . ( NYSE : ELV ) , modernreaders.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "BAC",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 32.0,
+   "reason": "BUY stalwart: P/E 9.2 vs median 11.6, PEGY 0.82, yield 2.8% payout 25.3%, EPS YoY +8.4% revenue +10.7%; weakest price recovery still -16.7% from high, no story break in 8-Ks.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.82 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 1.21",
+     "P/E 9.2 vs 5y median 11.6",
+     "revenue YoY 10.7%, TTM EPS YoY 8.4%",
+     "yield 2.8%, payout 25.3%, div cut 12m False",
+     "debt YoY 3.8%",
+     "price context: 1y -5.4%, vs 52w high -16.7%"
+    ],
+    "failed": []
+   },
+   "story": "BAC is consumer/commercial banking. It makes more money if bundle revenue/EPS trends (10.7% revenue YoY, 8.4% EPS YoY) persist at a P/E of 9.2. Killers are earnings slowing below what that multiple/PEGY 0.82 assumes, rising debt (3.8% YoY) or inventory (unknownpp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-07-05 items 8.01,9.01",
+    "8-K 2023-07-18 items 2.02,7.01,9.01",
+    "press: Canal Capital Management LLC Takes $348 , 000 Position in Mondelez International , Inc . ( NASDAQ : , wkrb13.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "GS",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 355.8699951171875,
+   "reason": "DON'T BUY cyclical: trough=True, EPS YoY -45.6%, P/E 12.7, inv-rev unknownpp, 1y 6.7% \u2014 not a clean buy-when-times-are-bad setup (peak/recovered earnings, building inventory, or price already ran); strongest counter is PEGY 0.41 where computable, but spike/peak earnings flatter it.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.41 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 2.45",
+     "yield 2.8%, payout 35.6%, div cut 12m False",
+     "FCF/NI 3.57",
+     "cyclical trough_level True, EPS YoY -45.6%",
+     "price context: 1y 6.7%, vs 52w high -8.5%"
+    ],
+    "failed": [
+     "P/E 12.7 vs 5y median 9.5",
+     "revenue YoY -14.5%, TTM EPS YoY -45.6%",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth 28.3%"
+    ]
+   },
+   "story": "GS is investment banking and trading. It makes more money if bundle revenue/EPS trends (-14.5% revenue YoY, -45.6% EPS YoY) persist at a P/E of 12.7. Killers are earnings slowing below what that multiple/PEGY 0.41 assumes, rising debt (unknown YoY) or inventory (unknownpp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-07-19 items 2.02,7.01,9.01",
+    "8-K 2023-07-20 items 5.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "UNH",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 506.3699951171875,
+   "reason": "BUY stalwart: PEGY 1.10, sustainable growth 19.6%, revenue +12.9%, FCF/NI 1.65, yield 1.3%; weakest debt YoY +48.6% and P/E 23.2 slightly above median, tolerated for growth at near-fair PEGY.",
+   "checklist": {
+    "passed": [
+     "PEGY 1.10 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.91",
+     "P/E 23.2 vs 5y median 22.1",
+     "revenue YoY 12.9%, TTM EPS YoY 19.6%",
+     "yield 1.3%, payout 31.2%, div cut 12m False",
+     "FCF/NI 1.65",
+     "price context: 1y -6.6%, vs 52w high -8.8%"
+    ],
+    "failed": [
+     "debt YoY 48.6%"
+    ]
+   },
+   "story": "UNH is health insurance and Optum services. It makes more money if bundle revenue/EPS trends (12.9% revenue YoY, 19.6% EPS YoY) persist at a P/E of 23.2. Killers are earnings slowing below what that multiple/PEGY 1.10 assumes, rising debt (48.6% YoY) or inventory (unknownpp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-06-09 items 5.07,7.01",
+    "8-K 2023-07-14 items 2.02,9.01",
+    "press: CVS Health price target lowered ahead of 2Q earnings on negative peer news concerns, proactiveinvestors.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "JNJ",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 167.52999877929688,
+   "reason": "DON'T BUY slow_grower: PEGY 5.62 on sustainable growth 3.3%, P/E 34.0 vs median 25.0, EPS YoY -28.2%, revenue 2.3%, 1y -4.0% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 2.3%, TTM EPS YoY -28.2%",
+     "FCF/NI 1.11",
+     "price context: 1y -4.0%, vs 52w high -7.1%"
+    ],
+    "failed": [
+     "PEGY 5.62 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.18",
+     "P/E 34.0 vs 5y median 25.0",
+     "yield 2.7%, payout 92.9%, div cut 12m False",
+     "inventory-minus-revenue 10.4pp",
+     "debt YoY 45.5%"
+    ]
+   },
+   "story": "JNJ is pharma and medtech. It makes more money if bundle revenue/EPS trends (2.3% revenue YoY, -28.2% EPS YoY) persist at a P/E of 34.0. Killers are earnings slowing below what that multiple/PEGY 5.62 assumes, rising debt (45.5% YoY) or inventory (10.4pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-07-24 items 8.01,9.01",
+    "8-K 2023-07-28 items 5.04,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "LLY",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 454.54998779296875,
+   "reason": "DON'T BUY stalwart: PEGY 43.09 on sustainable growth 0.7%, P/E 72.3 vs median 37.4, EPS YoY -6.5%, revenue -5.6%, 1y 37.9% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "yield 0.9%, payout 67.1%, div cut 12m False"
+    ],
+    "failed": [
+     "PEGY 43.09 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.02",
+     "P/E 72.3 vs 5y median 37.4",
+     "revenue YoY -5.6%, TTM EPS YoY -6.5%",
+     "inventory-minus-revenue 22.3pp",
+     "debt YoY 14.4%",
+     "price context: 1y 37.9%, vs 52w high -3.1%"
+    ]
+   },
+   "story": "LLY is diabetes/obesity and other drugs. It makes more money if bundle revenue/EPS trends (-5.6% revenue YoY, -6.5% EPS YoY) persist at a P/E of 72.3. Killers are earnings slowing below what that multiple/PEGY 43.09 assumes, rising debt (14.4% YoY) or inventory (22.3pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-04-27 items 2.02,9.01",
+    "8-K 2023-05-04 items 5.07"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CAT",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 265.1700134277344,
+   "reason": "DON'T BUY cyclical: trough=False, EPS YoY 13.4%, P/E 19.6, inv-rev 0.1pp, 1y 33.8% \u2014 not a clean buy-when-times-are-bad setup (peak/recovered earnings, building inventory, or price already ran); strongest counter is PEGY 1.28 where computable, but spike/peak earnings flatter it.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 17.1%, TTM EPS YoY 13.4%",
+     "yield 1.8%, payout 36.2%, div cut 12m False",
+     "FCF/NI 1.08",
+     "debt YoY -1.2%"
+    ],
+    "failed": [
+     "PEGY 1.28 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.78",
+     "P/E 19.6 vs 5y median 18.1",
+     "inventory-minus-revenue 0.1pp",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth 13.4%",
+     "cyclical trough_level False, EPS YoY 13.4%",
+     "price context: 1y 33.8%, vs 52w high 0.0%"
+    ]
+   },
+   "story": "CAT is construction/mining machinery. It makes more money if bundle revenue/EPS trends (17.1% revenue YoY, 13.4% EPS YoY) persist at a P/E of 19.6. Killers are earnings slowing below what that multiple/PEGY 1.28 assumes, rising debt (-1.2% YoY) or inventory (0.1pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-04-27 items 2.02,7.01,9.01",
+    "8-K 2023-06-20 items 5.02,5.07,7.01,9.01",
+    "press: Global Motor Graders Market Set to Witness Substantial Growth Driven by Infrastructure Development a, prnewswire.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "HON",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 191.89187622070312,
+   "reason": "DON'T BUY cyclical: trough=False, EPS YoY 6.9%, P/E 24.0, inv-rev 1.7pp, 1y 0.9% \u2014 not a clean buy-when-times-are-bad setup (peak/recovered earnings, building inventory, or price already ran); strongest counter is PEGY 3.53 where computable, but spike/peak earnings flatter it.",
+   "checklist": {
+    "passed": [
+     "P/E 24.0 vs 5y median 25.2",
+     "revenue YoY 3.9%, TTM EPS YoY 6.9%",
+     "yield 2.1%, payout 50.4%, div cut 12m False",
+     "price context: 1y 0.9%, vs 52w high -11.8%"
+    ],
+    "failed": [
+     "PEGY 3.53 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.28",
+     "FCF/NI 0.77",
+     "inventory-minus-revenue 1.7pp",
+     "debt YoY 19.0%",
+     "cyclical trough_level False, EPS YoY 6.9%"
+    ]
+   },
+   "story": "HON is industrial automation/aerospace. It makes more money if bundle revenue/EPS trends (3.9% revenue YoY, 6.9% EPS YoY) persist at a P/E of 24.0. Killers are earnings slowing below what that multiple/PEGY 3.53 assumes, rising debt (19.0% YoY) or inventory (1.7pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-06-15 items 5.02",
+    "8-K 2023-07-27 items 2.02,9.01",
+    "8-K 2023-03-21 items 1.01,1.02,2.03,9.01 (risk-relevant)"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "GE",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 91.17318725585938,
+   "reason": "DON'T BUY cyclical: trough=False, EPS YoY unknown, P/E 13.5, inv-rev -1.2pp, 1y 98.0% \u2014 not a clean buy-when-times-are-bad setup (peak/recovered earnings, building inventory, or price already ran); strongest counter is PEGY unknown where computable, but spike/peak earnings flatter it.",
+   "checklist": {
+    "passed": [
+     "P/E 13.5 vs 5y median 13.7",
+     "yield 0.2%, payout 3.4%, div cut 12m False",
+     "inventory-minus-revenue -1.2pp",
+     "debt YoY -33.0%"
+    ],
+    "failed": [
+     "PEGY unknown/undefined on sustainable growth unknown",
+     "revenue YoY -3.2%, TTM EPS YoY unknown",
+     "FCF/NI 0.50",
+     "cyclical trough_level False, EPS YoY unknown",
+     "price context: 1y 98.0%, vs 52w high -2.5%"
+    ]
+   },
+   "story": "GE is aerospace/power equipment in restructuring. It makes more money if bundle revenue/EPS trends (-3.2% revenue YoY, unknown EPS YoY) persist at a P/E of 13.5. Killers are earnings slowing below what that multiple/PEGY unknown assumes, rising debt (-33.0% YoY) or inventory (-1.2pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-07-25 items 8.01",
+    "8-K 2023-07-25 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "HD",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 333.8399963378906,
+   "reason": "DON'T BUY stalwart: PEGY 1.18 on sustainable growth 14.9%, P/E 20.3 vs median 21.6, EPS YoY 4.2%, revenue 2.1%, 1y 10.9% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "PEGY 1.18 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.85",
+     "P/E 20.3 vs 5y median 21.6",
+     "revenue YoY 2.1%, TTM EPS YoY 4.2%",
+     "yield 2.4%, payout 48.6%, div cut 12m False",
+     "inventory-minus-revenue -1.8pp",
+     "debt YoY 4.5%",
+     "price context: 1y 10.9%, vs 52w high -1.8%"
+    ],
+    "failed": []
+   },
+   "story": "HD is home-improvement retail. It makes more money if bundle revenue/EPS trends (2.1% revenue YoY, 4.2% EPS YoY) persist at a P/E of 20.3. Killers are earnings slowing below what that multiple/PEGY 1.18 assumes, rising debt (4.5% YoY) or inventory (-1.8pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-06-20 items 8.01,9.01",
+    "8-K 2023-07-13 items 5.07"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "WMT",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 53.28666687011719,
+   "reason": "DON'T BUY stalwart: PEGY unknown on sustainable growth -10.6%, P/E 38.5 vs median 31.7, EPS YoY -10.6%, revenue 8.0%, 1y 21.1% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 8.0%, TTM EPS YoY -10.6%",
+     "yield 1.4%, payout 54.5%, div cut 12m False",
+     "FCF/NI 1.72",
+     "inventory-minus-revenue -15.0pp",
+     "price context: 1y 21.1%, vs 52w high -0.0%"
+    ],
+    "failed": [
+     "PEGY unknown/undefined on sustainable growth -10.6%",
+     "P/E 38.5 vs 5y median 31.7",
+     "debt YoY 17.7%"
+    ]
+   },
+   "story": "WMT is discount retail/grocery. It makes more money if bundle revenue/EPS trends (8.0% revenue YoY, -10.6% EPS YoY) persist at a P/E of 38.5. Killers are earnings slowing below what that multiple/PEGY unknown assumes, rising debt (17.7% YoY) or inventory (-15.0pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-05-18 items 2.02,9.01",
+    "8-K 2023-06-02 items 5.07"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "PG",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 156.3000030517578,
+   "reason": "DON'T BUY stalwart: PEGY 3.37 on sustainable growth 5.7%, P/E 27.2 vs median 26.1, EPS YoY 0.0%, revenue 1.7%, 1y 12.5% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "P/E 27.2 vs 5y median 26.1",
+     "revenue YoY 1.7%, TTM EPS YoY 0.0%",
+     "yield 2.4%, payout 64.6%, div cut 12m False",
+     "FCF/NI 0.85",
+     "price context: 1y 12.5%, vs 52w high -0.2%"
+    ],
+    "failed": [
+     "PEGY 3.37 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.30",
+     "inventory-minus-revenue 3.7pp",
+     "debt YoY 8.7%",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth 5.7%"
+    ]
+   },
+   "story": "PG is household consumer brands. It makes more money if bundle revenue/EPS trends (1.7% revenue YoY, 0.0% EPS YoY) persist at a P/E of 27.2. Killers are earnings slowing below what that multiple/PEGY 3.37 assumes, rising debt (8.7% YoY) or inventory (3.7pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-07-28 items 7.01,9.01",
+    "8-K 2023-07-28 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "PEP",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 187.4600067138672,
+   "reason": "DON'T BUY stalwart: PEGY 2.23 on sustainable growth 12.2%, P/E 32.8 vs median 26.5, EPS YoY -13.9%, revenue 10.1%, 1y 7.1% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 10.1%, TTM EPS YoY -13.9%",
+     "price context: 1y 7.1%, vs 52w high -4.4%"
+    ],
+    "failed": [
+     "PEGY 2.23 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.45",
+     "P/E 32.8 vs 5y median 26.5",
+     "yield 2.5%, payout 82.4%, div cut 12m False",
+     "inventory-minus-revenue 2.8pp",
+     "debt YoY 9.6%"
+    ]
+   },
+   "story": "PEP is snacks and beverages. It makes more money if bundle revenue/EPS trends (10.1% revenue YoY, -13.9% EPS YoY) persist at a P/E of 32.8. Killers are earnings slowing below what that multiple/PEGY 2.23 assumes, rising debt (9.6% YoY) or inventory (2.8pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-05-30 items 8.01,9.01",
+    "8-K 2023-07-13 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "XOM",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 107.23999786376953,
+   "reason": "DON'T BUY cyclical: trough=False, EPS YoY 144.9%, P/E 7.3, inv-rev -22.7pp, 1y 10.6% \u2014 not a clean buy-when-times-are-bad setup (peak/recovered earnings, building inventory, or price already ran); strongest counter is PEGY 0.05 where computable, but spike/peak earnings flatter it.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.05 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 20.43",
+     "P/E 7.3 vs 5y median 16.0",
+     "revenue YoY 29.3%, TTM EPS YoY 144.9%",
+     "yield 3.4%, payout 24.4%, div cut 12m False",
+     "FCF/NI 0.95",
+     "inventory-minus-revenue -22.7pp",
+     "debt YoY -12.8%",
+     "price context: 1y 10.6%, vs 52w high -10.0%"
+    ],
+    "failed": [
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth 144.9%",
+     "cyclical trough_level False, EPS YoY 144.9%"
+    ]
+   },
+   "story": "XOM is integrated oil and gas. It makes more money if bundle revenue/EPS trends (29.3% revenue YoY, 144.9% EPS YoY) persist at a P/E of 7.3. Killers are earnings slowing below what that multiple/PEGY 0.05 assumes, rising debt (-12.8% YoY) or inventory (-22.7pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-07-13 items 8.01,9.01",
+    "8-K 2023-07-28 items 2.02,7.01",
+    "8-K 2022-12-23 items 1.02,8.01 (risk-relevant)"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CVX",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 163.66000366210938,
+   "reason": "DON'T BUY cyclical: trough=False, EPS YoY 74.1%, P/E 8.8, inv-rev 10.2pp, 1y -0.1% \u2014 not a clean buy-when-times-are-bad setup (peak/recovered earnings, building inventory, or price already ran); strongest counter is PEGY 0.11 where computable, but spike/peak earnings flatter it.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.11 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 8.79",
+     "P/E 8.8 vs 5y median 16.0",
+     "revenue YoY 31.3%, TTM EPS YoY 74.1%",
+     "yield 3.6%, payout 31.6%, div cut 12m False",
+     "debt YoY -18.7%",
+     "price context: 1y -0.1%, vs 52w high -13.0%"
+    ],
+    "failed": [
+     "inventory-minus-revenue 10.2pp",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth 74.1%",
+     "cyclical trough_level False, EPS YoY 74.1%"
+    ]
+   },
+   "story": "CVX is integrated oil and gas. It makes more money if bundle revenue/EPS trends (31.3% revenue YoY, 74.1% EPS YoY) persist at a P/E of 8.8. Killers are earnings slowing below what that multiple/PEGY 0.11 assumes, rising debt (-18.7% YoY) or inventory (10.2pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-07-26 items 5.02",
+    "8-K 2023-07-28 items 2.02,9.01",
+    "press: Oil majors still profitabe even if super - profits gone, iraqinews.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "LIN",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 390.6700134277344,
+   "reason": "DON'T BUY cyclical: trough=False, EPS YoY 65.6%, P/E 34.1, inv-rev 15.0pp, 1y 29.4% \u2014 not a clean buy-when-times-are-bad setup (peak/recovered earnings, building inventory, or price already ran); strongest counter is PEGY 0.70 where computable, but spike/peak earnings flatter it.",
+   "checklist": {
+    "passed": [
+     "PEGY 0.70 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 1.42",
+     "P/E 34.1 vs 5y median 43.6",
+     "revenue YoY 1.4%, TTM EPS YoY 65.6%",
+     "yield 1.3%, payout 42.7%, div cut 12m False",
+     "FCF/NI 0.95",
+     "price context: 1y 29.4%, vs 52w high -0.1%"
+    ],
+    "failed": [
+     "inventory-minus-revenue 15.0pp",
+     "debt YoY 12.8%",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth 47.3%",
+     "cyclical trough_level False, EPS YoY 65.6%"
+    ]
+   },
+   "story": "LIN is industrial gases. It makes more money if bundle revenue/EPS trends (1.4% revenue YoY, 65.6% EPS YoY) persist at a P/E of 34.1. Killers are earnings slowing below what that multiple/PEGY 0.70 assumes, rising debt (12.8% YoY) or inventory (15.0pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-07-27 items 2.02,9.01",
+    "8-K 2023-07-28 items 3.03,5.07,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "NEE",
+   "verdict": "BUY",
+   "category": "slow_grower",
+   "entry": 73.30000305175781,
+   "reason": "BUY slow grower (reclassified utility): P/E 18.1 vs 5y median 36.7, yield 2.4% payout 44.1%, price -19.5% from high; weakest debt YoY +11.0%/D/E 1.50 and spike-distorted EPS, outweighed by half-historic multiple and covered dividend.",
+   "checklist": {
+    "passed": [
+     "P/E 18.1 vs 5y median 36.7",
+     "revenue YoY 54.1%, TTM EPS YoY 209.2%",
+     "yield 2.4%, payout 44.1%, div cut 12m False",
+     "inventory-minus-revenue -36.5pp",
+     "price context: 1y -13.2%, vs 52w high -19.5%"
+    ],
+    "failed": [
+     "PEGY unknown/undefined on sustainable growth -12.0%",
+     "debt YoY 11.0%",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth -12.0%"
+    ]
+   },
+   "story": "NEE is regulated utility plus renewables. It makes more money if bundle revenue/EPS trends (54.1% revenue YoY, 209.2% EPS YoY) persist at a P/E of 18.1. Killers are earnings slowing below what that multiple/PEGY unknown assumes, rising debt (11.0% YoY) or inventory (-36.5pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-06-20 items 8.01,9.01",
+    "8-K 2023-07-25 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMGN",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 234.14999389648438,
+   "reason": "DON'T BUY slow_grower: PEGY 7.63 on sustainable growth -1.4%, P/E 15.9 vs median 19.9, EPS YoY 45.2%, revenue -0.5%, 1y -5.4% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "P/E 15.9 vs 5y median 19.9",
+     "yield 3.5%, payout 55.3%, div cut 12m False",
+     "FCF/NI 0.95",
+     "price context: 1y -5.4%, vs 52w high -19.9%"
+    ],
+    "failed": [
+     "PEGY 7.63 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.13",
+     "revenue YoY -0.5%, TTM EPS YoY 45.2%",
+     "inventory-minus-revenue 14.1pp",
+     "debt YoY 67.1%"
+    ]
+   },
+   "story": "AMGN is biotech drugs. It makes more money if bundle revenue/EPS trends (-0.5% revenue YoY, 45.2% EPS YoY) persist at a P/E of 15.9. Killers are earnings slowing below what that multiple/PEGY 7.63 assumes, rising debt (67.1% YoY) or inventory (14.1pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-05-22 items 5.07",
+    "8-K 2023-06-05 items 8.01",
+    "8-K 2023-03-09 items 1.01,1.02,9.01 (risk-relevant)",
+    "press: Chronic Spontaneous Urticaria : Is Treatment Optimization Delivering Improved Outcomes ? , cme.healio.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "CRM",
+   "verdict": "DON'T BUY",
+   "category": "turnaround",
+   "entry": 225.00999450683594,
+   "reason": "DON'T BUY turnaround: EPS YoY -62.4%, P/E 592.1, net cash $-0.4B, debt YoY -9.4% \u2014 survival is not the issue, price already pays for recovery with no PEG margin; strongest counter revenue 15.2%.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 15.2%, TTM EPS YoY -62.4%",
+     "FCF/NI 18.64",
+     "debt YoY -9.4%",
+     "price context: 1y 22.3%, vs 52w high -4.0%"
+    ],
+    "failed": [
+     "PEGY unknown/undefined on sustainable growth -70.6%",
+     "P/E 592.1 vs 5y median 132.5"
+    ]
+   },
+   "story": "CRM is enterprise CRM software. It makes more money if bundle revenue/EPS trends (15.2% revenue YoY, -62.4% EPS YoY) persist at a P/E of 592.1. Killers are earnings slowing below what that multiple/PEGY unknown assumes, rising debt (-9.4% YoY) or inventory (unknownpp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-05-31 items 2.02,9.01",
+    "8-K 2023-06-12 items 5.02,5.07,9.01",
+    "8-K 2023-01-04 items 2.05,9.01 (risk-relevant)"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "ORCL",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 117.2300033569336,
+   "reason": "DON'T BUY stalwart: PEGY 1.33 on sustainable growth 27.4%, P/E 38.2 vs median 19.7, EPS YoY 27.4%, revenue 22.8%, 1y 50.6% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 22.8%, TTM EPS YoY 27.4%",
+     "yield 1.2%, payout 46.9%, div cut 12m False",
+     "FCF/NI 1.00",
+     "inventory-minus-revenue -27.9pp"
+    ],
+    "failed": [
+     "PEGY 1.33 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.75",
+     "P/E 38.2 vs 5y median 19.7",
+     "debt YoY 8.3%",
+     "price context: 1y 50.6%, vs 52w high -7.4%"
+    ]
+   },
+   "story": "ORCL is database/cloud software. It makes more money if bundle revenue/EPS trends (22.8% revenue YoY, 27.4% EPS YoY) persist at a P/E of 38.2. Killers are earnings slowing below what that multiple/PEGY 1.33 assumes, rising debt (8.3% YoY) or inventory (-27.9pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-03-09 items 2.02,8.01,9.01",
+    "8-K 2023-06-12 items 2.02,8.01,9.01",
+    "press: Smart Manufacturing Market to grow by USD 20 , 265 . 52 million from 2022 to 2027| Need for simplifi, tmcnet.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "ADBE",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 546.1699829101562,
+   "reason": "DON'T BUY stalwart: PEGY 22.24 on sustainable growth 2.3%, P/E 52.1 vs median 49.8, EPS YoY 2.3%, revenue 10.4%, 1y 33.2% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "P/E 52.1 vs 5y median 49.8",
+     "revenue YoY 10.4%, TTM EPS YoY 2.3%",
+     "FCF/NI 1.53",
+     "debt YoY -12.0%"
+    ],
+    "failed": [
+     "PEGY 22.24 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.04",
+     "growth spike >50% in 3y window; PEG judged on sustainable/median growth 2.3%",
+     "price context: 1y 33.2%, vs 52w high 0.0%"
+    ]
+   },
+   "story": "ADBE is creative/document software. It makes more money if bundle revenue/EPS trends (10.4% revenue YoY, 2.3% EPS YoY) persist at a P/E of 52.1. Killers are earnings slowing below what that multiple/PEGY 22.24 assumes, rising debt (-12.0% YoY) or inventory (unknownpp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-04-24 items 5.07,9.01",
+    "8-K 2023-06-15 items 2.02,9.01"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "COST",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 560.6699829101562,
+   "reason": "DON'T BUY stalwart: PEGY 2.09 on sustainable growth 19.4%, P/E 41.5 vs median 37.7, EPS YoY 6.3%, revenue 8.2%, 1y 3.6% \u2014 price pays for more growth than bundle earnings show; strongest counter noted in checklist passed.",
+   "checklist": {
+    "passed": [
+     "revenue YoY 8.2%, TTM EPS YoY 6.3%",
+     "FCF/NI 0.97",
+     "inventory-minus-revenue -15.6pp",
+     "debt YoY -1.3%",
+     "price context: 1y 3.6%, vs 52w high -1.0%"
+    ],
+    "failed": [
+     "PEGY 2.09 (Lynch scale 0.5 very positive/1 fair/2 very negative), lynch_ratio 0.48",
+     "P/E 41.5 vs 5y median 37.7",
+     "yield 0.5%, payout 20.9%, div cut 12m True"
+    ]
+   },
+   "story": "COST is warehouse-club retail. It makes more money if bundle revenue/EPS trends (8.2% revenue YoY, 6.3% EPS YoY) persist at a P/E of 41.5. Killers are earnings slowing below what that multiple/PEGY 2.09 assumes, rising debt (-1.3% YoY) or inventory (-15.6pp vs revenue), and any unresolved 8-K risk item.",
+   "news_cited": [
+    "8-K 2023-04-19 items 8.01,9.01",
+    "8-K 2023-05-25 items 2.02,9.01"
+   ],
+   "press_gap": true
+  }
+ ]
+}
