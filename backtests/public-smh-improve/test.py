@@ -308,5 +308,78 @@ def main():
         json.dump(out, f, indent=1, default=str)
     print("results.json saved")
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--chart" not in __import__("sys").argv:
     main()
+
+# --- Chart/log/beta-alpha (backtest skill layout, Den Dec 16 2026) ---
+def make_chart():
+    """img/chart.webp: base rule vs SMH buy-and-hold vs S&P 500 (VOO)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    smh, voo, sgov = fetch("SMH"), fetch("VOO"), fetch("SGOV")
+    cash = {r["date"]: r["adj"] for r in sgov}
+    trades, curve, tim = run_strategy(smh, base_entries(smh), cash)
+    curves = {"Strategy: SMH dip-in-uptrend base rule": curve,
+              "Buy-and-hold: SMH": bh(smh),
+              "S&P 500 (VOO)": bh(voo)}
+    fig, ax = plt.subplots(figsize=(12, 6.5))
+    for label, c in curves.items():
+        s = seg(c, EVAL, datetime.date(2100, 1, 1))
+        ax.plot([d for d, _ in c], [v for _, v in c],
+                label=f"{label}  CAGR {s['cagr']:+.1%}")
+    ax.axvline(OOS, color="gray", linestyle="--", linewidth=1)
+    ax.text(OOS, ax.get_ylim()[1], " OOS \u2192", va="top", fontsize=9)
+    ax.set_yscale("log")
+    ax.set_title("Public SMH improve: base rule vs SMH buy-and-hold vs S&P 500")
+    ax.set_ylabel("Growth of $1 (log scale)")
+    ax.grid(True, which="both", alpha=0.3)
+    ax.legend(loc="upper left")
+    _sret = {curve[i][0]: curve[i][1] / curve[i-1][1] - 1
+             for i in range(1, len(curve))}
+    _vrows = [r for r in voo if r["date"] >= EVAL]
+    _vret = {_vrows[i]["date"]: _vrows[i]["adj"] / _vrows[i-1]["adj"] - 1
+             for i in range(1, len(_vrows))}
+    def _ba(lo):
+        pairs = [(_sret[d], _vret[d]) for d in _sret if d in _vret and d >= lo]
+        ms = sum(a for a, _ in pairs) / len(pairs)
+        mv = sum(b for _, b in pairs) / len(pairs)
+        beta = (sum((a-ms)*(b-mv) for a, b in pairs)
+                / sum((b-mv)**2 for _, b in pairs))
+        return beta, (ms - beta * mv) * 252
+    _bf, _af = _ba(EVAL); _bo, _ao = _ba(OOS)
+    ax.text(0.98, 0.04,
+            f"Beta vs S&P 500 (VOO): full {_bf:.2f}, OOS {_bo:.2f}\n"
+            f"Alpha (ann., rf=0): full {_af:+.1%}, OOS {_ao:+.1%}",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=10,
+            bbox=dict(fc="white", ec="gray", alpha=0.85, pad=4))
+    fig.tight_layout()
+    os.makedirs(os.path.join(HERE, "img"), exist_ok=True)
+    out = os.path.join(HERE, "img", "chart.webp")
+    fig.savefig(out, format="webp", dpi=130)
+    plt.close(fig)
+    print(f"chart: {out}")
+    print(f"trades={len(trades)} time_in_market={tim:.1%}")
+    # beta/alpha: daily strategy returns vs VOO, rf=0
+    sret = {curve[i][0]: curve[i][1] / curve[i-1][1] - 1
+            for i in range(1, len(curve))}
+    vrows = [r for r in voo if r["date"] >= EVAL]
+    vret = {vrows[i]["date"]: vrows[i]["adj"] / vrows[i-1]["adj"] - 1
+            for i in range(1, len(vrows))}
+    for name, lo in (("full", EVAL), ("OOS", OOS)):
+        pairs = [(sret[d], vret[d]) for d in sret if d in vret and d >= lo]
+        ms = sum(a for a, _ in pairs) / len(pairs)
+        mv = sum(b for _, b in pairs) / len(pairs)
+        cov = sum((a-ms)*(b-mv) for a, b in pairs)
+        var = sum((b-mv)**2 for _, b in pairs)
+        beta = cov / var
+        alpha = (ms - beta * mv) * 252
+        print(f"beta/alpha vs VOO ({name}, daily, rf=0, n={len(pairs)}): "
+              f"beta {beta:.3f} alpha {alpha:+.2%}/yr")
+    for label, c in curves.items():
+        full = seg(c, EVAL, datetime.date(2100, 1, 1))
+        oos = seg(c, OOS, datetime.date(2100, 1, 1))
+        print(f"{label}: CAGR full {full['cagr']:+.2%} OOS {oos['cagr']:+.2%}")
+
+if __name__ == "__main__" and "--chart" in __import__("sys").argv:
+    make_chart()
