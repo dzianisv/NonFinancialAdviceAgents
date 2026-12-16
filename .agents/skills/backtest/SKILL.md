@@ -139,6 +139,67 @@ Noted for later (not adopted, with reason):
 - Full CPCV/PBO machinery (CSCV over all split combinations): correct but heavy for agent-packet suites (120 subagent runs per path); adopt for script-based rule suites when a PASS would move real money. Until then, trial count + DSR + sub-period table is the control.
 - Synthetic-data backtesting (AFML ch. 13) and triple-barrier labeling (ch. 3): useful for rule calibration, out of scope for skill-verdict suites.
 
+## How to write a correct, valid backtest (procedure)
+
+Grounded in López de Prado, *Advances in Financial Machine Learning* (Wiley, 2018), Part 3 (ch. 11 dangers, ch. 12 backtesting through cross-validation, ch. 14 backtest statistics) and the author's papers below. Full book text is not legitimately free; the papers cover the same material. Core stance: a backtest is one historical simulation, not an experiment — its job is to discard bad models, not to improve them. Research first, backtest last; tuning a rule against its own backtest is the failure mode (AFML ch. 11).
+
+1. **Hypothesis before data.** Write the claim, mechanism (why it should work), universe, window, horizons, benchmarks, IS/OOS split, and verdict rule before running anything. Record in `log`. A hypothesis written after seeing results is a story, not a test.
+2. **Freeze the rule.** Parameters come from the book/theory or IS only. Every variant, asset, horizon, and parameter value tried from here on increments trial count N — log each one, including dead ends.
+3. **Point-in-time data only.** Universe as of date (or survivorship caveat), filings by filing date, financials as first reported (no restatements), news by publication date, corporate actions adjusted consistently in signal and scoring. Missing data = recorded gap, never filled.
+4. **No look-ahead in execution.** Signal from completed bars/filings; entry next open/close, stated. No same-bar fills.
+5. **Purged split.** IS < 2022-01-01, OOS ≥ 2022-01-01 declared upfront. Drop IS entries whose forward window crosses into OOS (purge = longest horizon); embargo after OOS start when anything was fit on IS. Overlapping forward labels are leakage (AFML ch. 7).
+6. **Costs and turnover.** 5 bps floor, net of costs; sensitivity at 2× for high-turnover rules; turnover stated.
+7. **Three benchmarks, always.** Same-asset random-day entry, asset buy-and-hold, S&P 500 (VOO/SPY stated). Report median, win rate, n, bootstrap P per horizon; beta/alpha vs S&P 500 full + OOS.
+8. **Deflate the winner.** If the reported configuration was selected from N trials, judge it against the expected best-of-N under no skill: DSR ≥ 0.95 when Sharpe is reported, else N + median trial result beside the winner. Seven trials already suffice to expect a spurious 2-year Sharpe above 1 (López de Prado 2013).
+9. **Sub-period consistency.** OOS split by year/regime beside pooled OOS. One holdout is one draw; a result carried by one sub-period is not evidence (PBO paper, 2015).
+10. **Report everything.** Tables, chart with alpha/beta, trial count, caveats, storage layout, audit recomputation. FAIL is a deliverable result.
+
+Sources: López de Prado, "What to Look for in a Backtest" (2013, rev. 2014), https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2308682 · Bailey, Borwein, López de Prado & Zhu, "The Probability of Backtest Overfitting," J. Computational Finance 2015, https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2326253 · Bailey & López de Prado, "The Deflated Sharpe Ratio," J. Portfolio Management 2014, https://davidhbailey.com/dhbpapers/deflated-sharpe.pdf · AFML table of contents (Wiley, 2018, ISBN 9781119482086).
+
+## Acceptance criteria
+
+Two separate judgments. **Valid backtest** = method sound; a valid backtest can FAIL the strategy. **Strategy PASS** = evidence strong enough to support a decision. An invalid backtest supports nothing, whatever its numbers.
+
+A backtest is **valid** only if all hold:
+- Hypothesis, split, benchmarks, verdict rule recorded before the run (in `log`).
+- Trial count N declared, counting variants/assets/horizons screened; selection disclosed.
+- PIT data rules obeyed or each violation caveated; no look-ahead execution.
+- Purge/embargo applied at IS/OOS boundary for overlapping horizons.
+- Costs in, turnover stated, 2× cost sensitivity for high turnover.
+- Three benchmarks reported; beta/alpha full + OOS in readme and on chart.
+- Storage layout complete (`test.py`, `readme.md`, `log`, `img/chart.webp`), pushed, origin-verified.
+- Headline cells independently recomputed; readme = JSON = log numbers.
+
+A strategy **PASS**es (may support a decision) only if, on top of validity:
+- OOS P ≥ 0.95 AND OOS median > random benchmark AND OOS n ≥ 20 (house rule).
+- Beats buy-and-hold risk-adjusted, or the shortfall is the explicit price of lower drawdown, stated.
+- Survives deflation: DSR ≥ 0.95 when Sharpe reported, or winner beats median-of-N by a margin that survives the trial count; lone P ≥ 0.95 after a wide search is not a PASS.
+- Consistent across OOS sub-periods/regimes, not carried by one.
+- Parameter plateau: ±1-step neighbors keep the edge; peak-only = INCONCLUSIVE at best.
+- Survives 2× costs. Backtest length adequate for N (minimum backtest length grows with trials — López de Prado 2013); short OOS + many trials = INCONCLUSIVE.
+
+Anything else is FAIL or INCONCLUSIVE per the mechanical verdict rule, and is watch-only, never a decision.
+
+## End-validation checklist (run before delivery, all boxes)
+
+- [ ] Hypothesis/split/verdict rule in `log`, dated before the run
+- [ ] Trial count N in `log` + readme; every variant/asset/horizon tried counted; selection disclosed, median trial shown if winner selected
+- [ ] Leakage: PIT universe or survivorship caveat; filing-date (not period-end) data; no restated financials; membership as of date or caveat; adjustments consistent signal vs scoring
+- [ ] Look-ahead: signal from completed bars/filings; entry next open/close stated; no same-bar fill; packets contain nothing dated after month-end (agent suites)
+- [ ] Overlap purge at IS/OOS boundary (= longest horizon); embargo applied if fit on IS
+- [ ] Costs netted (≥5 bps), turnover stated, 2× sensitivity done or rule is low-turnover
+- [ ] Benchmarks present: random-day, buy-and-hold, S&P 500 — in tables and on chart
+- [ ] Beta/alpha vs S&P 500 (full + OOS, rf stated) in readme table AND annotated on `img/chart.webp`
+- [ ] OOS sub-period/regime table present; verdict not carried by one sub-period
+- [ ] Parameter neighbors shown if tuned; plateau, not peak
+- [ ] Deflation applied to any selected winner (DSR or N + median trial); verdict label mechanical, not judgment
+- [ ] Independent recomputation of headline cells by second code path; discrepancies resolved
+- [ ] Numbers identical across readme.md, results JSON, and `log`
+- [ ] Storage layout complete in `backtests/<name>/`: `test.py`, `readme.md`, `log`, `img/chart.webp`; committed, pushed, origin byte-match verified
+- [ ] Caveats stated: hindsight universe, data gaps, UNTESTABLE legs with reason
+
+Any unchecked box = not deliverable. Fix or downgrade the verdict; never ship around it.
+
 ## Rules
 
 - Isolation is the whole test. A packet containing anything published after M invalidates that month. The builder enforces the cutoff in the archive query, not in prose.
@@ -163,7 +224,7 @@ Commit and push all of it at each suite boundary via the GitHub API helper (`~/w
 
 ## Self-check
 
-Before finishing, verify: every packet's `as_of` is a month-end and no item in it is dated after it; every subagent saw only its packet; every verdict in the table has a forward return computed from prices after its month; the verdict rule was applied mechanically, not by judgment; benchmarks (random, buy-and-hold, S&P 500) are in the tables and on `img/chart.webp`; beta/alpha in readme.md table AND annotated on the chart (full + OOS, rf stated); trial count N in `log` and readme.md, deflation applied to any selected winner; purge/embargo applied at IS/OOS boundary; `log` holds run input + output; headline cells recomputed independently; all files pushed and origin-verified.
+Before finishing, run the End-validation checklist above in full — every box checked, agent-suite boxes included (packet `as_of` month-end, nothing dated after it, subagent saw only its packet, forward returns from prices after its month). Any unchecked box = not deliverable.
 
 ## First use (reference implementation)
 
