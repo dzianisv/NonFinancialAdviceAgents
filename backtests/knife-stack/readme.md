@@ -97,3 +97,31 @@ Do the knife-test filters themselves help, hurt, or neither?
 - PEG/earnings from yfinance reported (non-GAAP) EPS, Suite 2
   convention. No ticker dropped; EPS fetched for all 30.
 - Evidence only — no buy/sell advice.
+
+## Chart, beta/alpha (backtest skill layout, Dec 16 2026)
+
+![Equity curves](img/chart.webp)
+
+Strategy line: buy -20% dip (base, no filters), hold 42d. Pooled suites: equal-weight portfolio of open
+signal positions (fully invested when >=1 position open, cash 0%
+otherwise), entry at signal close, 5bps per entry. Buy-and-hold line:
+30-name universe equal-weight, daily rebalanced (SMH itself for public-smh suites).
+S&P 500 line: VOO. Log scale, IS/OOS boundary 2022-01-01 marked.
+Hindsight universe caveat applies to all three lines' levels; alpha vs
+VOO partly reflects universe tilt, not only signal skill.
+
+| Line | CAGR full | CAGR OOS |
+|---|---:|---:|
+| Strategy: buy -20% dip, hold 42d (base, no filters) | +23.68% | +26.12% |
+| Buy-and-hold: 30-name universe equal-weight | +20.69% | +15.44% |
+| S&P 500 (VOO) | +13.73% | +9.35% |
+
+### Beta/alpha vs S&P 500 (VOO, daily returns, rf=0)
+
+| Period | Beta | Alpha (ann.) | Days |
+|---|---:|---:|---:|
+| Full | 1.076 | +9.19% | 2755 |
+| OOS | 1.060 | +15.37% | 1244 |
+
+Run: `python3 test.py` (results) / `python3 test.py --chart`
+(img/chart.webp + beta/alpha). Run input/output in `log`.
