@@ -86,3 +86,31 @@ decides the live agent.
   yfinance/pandas, match.
 
 Run: `python3 test.py` → `results.json`, `public-smh-improve-chart.png`.
+
+## Chart, beta/alpha (backtest skill layout, Dec 16 2026)
+
+![Equity curves](img/chart.webp)
+
+Strategy line: SMH dip-in-uptrend base rule (+8/-10/30 sessions, cash SGOV). Pooled suites: equal-weight portfolio of open
+signal positions (fully invested when >=1 position open, cash 0%
+otherwise), entry at signal close, 5bps per entry. Buy-and-hold line:
+SMH equal-weight, daily rebalanced (SMH itself for public-smh suites).
+S&P 500 line: VOO. Log scale, IS/OOS boundary 2022-01-01 marked.
+Hindsight universe caveat applies to all three lines' levels; alpha vs
+VOO partly reflects universe tilt, not only signal skill.
+
+| Line | CAGR full | CAGR OOS |
+|---|---:|---:|
+| Strategy: SMH dip-in-uptrend base rule | +18.61% | +7.39% |
+| Buy-and-hold: SMH | +30.21% | +23.20% |
+| S&P 500 (VOO) | +13.88% | +9.35% |
+
+### Beta/alpha vs S&P 500 (VOO, daily returns, rf=0)
+
+| Period | Beta | Alpha (ann.) | Days |
+|---|---:|---:|---:|
+| Full | 0.491 | +11.97% | 2754 |
+| OOS | 0.480 | +4.78% | 1244 |
+
+Run: `python3 test.py` (results) / `python3 test.py --chart`
+(img/chart.webp + beta/alpha). Run input/output in `log`.
