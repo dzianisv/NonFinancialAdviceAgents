@@ -178,7 +178,7 @@ def find_clusters(df):
     distinct P-buyers in 30d, no officer S filing in window)."""
     buys = df[(df["TRANS_CODE"] == "P") &
               (df["TRANS_ACQUIRED_DISP_CD"] == "A") &
-              (df["AFF10B5ONE"].fillna("0") != "1")]
+              (~df["AFF10B5ONE"].fillna("0").astype(str).str.lower().isin(["1", "true"]))]
     officer_sales = df[(df["TRANS_CODE"] == "S") &
                        (df["RPTOWNER_RELATIONSHIP"].fillna("")
                         .str.contains("Officer"))]
@@ -217,7 +217,7 @@ def find_officer_buys(df):
     """Single-officer P-buy filings totaling >= $500K."""
     buys = df[(df["TRANS_CODE"] == "P") &
               (df["TRANS_ACQUIRED_DISP_CD"] == "A") &
-              (df["AFF10B5ONE"].fillna("0") != "1") &
+              (~df["AFF10B5ONE"].fillna("0").astype(str).str.lower().isin(["1", "true"])) &
               (df["RPTOWNER_RELATIONSHIP"].fillna("")
                .str.contains("Officer"))]
     g = buys.groupby(["ticker", "ACCESSION_NUMBER", "filing_date"],
@@ -320,7 +320,8 @@ def main():
                 "date; entry next trading day close; 30d suppression. "
                 "Variant: single-officer P-buy filing >=$500K, 21d "
                 "suppression. Horizons 21/42/63d, 5bps, IS<2022/OOS>=2022.",
-        "data": "SEC Insider Transactions Data Sets 2016Q1-2026Q3, "
+        "data": "SEC Insider Transactions Data Sets 2016Q1-2026Q1 "
+                "available at run time (2026Q2/Q3 unpublished, 404), "
                 "Form 4, universe by issuer CIK. "
                 f"AFF10B5ONE flag present in {len(aff_quarters)}/"
                 f"{len(QUARTERS)} quarters "
