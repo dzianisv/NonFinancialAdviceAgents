@@ -43,13 +43,27 @@ Loses to SMH buy-and-hold in every period, by ~16pp/year OOS. OOS it also
 loses to VOO buy-and-hold with the same drawdown. Win rate is high because
 exits cap gains at +8% while the underlying ran; cash idle 55% of the time.
 
-![Equity curves: strategy vs S&P 500 (VOO) vs SMH buy-and-hold](chart.png)
+![Equity curves: strategy vs S&P 500 (VOO) vs SMH buy-and-hold](img/chart.webp)
 
-Chart (`chart.png`, Den 2026-12-16 rule — strategy vs S&P 500 vs
+Chart (`img/chart.webp`, Den 2026-12-16 rule — strategy vs S&P 500 vs
 buy-and-hold of the asset, same period, normalized to 1.0 at 2016-01-01,
 log scale, IS/OOS boundary 2022-01-01 marked): strategy CAGR full +18.6% /
 OOS +7.4%; SMH buy-and-hold full +30.2% / OOS +23.2%; S&P 500 buy-and-hold
 (VOO) full +13.9% / OOS +9.4%.
+
+## Beta/alpha vs S&P 500 (VOO, daily returns, rf=0)
+
+| Period | Beta | Alpha (ann.) | Days |
+|---|---:|---:|---:|
+| Full | 0.49 | +12.0% | 2,754 |
+| IS | 0.50 | +17.8% | 1,510 |
+| OOS | 0.48 | +4.8% | 1,244 |
+
+Positive alpha vs VOO is the semiconductor tilt (SMH exposure at ~0.5 beta
+because cash sits idle 55% of the time), not rule skill: the same exposure
+held outright (SMH buy-and-hold) made +30.2%/+23.2% CAGR full/OOS, and the
+signal itself FAILs vs random OOS. Alpha vs the wrong benchmark does not
+rescue the rule.
 
 ## Selection-bias check
 
@@ -87,5 +101,6 @@ and cash yield, not rule change. Conclusion unchanged: far below B&H.
   (58 trades, +479.3% ex-cash vs +548.0% curve incl. SGOV) recomputed
   independently via yfinance/pandas, exact.
 
-Run: `python3 test.py` → `results.json`, `chart.png`
-(`public-smh-chart.png` is an identical copy kept for old links).
+Run: `python3 test.py` → `results.json`, `img/chart.webp`, `log`
+(run input + full printed output; `chart.png` / `public-smh-chart.png`
+are identical PNG copies kept for old links).
