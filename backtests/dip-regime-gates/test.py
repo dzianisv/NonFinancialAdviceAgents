@@ -358,7 +358,8 @@ def main():
         print(f"chart skipped: {e}")
 
 
-if __name__ == "__main__" and "--chart" not in __import__("sys").argv:
+if __name__ == "__main__" and "--chart" not in __import__("sys").argv \
+        and "--regime-chart" not in __import__("sys").argv:
     main()
 
 
@@ -530,5 +531,120 @@ def make_chart():
         print(f"beta/alpha vs VOO ({name}, daily, rf=0, n={n}): "
               f"beta {beta:.3f} alpha {alpha:+.2%}/yr")
 
-if __name__ == "__main__" and "--chart" in __import__("sys").argv:
+def make_regime_chart():
+    """Strategy vs VOO vs HYG vs LQD, widening/narrowing regimes shaded.
+
+    Run: python3 test.py --regime-chart -> img/regime-chart.webp (+png)
+    Regime: HYG/LQD ratio 21d change < 0 = credit widening (red),
+    >= 0 = narrowing (green). Strategy as in make_chart().
+    """
+    import os
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
+    import yfinance as _yf
+    cfg = CHART_CONFIG
+    tickers = cfg["tickers"]
+    data = _yf.download(tickers + ["VOO", "HYG", "LQD"],
+                        start=cfg["start"], interval="1d",
+                        auto_adjust=True, progress=False,
+                        group_by="ticker")
+    closes = {}
+    for t in tickers:
+        try:
+            c = data[(t, "Close")].dropna()
+        except KeyError:
+            continue
+        c.index = pd.to_datetime(c.index).tz_localize(None)
+        if len(c) > 300:
+            closes[t] = c
+    def series(t):
+        s = data[(t, "Close")].dropna()
+        s.index = pd.to_datetime(s.index).tz_localize(None)
+        return s
+    voo, hyg, lqd = series("VOO"), series("HYG"), series("LQD")
+    ratio = (hyg / lqd).dropna()
+    ratio_chg = ratio / ratio.shift(21) - 1
+    entries = _chart_entries(closes)
+    start = pd.Timestamp("2016-01-01")
+    index = voo.index[voo.index >= start]
+    strat_ret = _equity_from_entries(closes, entries, cfg["hold"], index)
+    def curve_of(s):
+        r = s.pct_change().reindex(index).fillna(0.0)
+        return (1 + r).cumprod()
+    curves = [
+        ("Strategy: -20% dip + credit widening, hold 126d",
+         (1 + strat_ret).cumprod(), "#1f4e9c", 2.2),
+        ("S&P 500 (VOO)", curve_of(voo), "black", 1.6),
+        ("HYG (high-yield bonds)", curve_of(hyg), "#e67e22", 1.4),
+        ("LQD (investment-grade bonds)", curve_of(lqd), "#8e44ad", 1.4),
+    ]
+    chg = ratio_chg.reindex(index)
+    widening = (chg < 0).fillna(False)
+    # contiguous regime spans
+    spans = []
+    run_start, run_val = index[0], bool(widening.iloc[0])
+    for d, v in zip(index[1:], widening.iloc[1:]):
+        if bool(v) != run_val:
+            spans.append((run_start, d, run_val))
+            run_start, run_val = d, bool(v)
+    spans.append((run_start, index[-1], run_val))
+    split = pd.Timestamp("2022-01-01")
+    fig, (ax, ax2) = plt.subplots(
+        2, 1, figsize=(13, 8), sharex=True,
+        gridspec_kw={"height_ratios": [3, 1], "hspace": 0.06})
+    for a in (ax, ax2):
+        for s, e, w in spans:
+            a.axvspan(s, e, color="#e74c3c" if w else "#2ecc71",
+                      alpha=0.13, linewidth=0)
+        a.axvline(split, color="gray", linestyle="--", linewidth=1)
+        a.grid(True, which="both", alpha=0.3)
+    for label, curve, color, lw in curves:
+        ax.plot(curve.index, curve.values, color=color, linewidth=lw,
+                label=f"{label}  CAGR {_cagr(curve):+.1%}")
+    ax.set_yscale("log")
+    ax.set_ylabel("Growth of $1 (log scale)")
+    ax.set_title("Dip + credit-widening strategy vs S&P 500, HYG, LQD"
+                 " — regimes shaded")
+    ax.text(split, 0.97, " OOS →", va="top", fontsize=9,
+            transform=ax.get_xaxis_transform())
+    handles, labels = ax.get_legend_handles_labels()
+    handles += [Patch(facecolor="#e74c3c", alpha=0.35,
+                      label="Credit widening (HYG/LQD 21d < 0)"),
+                Patch(facecolor="#2ecc71", alpha=0.35,
+                      label="Credit narrowing (HYG/LQD 21d ≥ 0)")]
+    ax.legend(handles=handles, loc="upper left", fontsize=9)
+    r = ratio.reindex(index)
+    ax2.plot(r.index, r.values, color="#555555", linewidth=1.2,
+             label="HYG/LQD ratio (left)")
+    ax2.set_ylabel("HYG/LQD ratio", fontsize=9)
+    ax2b = ax2.twinx()
+    ax2b.plot(chg.index, chg.values * 100, color="#c0392b",
+              linewidth=1.0, label="21d change % (right)")
+    ax2b.axhline(0, color="black", linewidth=0.8)
+    ax2b.set_ylabel("21d change %", fontsize=9)
+    h1, l1 = ax2.get_legend_handles_labels()
+    h2, l2 = ax2b.get_legend_handles_labels()
+    ax2.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=8)
+    fig.tight_layout()
+    here = os.path.dirname(os.path.abspath(__file__))
+    os.makedirs(os.path.join(here, "img"), exist_ok=True)
+    for ext in ("webp", "png"):
+        out = os.path.join(here, "img", f"regime-chart.{ext}")
+        fig.savefig(out, format=ext, dpi=130)
+        print(f"chart: {out}")
+    plt.close(fig)
+    last = chg.dropna()
+    print(f"regime now: {'widening' if last.iloc[-1] < 0 else 'narrowing'}"
+          f" HYG/LQD 21d change {last.iloc[-1]:+.2%}"
+          f" on {last.index[-1].date()}"
+          f" (ratio {float(ratio.asof(last.index[-1])):.4f})")
+    for label, curve, _, _ in curves:
+        print(f"{label}: CAGR {_cagr(curve):+.2%}"
+              f" final ${curve.iloc[-1]:.2f}")
+
+if __name__ == "__main__" and "--regime-chart" in __import__("sys").argv:
+    make_regime_chart()
+elif __name__ == "__main__" and "--chart" in __import__("sys").argv:
     make_chart()
