@@ -1,0 +1,846 @@
+{
+ "month": "2025-03",
+ "month_end": "2025-03-31",
+ "bundle": "runs/2026-12-16/bundles/2025-03.json",
+ "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md",
+ "verdicts": [
+  {
+   "ticker": "NVDA",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 108.37999725341797,
+   "reason": "DON'T: cyclical record/spike earnings, not trough; PEG flattered by spike growth, Lynch cyclical danger zone despite capex/inventory green [P/E 36.9 vs med 75.2, PEGY 0.25, sust 146.4%, revYoY 114.2%, 52w -27.5%, ret1y 19.9%]",
+   "checklist": {
+    "passed": [
+     "PEGY 0.25 (lynch_ratio 3.97)",
+     "P/E 36.9 vs 5y median 75.2",
+     "EPS TTM 2.94 YoY 146.4%, sustainable growth 146.4%, revenue YoY 114.2%",
+     "debt YoY -12.8%, D/E 0.11",
+     "inv-minus-rev -23.4pp",
+     "yield 0.0%, payout 1.4%, div_cut_12m False"
+    ],
+    "failed": [
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "FCF/NI unknown",
+     "cyclical trough_level False"
+    ]
+   },
+   "story": "Sells AI accelerators into hyperscaler capex; bundle capex is large and inventory trails revenue, so earnings can grow while the cycle holds. Kill: capex guides cut or inventory builds, collapsing peak cyclical earnings.",
+   "news_cited": [
+    "8-K 2024-11-07 items 5.02",
+    "8-K 2025-03-07 items 5.02",
+    "8-K 2025-02-26 items 2.02"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "MSFT",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 375.3900146484375,
+   "reason": "DON'T: quality stalwart but PEGY toward/above 2 (very negative scale) and P/E only near own median; strongest counter: steady revenue/EPS growth [P/E 30.2 vs med 34.5, PEGY 2.30, sust 12.3%, revYoY 15.0%, 52w -19.7%, ret1y -10.8%]",
+   "checklist": {
+    "passed": [
+     "P/E 30.2 vs 5y median 34.5",
+     "EPS TTM 12.41 YoY 12.3%, sustainable growth 12.3%, revenue YoY 15.0%",
+     "debt YoY -4.7%, D/E 0.15",
+     "inv-minus-rev -58.8pp",
+     "yield 0.8%, payout 25.5%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY 2.30 (lynch_ratio 0.43)",
+     "FCF/NI 0.76"
+    ]
+   },
+   "story": "Sells cloud, Office and enterprise software with recurring revenue growth in bundle. Kill: growth slows to stalwart rate while multiple stays above PEGY 2.",
+   "news_cited": [
+    "8-K 2025-01-22 items 5.02",
+    "8-K 2025-01-29 items 2.02"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "AAPL",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 222.1300048828125,
+   "reason": "DON'T: EPS down, sustainable growth negative, P/E above own median; buyback/FCF do not offset no growth at premium [P/E 35.3 vs med 29.6, PEGY unknown, sust -2.0%, revYoY 2.6%, 52w -14.2%, ret1y 29.5%]",
+   "checklist": {
+    "passed": [
+     "FCF/NI 1.02",
+     "debt YoY -10.6%, D/E 1.42",
+     "yield 0.5%, payout 15.9%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY unknown (sustainable growth <=0 or missing)",
+     "P/E 35.3 vs 5y median 29.6",
+     "EPS TTM 6.30 YoY -2.0%, sustainable growth -2.0%, revenue YoY 2.6%",
+     "inv-minus-rev 3.5pp"
+    ]
+   },
+   "story": "Sells iPhones and services; bundle revenue growth is low and EPS fell, so earnings must reaccelerate to justify multiple. Kill: flat EPS at premium P/E.",
+   "news_cited": [
+    "8-K 2024-08-26 items 5.02",
+    "8-K 2025-01-03 items 5.02",
+    "8-K 2025-01-30 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AVGO",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 167.42999267578125,
+   "reason": "DON'T: cyclical trough EPS but P/E extreme, payout >100%, net debt and 1.02 termination 8-K; trough alone not buyable at this price [P/E 80.3 vs med 44.4, PEGY unknown, sust -9.1%, revYoY 40.3%, 52w -33.0%, ret1y 26.3%]",
+   "checklist": {
+    "passed": [
+     "FCF/NI 2.06",
+     "debt YoY -12.2%, D/E unknown",
+     "inv-minus-rev -40.9pp",
+     "cyclical trough_level True"
+    ],
+    "failed": [
+     "PEGY unknown (sustainable growth <=0 or missing)",
+     "P/E 80.3 vs 5y median 44.4",
+     "EPS TTM 2.09 YoY -22.8%, sustainable growth -9.1%, revenue YoY 40.3%",
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "yield 1.3%, payout 107.1%, div_cut_12m False"
+    ]
+   },
+   "story": "Sells semiconductors and infrastructure software; revenue grew fast but EPS fell and payout exceeds earnings. Kill: debt-funded acquisition earnings do not convert to EPS.",
+   "news_cited": [
+    "8-K 2025-01-13 items 1.02",
+    "8-K 2025-03-06 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "GOOGL",
+   "verdict": "BUY",
+   "category": "fast_grower",
+   "entry": 154.63999938964844,
+   "reason": "BUY: fast grower PEGY below 1, P/E below own median, EPS/revenue growth, low debt; weakest: FCF/NI below 1, outweighed by growth/valuation [P/E 19.2 vs med 26.3, PEGY 0.69, sust 27.2%, revYoY 13.9%, 52w -25.1%, ret1y 2.5%]",
+   "checklist": {
+    "passed": [
+     "PEGY 0.69 (lynch_ratio 1.44)",
+     "P/E 19.2 vs 5y median 26.3",
+     "EPS TTM 8.04 YoY 38.6%, sustainable growth 27.2%, revenue YoY 13.9%",
+     "debt YoY -25.1%, D/E 0.04",
+     "yield 0.5%, payout 10.0%, div_cut_12m False"
+    ],
+    "failed": [
+     "FCF/NI 0.73"
+    ]
+   },
+   "story": "Sells search/ads and cloud; bundle EPS and revenue growth with low debt support more earnings. Kill: ad/cloud growth slows or capex eats FCF.",
+   "news_cited": [
+    "8-K 2024-06-05 items 5.02",
+    "8-K 2024-06-07 items 5.02",
+    "8-K 2024-10-17 items 5.02",
+    "8-K 2025-02-04 items 2.02"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "META",
+   "verdict": "BUY",
+   "category": "fast_grower",
+   "entry": 576.3599853515625,
+   "reason": "BUY: fast grower revenue/EPS growth, FCF and net cash, P/E near/below median; weakest: sustainable growth is spike (>50%) so PEG flattered, judged on revenue growth instead [P/E 24.2 vs med 27.5, PEGY 0.40, sust 60.5%, revYoY 21.9%, 52w -21.8%, ret1y 18.7%]",
+   "checklist": {
+    "passed": [
+     "PEGY 0.40 (lynch_ratio 2.52)",
+     "P/E 24.2 vs 5y median 27.5",
+     "EPS TTM 23.86 YoY 60.5%, sustainable growth 60.5%, revenue YoY 21.9%",
+     "FCF/NI 0.87",
+     "yield 0.4%, payout 8.5%, div_cut_12m False"
+    ],
+    "failed": [
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "debt YoY 56.8%, D/E 0.16"
+    ]
+   },
+   "story": "Sells social advertising; bundle revenue and EPS growth plus FCF support earnings expansion. Kill: ad growth normalizes sharply or capex/debt rises faster than earnings.",
+   "news_cited": [
+    "8-K 2025-01-06 items 5.02",
+    "8-K 2025-02-20 items 5.02",
+    "8-K 2025-01-29 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "AMZN",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 190.25999450683594,
+   "reason": "DON'T: close, but EPS growth is spike/recovery with no sustainable series and P/E high vs revenue growth; PEG flattered [P/E 34.4 vs med 68.8, PEGY 0.38, sust 90.7%, revYoY 11.0%, 52w -21.4%, ret1y 5.5%]",
+   "checklist": {
+    "passed": [
+     "PEGY 0.38 (lynch_ratio 2.64)",
+     "P/E 34.4 vs 5y median 68.8",
+     "EPS TTM 5.53 YoY 90.7%, sustainable growth 90.7%, revenue YoY 11.0%",
+     "debt YoY -13.7%, D/E 0.20",
+     "inv-minus-rev -8.3pp"
+    ],
+    "failed": [
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "FCF/NI unknown"
+    ]
+   },
+   "story": "Sells e-commerce and AWS; EPS growth is spike-like off recovery while revenue growth is steadier. Kill: margin expansion stalls at high P/E.",
+   "news_cited": [
+    "8-K 2024-05-14 items 5.02",
+    "8-K 2025-02-06 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "NFLX",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 93.25299835205078,
+   "reason": "DON'T: fast grower PEGY above 2 and P/E at own median after big run; growth priced in [P/E 47.0 vs med 47.2, PEGY 2.25, sust 20.9%, revYoY 15.6%, 52w -11.9%, ret1y 53.5%]",
+   "checklist": {
+    "passed": [
+     "P/E 47.0 vs 5y median 47.2",
+     "EPS TTM 1.98 YoY 64.8%, sustainable growth 20.9%, revenue YoY 15.6%",
+     "debt YoY -2.4%, D/E 0.56"
+    ],
+    "failed": [
+     "PEGY 2.25 (lynch_ratio 0.44)",
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "FCF/NI 0.79"
+    ]
+   },
+   "story": "Sells streaming subscriptions; revenue growth supports EPS but price already pays fast-grower multiple. Kill: subscriber/pricing growth slows.",
+   "news_cited": [
+    "8-K 2025-01-21 items 2.02"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "JPM",
+   "verdict": "BUY",
+   "category": "stalwart",
+   "entry": 245.3000030517578,
+   "reason": "BUY: stalwart bank (reclassified, bank EPS cyclical not fast-grower) PEGY very positive, P/E low, payout low, price off high; weakest: growth may be credit-cycle peak, outweighed by valuation/payout [P/E 12.4 vs med 11.4, PEGY 0.53, sust 21.7%, revYoY 12.3%, 52w -12.4%, ret1y 22.5%]",
+   "checklist": {
+    "passed": [
+     "PEGY 0.53 (lynch_ratio 1.90)",
+     "EPS TTM 19.75 YoY 21.7%, sustainable growth 21.7%, revenue YoY 12.3%",
+     "yield 2.0%, payout 24.3%, div_cut_12m False"
+    ],
+    "failed": [
+     "P/E 12.4 vs 5y median 11.4",
+     "FCF/NI unknown"
+    ]
+   },
+   "story": "Largest US bank earning from lending, markets and fees; bundle EPS/revenue growth and low payout support dividend and buybacks. Kill: credit cycle turns bank EPS down.",
+   "news_cited": [
+    "8-K 2024-04-08 items 5.02",
+    "8-K 2024-05-23 items 5.02",
+    "8-K 2024-10-17 items 5.02",
+    "8-K 2024-12-12 items 5.02",
+    "8-K 2025-01-14 items 5.02",
+    "8-K 2025-01-23 items 5.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "BAC",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 41.72999954223633,
+   "reason": "DON'T: stalwart bank P/E above own median, sustainable growth negative, EPS growth weak [P/E 13.0 vs med 12.1, PEGY unknown, sust -3.4%, revYoY 3.4%, 52w -12.6%, ret1y 10.0%]",
+   "checklist": {
+    "passed": [
+     "EPS TTM 3.21 YoY 4.2%, sustainable growth -3.4%, revenue YoY 3.4%",
+     "debt YoY -6.3%, D/E 0.96",
+     "yield 2.4%, payout 31.8%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY unknown (sustainable growth <=0 or missing)",
+     "P/E 13.0 vs 5y median 12.1",
+     "FCF/NI unknown"
+    ]
+   },
+   "story": "Large US bank; bundle EPS growth is weak and sustainable growth negative. Kill: credit losses or rates compress earnings at above-median P/E.",
+   "news_cited": [
+    "8-K 2024-04-26 items 5.02",
+    "8-K 2025-01-29 items 5.02",
+    "8-K 2025-02-28 items 5.02",
+    "8-K 2025-01-16 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "GS",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 546.2899780273438,
+   "reason": "DON'T: stalwart/cyclical bank EPS spike after declines, P/E above own median, sustainable growth negative [P/E 13.5 vs med 12.2, PEGY unknown, sust -23.9%, revYoY 15.7%, 52w -18.7%, ret1y 30.8%]",
+   "checklist": {
+    "passed": [
+     "EPS TTM 40.54 YoY 77.3%, sustainable growth -23.9%, revenue YoY 15.7%",
+     "yield 2.2%, payout 29.0%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY unknown (sustainable growth <=0 or missing)",
+     "P/E 13.5 vs 5y median 12.2",
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "FCF/NI -1.07"
+    ]
+   },
+   "story": "Investment bank/trading; EPS spike follows weak years, so earnings are cyclical not steady. Kill: markets revenue reverses.",
+   "news_cited": [
+    "8-K 2024-04-12 items 5.02",
+    "8-K 2024-06-24 items 5.02",
+    "8-K 2025-01-17 items 5.02",
+    "8-K 2025-02-26 items 5.02",
+    "8-K 2025-01-15 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "UNH",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 523.75,
+   "reason": "DON'T: story cracking, EPS down sharply, P/E above own median, PEGY above 2, debt rising [P/E 33.8 vs med 24.2, PEGY 2.37, sust 12.7%, revYoY 7.7%, 52w -16.2%, ret1y 5.9%]",
+   "checklist": {
+    "passed": [
+     "FCF/NI 1.44",
+     "yield 1.6%, payout 54.2%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY 2.37 (lynch_ratio 0.42)",
+     "P/E 33.8 vs 5y median 24.2",
+     "EPS TTM 15.51 YoY -35.0%, sustainable growth 12.7%, revenue YoY 7.7%",
+     "debt YoY 23.0%, D/E unknown",
+     "inv-minus-rev 28.0pp"
+    ]
+   },
+   "story": "Health insurer/provider; EPS fell sharply despite revenue growth, signalling cost pressure. Kill: medical costs keep EPS down at premium P/E.",
+   "news_cited": [
+    "8-K 2024-04-17 items 5.02",
+    "8-K 2024-05-15 items 5.02",
+    "8-K 2025-01-16 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "JNJ",
+   "verdict": "DON'T BUY",
+   "category": "turnaround",
+   "entry": 165.83999633789062,
+   "reason": "DON'T: turnaround arithmetic not proven, EPS down sharply, revenue down, payout high, debt rising, no recovery plan evidenced in bundle; news risk: talc lawsuit settlement rejected in press [P/E 28.6 vs med 24.3, PEGY unknown, sust -13.8%, revYoY -4.5%, 52w -1.1%, ret1y 4.8%]",
+   "checklist": {
+    "passed": [
+     "FCF/NI 1.41"
+    ],
+    "failed": [
+     "PEGY unknown (sustainable growth <=0 or missing)",
+     "P/E 28.6 vs 5y median 24.3",
+     "EPS TTM 5.79 YoY -58.1%, sustainable growth -13.8%, revenue YoY -4.5%",
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "debt YoY 24.7%, D/E 0.52",
+     "inv-minus-rev 15.8pp",
+     "yield 3.0%, payout 85.7%, div_cut_12m False"
+    ]
+   },
+   "story": "Pharma/medtech; EPS collapsed, revenue fell and payout is high, so recovery plan must show in numbers. Kill: litigation/charges and debt rise consume FCF.",
+   "news_cited": [
+    "8-K 2024-08-26 items 5.02",
+    "8-K 2024-09-10 items 5.02",
+    "8-K 2025-01-22 items 2.02",
+    "J & J Stock Slumps as Company Fails to Settle Talc Cases, investopedia.com"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "LLY",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 825.9099731445312,
+   "reason": "DON'T: fast revenue growth but P/E far above own median and PEGY far above 2; priced for perfection [P/E 70.5 vs med 49.4, PEGY 5.26, sust 12.7%, revYoY 32.0%, 52w -14.0%, ret1y 6.2%]",
+   "checklist": {
+    "passed": [
+     "EPS TTM 11.71 YoY 101.9%, sustainable growth 12.7%, revenue YoY 32.0%",
+     "inv-minus-rev -0.5pp",
+     "yield 0.7%, payout 46.1%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY 5.26 (lynch_ratio 0.19)",
+     "P/E 70.5 vs 5y median 49.4",
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "FCF/NI unknown",
+     "debt YoY 33.4%, D/E 2.37"
+    ]
+   },
+   "story": "Pharma with fast revenue growth; EPS spike and very high P/E already price years of growth. Kill: growth or margins disappoint vs priced-in rate.",
+   "news_cited": [
+    "8-K 2024-06-05 items 5.02",
+    "8-K 2024-07-10 items 5.02",
+    "8-K 2024-08-16 items 5.02",
+    "8-K 2024-09-09 items 5.02",
+    "8-K 2024-11-19 items 5.02",
+    "8-K 2025-02-06 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CAT",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 329.79998779296875,
+   "reason": "DON'T: cyclical not at trough, revenue down, inventories vs revenue positive; PEGY above 1 [P/E 15.0 vs med 17.5, PEGY 1.33, sust 9.6%, revYoY -3.4%, 52w -20.9%, ret1y -10.0%]",
+   "checklist": {
+    "passed": [
+     "P/E 15.0 vs 5y median 17.5",
+     "EPS TTM 22.05 YoY 9.6%, sustainable growth 9.6%, revenue YoY -3.4%",
+     "FCF/NI 0.93",
+     "yield 1.7%, payout 25.1%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY 1.33 (lynch_ratio 0.75)",
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "debt YoY 11.8%, D/E unknown",
+     "inv-minus-rev 4.9pp",
+     "cyclical trough_level False"
+    ]
+   },
+   "story": "Construction/mining equipment cyclical; earnings are not at trough and revenue fell. Kill: cycle downturn hits near-peak EPS.",
+   "news_cited": [
+    "8-K 2024-04-03 items 5.02",
+    "8-K 2024-09-04 items 2.03",
+    "8-K 2025-01-30 items 2.02"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "HON",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 209.30873107910156,
+   "reason": "DON'T: cyclical low growth, PEGY far above 2, debt rising sharply, repeated 1.02/2.03 8-Ks [P/E 24.3 vs med 25.0, PEGY 4.94, sust 2.8%, revYoY 5.0%, 52w -10.3%, ret1y 3.2%]",
+   "checklist": {
+    "passed": [
+     "P/E 24.3 vs 5y median 25.0",
+     "EPS TTM 8.61 YoY 2.8%, sustainable growth 2.8%, revenue YoY 5.0%",
+     "FCF/NI 0.86",
+     "inv-minus-rev -0.7pp",
+     "yield 2.1%, payout 50.7%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY 4.94 (lynch_ratio 0.20)",
+     "debt YoY 48.5%, D/E 1.46",
+     "cyclical trough_level False"
+    ]
+   },
+   "story": "Industrial conglomerate cyclical; growth low, debt rising and repeated material agreements/debt 8-Ks. Kill: diworseification/debt without EPS growth.",
+   "news_cited": [
+    "8-K 2024-07-02 items 2.03",
+    "8-K 2024-08-02 items 2.03",
+    "8-K 2024-08-12 items 1.02,2.03",
+    "8-K 2024-09-05 items 5.02",
+    "8-K 2025-02-18 items 5.02",
+    "8-K 2025-03-17 items 1.02,2.03"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "GE",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 200.14999389648438,
+   "reason": "DON'T: cyclical P/E above median, revenue down sharply (separations), growth figures spike/meaningless, no trough [P/E 33.4 vs med 31.4, PEGY 0.03, sust 1033.7%, revYoY -32.6%, 52w -5.6%, ret1y 42.9%]",
+   "checklist": {
+    "passed": [
+     "PEGY 0.03 (lynch_ratio 30.96)",
+     "debt YoY -3.6%, D/E 1.10",
+     "inv-minus-rev -8.3pp",
+     "yield 0.7%, payout 24.7%, div_cut_12m False"
+    ],
+    "failed": [
+     "P/E 33.4 vs 5y median 31.4",
+     "EPS TTM 5.99 YoY -10.3%, sustainable growth 1033.7%, revenue YoY -32.6%",
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "FCF/NI unknown",
+     "cyclical trough_level False"
+    ]
+   },
+   "story": "Aerospace/industrial cyclical after separations; revenue drop makes growth figures meaningless and P/E is high. Kill: cycle turn at elevated multiple.",
+   "news_cited": [
+    "8-K 2024-04-02 items 1.02,2.03",
+    "8-K 2024-04-08 items 5.02",
+    "8-K 2024-07-01 items 5.02",
+    "8-K 2025-01-23 items 2.02"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "HD",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 366.489990234375,
+   "reason": "DON'T: slow grower yield too low for flat EPS, payout/debt high, P/E above median [P/E 24.6 vs med 23.0, PEGY 21.45, sust -1.3%, revYoY 4.5%, 52w -15.0%, ret1y -4.5%]",
+   "checklist": {
+    "passed": [
+     "yield 2.5%, payout 60.7%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY 21.45 (lynch_ratio 0.05)",
+     "P/E 24.6 vs 5y median 23.0",
+     "EPS TTM 14.91 YoY -1.3%, sustainable growth -1.3%, revenue YoY 4.5%",
+     "FCF/NI unknown",
+     "debt YoY 21.9%, D/E 7.74",
+     "inv-minus-rev 7.3pp"
+    ]
+   },
+   "story": "Home-improvement retailer slow grower; EPS flat/down and yield modest vs payout/debt. Kill: housing downturn cuts dividend cover.",
+   "news_cited": [
+    "8-K 2024-05-09 items 2.03",
+    "8-K 2024-05-30 items 5.02",
+    "8-K 2024-06-27 items 1.02",
+    "8-K 2024-12-19 items 1.02",
+    "8-K 2025-02-25 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "WMT",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 87.79000091552734,
+   "reason": "DON'T: reclassified stalwart (mature retailer, revenue growth mid-single digit), P/E above median after large run, PEGY above 1 [P/E 36.4 vs med 31.2, PEGY 1.34, sust 26.2%, revYoY 5.1%, 52w -16.4%, ret1y 45.9%]",
+   "checklist": {
+    "passed": [
+     "EPS TTM 2.41 YoY 26.2%, sustainable growth 26.2%, revenue YoY 5.1%",
+     "debt YoY -9.0%, D/E 0.40",
+     "inv-minus-rev -2.3pp",
+     "yield 1.0%, payout 35.6%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY 1.34 (lynch_ratio 0.75)",
+     "P/E 36.4 vs 5y median 31.2",
+     "FCF/NI 0.65"
+    ]
+   },
+   "story": "Discount retailer; revenue growth is stalwart-like while P/E prices fast growth after big run. Kill: EPS growth normalizes to revenue rate.",
+   "news_cited": [
+    "8-K 2024-08-15 items 5.02",
+    "8-K 2025-02-20 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "PG",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 170.4199981689453,
+   "reason": "DON'T: slow grower PEGY far above 2, yield does not compensate low growth at this P/E [P/E 27.1 vs med 26.4, PEGY 3.82, sust 4.7%, revYoY 0.5%, 52w -5.2%, ret1y 5.0%]",
+   "checklist": {
+    "passed": [
+     "EPS TTM 6.28 YoY 5.2%, sustainable growth 4.7%, revenue YoY 0.5%",
+     "FCF/NI 1.00",
+     "inv-minus-rev -2.3pp",
+     "yield 2.4%, payout 64.1%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY 3.82 (lynch_ratio 0.26)",
+     "P/E 27.1 vs 5y median 26.4",
+     "debt YoY 2.9%, D/E unknown"
+    ]
+   },
+   "story": "Consumer staples slow grower; steady low growth and yield are the return, priced above that. Kill: payout/debt pressure with no growth.",
+   "news_cited": [
+    "8-K 2024-04-09 items 5.02",
+    "8-K 2025-01-22 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "PEP",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 149.94000244140625,
+   "reason": "DON'T: close on yield/below-median P/E, but revenue flat, PEGY above 2 and payout high; dividend case not cheap enough [P/E 21.6 vs med 26.5, PEGY 2.26, sust 5.9%, revYoY 0.4%, 52w -18.1%, ret1y -14.3%]",
+   "checklist": {
+    "passed": [
+     "P/E 21.6 vs 5y median 26.5",
+     "EPS TTM 6.95 YoY 5.9%, sustainable growth 5.9%, revenue YoY 0.4%",
+     "inv-minus-rev -0.9pp"
+    ],
+    "failed": [
+     "PEGY 2.26 (lynch_ratio 0.44)",
+     "FCF/NI unknown",
+     "debt YoY 0.5%, D/E 2.46",
+     "yield 3.6%, payout 78.0%, div_cut_12m False"
+    ]
+   },
+   "story": "Beverages/snacks stalwart; yield helps but revenue flat and PEGY above 2. Kill: volume growth stays zero and payout climbs.",
+   "news_cited": [
+    "8-K 2024-05-03 items 5.02",
+    "8-K 2024-10-08 items 5.02",
+    "8-K 2024-12-11 items 5.02",
+    "8-K 2025-02-07 items 5.02",
+    "8-K 2025-02-04 items 2.02"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "XOM",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 118.93000030517578,
+   "reason": "DON'T: cyclical EPS down but not trough level, P/E above median, WTI flat; wait for trough [P/E 15.2 vs med 14.0, PEGY unknown, sust -11.8%, revYoY 1.5%, 52w -5.1%, ret1y 2.3%]",
+   "checklist": {
+    "passed": [
+     "FCF/NI 0.91",
+     "inv-minus-rev -7.8pp",
+     "yield 3.3%, payout 49.5%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY unknown (sustainable growth <=0 or missing)",
+     "P/E 15.2 vs 5y median 14.0",
+     "EPS TTM 7.84 YoY -11.8%, sustainable growth -11.8%, revenue YoY 1.5%",
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "debt YoY 0.3%, D/E 0.16",
+     "cyclical trough_level False"
+    ]
+   },
+   "story": "Oil major cyclical; EPS down but not trough, WTI roughly flat in bundle context. Kill: oil price fall hits still-solid earnings.",
+   "news_cited": [
+    "8-K 2024-05-03 items 5.02",
+    "8-K 2024-05-31 items 5.02",
+    "8-K 2024-08-01 items 5.02",
+    "8-K 2024-10-18 items 5.02",
+    "8-K 2025-01-31 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CVX",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 167.2899932861328,
+   "reason": "DON'T: cyclical not trough, P/E above median, debt rising, payout high [P/E 17.2 vs med 14.6, PEGY unknown, sust -14.4%, revYoY 0.9%, 52w -0.4%, ret1y 6.1%]",
+   "checklist": {
+    "passed": [
+     "yield 3.9%, payout 67.9%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY unknown (sustainable growth <=0 or missing)",
+     "P/E 17.2 vs 5y median 14.6",
+     "EPS TTM 9.72 YoY -14.4%, sustainable growth -14.4%, revenue YoY 0.9%",
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "FCF/NI unknown",
+     "debt YoY 29.2%, D/E 0.22",
+     "inv-minus-rev 4.4pp",
+     "cyclical trough_level False"
+    ]
+   },
+   "story": "Oil major cyclical; EPS down but not trough and P/E above own median. Kill: oil downturn plus rising debt.",
+   "news_cited": [
+    "8-K 2024-08-02 items 5.02",
+    "8-K 2025-01-31 items 5.02",
+    "8-K 2025-01-31 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "LIN",
+   "verdict": "DON'T BUY",
+   "category": "cyclical",
+   "entry": 465.6400146484375,
+   "reason": "DON'T: cyclical not trough, revenue flat, PEGY above 2; peer inventory leg n/a (no peer in universe) [P/E 34.2 vs med 42.4, PEGY 2.53, sust 12.3%, revYoY 0.5%, 52w -4.3%, ret1y 0.3%]",
+   "checklist": {
+    "passed": [
+     "P/E 34.2 vs 5y median 42.4",
+     "EPS TTM 13.62 YoY 8.2%, sustainable growth 12.3%, revenue YoY 0.5%",
+     "inv-minus-rev -8.5pp",
+     "yield 1.2%, payout 41.6%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY 2.53 (lynch_ratio 0.39)",
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "FCF/NI 0.75",
+     "debt YoY 18.7%, D/E 0.46",
+     "cyclical trough_level False"
+    ]
+   },
+   "story": "Industrial gases cyclical, no peer in universe for inventory leg; revenue flat and PEGY above 2. Kill: industrial cycle slows at premium P/E.",
+   "news_cited": [
+    "8-K 2024-04-30 items 5.02",
+    "8-K 2024-11-04 items 5.02",
+    "8-K 2024-12-02 items 5.02",
+    "8-K 2024-12-04 items 2.03",
+    "8-K 2025-02-06 items 2.02"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "NEE",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 70.88999938964844,
+   "reason": "DON'T: close on yield/below-median P/E, but sustainable growth flattered by spike year, EPS/revenue down, debt rising, FCF unknown [P/E 21.0 vs med 36.0, PEGY 1.11, sust 16.0%, revYoY -12.0%, 52w -17.0%, ret1y 10.9%]",
+   "checklist": {
+    "passed": [
+     "PEGY 1.11 (lynch_ratio 0.90)",
+     "P/E 21.0 vs 5y median 36.0",
+     "yield 3.0%, payout 62.7%, div_cut_12m False"
+    ],
+    "failed": [
+     "EPS TTM 3.37 YoY -6.4%, sustainable growth 16.0%, revenue YoY -12.0%",
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth",
+     "FCF/NI unknown",
+     "debt YoY 17.8%, D/E 1.61",
+     "inv-minus-rev 17.1pp"
+    ]
+   },
+   "story": "Utility/renewables stalwart; yield and below-median P/E attract, but EPS/revenue fell and debt rose. Kill: rate/debt costs overwhelm regulated growth.",
+   "news_cited": [
+    "8-K 2024-05-06 items 5.02",
+    "8-K 2024-07-10 items 5.02",
+    "8-K 2025-03-17 items 5.02",
+    "8-K 2025-01-24 items 2.02"
+   ],
+   "press_gap": false
+  },
+  {
+   "ticker": "AMGN",
+   "verdict": "DON'T BUY",
+   "category": "slow_grower",
+   "entry": 311.54998779296875,
+   "reason": "DON'T: slow grower payout above earnings, EPS down, P/E about double own median, PEGY far above 2 [P/E 41.2 vs med 20.7, PEGY 6.79, sust 3.1%, revYoY 18.6%, 52w -7.7%, ret1y 9.6%]",
+   "checklist": {
+    "passed": [
+     "FCF/NI 2.54",
+     "debt YoY -7.0%, D/E 10.23",
+     "inv-minus-rev -45.0pp"
+    ],
+    "failed": [
+     "PEGY 6.79 (lynch_ratio 0.15)",
+     "P/E 41.2 vs 5y median 20.7",
+     "EPS TTM 7.56 YoY -39.5%, sustainable growth 3.1%, revenue YoY 18.6%",
+     "yield 2.9%, payout 120.8%, div_cut_12m False"
+    ]
+   },
+   "story": "Biotech slow grower; EPS fell, payout above earnings and P/E double own median. Kill: dividend cover fails.",
+   "news_cited": [
+    "8-K 2024-06-03 items 5.02",
+    "8-K 2025-02-04 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "CRM",
+   "verdict": "DON'T BUY",
+   "category": "fast_grower",
+   "entry": 268.3599853515625,
+   "reason": "DON'T: PEG flattered by spike/base-effect EPS growth; revenue growth far below P/E, PEG on normalized growth silly [P/E 42.2 vs med 107.6, PEGY 0.81, sust 51.4%, revYoY 8.7%, 52w -27.1%, ret1y -10.9%]",
+   "checklist": {
+    "passed": [
+     "PEGY 0.81 (lynch_ratio 1.23)",
+     "P/E 42.2 vs 5y median 107.6",
+     "EPS TTM 6.36 YoY 51.4%, sustainable growth 51.4%, revenue YoY 8.7%",
+     "FCF/NI 2.01",
+     "debt YoY -10.5%, D/E 0.14",
+     "yield 0.4%, payout 18.9%, div_cut_12m False"
+    ],
+    "failed": [
+     "growth_spike true: PEG flattered, judge on sustainable/revenue growth"
+    ]
+   },
+   "story": "Enterprise CRM software; revenue growth single-digit/low-double while EPS PEG is spike-flattered. Kill: growth slows at high P/E.",
+   "news_cited": [
+    "8-K 2024-07-01 items 5.02",
+    "8-K 2024-08-28 items 5.02",
+    "8-K 2024-11-05 items 1.02,2.03",
+    "8-K 2025-02-05 items 5.02",
+    "8-K 2025-02-26 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "ORCL",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 139.80999755859375,
+   "reason": "DON'T: stalwart P/E above median, PEGY toward 2, FCF/NI weak, debt data/rise adverse [P/E 32.8 vs med 29.0, PEGY 1.77, sust 17.4%, revYoY 6.2%, 52w -27.3%, ret1y 11.3%]",
+   "checklist": {
+    "passed": [
+     "EPS TTM 4.26 YoY 12.1%, sustainable growth 17.4%, revenue YoY 6.2%",
+     "yield 1.1%, payout 37.6%, div_cut_12m False"
+    ],
+    "failed": [
+     "PEGY 1.77 (lynch_ratio 0.56)",
+     "P/E 32.8 vs 5y median 29.0",
+     "FCF/NI 0.48"
+    ]
+   },
+   "story": "Enterprise software/cloud stalwart; EPS growth decent but FCF conversion weak and P/E above median. Kill: cloud capex/debt eats cash earnings.",
+   "news_cited": [
+    "8-K 2025-01-13 items 5.02",
+    "8-K 2025-02-26 items 5.02",
+    "8-K 2025-03-10 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "ADBE",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 383.5299987792969,
+   "reason": "DON'T: close on below-median P/E, FCF and revenue growth, but PEGY far above 2 on sustainable growth and debt rising sharply [P/E 25.3 vs med 46.3, PEGY 8.04, sust 3.2%, revYoY 10.5%, 52w -34.6%, ret1y -24.0%]",
+   "checklist": {
+    "passed": [
+     "P/E 25.3 vs 5y median 46.3",
+     "EPS TTM 15.14 YoY 44.6%, sustainable growth 3.2%, revenue YoY 10.5%",
+     "FCF/NI 1.36"
+    ],
+    "failed": [
+     "PEGY 8.04 (lynch_ratio 0.12)",
+     "debt YoY 69.3%, D/E 0.47"
+    ]
+   },
+   "story": "Creative/document software stalwart; revenue growth and FCF strong but sustainable EPS growth low in bundle. Kill: AI competition slows growth at PEGY far above 2 on sustainable rate.",
+   "news_cited": [
+    "8-K 2024-04-19 items 5.02",
+    "8-K 2024-07-18 items 5.02",
+    "8-K 2024-08-08 items 5.02",
+    "8-K 2025-01-30 items 5.02",
+    "8-K 2025-03-12 items 2.02"
+   ],
+   "press_gap": true
+  },
+  {
+   "ticker": "COST",
+   "verdict": "DON'T BUY",
+   "category": "stalwart",
+   "entry": 945.780029296875,
+   "reason": "DON'T: stalwart steady growth but P/E far above median and PEGY far above 2; price already ran [P/E 55.2 vs med 41.9, PEGY 4.43, sust 12.0%, revYoY 6.1%, 52w -12.2%, ret1y 29.1%]",
+   "checklist": {
+    "passed": [
+     "EPS TTM 17.12 YoY 12.0%, sustainable growth 12.0%, revenue YoY 6.1%",
+     "FCF/NI 0.91",
+     "debt YoY -15.7%, D/E 0.23",
+     "yield 0.5%, payout 27.1%, div_cut_12m True"
+    ],
+    "failed": [
+     "PEGY 4.43 (lynch_ratio 0.23)",
+     "P/E 55.2 vs 5y median 41.9",
+     "inv-minus-rev 3.7pp"
+    ]
+   },
+   "story": "Warehouse retailer stalwart; steady EPS growth but P/E far above own median and PEGY above 4. Kill: multiple compresses toward history.",
+   "news_cited": [
+    "8-K 2024-11-07 items 5.02",
+    "8-K 2025-02-03 items 5.02",
+    "8-K 2025-03-06 items 2.02"
+   ],
+   "press_gap": true
+  }
+ ]
+}

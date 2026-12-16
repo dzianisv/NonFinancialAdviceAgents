@@ -1,0 +1,782 @@
+{
+  "month": "2024-06",
+  "month_end": "2024-06-30",
+  "bundle": "runs/2026-12-16/bundles/2024-06.json",
+  "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md",
+  "verdicts": [
+    {
+      "ticker": "NVDA",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 123.54000091552734,
+      "reason": "DON'T BUY (cyclical): cyclical trough_level=False, EPS YoY 790.1%. Record/peak cyclical earnings at low-looking P/E = Lynch danger zone.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.94 (P/E 72.3, sust growth 76.5%, yield 0.0%)",
+          "P/E 72.3 vs 5y median 75.2",
+          "revenue YoY 208.3%, TTM EPS YoY 790.1%",
+          "yield 0.0%, payout 1.3%, div cut 5y=False",
+          "debt YoY -11.4%, D/E 0.20",
+          "inv-rev -181.1pp"
+        ],
+        "failed": [
+          "cyclical trough_level=False, EPS YoY 790.1%"
+        ]
+      },
+      "story": "Sells AI accelerators and GPUs to hyperscalers, so earnings follow their capex cycle. Revenue and margin expansion drive EPS while demand exceeds supply. A capex cut or inventory build kills the cycle thesis.",
+      "news_cited": [
+        "8-K 2023-07-24 items 5.02",
+        "8-K 2024-03-14 items 5.02,5.03,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "MSFT",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 446.95001220703125,
+      "reason": "DON'T BUY (fast_grower): PEGY 1.52 (P/E 38.7, sust growth 24.9%, yield 0.7%); P/E 38.7 vs 5y median 33.5. Close: EPS 24.9%, rev 14.0%, FCF/NI 0.82; PEGY 1.52 paying above growth.",
+      "checklist": {
+        "passed": [
+          "revenue YoY 14.0%, TTM EPS YoY 24.9%",
+          "FCF/NI 0.82",
+          "yield 0.7%, payout 25.4%, div cut 5y=False",
+          "debt YoY -6.9%, D/E 0.18",
+          "inv-rev -68.6pp"
+        ],
+        "failed": [
+          "PEGY 1.52 (P/E 38.7, sust growth 24.9%, yield 0.7%)",
+          "P/E 38.7 vs 5y median 33.5"
+        ]
+      },
+      "story": "Sells cloud, Office and Windows software on recurring contracts. Cloud/AI demand and buybacks lift EPS steadily. Paying a multiple far above growth, or cloud slowing, kills it.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AAPL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 210.6199951171875,
+      "reason": "DON'T BUY (stalwart): PEGY 3.34 (P/E 32.7, sust growth 9.3%, yield 0.5%); P/E 32.7 vs 5y median 28.3; revenue YoY -0.9%, TTM EPS YoY 9.3%.",
+      "checklist": {
+        "passed": [
+          "FCF/NI 1.02",
+          "yield 0.5%, payout 15.1%, div cut 5y=False",
+          "debt YoY -4.7%, D/E 1.38",
+          "inv-rev -15.8pp"
+        ],
+        "failed": [
+          "PEGY 3.34 (P/E 32.7, sust growth 9.3%, yield 0.5%)",
+          "P/E 32.7 vs 5y median 28.3",
+          "revenue YoY -0.9%, TTM EPS YoY 9.3%"
+        ]
+      },
+      "story": "Sells iPhones and services to a loyal installed base. Services mix and buybacks grow EPS even with flat hardware revenue. A stretched P/E on single-digit growth leaves no margin if hardware weakens.",
+      "news_cited": [],
+      "press_gap": true
+    },
+    {
+      "ticker": "AVGO",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 160.55299377441406,
+      "reason": "DON'T BUY (cyclical): P/E 68.9 vs 5y median 39.3; yield 1.3%, payout 87.4%, div cut 5y=False; debt YoY 88.3%, D/E n/a.",
+      "checklist": {
+        "passed": [
+          "PEGY 1.15 (P/E 68.9, sust growth 58.5%, yield 1.3%)",
+          "revenue YoY 21.6%, TTM EPS YoY -27.1%",
+          "FCF/NI 1.80",
+          "inv-rev -24.0pp",
+          "cyclical trough_level=True, EPS YoY -27.1%"
+        ],
+        "failed": [
+          "P/E 68.9 vs 5y median 39.3",
+          "yield 1.3%, payout 87.4%, div cut 5y=False",
+          "debt YoY 88.3%, D/E n/a"
+        ]
+      },
+      "story": "Sells semiconductors and infrastructure software, enlarged by acquisition. Revenue grows but acquisition debt and charges depress EPS. Debt-funded expansion failing to convert to EPS kills it.",
+      "news_cited": [
+        "8-K 2023-08-16 items 1.01,2.03,8.01,9.01",
+        "8-K 2023-11-22 items 2.01,2.03,8.01,9.01",
+        "8-K 2023-12-07 items 2.02,2.05,8.01,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GOOGL",
+      "verdict": "BUY",
+      "category": "fast_grower",
+      "entry": 182.14999389648438,
+      "reason": "BUY: PEGY 0.62, P/E 27.9 vs median 27.1, EPS YoY 44.9%, rev 11.8%, net cash positive; weakest: price run ret1y 52.2% / inventory, outweighed by growth at fair multiple.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.62 (P/E 27.9, sust growth 44.9%, yield 0.1%)",
+          "P/E 27.9 vs 5y median 27.1",
+          "revenue YoY 11.8%, TTM EPS YoY 44.9%",
+          "FCF/NI 0.84",
+          "yield 0.1%, payout 3.1%, div cut 5y=False",
+          "debt YoY -10.0%, D/E 0.05"
+        ],
+        "failed": [
+          "inv-rev 15.9pp"
+        ]
+      },
+      "story": "Sells search/ads and cloud services at huge scale. Double-digit revenue growth, cost discipline and buybacks convert to EPS growth. Ad cyclicality, regulation or AI capex without returns kills it.",
+      "news_cited": [
+        "8-K 2023-10-24 items 2.02,5.02,9.01",
+        "8-K 2024-06-05 items 5.02,9.01",
+        "8-K 2024-06-07 items 5.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "META",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 504.2200012207031,
+      "reason": "DON'T BUY (fast_grower): PEGY 2.21 (P/E 29.0, sust growth 12.9%, yield 0.2%); debt YoY 85.3%, D/E 0.12. Close: rev 21.6%, FCF/NI 1.08, net cash positive, but PEGY 2.21 and ret1y 75.7% = price ran ahead.",
+      "checklist": {
+        "passed": [
+          "P/E 29.0 vs 5y median 28.5",
+          "revenue YoY 21.6%, TTM EPS YoY 115.4%",
+          "FCF/NI 1.08",
+          "yield 0.2%, payout 5.8%, div cut 5y=False"
+        ],
+        "failed": [
+          "PEGY 2.21 (P/E 29.0, sust growth 12.9%, yield 0.2%)",
+          "debt YoY 85.3%, D/E 0.12"
+        ]
+      },
+      "story": "Sells targeted advertising across its social apps. Ad revenue growth plus cost discipline drives EPS and FCF. Capex ballooning or ad demand falling kills the recovery story.",
+      "news_cited": [
+        "8-K 2024-01-18 items 5.02",
+        "8-K 2024-02-14 items 5.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMZN",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 193.25,
+      "reason": "DON'T BUY (stalwart): PEGY n/a (sust growth -21.1%); spike/negative growth not a PEG input.",
+      "checklist": {
+        "passed": [
+          "P/E 54.1 vs 5y median 78.7",
+          "revenue YoY 12.5%, TTM EPS YoY 754.1%",
+          "debt YoY -3.8%, D/E 0.31",
+          "inv-rev -21.4pp"
+        ],
+        "failed": [
+          "PEGY n/a (sust growth -21.1%); spike/negative growth not a PEG input"
+        ]
+      },
+      "story": "Sells e-commerce and AWS cloud services. Retail margin recovery and AWS growth drive EPS from a low base. A P/E pricing decades of growth, or AWS slowing, kills it.",
+      "news_cited": [
+        "8-K 2023-09-13 items 5.02",
+        "8-K 2023-11-01 items 1.01,1.02,2.03,9.01",
+        "8-K 2024-05-14 items 5.02"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "NFLX",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 67.48799896240234,
+      "reason": "DON'T BUY (fast_grower): PEGY 1.41 (P/E 46.8, sust growth 33.3%, yield 0.0%).",
+      "checklist": {
+        "passed": [
+          "P/E 46.8 vs 5y median 52.1",
+          "revenue YoY 9.5%, TTM EPS YoY 55.2%",
+          "FCF/NI 1.08",
+          "debt YoY -5.8%, D/E 0.62"
+        ],
+        "failed": [
+          "PEGY 1.41 (P/E 46.8, sust growth 33.3%, yield 0.0%)"
+        ]
+      },
+      "story": "Sells streaming subscriptions worldwide. Subscriber and pricing growth converts to EPS and FCF. Revenue growth slowing to single digits at a high P/E kills it.",
+      "news_cited": [
+        "8-K 2023-09-08 items 5.02",
+        "8-K 2023-12-08 items 5.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "JPM",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 202.25999450683594,
+      "reason": "BUY: stalwart P/E 12.2 near median 11.3, PEGY 1.33, EPS YoY 22.2%, rev 18.6%, yield 2.1% payout 25.6%; weakest: ret1y 39.1% near high, outweighed by earnings/dividend.",
+      "checklist": {
+        "passed": [
+          "revenue YoY 18.6%, TTM EPS YoY 22.2%",
+          "yield 2.1%, payout 25.6%, div cut 5y=False"
+        ],
+        "failed": [
+          "PEGY 1.33 (P/E 12.2, sust growth 7.1%, yield 2.1%)",
+          "P/E 12.2 vs 5y median 11.3"
+        ]
+      },
+      "story": "Largest US bank earning from lending, markets and fees. Revenue and EPS growth with a covered dividend and buybacks support the price. Credit losses or markets revenue reversing kills it.",
+      "news_cited": [
+        "8-K 2024-01-16 items 5.02,9.01",
+        "8-K 2024-01-18 items 5.02,9.01",
+        "8-K 2024-04-08 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "BAC",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 39.77000045776367,
+      "reason": "DON'T BUY (slow_grower): PEGY n/a (sust growth -5.1%); spike/negative growth not a PEG input; P/E 13.7 vs 5y median 11.5; revenue YoY 0.2%, TTM EPS YoY -12.9%.",
+      "checklist": {
+        "passed": [
+          "yield 2.4%, payout 33.1%, div cut 5y=False",
+          "debt YoY 4.4%, D/E 1.01"
+        ],
+        "failed": [
+          "PEGY n/a (sust growth -5.1%); spike/negative growth not a PEG input",
+          "P/E 13.7 vs 5y median 11.5",
+          "revenue YoY 0.2%, TTM EPS YoY -12.9%"
+        ]
+      },
+      "story": "Large US bank earning net interest and fee income. Dividend and buybacks are the return while EPS is flat to down. Rate/credit pressure keeping EPS falling kills it.",
+      "news_cited": [
+        "8-K 2024-04-26 items 5.02,5.07,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GS",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 452.32000732421875,
+      "reason": "DON'T BUY (slow_grower): PEGY n/a (sust growth -8.7%); spike/negative growth not a PEG input; P/E 17.6 vs 5y median 10.5; revenue YoY 3.4%, TTM EPS YoY -8.7%.",
+      "checklist": {
+        "passed": [
+          "yield 2.4%, payout 42.9%, div cut 5y=False"
+        ],
+        "failed": [
+          "PEGY n/a (sust growth -8.7%); spike/negative growth not a PEG input",
+          "P/E 17.6 vs 5y median 10.5",
+          "revenue YoY 3.4%, TTM EPS YoY -8.7%",
+          "FCF/NI -5.55"
+        ]
+      },
+      "story": "Investment bank earning from trading and deal fees, inherently lumpy. EPS recovery would drive the stock, but earnings are currently down. Paying well above its own P/E history for falling EPS kills it.",
+      "news_cited": [
+        "8-K 2023-07-20 items 5.02,9.01",
+        "8-K 2024-01-19 items 5.02,8.01",
+        "8-K 2024-03-08 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "UNH",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 509.260009765625,
+      "reason": "DON'T BUY (stalwart): PEGY 5.77 (P/E 31.1, sust growth 3.9%, yield 1.5%); P/E 31.1 vs 5y median 22.7; FCF/NI 0.68.",
+      "checklist": {
+        "passed": [
+          "revenue YoY 13.0%, TTM EPS YoY -25.1%",
+          "yield 1.5%, payout 47.3%, div cut 5y=False",
+          "debt YoY 4.3%, D/E n/a",
+          "inv-rev -33.0pp"
+        ],
+        "failed": [
+          "PEGY 5.77 (P/E 31.1, sust growth 3.9%, yield 1.5%)",
+          "P/E 31.1 vs 5y median 22.7",
+          "FCF/NI 0.68"
+        ]
+      },
+      "story": "Health insurer and services provider. Revenue grows but EPS has fallen sharply, so the story is cracking. Medical costs outrunning premiums kills it until EPS stabilises.",
+      "news_cited": [
+        "8-K 2023-11-03 items 5.02,9.01",
+        "8-K 2024-02-07 items 5.02",
+        "8-K 2024-03-28 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "JNJ",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 146.16000366210938,
+      "reason": "DON'T BUY (stalwart): revenue YoY -6.9%, TTM EPS YoY 218.2%; FCF/NI 0.49. EPS spike is one-off/spin-flattered, revenue down, FCF/NI weak; talc press risk June.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.28 (P/E 9.6, sust growth 31.1%, yield 3.3%)",
+          "P/E 9.6 vs 5y median 24.3",
+          "yield 3.3%, payout 31.7%, div cut 5y=False",
+          "debt YoY -40.1%, D/E 0.41",
+          "inv-rev -4.3pp"
+        ],
+        "failed": [
+          "revenue YoY -6.9%, TTM EPS YoY 218.2%",
+          "FCF/NI 0.49"
+        ]
+      },
+      "story": "Pharma and medtech stalwart paying a solid dividend. Reported EPS is flattered by one-off/spin effects while revenue falls, so clean growth is low. Litigation and weak underlying growth kill the bargain read.",
+      "news_cited": [
+        "8-K 2023-10-23 items 5.02",
+        "8-K 2023-11-27 items 5.02",
+        "8-K 2023-12-05 items 5.02",
+        "Talc Victims Cant Block J & J From Filing For Ch . 11 Outside NJ, law360.com"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "LLY",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 905.3800048828125,
+      "reason": "DON'T BUY (stalwart): PEGY 103.74 (P/E 133.3, sust growth 0.7%, yield 0.5%); P/E 133.3 vs 5y median 39.9; yield 0.5%, payout 71.6%, div cut 5y=False.",
+      "checklist": {
+        "passed": [
+          "revenue YoY 29.8%, TTM EPS YoY 7.9%"
+        ],
+        "failed": [
+          "PEGY 103.74 (P/E 133.3, sust growth 0.7%, yield 0.5%)",
+          "P/E 133.3 vs 5y median 39.9",
+          "yield 0.5%, payout 71.6%, div cut 5y=False",
+          "debt YoY 38.8%, D/E 2.05",
+          "inv-rev 4.5pp"
+        ]
+      },
+      "story": "Pharma company whose price capitalises future drug growth not yet in TTM EPS. Revenue is growing fast but TTM EPS growth is near zero at a triple-digit P/E. Any growth disappointment collapses the multiple.",
+      "news_cited": [
+        "8-K 2024-06-05 items 5.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CAT",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 333.1000061035156,
+      "reason": "DON'T BUY (cyclical): cyclical trough_level=False, EPS YoY 63.7%. Record/peak cyclical earnings at low-looking P/E = Lynch danger zone.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.23 (P/E 15.1, sust growth 63.7%, yield 1.6%)",
+          "P/E 15.1 vs 5y median 17.3",
+          "revenue YoY 8.6%, TTM EPS YoY 63.7%",
+          "FCF/NI 1.04",
+          "yield 1.6%, payout 23.5%, div cut 5y=False",
+          "debt YoY -4.8%, D/E n/a",
+          "inv-rev -12.4pp"
+        ],
+        "failed": [
+          "cyclical trough_level=False, EPS YoY 63.7%"
+        ]
+      },
+      "story": "Sells construction and mining machinery in a capital-goods cycle. Earnings are at a cyclical high, which Lynch treats as danger, not safety. Order downturn from peak EPS kills it.",
+      "news_cited": [
+        "8-K 2023-08-09 items 5.02,9.01",
+        "8-K 2023-09-01 items 1.01,2.03,9.01",
+        "8-K 2023-10-16 items 5.02,9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "HON",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 211.07809448242188,
+      "reason": "DON'T BUY (cyclical): PEGY 2.65 (P/E 24.7, sust growth 7.3%, yield 2.0%); revenue YoY 2.6%, TTM EPS YoY 12.1%; debt YoY 50.2%, D/E 1.42.",
+      "checklist": {
+        "passed": [
+          "P/E 24.7 vs 5y median 24.8",
+          "FCF/NI 0.96",
+          "yield 2.0%, payout 49.5%, div cut 5y=False"
+        ],
+        "failed": [
+          "PEGY 2.65 (P/E 24.7, sust growth 7.3%, yield 2.0%)",
+          "revenue YoY 2.6%, TTM EPS YoY 12.1%",
+          "debt YoY 50.2%, D/E 1.42",
+          "inv-rev 6.7pp",
+          "cyclical trough_level=False, EPS YoY 12.1%"
+        ]
+      },
+      "story": "Industrial conglomerate selling aerospace and automation equipment. Modest EPS growth with rising debt and inventories. Paying a high PEG for cyclical earnings kills it.",
+      "news_cited": [
+        "8-K 2023-10-10 items 2.02,5.02,8.01,9.01",
+        "8-K 2023-11-28 items 5.02,7.01,9.01",
+        "8-K 2024-02-01 items 5.02,7.01,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GE",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 158.97000122070312,
+      "reason": "DON'T BUY (cyclical): PEGY n/a (sust growth -56.8%); spike/negative growth not a PEG input; P/E 58.6 vs 5y median 14.4; revenue YoY -6.1%, TTM EPS YoY -56.8%.",
+      "checklist": {
+        "passed": [
+          "yield 0.3%, payout 17.4%, div cut 5y=False",
+          "debt YoY -8.5%, D/E 0.69",
+          "cyclical trough_level=True, EPS YoY -56.8%"
+        ],
+        "failed": [
+          "PEGY n/a (sust growth -56.8%); spike/negative growth not a PEG input",
+          "P/E 58.6 vs 5y median 14.4",
+          "revenue YoY -6.1%, TTM EPS YoY -56.8%",
+          "inv-rev 14.7pp"
+        ]
+      },
+      "story": "Aerospace-led industrial after portfolio break-up. Reported EPS is distorted by separation effects and revenue falls. Without clean trough earnings and a clear recovery read, there is no Lynch buy.",
+      "news_cited": [
+        "8-K 2023-11-14 items 5.02,9.01",
+        "8-K 2024-01-16 items 5.02",
+        "8-K 2024-02-29 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "HD",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 344.239990234375,
+      "reason": "DON'T BUY (slow_grower): PEGY 3.44 (P/E 23.1, sust growth 4.2%, yield 2.5%); revenue YoY -2.5%, TTM EPS YoY -9.1%.",
+      "checklist": {
+        "passed": [
+          "P/E 23.1 vs 5y median 22.3",
+          "yield 2.5%, payout 58.2%, div cut 5y=False",
+          "debt YoY 2.8%, D/E 23.11",
+          "inv-rev -9.1pp"
+        ],
+        "failed": [
+          "PEGY 3.44 (P/E 23.1, sust growth 4.2%, yield 2.5%)",
+          "revenue YoY -2.5%, TTM EPS YoY -9.1%"
+        ]
+      },
+      "story": "Home-improvement retailer; dividend and buybacks are much of the return. EPS and revenue are down while payout is over half of earnings. Housing turnover staying weak kills near-term growth.",
+      "news_cited": [
+        "8-K 2023-10-30 items 5.02,9.01",
+        "8-K 2024-01-10 items 5.02",
+        "8-K 2024-05-09 items 1.01,2.03"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "WMT",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 67.70999908447266,
+      "reason": "DON'T BUY (stalwart): PEGY 3.38 (P/E 29.0, sust growth 7.4%, yield 1.2%); FCF/NI 0.76.",
+      "checklist": {
+        "passed": [
+          "P/E 29.0 vs 5y median 29.3",
+          "revenue YoY 5.7%, TTM EPS YoY 68.7%",
+          "yield 1.2%, payout 34.1%, div cut 5y=False",
+          "debt YoY -10.2%, D/E 0.46",
+          "inv-rev -8.4pp"
+        ],
+        "failed": [
+          "PEGY 3.38 (P/E 29.0, sust growth 7.4%, yield 1.2%)",
+          "FCF/NI 0.76"
+        ]
+      },
+      "story": "Giant discount retailer growing revenue mid-single digits. EPS spike flatters PEG while sustainable growth is stalwart-like. A near-30 P/E for that growth kills the entry.",
+      "news_cited": [
+        "8-K 2023-08-16 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "PG",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 164.9199981689453,
+      "reason": "DON'T BUY (stalwart): PEGY 3.36 (P/E 26.9, sust growth 5.7%, yield 2.3%); revenue YoY 3.8%, TTM EPS YoY 6.6%.",
+      "checklist": {
+        "passed": [
+          "P/E 26.9 vs 5y median 26.4",
+          "FCF/NI 1.07",
+          "yield 2.3%, payout 62.6%, div cut 5y=False",
+          "debt YoY -12.6%, D/E n/a",
+          "inv-rev -9.2pp"
+        ],
+        "failed": [
+          "PEGY 3.36 (P/E 26.9, sust growth 5.7%, yield 2.3%)",
+          "revenue YoY 3.8%, TTM EPS YoY 6.6%"
+        ]
+      },
+      "story": "Consumer-staples stalwart with a reliable dividend. Growth is mid-single digits and payout is high. PEGY well above 2 means price already pays for growth that is not there.",
+      "news_cited": [
+        "8-K 2023-12-05 items 2.06,7.01",
+        "8-K 2023-12-13 items 5.02,7.01,9.01",
+        "8-K 2024-04-09 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "PEP",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 164.92999267578125,
+      "reason": "DON'T BUY (stalwart): revenue YoY 4.4%, TTM EPS YoY 39.5%; yield 3.1%, payout 77.6%, div cut 5y=False.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.65 (P/E 24.8, sust growth 35.4%, yield 3.1%)",
+          "P/E 24.8 vs 5y median 26.5",
+          "debt YoY 0.6%, D/E 2.05",
+          "inv-rev -6.6pp"
+        ],
+        "failed": [
+          "revenue YoY 4.4%, TTM EPS YoY 39.5%",
+          "yield 3.1%, payout 77.6%, div cut 5y=False"
+        ]
+      },
+      "story": "Beverages and snacks stalwart with a 3% yield. Revenue growth is low and payout is high, so dividend coverage is the question. Paying up while payout climbs kills it.",
+      "news_cited": [
+        "8-K 2023-11-06 items 5.02",
+        "8-K 2023-11-17 items 5.02",
+        "8-K 2024-01-18 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "XOM",
+      "verdict": "BUY",
+      "category": "cyclical",
+      "entry": 115.12000274658203,
+      "reason": "BUY cyclical trough: EPS YoY -44.8% trough=True, P/E 14.1 near median 14.3, yield 3.3% payout 46.1%, D/E 0.20, FCF/NI 0.98; weakest: inv-rev 16.1pp on falling revenue, outweighed by trough+covered dividend+strongest peer BS. WTI 81.5.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.26 (P/E 14.1, sust growth 50.1%, yield 3.3%)",
+          "P/E 14.1 vs 5y median 14.3",
+          "FCF/NI 0.98",
+          "yield 3.3%, payout 46.1%, div cut 5y=False",
+          "debt YoY -2.4%, D/E 0.20",
+          "cyclical trough_level=True, EPS YoY -44.8%"
+        ],
+        "failed": [
+          "revenue YoY -16.8%, TTM EPS YoY -44.8%",
+          "inv-rev 16.1pp"
+        ]
+      },
+      "story": "Integrated oil major; earnings fall with oil prices from peak levels. Dividend is covered, balance sheet is strongest among peers, and trough earnings are the cyclical entry. Oil price collapse or dividend cut kills it.",
+      "news_cited": [
+        "8-K 2023-11-07 items 5.02",
+        "8-K 2024-02-28 items 5.02",
+        "8-K 2024-02-28 items 5.02",
+        "8-K 2024-05-03 items 2.01,5.02,7.01,8.01,9.01 (core acquisition completed)"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CVX",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 156.4199981689453,
+      "reason": "DON'T BUY (cyclical): revenue YoY -18.0%, TTM EPS YoY -41.3%; inv-rev 25.7pp. Close: trough EPS -41.3%, yield 4.0%, but inv-rev 25.7pp and weaker BS than XOM; buy strongest cyclical only.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.71 (P/E 14.4, sust growth 16.4%, yield 4.0%)",
+          "P/E 14.4 vs 5y median 15.0",
+          "yield 4.0%, payout 57.8%, div cut 5y=False",
+          "debt YoY -7.3%, D/E 0.16",
+          "cyclical trough_level=True, EPS YoY -41.3%"
+        ],
+        "failed": [
+          "revenue YoY -18.0%, TTM EPS YoY -41.3%",
+          "inv-rev 25.7pp"
+        ]
+      },
+      "story": "Integrated oil major in the same trough as XOM with a higher yield. Inventories build versus falling revenue and balance sheet is weaker than XOM's. Lynch buys the strongest cyclical, not the second one.",
+      "news_cited": [
+        "8-K 2023-07-26 items 5.02",
+        "8-K 2024-02-02 items 5.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "LIN",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 438.80999755859375,
+      "reason": "DON'T BUY (cyclical): revenue YoY -1.8%, TTM EPS YoY 43.3%; debt YoY 21.1%, D/E 0.42; inv-rev 4.0pp. Record/peak cyclical earnings at low-looking P/E = Lynch danger zone.",
+      "checklist": {
+        "passed": [
+          "PEGY 0.80 (P/E 34.1, sust growth 41.3%, yield 1.2%)",
+          "P/E 34.1 vs 5y median 42.4",
+          "FCF/NI 0.85",
+          "yield 1.2%, payout 41.4%, div cut 5y=False"
+        ],
+        "failed": [
+          "revenue YoY -1.8%, TTM EPS YoY 43.3%",
+          "debt YoY 21.1%, D/E 0.42",
+          "inv-rev 4.0pp",
+          "cyclical trough_level=False, EPS YoY 43.3%"
+        ]
+      },
+      "story": "Industrial-gas cyclical with steady pricing power. EPS is up strongly but P/E is high and inventories build versus revenue. Peak-cycle earnings at a premium multiple kills it.",
+      "news_cited": [
+        "8-K 2023-10-26 items 2.02,3.01,7.01,9.01",
+        "8-K 2023-12-06 items 1.01,2.03,9.01",
+        "8-K 2024-02-28 items 5.02,9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "NEE",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 70.80999755859375,
+      "reason": "DON'T BUY (stalwart): PEGY 1.70 (P/E 19.3, sust growth 8.6%, yield 2.8%); inv-rev 1.8pp.",
+      "checklist": {
+        "passed": [
+          "P/E 19.3 vs 5y median 36.7",
+          "revenue YoY 9.5%, TTM EPS YoY 8.6%",
+          "yield 2.8%, payout 53.7%, div cut 5y=False",
+          "debt YoY 9.3%, D/E 1.48"
+        ],
+        "failed": [
+          "PEGY 1.70 (P/E 19.3, sust growth 8.6%, yield 2.8%)",
+          "inv-rev 1.8pp"
+        ]
+      },
+      "story": "Regulated utility plus renewables; dividend is central. Debt is large and rising and EPS is volatile. Balance-sheet strain or dividend pressure kills the slow-grower case.",
+      "news_cited": [
+        "8-K 2023-09-25 items 5.02",
+        "8-K 2023-11-16 items 5.02",
+        "8-K 2024-03-04 items 2.03,3.02,8.01,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMGN",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 312.45001220703125,
+      "reason": "DON'T BUY (stalwart): PEGY n/a (sust growth -16.1%); spike/negative growth not a PEG input; P/E 44.6 vs 5y median 20.0; yield 2.8%, payout 125.1%, div cut 5y=False.",
+      "checklist": {
+        "passed": [
+          "revenue YoY 12.8%, TTM EPS YoY -52.4%",
+          "FCF/NI 1.89",
+          "debt YoY 3.9%, D/E 12.75"
+        ],
+        "failed": [
+          "PEGY n/a (sust growth -16.1%); spike/negative growth not a PEG input",
+          "P/E 44.6 vs 5y median 20.0",
+          "yield 2.8%, payout 125.1%, div cut 5y=False",
+          "inv-rev 61.3pp"
+        ]
+      },
+      "story": "Biotech stalwart paying a dividend above current EPS. EPS halved, payout exceeds earnings and inventories surge. Until EPS recovers and payout is covered, the story is broken.",
+      "news_cited": [
+        "8-K 2023-08-04 items 5.02",
+        "8-K 2023-10-06 items 2.01,2.03,7.01,9.01",
+        "8-K 2023-12-14 items 5.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CRM",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 257.1000061035156,
+      "reason": "DON'T BUY (stalwart): PEGY n/a (sust growth -62.4%); spike/negative growth not a PEG input.",
+      "checklist": {
+        "passed": [
+          "P/E 46.2 vs 5y median 125.5",
+          "revenue YoY 11.0%, TTM EPS YoY 1363.2%",
+          "FCF/NI 2.07",
+          "yield 0.2%, payout 7.2%, div cut 5y=False",
+          "debt YoY -1.8%, D/E 0.16"
+        ],
+        "failed": [
+          "PEGY n/a (sust growth -62.4%); spike/negative growth not a PEG input"
+        ]
+      },
+      "story": "Enterprise CRM software with high gross margin and strong FCF conversion. Revenue grows ~11% but P/E near 46 prices much faster growth. Growth slowing at that multiple kills it.",
+      "news_cited": [],
+      "press_gap": false
+    },
+    {
+      "ticker": "ORCL",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 141.1999969482422,
+      "reason": "DON'T BUY (fast_grower): PEGY 1.73 (P/E 38.1, sust growth 20.8%, yield 1.1%); P/E 38.1 vs 5y median 22.9; debt YoY 161.1%, D/E 1.22.",
+      "checklist": {
+        "passed": [
+          "revenue YoY 6.0%, TTM EPS YoY 20.8%",
+          "FCF/NI 1.13",
+          "yield 1.1%, payout 43.1%, div cut 5y=False"
+        ],
+        "failed": [
+          "PEGY 1.73 (P/E 38.1, sust growth 20.8%, yield 1.1%)",
+          "P/E 38.1 vs 5y median 22.9",
+          "debt YoY 161.1%, D/E 1.22",
+          "inv-rev 6.1pp"
+        ]
+      },
+      "story": "Database and cloud software growing EPS ~21%. Debt has jumped and P/E is far above its own history. Debt-funded growth at PEGY ~1.7 kills the entry.",
+      "news_cited": [
+        "8-K 2023-11-17 items 5.02,5.03,5.07,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "ADBE",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 555.5399780273438,
+      "reason": "DON'T BUY (stalwart): PEGY 21.28 (P/E 49.9, sust growth 2.3%, yield 0.0%); debt YoY 54.9%, D/E 0.38.",
+      "checklist": {
+        "passed": [
+          "P/E 49.9 vs 5y median 48.2",
+          "revenue YoY 10.9%, TTM EPS YoY 6.3%",
+          "FCF/NI 1.25"
+        ],
+        "failed": [
+          "PEGY 21.28 (P/E 49.9, sust growth 2.3%, yield 0.0%)",
+          "debt YoY 54.9%, D/E 0.38"
+        ]
+      },
+      "story": "Creative/document software with elite margins and FCF. EPS growth is only low-single digits at a ~50 P/E. The multiple, not the business, kills it.",
+      "news_cited": [
+        "8-K 2023-09-14 items 1.01,2.02,2.03,9.01",
+        "8-K 2023-10-26 items 5.02,9.01",
+        "8-K 2023-12-13 items 2.02,5.02,8.01,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "COST",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 849.989990234375,
+      "reason": "DON'T BUY (fast_grower): PEGY 2.44 (P/E 52.7, sust growth 19.4%, yield 2.3%); P/E 52.7 vs 5y median 39.7; yield 2.3%, payout 119.1%, div cut 5y=False.",
+      "checklist": {
+        "passed": [
+          "revenue YoY 7.8%, TTM EPS YoY 19.6%",
+          "FCF/NI 1.03",
+          "debt YoY 6.4%, D/E 0.32",
+          "inv-rev -1.0pp"
+        ],
+        "failed": [
+          "PEGY 2.44 (P/E 52.7, sust growth 19.4%, yield 2.3%)",
+          "P/E 52.7 vs 5y median 39.7",
+          "yield 2.3%, payout 119.1%, div cut 5y=False"
+        ]
+      },
+      "story": "Warehouse-club retailer cloning a proven format. EPS grows ~19% but P/E above 50 is far above growth. Paying PEG above 2 for a retailer kills it.",
+      "news_cited": [
+        "8-K 2023-08-17 items 5.02,9.01",
+        "8-K 2023-10-20 items 5.02,8.01",
+        "8-K 2023-11-24 items 5.02,9.01"
+      ],
+      "press_gap": true
+    }
+  ]
+}

@@ -1,0 +1,752 @@
+{
+  "month": "2025-10",
+  "month_end": "2025-10-31",
+  "bundle": "runs/2026-12-16/bundles/2025-10.json",
+  "skill": "analyst-peter-lynch SKILL.md + references/lynch-framework.md",
+  "verdicts": [
+    {
+      "ticker": "NVDA",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 202.49000549316406,
+      "reason": "Cyclical peak earnings, not trough; inventory far above revenue growth, P/E 57.7",
+      "checklist": {
+        "passed": [
+          "PEGY: 0.89 (Lynch scale 0.5/1/2)",
+          "P/E 57.7 vs 5y median 72.1",
+          "revenue YoY: 72%"
+        ],
+        "failed": [
+          "inventory-revenue: 53pp",
+          "growth spike flag: growth_3y [0.65, 4.15, 0.36]"
+        ]
+      },
+      "story": "NVDA is AI accelerators/GPUs; it makes more money if hyperscaler demand drives EPS/revenue (bundle EPS YoY 0.65, revenue YoY 0.72). What kills it: capex cycle turns, inventory glut.",
+      "news_cited": [
+        "8-K 2025-07-01 items 5.07",
+        "8-K 2025-08-05 items 5.02",
+        "8-K 2025-08-27 items 2.02,9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "MSFT",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 517.8099975585938,
+      "reason": "PEGY 2.20 very negative on 16% growth; P/E above 5y median",
+      "checklist": {
+        "passed": [
+          "revenue YoY: 16%",
+          "inventory-revenue: -46pp"
+        ],
+        "failed": [
+          "PEGY: 2.20 (Lynch scale 0.5/1/2)",
+          "P/E 36.8 vs 5y median 34.7",
+          "FCF/NI: 0.74"
+        ]
+      },
+      "story": "MSFT is software/cloud; it makes more money if steady EPS/revenue growth (bundle EPS YoY 0.16, revenue YoY 0.16). What kills it: multiple compression, cloud slowdown.",
+      "news_cited": [
+        "8-K 2025-07-30 items 2.02,9.01",
+        "8-K 2025-09-30 items 5.02",
+        "8-K 2025-10-29 items 2.02,7.01,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AAPL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 270.3699951171875,
+      "reason": "PEGY 3.31, P/E 36.2 vs 30.1 median, growth ~11%",
+      "checklist": {
+        "passed": [
+          "revenue YoY: 8%",
+          "FCF/NI: 0.88",
+          "inventory-revenue: -15pp"
+        ],
+        "failed": [
+          "PEGY: 3.31 (Lynch scale 0.5/1/2)",
+          "P/E 36.2 vs 5y median 30.1"
+        ]
+      },
+      "story": "AAPL is consumer devices/services; it makes more money if buybacks and services support EPS (bundle EPS YoY 0.13, revenue YoY 0.08). What kills it: low growth at high multiple.",
+      "news_cited": [
+        "8-K 2025-07-25 items 5.02",
+        "8-K 2025-07-31 items 2.02,9.01",
+        "8-K 2025-10-30 items 2.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AVGO",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 369.6300048828125,
+      "reason": "Peak cyclical earnings, P/E 94.2 vs 44.4 median, PEGY 2.27, share count rising",
+      "checklist": {
+        "passed": [
+          "revenue YoY: 28%",
+          "FCF/NI: 1.32",
+          "inventory-revenue: -13pp"
+        ],
+        "failed": [
+          "PEGY: 2.27 (Lynch scale 0.5/1/2)",
+          "P/E 94.2 vs 5y median 44.4",
+          "growth spike flag: growth_3y [2.4, -0.65, 0.41]"
+        ]
+      },
+      "story": "AVGO is semiconductors/software; it makes more money if AI networking demand lifts revenue (bundle EPS YoY 2.40, revenue YoY 0.28). What kills it: peak cycle, debt, dilution.",
+      "news_cited": [
+        "8-K 2025-09-09 items 5.02,9.01",
+        "8-K 2025-09-10 items 8.01,9.01",
+        "8-K 2025-09-29 items 8.01,9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "GOOGL",
+      "verdict": "BUY",
+      "category": "fast_grower",
+      "entry": 281.19000244140625,
+      "reason": "BUY: PEGY 0.80, growth 34%, low leverage; weakest FCF/NI 0.59 and debt +78% outweighed by D/E 0.06",
+      "checklist": {
+        "passed": [
+          "PEGY: 0.80 (Lynch scale 0.5/1/2)",
+          "revenue YoY: 13%"
+        ],
+        "failed": [
+          "P/E 27.8 vs 5y median 24.9",
+          "FCF/NI: 0.59"
+        ]
+      },
+      "story": "GOOGL is search/ads/cloud; it makes more money if EPS +34%, revenue +13% (bundle EPS YoY 0.34, revenue YoY 0.13). What kills it: capex/debt surge, FCF lag, regulation.",
+      "news_cited": [
+        "8-K 2025-09-03 items 8.01",
+        "8-K 2025-09-05 items 8.01",
+        "8-K 2025-10-29 items 2.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "META",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 648.3499755859375,
+      "reason": "PEGY 3.29 on 8% sustainable growth; spike year flatters",
+      "checklist": {
+        "passed": [
+          "revenue YoY: 21%"
+        ],
+        "failed": [
+          "PEGY: 3.29 (Lynch scale 0.5/1/2)",
+          "P/E 28.7 vs 5y median 26.8",
+          "FCF/NI: 0.77",
+          "growth spike flag: growth_3y [0.07, 0.87, 0.08]"
+        ]
+      },
+      "story": "META is social advertising; it makes more money if revenue +21% (bundle EPS YoY 0.07, revenue YoY 0.21). What kills it: sustainable EPS growth only 8%, capex.",
+      "news_cited": [
+        "8-K 2025-05-30 items 5.07,9.01",
+        "8-K 2025-07-30 items 2.02,9.01",
+        "8-K 2025-10-29 items 2.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMZN",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 244.22000122070312,
+      "reason": "Close: PEGY 0.45 rests on 77% spike growth vs revenue +14%; real PEG far higher, at 52w high",
+      "checklist": {
+        "passed": [
+          "PEGY: 0.45 (Lynch scale 0.5/1/2)",
+          "P/E 34.5 vs 5y median 61.1",
+          "revenue YoY: 14%"
+        ],
+        "failed": [
+          "inventory-revenue: 7pp",
+          "growth spike flag: growth_3y [0.69, 1.17, 0.77]"
+        ]
+      },
+      "story": "AMZN is e-commerce/cloud; it makes more money if margin expansion lifts EPS, net cash (bundle EPS YoY 0.69, revenue YoY 0.14). What kills it: growth spike unsustainable, inventory.",
+      "news_cited": [
+        "8-K 2025-05-22 items 5.07",
+        "8-K 2025-07-31 items 2.02,9.01",
+        "8-K 2025-10-30 items 2.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "NFLX",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 111.88600158691406,
+      "reason": "Close: PEG 1.32 above fair, P/E at median, net debt",
+      "checklist": {
+        "passed": [
+          "P/E 46.7 vs 5y median 47.0",
+          "revenue YoY: 15%",
+          "FCF/NI: 0.86"
+        ],
+        "failed": [
+          "PEGY: 1.32 (Lynch scale 0.5/1/2)",
+          "growth spike flag: growth_3y [0.35, 0.77, -0.1]"
+        ]
+      },
+      "story": "NFLX is streaming; it makes more money if EPS +35%, revenue +15%, buybacks (bundle EPS YoY 0.35, revenue YoY 0.15). What kills it: saturation, P/E 45-47.",
+      "news_cited": [
+        "8-K 2025-07-17 items 2.02,9.01",
+        "8-K 2025-10-21 items 2.02,9.01",
+        "8-K 2025-10-30 items 8.01,9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "JPM",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 311.1199951171875,
+      "reason": "PEGY 0.92 fair but P/E 16.0 vs 11.8 median after +40% 1y; stalwart not at low end",
+      "checklist": {
+        "passed": [
+          "PEGY: 0.92 (Lynch scale 0.5/1/2)"
+        ],
+        "failed": [
+          "P/E 16.0 vs 5y median 11.8",
+          "revenue YoY: 1%"
+        ]
+      },
+      "story": "JPM is bank; it makes more money if EPS growth, dividend, buybacks (bundle EPS YoY 0.08, revenue YoY 0.01). What kills it: P/E high vs own history after run.",
+      "news_cited": [
+        "8-K 2025-10-14 items 7.01,9.01",
+        "8-K 2025-10-14 items 2.02,9.01",
+        "8-K 2025-10-22 items 8.01,9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "BAC",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 53.45000076293945,
+      "reason": "Close: PEGY 1.00 exactly fair, P/E above median, at high",
+      "checklist": {
+        "passed": [
+          "PEGY: 1.00 (Lynch scale 0.5/1/2)",
+          "revenue YoY: 9%"
+        ],
+        "failed": [
+          "P/E 14.6 vs 5y median 13.1"
+        ]
+      },
+      "story": "BAC is bank; it makes more money if EPS recovery, dividend, buybacks (bundle EPS YoY 0.33, revenue YoY 0.09). What kills it: cyclical bank earnings at fair price.",
+      "news_cited": [
+        "8-K 2025-09-15 items 5.02",
+        "8-K 2025-10-15 items 2.02,7.01,9.01",
+        "8-K 2025-10-16 items 9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "GS",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 789.3699951171875,
+      "reason": "Spike/recovery growth, +52% 1y, P/E above median; peak-earnings trap",
+      "checklist": {
+        "passed": [
+          "PEGY: 0.46 (Lynch scale 0.5/1/2)",
+          "revenue YoY: 17%",
+          "FCF/NI: 0.95"
+        ],
+        "failed": [
+          "P/E 16.0 vs 5y median 13.3",
+          "growth spike flag: growth_3y [0.58, 0.33, -0.47]"
+        ]
+      },
+      "story": "GS is investment bank; it makes more money if capital-markets EPS surge (bundle EPS YoY 0.58, revenue YoY 0.17). What kills it: peak cyclical earnings.",
+      "news_cited": [
+        "8-K 2025-07-16 items 2.02,7.01,9.01",
+        "8-K 2025-10-14 items 2.02,7.01,9.01",
+        "8-K 2025-10-21 items 9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "UNH",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 341.55999755859375,
+      "reason": "BUY: stalwart dip -45% from high, P/E 17.8 vs 24.7 median, PEGY 0.93, FCF/NI 0.99; weakest repeated 5.02 churn",
+      "checklist": {
+        "passed": [
+          "PEGY: 0.93 (Lynch scale 0.5/1/2)",
+          "P/E 17.8 vs 5y median 24.7",
+          "revenue YoY: 13%",
+          "FCF/NI: 0.99"
+        ],
+        "failed": [
+          "none decisive in bundle"
+        ]
+      },
+      "story": "UNH is health insurer/services; it makes more money if revenue/EPS still growing, FCF conversion (bundle EPS YoY 0.27, revenue YoY 0.13). What kills it: leadership churn (repeated 5.02), medical costs.",
+      "news_cited": [
+        "8-K 2025-09-08 items 7.01",
+        "8-K 2025-09-09 items 7.01",
+        "8-K 2025-10-28 items 2.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "JNJ",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 188.8699951171875,
+      "reason": "news risk: Texas AG Tylenol lawsuit in press; PEGY 0.25 spike-based vs revenue +5%",
+      "checklist": {
+        "passed": [
+          "PEGY: 0.25 (Lynch scale 0.5/1/2)",
+          "P/E 18.2 vs 5y median 24.1",
+          "revenue YoY: 5%"
+        ],
+        "failed": [
+          "FCF/NI: 0.78",
+          "inventory-revenue: 7pp",
+          "growth spike flag: growth_3y [0.71, -0.55, 0.87]"
+        ]
+      },
+      "story": "JNJ is pharma/medtech; it makes more money if dividend, P/E below median (bundle EPS YoY 0.71, revenue YoY 0.05). What kills it: spike EPS, revenue only +5%, litigation.",
+      "news_cited": [
+        "8-K 2025-07-16 items 2.02,9.01",
+        "8-K 2025-09-09 items 5.02",
+        "8-K 2025-10-14 items 2.02,8.01,9.01",
+        "Texas AG files lawsuit accusing Tylenol makers of false marketing, theusnews.com"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "LLY",
+      "verdict": "DON'T BUY",
+      "category": "fast_grower",
+      "entry": 862.8599853515625,
+      "reason": "PEGY 1.44, inventory +18pp vs revenue, debt +37%, D/E 1.79",
+      "checklist": {
+        "passed": [
+          "P/E 42.2 vs 5y median 55.5",
+          "revenue YoY: 45%"
+        ],
+        "failed": [
+          "PEGY: 1.44 (Lynch scale 0.5/1/2)",
+          "inventory-revenue: 18pp",
+          "growth spike flag: growth_3y [1.21, 0.29, 0.15]"
+        ]
+      },
+      "story": "LLY is pharma; it makes more money if revenue +45%, EPS spike (bundle EPS YoY 1.21, revenue YoY 0.45). What kills it: debt, inventory, high P/E.",
+      "news_cited": [
+        "8-K 2025-08-07 items 2.02,9.01",
+        "8-K 2025-08-20 items 8.01,9.01",
+        "8-K 2025-10-30 items 2.02,9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "CAT",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 577.260009765625,
+      "reason": "Not trough, P/E 29.4 vs 17.8 median, inventory +14pp vs revenue",
+      "checklist": {
+        "passed": [
+          "PEGY: 0.99 (Lynch scale 0.5/1/2)",
+          "FCF/NI: 0.95"
+        ],
+        "failed": [
+          "P/E 29.4 vs 5y median 17.8",
+          "revenue YoY: -5%",
+          "inventory-revenue: 14pp"
+        ]
+      },
+      "story": "CAT is construction machinery; it makes more money if machinery cycle (bundle EPS YoY -0.10, revenue YoY -0.05). What kills it: EPS down only 10%, not trough, inventory building.",
+      "news_cited": [
+        "8-K 2025-08-28 items 8.01,9.01",
+        "8-K 2025-09-03 items 1.01,2.03,9.01",
+        "8-K 2025-10-29 items 2.02,7.01,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "HON",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 211.14840698242188,
+      "reason": "PEGY 2.39, growth 7%, D/E 1.8, inventory building",
+      "checklist": {
+        "passed": [
+          "P/E 22.5 vs 5y median 25.3",
+          "revenue YoY: 7%",
+          "FCF/NI: 1.01"
+        ],
+        "failed": [
+          "PEGY: 2.39 (Lynch scale 0.5/1/2)",
+          "inventory-revenue: 5pp"
+        ]
+      },
+      "story": "HON is industrial/aerospace; it makes more money if steady industrial earnings (bundle EPS YoY 0.10, revenue YoY 0.07). What kills it: PEGY >2, leverage.",
+      "news_cited": [
+        "8-K 2025-10-22 items 8.01,9.01",
+        "8-K 2025-10-23 items 2.02,9.01",
+        "8-K 2025-10-30 items 8.01,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "GE",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 308.95001220703125,
+      "reason": "PEGY 5.13, revenue -19%, inventory +39pp, shares rising",
+      "checklist": {
+        "passed": [
+          "none decisive in bundle"
+        ],
+        "failed": [
+          "PEGY: 5.13 (Lynch scale 0.5/1/2)",
+          "P/E 41.2 vs 5y median 33.8",
+          "revenue YoY: -19%",
+          "inventory-revenue: 39pp"
+        ]
+      },
+      "story": "GE is aerospace/industrial; it makes more money if EPS recovery (bundle EPS YoY 0.39, revenue YoY -0.19). What kills it: revenue -19%, inventory, PEGY >5.",
+      "news_cited": [
+        "8-K 2025-07-29 items 8.01,9.01",
+        "8-K 2025-10-01 items 5.02,9.01",
+        "8-K 2025-10-21 items 2.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "HD",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 379.5899963378906,
+      "reason": "Growth negative, P/E 25.8 above median, yield ~2% insufficient",
+      "checklist": {
+        "passed": [
+          "revenue YoY: 9%",
+          "inventory-revenue: -1pp"
+        ],
+        "failed": [
+          "PEGY: 31.72 (Lynch scale 0.5/1/2)",
+          "P/E 25.8 vs 5y median 23.1"
+        ]
+      },
+      "story": "HD is home-improvement retail; it makes more money if dividend, buybacks (bundle EPS YoY -0.01, revenue YoY 0.09). What kills it: no EPS growth, leverage.",
+      "news_cited": [
+        "8-K 2025-08-19 items 2.02,9.01",
+        "8-K 2025-09-10 items 8.01,9.01",
+        "8-K 2025-09-15 items 8.01,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "WMT",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 101.18000030517578,
+      "reason": "PEGY 3.20, P/E above median, shares CAGR +106% (split-scale flag)",
+      "checklist": {
+        "passed": [
+          "inventory-revenue: -0pp"
+        ],
+        "failed": [
+          "PEGY: 3.20 (Lynch scale 0.5/1/2)",
+          "P/E 38.0 vs 5y median 34.4",
+          "revenue YoY: 4%",
+          "FCF/NI: 0.64"
+        ]
+      },
+      "story": "WMT is retail; it makes more money if EPS +39%, revenue +4% (bundle EPS YoY 0.39, revenue YoY 0.04). What kills it: P/E 38-42, share issuance.",
+      "news_cited": [
+        "8-K 2025-09-19 items 8.01",
+        "8-K 2025-09-22 items 8.01",
+        "8-K 2025-10-22 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "PG",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 150.3699951171875,
+      "reason": "PEGY 2.30, revenue +1%; CEO transition 5.02",
+      "checklist": {
+        "passed": [
+          "P/E 22.0 vs 5y median 26.1",
+          "FCF/NI: 0.89"
+        ],
+        "failed": [
+          "PEGY: 2.30 (Lynch scale 0.5/1/2)",
+          "revenue YoY: 1%",
+          "inventory-revenue: 6pp"
+        ]
+      },
+      "story": "PG is consumer staples; it makes more money if dividend, P/E below median (bundle EPS YoY 0.18, revenue YoY 0.01). What kills it: revenue +1%, PEGY 2.3.",
+      "news_cited": [
+        "8-K 2025-10-16 items 5.02,5.07,9.01",
+        "8-K 2025-10-24 items 7.01,9.01",
+        "8-K 2025-10-24 items 2.02,9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "PEP",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 146.08999633789062,
+      "reason": "Slow-grower dividend uncovered: payout 106%, EPS -22%, debt +19%",
+      "checklist": {
+        "passed": [
+          "none decisive in bundle"
+        ],
+        "failed": [
+          "P/E 27.8 vs 5y median 26.5",
+          "revenue YoY: 0%",
+          "inventory-revenue: 7pp"
+        ]
+      },
+      "story": "PEP is beverages/snacks; it makes more money if dividend yield ~4% (bundle EPS YoY -0.22, revenue YoY 0.00). What kills it: payout 106%, EPS -22%, debt.",
+      "news_cited": [
+        "8-K 2025-07-23 items 8.01,9.01",
+        "8-K 2025-07-28 items 8.01,9.01",
+        "8-K 2025-10-09 items 2.02,5.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "XOM",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 114.36000061035156,
+      "reason": "EPS -16% not trough, inventory +7pp, WTI -12% 3m, P/E above median",
+      "checklist": {
+        "passed": [
+          "FCF/NI: 0.94"
+        ],
+        "failed": [
+          "P/E 16.2 vs 5y median 13.8",
+          "revenue YoY: -4%",
+          "inventory-revenue: 7pp"
+        ]
+      },
+      "story": "XOM is oil/gas; it makes more money if dividend, low leverage (bundle EPS YoY -0.16, revenue YoY -0.04). What kills it: WTI falling, inventory building, not trough.",
+      "news_cited": [
+        "8-K 2025-08-01 items 2.02,7.01",
+        "8-K 2025-10-06 items 7.01",
+        "8-K 2025-10-31 items 2.02,7.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "CVX",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 157.72000122070312,
+      "reason": "Close cyclical trough but WTI -12% 3m, payout 87%, peer XOM inventory building, balance sheet unknown (stale debt)",
+      "checklist": {
+        "passed": [
+          "inventory-revenue: -13pp"
+        ],
+        "failed": [
+          "P/E 20.3 vs 5y median 14.6",
+          "revenue YoY: -3%"
+        ]
+      },
+      "story": "CVX is oil/gas; it makes more money if trough EPS -23%, inventory cleaned, yield (bundle EPS YoY -0.23, revenue YoY -0.03). What kills it: WTI falling, payout high, peer inventory building, debt unknown.",
+      "news_cited": [
+        "8-K 2025-08-13 items 8.01,9.01",
+        "8-K 2025-09-25 items 7.01",
+        "8-K 2025-10-31 items 2.02,9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "LIN",
+      "verdict": "DON'T BUY",
+      "category": "cyclical",
+      "entry": 418.29998779296875,
+      "reason": "Not trough cyclical, PEGY 1.87, inventory flat vs revenue",
+      "checklist": {
+        "passed": [
+          "P/E 28.0 vs 5y median 39.1"
+        ],
+        "failed": [
+          "PEGY: 1.87 (Lynch scale 0.5/1/2)",
+          "revenue YoY: 1%",
+          "FCF/NI: 0.72",
+          "inventory-revenue: 1pp",
+          "growth spike flag: growth_3y [0.14, 0.09, 0.6]"
+        ]
+      },
+      "story": "LIN is industrial gases; it makes more money if EPS +14%, buybacks (bundle EPS YoY 0.14, revenue YoY 0.01). What kills it: not trough, PEGY 1.87.",
+      "news_cited": [
+        "8-K 2025-08-07 items 5.02,9.01",
+        "8-K 2025-09-29 items 5.02,9.01",
+        "8-K 2025-10-31 items 2.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "NEE",
+      "verdict": "DON'T BUY",
+      "category": "slow_grower",
+      "entry": 81.4000015258789,
+      "reason": "Negative sustainable growth, P/E 25.9, debt rising, shares rising",
+      "checklist": {
+        "passed": [
+          "P/E 25.9 vs 5y median 27.0"
+        ],
+        "failed": [
+          "revenue YoY: 0%",
+          "inventory-revenue: 7pp",
+          "growth spike flag: growth_3y [-0.07, -0.17, 2.09]"
+        ]
+      },
+      "story": "NEE is utility/renewables; it makes more money if dividend yield ~3% (bundle EPS YoY -0.07, revenue YoY 0.00). What kills it: negative growth, debt +19%, payout 71%.",
+      "news_cited": [
+        "8-K 2025-08-01 items 8.01,9.01",
+        "8-K 2025-08-20 items 8.01,9.01",
+        "8-K 2025-10-28 items 2.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "AMGN",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 298.42999267578125,
+      "reason": "Close: PEGY 1.07 but D/E 7.57 and payout 77%",
+      "checklist": {
+        "passed": [
+          "PEGY: 1.07 (Lynch scale 0.5/1/2)",
+          "revenue YoY: 7%",
+          "FCF/NI: 1.60",
+          "inventory-revenue: -18pp"
+        ],
+        "failed": [
+          "P/E 24.4 vs 5y median 22.2",
+          "growth spike flag: growth_3y [0.57, -0.44, 0.2]"
+        ]
+      },
+      "story": "AMGN is biotech; it makes more money if FCF, dividend, inventory cleaned (bundle EPS YoY 0.57, revenue YoY 0.07). What kills it: D/E 7.6, payout 77%.",
+      "news_cited": [
+        "8-K 2025-05-01 items 2.02,9.01",
+        "8-K 2025-05-27 items 5.07",
+        "8-K 2025-08-05 items 2.02,9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "CRM",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 260.4100036621094,
+      "reason": "Close: PEGY 0.18 spike-based (206%); on latest 20% PEG ~1.9, revenue +8%",
+      "checklist": {
+        "passed": [
+          "PEGY: 0.18 (Lynch scale 0.5/1/2)",
+          "P/E 37.9 vs 5y median 98.0",
+          "revenue YoY: 8%",
+          "FCF/NI: 1.88"
+        ],
+        "failed": [
+          "growth spike flag: growth_3y [0.2, 2.62, 2.06]"
+        ]
+      },
+      "story": "CRM is enterprise software; it makes more money if net cash, FCF/NI 1.88, buybacks (bundle EPS YoY 0.20, revenue YoY 0.08). What kills it: revenue +8%, spike EPS growth.",
+      "news_cited": [
+        "8-K 2025-07-09 items 5.02,7.01,9.01",
+        "8-K 2025-09-03 items 2.02,8.01,9.01",
+        "8-K 2025-10-16 items 7.01,9.01"
+      ],
+      "press_gap": false
+    },
+    {
+      "ticker": "ORCL",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 262.6099853515625,
+      "reason": "PEGY 3.83, debt YoY +744%, FCF/NI -0.47",
+      "checklist": {
+        "passed": [
+          "revenue YoY: 10%",
+          "inventory-revenue: -19pp"
+        ],
+        "failed": [
+          "PEGY: 3.83 (Lynch scale 0.5/1/2)",
+          "P/E 60.8 vs 5y median 30.8",
+          "FCF/NI: -0.47",
+          "growth spike flag: growth_3y [0.11, 0.15, 0.6]"
+        ]
+      },
+      "story": "ORCL is software/cloud; it makes more money if revenue +10% (bundle EPS YoY 0.11, revenue YoY 0.10). What kills it: debt surge, negative FCF, PEGY >3.",
+      "news_cited": [
+        "8-K 2025-09-22 items 5.02,7.01,9.01",
+        "8-K 2025-09-26 items 8.01,9.01",
+        "8-K 2025-10-06 items 5.02"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "ADBE",
+      "verdict": "BUY",
+      "category": "stalwart",
+      "entry": 340.30999755859375,
+      "reason": "BUY: P/E 21.3 vs 43.0 median, -38% from high, earnings growing; weakest PEGY 2.22 on sustainable growth",
+      "checklist": {
+        "passed": [
+          "P/E 21.3 vs 5y median 43.0",
+          "revenue YoY: 11%",
+          "FCF/NI: 1.38"
+        ],
+        "failed": [
+          "PEGY: 2.22 (Lynch scale 0.5/1/2)"
+        ]
+      },
+      "story": "ADBE is creative software; it makes more money if EPS +35%, revenue +11%, FCF, buybacks, GM 89% (bundle EPS YoY 0.35, revenue YoY 0.11). What kills it: PEGY 2.1-2.2 on 10% sustainable growth, AI competition.",
+      "news_cited": [
+        "8-K 2025-04-24 items 5.02,5.03,5.07,9.01",
+        "8-K 2025-06-12 items 2.02,9.01",
+        "8-K 2025-09-11 items 2.02,9.01"
+      ],
+      "press_gap": true
+    },
+    {
+      "ticker": "COST",
+      "verdict": "DON'T BUY",
+      "category": "stalwart",
+      "entry": 911.4500122070312,
+      "reason": "PEGY 4.70, P/E 50.1 above median, dividend-cut flag",
+      "checklist": {
+        "passed": [
+          "revenue YoY: 8%",
+          "FCF/NI: 0.97",
+          "inventory-revenue: -11pp"
+        ],
+        "failed": [
+          "PEGY: 4.70 (Lynch scale 0.5/1/2)",
+          "P/E 50.1 vs 5y median 43.1"
+        ]
+      },
+      "story": "COST is warehouse retail; it makes more money if steady growth, net cash, inventory cleaned (bundle EPS YoY 0.10, revenue YoY 0.08). What kills it: P/E 50, PEGY 4.7.",
+      "news_cited": [
+        "8-K 2025-09-25 items 2.02,9.01",
+        "8-K 2025-10-15 items 8.01,9.01",
+        "8-K 2025-10-20 items 5.02,9.01"
+      ],
+      "press_gap": true
+    }
+  ]
+}
