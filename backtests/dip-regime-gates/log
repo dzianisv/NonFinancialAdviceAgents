@@ -1,0 +1,18 @@
+# dip-regime-gates — run log
+Date: 2026-12-16 (original run + chart-layout conversion)
+Command (results): python3 test.py
+Command (chart):   python3 test.py --chart
+Strategy (chart line): buy -20% dip + credit widening (HYG/LQD 21d < 0), hold 126d
+Universe: 30-name universe; IS < 2022-01-01, OOS >= 2022-01-01; cost 5bps;
+benchmarks: random-day (tables above/in readme), buy-and-hold, S&P 500 (VOO).
+Results JSON: dip-regime-gates-2026-12-16.json
+Verdict/tables: readme.md (audited Dec 16; conversion changed no numbers).
+
+## Chart run output (2026-12-16)
+chart: /home/hatch/workspace/backtest/backtests/dip-regime-gates/img/chart.webp
+entries total=394 oos=165 hold=126d
+Strategy: buy -20% dip + credit widening, hold 126d: CAGR full +22.38% OOS +35.36% final $11.18
+Buy-and-hold: 30-name universe equal-weight: CAGR full +20.25% OOS +15.44% final $9.06
+S&P 500 (VOO): CAGR full +12.63% OOS +9.35% final $4.14
+beta/alpha vs VOO (full, daily, rf=0, n=3007): beta 1.066 alpha +8.84%/yr
+beta/alpha vs VOO (OOS, daily, rf=0, n=1244): beta 1.064 alpha +22.01%/yr
