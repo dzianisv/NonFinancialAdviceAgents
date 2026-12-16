@@ -116,8 +116,28 @@ Method rules (Den, Dec 16, 2026 — no exceptions):
 - IS/OOS split declared before running; parameters/assets selected on IS only, judged on OOS.
 - Selection bias disclosed: if the asset or parameters were picked as best of N tried, state N and show the median of the N, not only the winner.
 - No look-ahead: signal from completed bars/filings only; entry next open/close, stated. Hindsight-universe caveat stated (today's leaders are not a point-in-time universe; returns flattered).
-- Beta and alpha vs S&P 500 computed from strategy vs index returns over the same window, reported in readme.md (full period and OOS).
+- Beta and alpha vs S&P 500 computed from strategy vs index returns over the same window, reported in readme.md table (full period and OOS) AND annotated on `img/chart.webp` itself (legend/annotation: beta vs S&P 500, alpha annualized, full + OOS, risk-free assumption stated). A chart without alpha/beta is incomplete (Den, Dec 16, 2026).
 - Audit before delivery: independent recomputation of headline cells by a second code path; readme numbers match results JSON exactly.
+
+## Overfitting controls (literature, adopted Dec 16, 2026)
+
+Best sources, read for this section: López de Prado, *Advances in Financial Machine Learning* (Wiley, 2018), ch. 7 (purged CV + embargo), ch. 11 (dangers of backtesting), ch. 12 (CPCV), ch. 14 (backtest statistics: PSR/DSR/PBO) — the standard book on backtest validity. Bailey, Borwein, López de Prado & Zhu, "The Probability of Backtest Overfitting," *Journal of Computational Finance* 2015 (SSRN 2326253) — PBO/CSCV: IS-optimal config underperforming OOS median is the overfitting event; holdout alone is unreliable. Bailey & López de Prado, "The Deflated Sharpe Ratio," *Journal of Portfolio Management* 2014 (SSRN 2460551) — trial count is the most important missing number in a backtest; expected max Sharpe from N skill-free trials is the bar to beat. Harvey, Liu & Zhu, "…and the Cross-Section of Expected Returns," *Review of Financial Studies* 29(1), 2016 — multiple testing raises the significance hurdle (t > 3.0 for a new factor, not 2.0).
+
+Adopted now (our scale: free data, 30–100 names, daily/monthly signals):
+
+- **Count trials, always.** Every configuration tried counts — parameter values, universes, horizons, variants, assets screened (best-of-46 = 46 trials). Trial count N goes in `log` and readme.md. No N reported = result not deliverable. (Bailey & López de Prado 2014.)
+- **Deflate for multiple testing.** A winner selected from N trials is judged against the expected best-of-N under no skill, not against zero: report deflated Sharpe (DSR) when Sharpe is reported, or at minimum state N and the median trial result beside the winner. PASS requires surviving this deflation; a lone P ≥ 0.95 after searching many variants is not a PASS. Correlated variants count as fewer effective trials — say how N was counted. (DSR 2014; Harvey et al. 2016 hurdle logic.)
+- **Purge and embargo overlapping labels.** Forward returns at 21/42/63d overlap: entries near the IS/OOS boundary leak. Drop IS entries whose forward window crosses into OOS (purge = horizon length), and leave an embargo gap after OOS start equal to the longest horizon when fitting anything on IS. Monthly packets: same rule at packet level. (AFML ch. 7.)
+- **One OOS split is one draw.** Single holdout is fragile (PBO paper). Report OOS by sub-period/regime (e.g. per year, bull/bear) beside the pooled OOS; a PASS driven by one sub-period is INCONCLUSIVE. Walk-forward (expanding IS, rolling OOS) preferred when the rule refits; fixed rules keep single split + sub-period table.
+- **Parameter plateau, not peak.** If a parameter was tuned, show neighbors (±1 step): edge present only at the exact chosen value = overfit, verdict INCONCLUSIVE at best. Prefer round, book-stated parameters over fitted ones. (AFML ch. 11.)
+- **Leakage checklist before scoring:** point-in-time universe or survivorship caveat; filings by filing date not period end; restated financials excluded; index membership as of date or caveat; corporate actions adjusted consistently in signal and scoring; no same-bar entry on signal bar. Each item checked or caveated in readme.md.
+- **Costs and capacity stated:** 5 bps default is a floor — report sensitivity at 2× cost for high-turnover rules; state turnover. A PASS that dies at 10 bps is INCONCLUSIVE.
+- **Minimum track record:** OOS n ≥ 20 entries is the floor, not proof; short OOS with high Sharpe is exactly where DSR/MinTRL bite — report OOS length and entries beside every Sharpe. (AFML ch. 14.)
+
+Noted for later (not adopted, with reason):
+
+- Full CPCV/PBO machinery (CSCV over all split combinations): correct but heavy for agent-packet suites (120 subagent runs per path); adopt for script-based rule suites when a PASS would move real money. Until then, trial count + DSR + sub-period table is the control.
+- Synthetic-data backtesting (AFML ch. 13) and triple-barrier labeling (ch. 3): useful for rule calibration, out of scope for skill-verdict suites.
 
 ## Rules
 
@@ -136,14 +156,14 @@ Every backtest lives in `backtests/<name>/` in the `dzianisv/NonFinancialAdviceA
 - `test.py` — the runnable test script (packet builder + scorer entry point; rerunning it reproduces results).
 - `readme.md` — final results recap: method, results tables (per horizon, per ticker where relevant), verdict, **beta and alpha vs S&P 500**, caveats.
 - `log` — run input and output: parameters, universe, data window, exact command, run dates, full printed output, commit hash.
-- `img/chart.webp` — **mandatory chart**: equity curves on one timeline — backtested strategy vs S&P 500 (VOO/SPY stated) vs buy-and-hold of the asset, normalized to a common start, IS/OOS boundary marked, legend with CAGR per line. The chart must show over/underperformance vs buy-and-hold and S&P 500 at a glance.
+- `img/chart.webp` — **mandatory chart**: equity curves on one timeline — backtested strategy vs S&P 500 (VOO/SPY stated) vs buy-and-hold of the asset, normalized to a common start, IS/OOS boundary marked, legend with CAGR per line, **alpha and beta vs S&P 500 annotated on the chart** (beta, alpha annualized, full + OOS, risk-free assumption stated; same numbers as the readme.md table). The chart must show over/underperformance vs buy-and-hold and S&P 500 at a glance.
 - `results.json` may sit beside them; agent suites also keep `packets/` (one JSON per month) and verdict files.
 
 Commit and push all of it at each suite boundary via the GitHub API helper (`~/workspace/bin/commit_file.py`), verify origin readback byte-match. A backtest that exists only in chat, /tmp, or a goal folder does not count as stored. Update the results page and the tested skill's backtest citation section.
 
 ## Self-check
 
-Before finishing, verify: every packet's `as_of` is a month-end and no item in it is dated after it; every subagent saw only its packet; every verdict in the table has a forward return computed from prices after its month; the verdict rule was applied mechanically, not by judgment; benchmarks (random, buy-and-hold, S&P 500) are in the tables and on `img/chart.webp`; beta/alpha in readme.md; `log` holds run input + output; headline cells recomputed independently; all files pushed and origin-verified.
+Before finishing, verify: every packet's `as_of` is a month-end and no item in it is dated after it; every subagent saw only its packet; every verdict in the table has a forward return computed from prices after its month; the verdict rule was applied mechanically, not by judgment; benchmarks (random, buy-and-hold, S&P 500) are in the tables and on `img/chart.webp`; beta/alpha in readme.md table AND annotated on the chart (full + OOS, rf stated); trial count N in `log` and readme.md, deflation applied to any selected winner; purge/embargo applied at IS/OOS boundary; `log` holds run input + output; headline cells recomputed independently; all files pushed and origin-verified.
 
 ## First use (reference implementation)
 
