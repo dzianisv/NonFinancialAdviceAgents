@@ -333,6 +333,14 @@ def main():
         ax.set_ylabel("Equity (normalized to 1.0 at 2016-01-01, log scale)")
         ax.set_title("Public SMH strategy vs S&P 500 (VOO) vs SMH buy-and-hold")
         ax.legend(loc="upper left", fontsize=9); ax.grid(alpha=0.3, which="both")
+        _ba = out["beta_alpha_vs_sp500"]
+        ax.text(0.98, 0.04,
+                f"Beta vs S&P 500 (VOO): full {_ba['full']['beta']:.2f}, "
+                f"OOS {_ba['OOS']['beta']:.2f}\n"
+                f"Alpha (ann., rf=0): full {_ba['full']['alpha_ann']:+.1%}, "
+                f"OOS {_ba['OOS']['alpha_ann']:+.1%}",
+                transform=ax.transAxes, ha="right", va="bottom", fontsize=10,
+                bbox=dict(fc="white", ec="gray", alpha=0.85, pad=4))
         fig.tight_layout()
         os.makedirs(os.path.join(HERE, "img"), exist_ok=True)
         fig.savefig(os.path.join(HERE, "img", "chart.webp"), dpi=120)
