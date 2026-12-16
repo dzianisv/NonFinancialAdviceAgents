@@ -1,0 +1,56 @@
+$ PYTHONPATH=$HOME/.local/lib/python3.12/site-packages python3 test.py runs/2026-12-16
+verdicts: 3600 (BUY 567, DON'T BUY 3033)
+verify: {'verdict_files': 120, 'entries_per_file_ok': 120, 'entry_price_mismatches_vs_bundle': 0, 'total_entries': 3600, 'press_gap_total': 3075, 'press_gap_buy': 470}
+last available bar: 2026-12-16
+equity: {'strategy': {'end_value_per_1': 8.735, 'cagr_pct': 24.43, 'max_drawdown_month_end_pct': -33.3, 'ann_vol_pct': 20.4}, 'spy': {'end_value_per_1': 3.279, 'cagr_pct': 12.72, 'max_drawdown_month_end_pct': -24.8, 'ann_vol_pct': 15.6}, 'universe_buy_hold_ew30': {'end_value_per_1': 6.81, 'cagr_pct': 21.34, 'max_drawdown_month_end_pct': -30.2}, 'oos_from_2021_12_month_end': {'strategy_end_per_1': 2.726, 'spy_end_per_1': 1.543, 'universe_buy_hold_end_per_1': 2.181, 'ew30_monthly_end_per_1': 1.943, 'dont_buy_basket_end_per_1': 1.959}, 'beta_alpha_full': {'n_months': 119, 'beta_vs_spy': 1.006, 'alpha_monthly_pct': 0.899, 'alpha_annualized_pct': 11.34, 'corr': 0.766, 'resid_vol_ann_pct': 13.1}, 'beta_alpha_oos': {'n_months': 58, 'beta_vs_spy': 1.039, 'alpha_monthly_pct': 0.962, 'alpha_annualized_pct': 12.17, 'corr': 0.701, 'resid_vol_ann_pct': 16.5}}
+wrote /home/hatch/workspace/backtest/backtests/lynch-agent-walkforward/runs/2026-12-16/results.json
+   leg  hor split    n sig_med% rnd_med%      P      verdict
+   buy   21   is  315     2.62     1.81 0.9621            -
+   buy   21  oos  245     0.96     0.96 0.5291 INCONCLUSIVE
+   buy   42   is  315     5.01     3.51 0.9843            -
+   buy   42  oos  238      2.1     2.04 0.5344 INCONCLUSIVE
+   buy   63   is  315     6.66     4.93 0.9757            -
+   buy   63  oos  229     2.92     3.15 0.5496         FAIL
+dont_b   21   is 1515      1.7     1.81 0.3155            -
+dont_b   21  oos 1495     0.77     0.96  0.159         FAIL
+dont_b   42   is 1515     3.21     3.51 0.1939            -
+dont_b   42  oos 1472     2.02     2.04 0.4691         FAIL
+dont_b   63   is 1515     4.39     4.93 0.0607            -
+dont_b   63  oos 1451     2.95     3.15 0.2652         FAIL
+dropped (forward window incomplete): {'buy': {21: 7, 42: 14, 63: 23}, 'dont_buy': {21: 23, 42: 46, 63: 67}}
+regime 2020_covid_crash 21d n=24 sig_med=5.43 rnd_med=1.81 P=0.9884
+regime 2020_covid_crash 42d n=24 sig_med=9.6 rnd_med=3.51 P=0.996
+regime 2020_covid_crash 63d n=24 sig_med=14.16 rnd_med=4.93 P=0.9992
+regime 2022_bear 21d n=64 sig_med=-0.7 rnd_med=0.96 P=0.0829
+regime 2022_bear 42d n=64 sig_med=-0.84 rnd_med=2.04 P=0.0318
+regime 2022_bear 63d n=64 sig_med=-5.07 rnd_med=3.15 P=0.0001
+regime 2023_24_bull 21d n=79 sig_med=2.45 rnd_med=0.96 P=0.9133
+regime 2023_24_bull 42d n=79 sig_med=4.4 rnd_med=2.04 P=0.9227
+regime 2023_24_bull 63d n=79 sig_med=6.61 rnd_med=3.15 P=0.9733
+regime 2025_26 21d n=102 sig_med=0.93 rnd_med=0.96 P=0.55
+regime 2025_26 42d n=95 sig_med=0.14 rnd_med=2.04 P=0.1908
+regime 2025_26 63d n=86 sig_med=4.38 rnd_med=3.15 P=0.8265
+stress cost_10bps 21d n=245 sig_med=0.91 rnd_med=0.96 FAIL
+stress cost_10bps 42d n=238 sig_med=2.05 rnd_med=2.04 INCONCLUSIVE
+stress cost_10bps 63d n=229 sig_med=2.87 rnd_med=3.15 FAIL
+stress fill_delay_1d 21d n=245 sig_med=0.88 rnd_med=0.96 FAIL
+stress fill_delay_1d 42d n=238 sig_med=1.92 rnd_med=2.04 FAIL
+stress fill_delay_1d 63d n=229 sig_med=2.48 rnd_med=3.15 FAIL
+chart saved: /home/hatch/workspace/backtest/backtests/lynch-agent-walkforward/img/chart.webp
+
+$ independent audit (fresh Ticker.history pull, entry=verdict entry price, seed 7, 2000 resamples)
+audit last bar 2026-12-16
+buy is 21d n=315 (json 315) med=2.62 (json 2.62) rnd_med=1.81 (json 1.81) P_audit=0.966 (json 0.9621)
+buy is 42d n=315 (json 315) med=5.01 (json 5.01) rnd_med=3.51 (json 3.51) P_audit=0.984 (json 0.9843)
+buy is 63d n=315 (json 315) med=6.66 (json 6.66) rnd_med=4.93 (json 4.93) P_audit=0.983 (json 0.9757)
+buy oos 21d n=245 (json 245) med=0.96 (json 0.96) rnd_med=0.96 (json 0.96) P_audit=0.548 (json 0.5291)
+buy oos 42d n=238 (json 238) med=2.10 (json 2.1) rnd_med=2.04 (json 2.04) P_audit=0.562 (json 0.5344)
+buy oos 63d n=229 (json 229) med=2.92 (json 2.92) rnd_med=3.15 (json 3.15) P_audit=0.540 (json 0.5496)
+dont_buy_negative_control is 21d n=1515 (json 1515) med=1.70 (json 1.7) rnd_med=1.81 (json 1.81) P_audit=0.312 (json 0.3155)
+dont_buy_negative_control is 42d n=1515 (json 1515) med=3.21 (json 3.21) rnd_med=3.51 (json 3.51) P_audit=0.183 (json 0.1939)
+dont_buy_negative_control is 63d n=1515 (json 1515) med=4.39 (json 4.39) rnd_med=4.93 (json 4.93) P_audit=0.064 (json 0.0607)
+dont_buy_negative_control oos 21d n=1495 (json 1495) med=0.77 (json 0.77) rnd_med=0.96 (json 0.96) P_audit=0.157 (json 0.159)
+dont_buy_negative_control oos 42d n=1472 (json 1472) med=2.02 (json 2.02) rnd_med=2.04 (json 2.04) P_audit=0.482 (json 0.4691)
+dont_buy_negative_control oos 63d n=1451 (json 1451) med=2.95 (json 2.95) rnd_med=3.15 (json 3.15) P_audit=0.281 (json 0.2652)
+strategy end from monthly_returns=8.735 json=8.735
+SPY end audit=3.279 json=3.279
