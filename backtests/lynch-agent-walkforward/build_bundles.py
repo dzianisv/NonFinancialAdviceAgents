@@ -125,7 +125,7 @@ TAG = {
     # only as LongTermDebtAndCapitalLeaseObligations.
     "revenue": ["Revenues", "SalesRevenueNet",
                 "RevenueFromContractWithCustomerExcludingAssessedTax",
-                "SalesRevenueGoodsNet",
+                "SalesRevenueGoodsNet", "SalesRevenueServicesNet",
                 "RegulatedAndUnregulatedOperatingRevenue",
                 "RevenueFromContractWithCustomerIncludingAssessedTax",
                 "RevenuesNetOfInterestExpense"],
@@ -534,8 +534,17 @@ def quarterly_series(facts, tag, splits=None):
         d = by_fy[fy]
 
         def qpoint(q):
+            # Duration guard: the annual point reappears in later
+            # 10-Qs labeled fp=Q1/Q2/Q3 with the year-end date (COST:
+            # end 2019-09-01, duration 363d, fp=Q1). Latest-end
+            # selection would take it as the quarter and fabricate
+            # zero quarters. A Q1/Q2/Q3 YTD point spans at most
+            # ~120/210/300 days.
+            max_dur = {"Q1": 135, "Q2": 225, "Q3": 315}[q]
             cands = [(end, filed, vals)
-                     for (fp, end), (filed, vals) in d.items() if fp == q]
+                     for (fp, end), (filed, vals) in d.items()
+                     if fp == q and any(dur is None or dur <= max_dur
+                                        for _, dur in vals)]
             if not cands:
                 return None
             # Latest end; among equal ends the earliest filing (the
