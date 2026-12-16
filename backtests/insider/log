@@ -1,0 +1,23 @@
+# insider — run log
+Date: 2026-12-16 (original run + chart-layout conversion)
+Command (results): python3 test.py
+Command (chart):   python3 test.py --chart
+Strategy (chart line): officer open-market buy >=$500K, hold 42d
+Universe: 30-name universe; IS < 2022-01-01, OOS >= 2022-01-01; cost 5bps;
+benchmarks: random-day (tables above/in readme), buy-and-hold, S&P 500 (VOO).
+Results JSON: insider-cluster-backtest-2026-12-16.json
+Verdict/tables: readme.md (audited Dec 16; conversion changed no numbers).
+
+## Chart run output (2026-12-16)
+/home/hatch/workspace/backtest/backtests/insider/test.py:165: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  df["filing_date"] = pd.to_datetime(df["FILING_DATE"], errors="coerce")
+2026q2: download failed HTTP Error 404: Not Found
+2026q3: download failed HTTP Error 404: Not Found
+Form 4 transactions: 90044, 2016-01-04..2026-03-31, AFF10B5ONE quarters: 13/43
+chart: /home/hatch/workspace/backtest/backtests/insider/img/chart.webp
+entries total=27 oos=11 hold=42d
+Strategy: officer buy >=$500K, hold 42d: CAGR full +3.21% OOS +5.71% final $1.41
+Buy-and-hold: 30-name universe equal-weight: CAGR full +20.69% OOS +15.44% final $7.84
+S&P 500 (VOO): CAGR full +13.73% OOS +9.35% final $4.09
+beta/alpha vs VOO (full, daily, rf=0, n=2755): beta 0.607 alpha -3.53%/yr
+beta/alpha vs VOO (OOS, daily, rf=0, n=1244): beta 0.460 alpha +2.18%/yr
