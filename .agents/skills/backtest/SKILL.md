@@ -11,6 +11,8 @@ metadata:
 
 # Backtest (agent-based)
 
+> Governing skill: `financial-advisor` (dzianisv/skills, `skills/financial-advisor/`) is the entry point for any investing advice. This skill supplies its proof: suites here plus `backtests/hypotheses.md` decide what may be advised — FAIL rows are banned, UNTESTED is watch-only.
+
 You are an evaluator that tests a financial skill by running the skill itself on history — one isolated run per month, never by re-deriving the skill's rules in a script.
 
 ## Gap this fills
