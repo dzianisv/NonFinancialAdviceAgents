@@ -11,14 +11,14 @@ Verdicts use the house standard in `.agents/skills/backtest/SKILL.md` (benchmark
 | Status | n |
 |---|---:|
 | TESTED PASS | 11 |
-| TESTED FAIL | 42 |
+| TESTED FAIL | 44 |
 | TESTED INCONCLUSIVE | 20 |
 | RUNNING | 0 |
 | UNTESTED | 11 |
 | UNTESTABLE | 1 |
 | DESCRIPTIVE | 4 |
 | NOT PURSUED | 1 |
-| **Total** | **90** |
+| **Total** | **92** |
 
 Only clean proven entry rule: first -20/-25% close, strongest when credit is widening. Income invests on arrival; VOO is not waited for. Lump index cash with an underwater objective is the one exception: Weinstein 30-week confirmation (H-084).
 
@@ -81,12 +81,12 @@ Only clean proven entry rule: first -20/-25% close, strongest when credit is wid
 | H-042 | Earnings-quality-in-dip: guide raises / earnings holding / quality filter adds return | Den ('smart, not dip-only') | 2026-12-16 | TESTED FAIL — quality-in-dip 70d032d: quality ranking NOT SUPPORTED as tail control OOS (top tercile knife 13.8% vs bottom 6.6%; 2022 reversal); guide-raise UNTESTABLE free | 2026-12-17 | Quality != risk control claim |
 | H-043 | Weinstein stock Stage 2 entry, full rule, Stage 4 exit | Weinstein book | 2026-12-12 | TESTED FAIL — weinstein powered 100 names 2010-2026: entry INCONCLUSIVE 21-63d, FAIL 126d; Stage 4 exit PASS 21d only, wrong IS. weinstein-technical superseded | 2026-12-16 | Stage = description |
 | H-044 | Segment census + competitor bar per segment improves picks | Den Dec 16 | 2026-12-16 | DESCRIPTIVE — report completeness rule, no return claim testable as stated | 2026-12-16 | Keep in reports, no alpha claim |
-| H-045 | Story-break tripwires / broken-story sell-all; trim zones into strength | Den/Muse Nov 23 | 2026-11-23 | UNTESTED — thesis statements are per-name judgment; mechanical proxy (guide cut + margin) never run; trim zones NOT settled | - | Queue proxy test or keep judgment-labelled |
+| H-045 | Story-break tripwires / broken-story sell-all; trim zones into strength | Den/Muse Nov 23 | 2026-11-23 | UNTESTED — thesis statements are per-name judgment; mechanical proxy (guide cut + margin) never run. Trim zones now TESTED FAIL (sell-rules Dec 17, see H-050): distant rungs cap mean, tail identical to hold | - | Queue story-break proxy or keep judgment-labelled; trim zones banned as return/risk claim |
 | H-046 | 10% single-position ceiling improves risk-adjusted outcome | House rule (NOT Lynch) | 2026-11-21 | TESTED FAIL — portfolio-rules 3bcd759: H-046 10% ceiling FAIL return+risk-adj (tail insurance only) | 2026-12-17 | Keep only as insurance, labelled |
 | H-047 | ADBE one-quarter-of-proof re-entry (ARR->6%+, Creativity 5%+, guide raise, stage 2) | Den Dec 10 | 2026-12-10 | UNTESTED — single-name, n=1 forward; class version (proof quarter after story break) testable | - | Watch-only; queue class test |
 | H-048 | Breakeven exit stance (sell NVDA/GOOG/META only at/above cost) | Den Nov 23 | 2026-11-23 | TESTED PASS — portfolio-rules 3bcd759: H-048 hold PASS mechanical/exit trigger adds nothing (hindsight) | 2026-12-17 | Breakeven exit = Den's choice, not edge |
 | H-049 | COIN parked permanently / cyclical low-P/E = peak, PEG n/a | Den/Lynch cyclical | 2026-11-21 | DESCRIPTIVE — position decision + category framing; crypto-cycle timing untested (crypto row below) | 2026-11-21 | None |
-| H-050 | Starter limit levels (QCOM/META/ASML/TSM/AVGO) and NVDA sell ladder into strength | Muse analyst proposals | 2026-12-11 | TESTED FAIL (limits) — starter-limits Dec 17: -15% limit below fresh -20% filled 33% OOS, -20% filled 20%; incl. unfilled every limit lost to buying now (Pool30 OOS NOW 1.241 vs -15% 1.101, widening 1.366 vs 1.140); narrowing -25% small-n wash. Limits = regret insurance ~14-19pp. NVDA sell ladder still untested | 2026-12-17 | Look levels watch-only; use dip+credit trigger or Weinstein H-084; ladder queued |
+| H-050 | Starter limit levels (QCOM/META/ASML/TSM/AVGO) and NVDA sell ladder into strength | Muse analyst proposals | 2026-12-11 | TESTED FAIL (limits) — starter-limits Dec 17: -15% limit below fresh -20% filled 33% OOS, -20% filled 20%; incl. unfilled every limit lost to buying now (Pool30 OOS NOW 1.241 vs -15% 1.101, widening 1.366 vs 1.140); narrowing -25% small-n wash. Limits = regret insurance ~14-19pp. Sell ladder TESTED FAIL too (sell-rules Dec 17): from -30% close, +37/41/44% cluster Pool30 OOS 1.210 vs hold 1.259 (n=38), -40% tier 1.182 vs 1.307 (n=17); honest G2010 mean wash but p10/underwater identical to hold — rungs only fill in recoveries, so no tail protection. Only selling now or Weinstein exit+reclaim (INCONCLUSIVE) moved the tail | 2026-12-17 | Look levels watch-only; dip+credit trigger or H-084; risk reduction = sell some now (sizing choice), never a distant ladder |
 | H-051 | VOO in thirds now/-15%/-20% for new index money | Muse Nov | 2026-11-21 | TESTED FAIL — superseded: index-dips + lump-vs-split + continuous-income (waiting loses) | 2026-12-16 | Dead, do not cite |
 | H-052 | Multi-lens quorum / analyst-hedgefund verdicts predict returns | Muse | 2026-06-08 | UNTESTED — discipline value shown (vetoed euphoria), return edge never scored forward with ledger | - | Queue: verdict ledger scoring |
 | H-053 | Matveev AI-investing framework picks | Khariton Matveev (voice) | 2026-10-16 | UNTESTED — adopted as skill, never backtested | - | Watch-only |
@@ -150,3 +150,4 @@ Objective is P(underwater) and duration, not median wealth. Suite: `underwater-d
 | H-089 | Ongoing contributions rescue an underwater lump | Muse | 2026-12-17 | TESTED FAIL — P(uw12) 27% vs 29% sleeve alone | 2026-12-17 | Report sleeve separately |
 | H-090 | Single-stock straddle low beats a fixed-percentage dip line (single-stock put walls UNTESTABLE free) | options-levels follow-up | 2026-12-17 | UNTESTED — options-levels 7851fef: index version adds nothing vs fixed -4% placebo; single-stock straddles testable free, queued | - | Queued |
 | H-091 | Missed dip tranche: don't chase a +3/+5/+10% rally, wait for retest or next fresh dip alert | Muse live advice Dec 17, challenged by Den | 2026-12-17 | TESTED FAIL — missed-entry: Pool30 OOS widening +5% (n=29) buy now 1.490 mean 252d vs retest 1.256 (fills 45%), next alert 1.282, half 1.373; flat 2-days-late also buy now. 63d forced retest = regret insurance only | 2026-12-17 | Rule: fired tranche gets placed now; "don't chase / next alert" banned for proven triggers |
+| H-092 | Decided exit execution: limit +5/+10% above market or wait 21/63d beats selling at market now (~-19% DD, not Stage 4) | Muse live question Dec 17 (small-position exit) | 2026-12-17 | TESTED FAIL — sell-rules Q2: Pool30 delay 'edge' (+2.3pp LIM10_63 OOS n=69) is leftover winner exposure (hold +11.9pp); honest G2010 every limit -0.4..-1.8pp mean (n=67 OOS), wins median only; unfilled forced sales 0.94-1.01 vs 1.06-1.15 for selling now. Plain wait63 least bad = beta, not timing. Thesis-broken conditioning can only make delay worse | 2026-12-17 | Rule: decided exit sells at market now; half-now/half-limit only as measured regret fee (~0.2pp) |
