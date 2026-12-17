@@ -1,5 +1,7 @@
 # backtests/ — strategy registry
 
+> **Hypothesis ledger: [hypotheses.md](hypotheses.md)** — every investing hypothesis we have had, one row each (PASS/FAIL/INCONCLUSIVE/RUNNING/UNTESTED). A new hypothesis gets a row there before any suggestion based on it; UNTESTED = watch-only.
+
 Every strategy/backtest, documented, committed, synced with GitHub
 (audit Dec 16, 2026). Standard layout per suite: `test.py`, `readme.md`
 (recap, tables, verdict, beta/alpha vs S&P 500, OOS limits), `log`,
