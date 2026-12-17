@@ -1,0 +1,287 @@
+quality-in-dip run log
+Date: 2026-12-17
+Pre-registration: test.py docstring (hypothesis, composite, IS tercile cutoffs, verdict rules, written before first run)
+Commands: python3 test.py ; python3 test.py --chart  (venv with yfinance; EDGAR cache /tmp/edgar-cache)
+Data: yfinance adjusted+split-adjusted closes 2012-2026 (30 names + VOO/HYG/LQD), SEC EDGAR companyfacts filed<=entry
+Trial count N=136; guide-raise UNTESTABLE (no free PIT guidance data)
+Bug found+fixed during first run (before any results printed): WMT EPS stray 'pure' unit -> pick largest unit; empty PE series index
+
+--- test.py output ---
+NVDA: entries so far 26  rev gaps 0
+MSFT: entries so far 42  rev gaps 0
+AAPL: entries so far 70  rev gaps 0
+AVGO: entries so far 115  rev gaps 6
+GOOGL: entries so far 138  rev gaps 0
+META: entries so far 168  rev gaps 0
+AMZN: entries so far 213  rev gaps 0
+NFLX: entries so far 255  rev gaps 0
+JPM: entries so far 269  rev gaps 0
+BAC: entries so far 288  rev gaps 0
+GS: entries so far 322  rev gaps 0
+UNH: entries so far 337  rev gaps 0
+JNJ: entries so far 338  rev gaps 0
+LLY: entries so far 358  rev gaps 0
+CAT: entries so far 404  rev gaps 0
+HON: entries so far 423  rev gaps 0
+GE: entries so far 448  rev gaps 0
+HD: entries so far 466  rev gaps 0
+WMT: entries so far 489  rev gaps 0
+PG: entries so far 498  rev gaps 0
+PEP: entries so far 509  rev gaps 0
+XOM: entries so far 521  rev gaps 11
+CVX: entries so far 561  rev gaps 0
+LIN: entries so far 573  rev gaps 6
+NEE: entries so far 595  rev gaps 0
+AMGN: entries so far 615  rev gaps 0
+CRM: entries so far 651  rev gaps 3
+ORCL: entries so far 680  rev gaps 0
+ADBE: entries so far 702  rev gaps 0
+COST: entries so far 718  rev gaps 0
+
+entries 718  IS tercile cutoffs 0.405/0.586
+rev gaps by ticker: {'AVGO': 6, 'XOM': 11, 'LIN': 6, 'CRM': 3}
+
+trial count N = 136 configurations scored (composite pre-registered; legs are context, no winner picked)
+random medians: {'is_63': {'median_pct': 4.74, 'p10_pct': -8.77}, 'is_126': {'median_pct': 8.78, 'p10_pct': -10.44}, 'is_252': {'median_pct': 17.21, 'p10_pct': -12.66}, 'oos_63': {'median_pct': 3.61, 'p10_pct': -12.99}, 'oos_126': {'median_pct': 8.2, 'p10_pct': -14.53}, 'oos_252': {'median_pct': 17.05, 'p10_pct': -11.14}}
+
+== is ==
+all     n= 348 | 63d n=339 med 12.61 p10 -7.42 win 77.6 P=1.0 PASS | 126d n=337 med 17.98 p10 -6.24 win 80.1 P=1.0 PASS | 252d n=331 med 34.71 p10 -2.46 win 88.8 P=1.0 PASS | knife 3.6% (n=331) | maxDD med -8.6 p10 -29.79
+top     n= 107 | 63d n=105 med 17.23 p10 -4.43 win 84.8 P=1.0 PASS | 126d n=103 med 22.79 p10 -2.59 win 84.5 P=1.0 PASS | 252d n=98 med 36.58 p10 -0.75 win 89.8 P=0.9994 PASS | knife 1.0% (n=98) | maxDD med -10.08 p10 -27.49
+mid     n= 104 | 63d n=101 med 13.0 p10 -4.48 win 80.2 | 126d n=101 med 16.38 p10 -6.05 win 75.2 | 252d n=101 med 34.52 p10 4.29 win 90.1 | knife 0.0% (n=101) | maxDD med -5.95 p10 -27.25
+bottom  n= 107 | 63d n=103 med 5.84 p10 -11.3 win 64.1 P=0.9444 INCONCLUSIVE | 126d n=103 med 19.55 p10 -12.6 win 77.7 P=1.0 PASS | 252d n=102 med 36.11 p10 -3.57 win 85.3 P=1.0 PASS | knife 8.8% (n=102) | maxDD med -11.34 p10 -32.19
+cluster P top vs bottom: {'p_top_median_gt_bottom_63': 0.9762, 'p_top_p10_gt_bottom_63': 0.9163, 'p_top_median_gt_bottom_126': 0.6693, 'p_top_p10_gt_bottom_126': 0.9215, 'p_top_median_gt_bottom_252': 0.5262, 'p_top_p10_gt_bottom_252': 0.5613, 'p_top_knife_lt_bottom': 0.9768, 'p_top_maxdd_median_gt_bottom': 0.7418}
+
+== oos ==
+all     n= 370 | 63d n=342 med 8.03 p10 -14.27 win 67.5 P=0.9999 PASS | 126d n=322 med 14.95 p10 -19.82 win 74.5 P=0.9997 PASS | 252d n=291 med 24.75 p10 -21.66 win 84.2 P=0.9108 INCONCLUSIVE | knife 8.9% (n=291) | maxDD med -9.15 p10 -33.16
+top     n= 158 | 63d n=141 med 7.68 p10 -17.59 win 59.6 P=0.9006 INCONCLUSIVE | 126d n=132 med 15.92 p10 -24.35 win 69.7 P=0.8619 INCONCLUSIVE | 252d n=109 med 12.44 p10 -31.21 win 71.6 P=0.0001 FAIL | knife 13.8% (n=109) | maxDD med -16.11 p10 -45.16
+mid     n= 126 | 63d n=117 med 6.95 p10 -9.47 win 66.7 | 126d n=110 med 13.6 p10 -13.55 win 77.3 | 252d n=104 med 29.4 p10 1.49 win 90.4 | knife 5.8% (n=104) | maxDD med -6.66 p10 -24.98
+bottom  n=  82 | 63d n=81 med 9.9 p10 -11.52 win 81.5 P=0.9999 PASS | 126d n=78 med 14.7 p10 -20.72 win 78.2 P=0.9992 PASS | 252d n=76 med 22.72 p10 4.14 win 93.4 P=0.9866 PASS | knife 6.6% (n=76) | maxDD med -5.64 p10 -32.46
+cluster P top vs bottom: {'p_top_median_gt_bottom_63': 0.2938, 'p_top_p10_gt_bottom_63': 0.22, 'p_top_median_gt_bottom_126': 0.5773, 'p_top_p10_gt_bottom_126': 0.2572, 'p_top_median_gt_bottom_252': 0.2535, 'p_top_p10_gt_bottom_252': 0.0803, 'p_top_knife_lt_bottom': 0.1872, 'p_top_maxdd_median_gt_bottom': 0.001}
+
+== oos_widening ==
+all     n= 165 | 63d n=146 med 13.81 p10 -4.31 win 80.8 P=1.0 PASS | 126d n=141 med 23.24 p10 -0.1 win 89.4 P=1.0 PASS | 252d n=131 med 36.35 p10 3.93 win 93.1 P=1.0 PASS | knife 3.8% (n=131) | maxDD med -5.71 p10 -17.97
+top     n=  73 | 63d n=60 med 17.23 p10 -4.68 win 83.3 P=0.9999 PASS | 126d n=59 med 33.26 p10 -3.53 win 86.4 P=1.0 PASS | 252d n=51 med 38.08 p10 -0.54 win 88.2 P=0.9356 INCONCLUSIVE | knife 3.9% (n=51) | maxDD med -11.92 p10 -21.1
+mid     n=  53 | 63d n=48 med 8.74 p10 -7.29 win 72.9 | 126d n=47 med 20.53 p10 0.12 win 89.4 | 252d n=45 med 36.35 p10 13.69 win 97.8 | knife 2.2% (n=45) | maxDD med -5.25 p10 -13.39
+bottom  n=  35 | 63d n=35 med 13.33 p10 -1.21 win 85.7 P=1.0 PASS | 126d n=33 med 22.24 p10 10.99 win 93.9 P=1.0 PASS | 252d n=33 med 36.42 p10 8.97 win 93.9 P=0.9998 PASS | knife 6.1% (n=33) | maxDD med -3.06 p10 -17.38
+cluster P top vs bottom: {'p_top_median_gt_bottom_63': 0.7398, 'p_top_p10_gt_bottom_63': 0.2495, 'p_top_median_gt_bottom_126': 0.876, 'p_top_p10_gt_bottom_126': 0.2913, 'p_top_median_gt_bottom_252': 0.5028, 'p_top_p10_gt_bottom_252': 0.2407, 'p_top_knife_lt_bottom': 0.5433, 'p_top_maxdd_median_gt_bottom': 0.0213}
+
+== oos_dedup ==
+all     n= 113 | 63d n=102 med 11.81 p10 -10.59 win 70.6 P=1.0 PASS | 126d n=96 med 15.49 p10 -14.98 win 77.1 P=0.9914 PASS | 252d n=85 med 24.37 p10 -27.88 win 82.4 P=0.8145 INCONCLUSIVE | knife 9.4% (n=85) | maxDD med -9.06 p10 -32.39
+top     n=  46 | 63d n=39 med 9.69 p10 -10.97 win 61.5 P=0.9207 INCONCLUSIVE | 126d n=38 med 20.1 p10 -18.97 win 78.9 P=0.9607 PASS | 252d n=31 med 13.86 p10 -31.09 win 71.0 P=0.0653 FAIL | knife 9.7% (n=31) | maxDD med -16.06 p10 -33.64
+mid     n=  43 | 63d n=39 med 9.46 p10 -11.73 win 66.7 | 126d n=36 med 9.41 p10 -14.98 win 66.7 | 252d n=32 med 22.87 p10 -29.57 win 84.4 | knife 12.5% (n=32) | maxDD med -8.01 p10 -37.84
+bottom  n=  22 | 63d n=22 med 15.72 p10 1.45 win 90.9 P=0.9997 PASS | 126d n=21 med 16.64 p10 5.42 win 90.5 P=0.9743 PASS | 252d n=21 med 36.42 p10 4.56 win 95.2 P=0.9939 PASS | knife 4.8% (n=21) | maxDD med -5.16 p10 -17.5
+cluster P top vs bottom: {'p_top_median_gt_bottom_63': 0.2132, 'p_top_p10_gt_bottom_63': 0.0198, 'p_top_median_gt_bottom_126': 0.664, 'p_top_p10_gt_bottom_126': 0.1065, 'p_top_median_gt_bottom_252': 0.2205, 'p_top_p10_gt_bottom_252': 0.0343, 'p_top_knife_lt_bottom': 0.1895, 'p_top_maxdd_median_gt_bottom': 0.002}
+
+== is_dedup ==
+all     n= 104 | 63d n=100 med 14.57 p10 -7.63 win 79.0 P=1.0 PASS | 126d n=99 med 19.67 p10 -5.85 win 80.8 P=1.0 PASS | 252d n=97 med 34.72 p10 -3.24 win 87.6 P=1.0 PASS | knife 6.2% (n=97) | maxDD med -11.03 p10 -30.99
+top     n=  35 | 63d n=34 med 14.72 p10 -6.13 win 85.3 P=0.9994 PASS | 126d n=33 med 23.47 p10 -4.03 win 84.8 P=0.9981 PASS | 252d n=31 med 43.57 p10 -3.62 win 83.9 P=0.9985 PASS | knife 3.2% (n=31) | maxDD med -12.67 p10 -30.01
+mid     n=  30 | 63d n=30 med 17.66 p10 -2.64 win 80.0 | 126d n=30 med 18.33 p10 -1.78 win 83.3 | 252d n=30 med 38.64 p10 15.43 win 93.3 | knife 0.0% (n=30) | maxDD med -4.85 p10 -23.51
+bottom  n=  30 | 63d n=27 med 11.65 p10 -11.11 win 66.7 P=0.9997 PASS | 126d n=27 med 18.54 p10 -11.25 win 74.1 P=0.9994 PASS | 252d n=27 med 24.97 p10 -2.38 win 85.2 P=0.9807 PASS | knife 14.8% (n=27) | maxDD med -11.74 p10 -45.66
+cluster P top vs bottom: {'p_top_median_gt_bottom_63': 0.755, 'p_top_p10_gt_bottom_63': 0.82, 'p_top_median_gt_bottom_126': 0.7063, 'p_top_p10_gt_bottom_126': 0.929, 'p_top_median_gt_bottom_252': 0.821, 'p_top_p10_gt_bottom_252': 0.4763, 'p_top_knife_lt_bottom': 0.9553, 'p_top_maxdd_median_gt_bottom': 0.5068}
+
+== legs (OOS) ==
+rev_g_gt10                 yes n= 205 126d med 15.66 p10 -21.44 | 252d med 27.71 p10 -27.19 | knife 12.0% (n=150)
+rev_g_gt10                 no  n= 162 126d med 14.07 p10 -17.19 | 252d med 22.18 p10 -2.0 | knife 5.8% (n=139)
+rev_g_gt20                 yes n= 107 126d med 15.32 p10 -24.07 | 252d med 34.85 p10 -24.28 | knife 13.6% (n=66)
+rev_g_gt20                 no  n= 260 126d med 14.76 p10 -18.94 | 252d med 22.48 p10 -21.11 | knife 7.6% (n=223)
+eps_pos                    yes n= 251 126d med 15.62 p10 -15.83 | 252d med 27.53 p10 -26.17 | knife 9.7% (n=185)
+eps_pos                    no  n= 116 126d med 12.24 p10 -22.24 | 252d med 17.82 p10 0.27 | knife 7.7% (n=104)
+margin_ge15                yes n= 226 126d med 15.7 p10 -20.66 | 252d med 25.08 p10 -21.66 | knife 9.4% (n=171)
+margin_ge15                no  n= 140 126d med 14.26 p10 -18.41 | 252d med 20.94 p10 -14.9 | knife 8.5% (n=118)
+net_cash                   yes n= 115 126d med 11.89 p10 -27.12 | 252d med 13.59 p10 -32.95 | knife 17.7% (n=96)
+net_cash                   no  n= 190 126d med 15.92 p10 -7.23 | 252d med 29.79 p10 1.53 | knife 6.2% (n=146)
+pe_below_own_5y_median     yes n= 218 126d med 14.57 p10 -14.22 | 252d med 17.03 p10 -21.47 | knife 7.4% (n=176)
+pe_below_own_5y_median     no  n= 107 126d med 15.1 p10 -9.26 | 252d med 29.57 p10 -8.02 | knife 7.6% (n=79)
+
+OOS by year: {
+ "2022": {
+  "top": {
+   "n_entries": 43,
+   "ret126": {
+    "n": 43,
+    "median_pct": -10.06,
+    "mean_pct": -5.37,
+    "p10_pct": -37.81,
+    "win_rate_pct": 37.2
+   },
+   "knife": {
+    "n": 43,
+    "rate_pct": 27.9
+   }
+  },
+  "bottom": {
+   "n_entries": 32,
+   "ret126": {
+    "n": 32,
+    "median_pct": 9.63,
+    "mean_pct": 11.54,
+    "p10_pct": -22.56,
+    "win_rate_pct": 68.8
+   },
+   "knife": {
+    "n": 32,
+    "rate_pct": 3.1
+   }
+  }
+ },
+ "2023": {
+  "top": {
+   "n_entries": 8,
+   "ret126": {
+    "n": 8,
+    "median_pct": 34.33,
+    "mean_pct": 33.39,
+    "p10_pct": 15.49,
+    "win_rate_pct": 100.0
+   },
+   "knife": {
+    "n": 8,
+    "rate_pct": 0.0
+   }
+  },
+  "bottom": {
+   "n_entries": 21,
+   "ret126": {
+    "n": 21,
+    "median_pct": 19.24,
+    "mean_pct": 35.18,
+    "p10_pct": 11.4,
+    "win_rate_pct": 100.0
+   },
+   "knife": {
+    "n": 21,
+    "rate_pct": 0.0
+   }
+  }
+ },
+ "2024": {
+  "top": {
+   "n_entries": 15,
+   "ret126": {
+    "n": 15,
+    "median_pct": 9.04,
+    "mean_pct": 9.43,
+    "p10_pct": -23.97,
+    "win_rate_pct": 73.3
+   },
+   "knife": {
+    "n": 15,
+    "rate_pct": 6.7
+   }
+  },
+  "bottom": {
+   "n_entries": 4,
+   "ret126": {
+    "n": 4,
+    "median_pct": -13.76,
+    "mean_pct": -12.65,
+    "p10_pct": -37.55,
+    "win_rate_pct": 50.0
+   },
+   "knife": {
+    "n": 4,
+    "rate_pct": 50.0
+   }
+  }
+ },
+ "2025": {
+  "top": {
+   "n_entries": 44,
+   "ret126": {
+    "n": 44,
+    "median_pct": 38.56,
+    "mean_pct": 37.91,
+    "p10_pct": 1.19,
+    "win_rate_pct": 88.6
+   },
+   "knife": {
+    "n": 43,
+    "rate_pct": 4.7
+   }
+  },
+  "bottom": {
+   "n_entries": 19,
+   "ret126": {
+    "n": 19,
+    "median_pct": 23.99,
+    "mean_pct": 17.37,
+    "p10_pct": -7.59,
+    "win_rate_pct": 84.2
+   },
+   "knife": {
+    "n": 19,
+    "rate_pct": 10.5
+   }
+  }
+ },
+ "2026": {
+  "top": {
+   "n_entries": 48,
+   "ret126": {
+    "n": 22,
+    "median_pct": 12.84,
+    "mean_pct": 12.73,
+    "p10_pct": -7.81,
+    "win_rate_pct": 81.8
+   },
+   "knife": {
+    "n": 0,
+    "rate_pct": null
+   }
+  },
+  "bottom": {
+   "n_entries": 6,
+   "ret126": {
+    "n": 2,
+    "median_pct": -4.89,
+    "mean_pct": -4.89,
+    "p10_pct": -6.8,
+    "win_rate_pct": 0.0
+   },
+   "knife": {
+    "n": 0,
+    "rate_pct": null
+   }
+  }
+ }
+}
+
+--- chart ---
+Top CAGR full +25.61% OOS +24.56%; Bottom +17.02%/+23.36%; B&H +20.08%/+15.44%; VOO +12.65%/+9.35%
+beta/alpha top vs VOO rf=0: full 1.120/+11.51% OOS 1.358/+11.85%
+
+--- audit (independent code path) ---
+top 126 132 15.92 -24.35
+top 252 109 12.44 -31.21
+top knife 109 13.8 tickers [('AVGO', 22), ('META', 18), ('GOOGL', 16), ('NVDA', 15), ('MSFT', 13), ('GS', 12), ('LLY', 10), ('ORCL', 10)]
+top feat medians {'rev_g': 0.226, 'eps_g': 0.5, 'margin': 0.31, 'netcash': 0.109, 'pe_ratio': 0.841}
+bottom 126 78 14.7 -20.72
+bottom 252 76 22.72 4.14
+bottom knife 76 6.6 tickers [('HON', 10), ('GE', 10), ('CVX', 9), ('NEE', 9), ('WMT', 8), ('NFLX', 6), ('PEP', 6), ('GS', 5)]
+bottom feat medians {'rev_g': -0.001, 'eps_g': -0.237, 'margin': 0.121, 'netcash': -0.249, 'pe_ratio': 0.891}
+mid 126 110 13.6 -13.55
+mid 252 104 29.4 1.49
+mid knife 104 5.8 tickers [('AAPL', 16), ('COST', 15), ('CAT', 13), ('HD', 11), ('JPM', 7), ('NEE', 7), ('AMGN', 7), ('AVGO', 6)]
+mid feat medians {'rev_g': 0.094, 'eps_g': 0.11, 'margin': 0.145, 'netcash': -0.156, 'pe_ratio': 0.941}
+stored oos top 252 {'n': 109, 'median_pct': 12.44, 'mean_pct': 22.6, 'p10_pct': -31.21, 'win_rate_pct': 71.6, 'p_vs_random': 0.0001, 'verdict': 'FAIL'} {'n': 109, 'rate_pct': 13.8}
+OOS knives top: [('NVDA', '2022-01-13'), ('NVDA', '2022-01-18'), ('NVDA', '2022-02-10'), ('NVDA', '2022-03-22'), ('NVDA', '2022-04-05'), ('META', '2022-01-21'), ('META', '2022-01-25'), ('META', '2022-02-03'), ('AMZN', '2022-02-23'), ('AMZN', '2022-03-03'), ('AMZN', '2022-04-21'), ('ORCL', '2025-10-30'), ('ORCL', '2025-11-03'), ('ADBE', '2022-01-05'), ('ADBE', '2024-12-12')]
+episodes OOS top/bottom 53 28
+MSFT 2022-04-26 qend 2022-03-31 rev_g 0.184 margin 0.376 tercile top knife False
+MSFT 2022-05-09 qend 2022-03-31 rev_g 0.184 margin 0.376 tercile top knife False
+MSFT 2022-06-03 qend 2022-03-31 rev_g 0.184 margin 0.376 tercile top knife False
+MSFT 2022-08-26 qend 2022-06-30 rev_g 0.124 margin 0.367 tercile top knife False
+MSFT 2023-02-24 qend 2022-12-31 rev_g 0.02 margin 0.33 tercile top knife False
+MSFT 2023-02-28 qend 2022-12-31 rev_g 0.02 margin 0.33 tercile top knife False
+MSFT 2023-03-10 qend 2022-12-31 rev_g 0.02 margin 0.33 tercile top knife False
+MSFT 2025-04-04 qend 2024-12-31 rev_g 0.123 margin 0.354 tercile top knife False
+MSFT 2025-04-16 qend 2024-12-31 rev_g 0.123 margin 0.354 tercile top knife False
+MSFT 2026-01-30 qend 2025-12-31 rev_g 0.167 margin 0.39 tercile top knife None
+MSFT 2026-04-23 qend 2025-12-31 rev_g 0.167 margin 0.39 tercile top knife None
+MSFT 2026-06-03 qend 2026-03-31 rev_g 0.183 margin 0.393 tercile top knife None
+MSFT 2026-12-10 qend 2026-09-30 rev_g 0.188 margin 0.412 tercile top knife None
+rev_g_gt10 IS knife yes/no {'n': 154, 'rate_pct': 0.6} {'n': 154, 'rate_pct': 5.8} 252med 37.32 33.21
+rev_g_gt20 IS knife yes/no {'n': 124, 'rate_pct': 0.8} {'n': 184, 'rate_pct': 4.9} 252med 36.94 34.66
+eps_pos IS knife yes/no {'n': 176, 'rate_pct': 1.7} {'n': 132, 'rate_pct': 5.3} 252med 35.41 35.34
+margin_ge15 IS knife yes/no {'n': 114, 'rate_pct': 0.9} {'n': 187, 'rate_pct': 4.8} 252med 48.43 31.33
+net_cash IS knife yes/no {'n': 113, 'rate_pct': 0.9} {'n': 122, 'rate_pct': 1.6} 252med 43.31 33.21
+pe_below_own_5y_median IS knife yes/no {'n': 152, 'rate_pct': 0.0} {'n': 99, 'rate_pct': 5.1} 252med 42.65 24.18
