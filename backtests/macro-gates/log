@@ -1,0 +1,280 @@
+Run 2026-12-17. Command: python3 test.py (venv w/ yfinance 1.8.0, system pandas). Hypothesis/bar/trial plan in test.py docstring, recorded before run. Audit: independent recomputation base 322/+14.95, widening 141/+23.24, curve_inverted 136/+25.80 — exact.
+
+DTWEXBGS 2006-01-02 2026-12-11 5250
+BAMLH0A0HYM2 2023-12-18 2026-12-15 785
+BAMLC0A0CM 2023-12-18 2026-12-15 784
+T10Y3M 1993-01-04 2026-12-16 8494
+DFF 1993-01-01 2026-12-15 12402
+UNRATE 1993-01-01 2026-11-01 406
+USREC 1993-01-01 2026-11-01 407
+DAAA 1993-01-04 2026-12-15 8503
+DBAA 1993-01-04 2026-12-15 8503
+DGS10 1993-01-04 2026-12-15 8493
+DXY spike IS 80th pct 21d change: 1.34%
+dip entries 897 2010-05-04 2026-01-02
+
+BASE 63d {'is': {'n': 517, 'med': 10.7, 'p10': -9.02, 'win': 75.2, 'months': 109, 'P_random': None, 'random_med': 4.91}, 'oos': {'n': 342, 'med': 8.03, 'p10': -14.27, 'win': 67.5, 'months': 52, 'P_random': 0.9995, 'random_med': 3.61}}
+gate                          OOSon n/med  OFF med   dBase   p>off     ISon n/med   ISoff
+curve_inverted              136/14.74     3.66    6.71     0.0   24/3.48   10.99
+dxy_spike_and_widening       24/14.39     7.82    6.36  0.1542  149/11.99   10.19
+hy_oas_widening21            86/14.06     6.96    6.03   0.008    0/None    None
+hy_oas_ge4                   19/13.84    11.38    5.81   0.151    0/None    None
+_ref_credit_widening        146/13.81     4.26    5.78  0.0003  368/11.69    7.96
+ig_oas_widening21            91/13.79     8.62    5.76   0.027    0/None    None
+dxy_spike                    77/13.69     7.29    5.66  0.0993  179/11.99    9.57
+dxy_below200d               117/12.01     5.95    3.98   0.005  122/5.58   12.57
+dxy_up_and_widening          53/12.01     7.65    3.98   0.098  257/12.57    8.59
+curve_uninverting            67/11.61     6.96    3.58  0.0092   94/21.4    8.35
+unrate_rising                51/11.4     7.68    3.37   0.161   34/15.25   10.61
+_ref_vix_gt30                64/11.3     7.82    3.27    0.27  160/16.11    8.63
+breadth_strong_ge70          53/10.01     7.68    1.98  0.1875  156/4.5   11.82
+fed_hiking                  121/9.46     6.96    1.43  0.1042   63/11.64   10.45
+baa_widening21              187/9.14     6.96    1.11  0.1878  324/12.28    7.59
+breadth_washed_lt40         100/9.13     7.71     1.1  0.2978  162/18.27    5.95
+weinstein_slope_up          221/8.73      6.9     0.7  0.2023  363/7.3   15.66
+fed_cutting                  47/8.03     8.03     0.0   0.505   98/21.85    8.46
+spy_below200d               171/8.03     8.03     0.0  0.4993  262/14.07    5.81
+dxy_up21                    159/7.89     8.35   -0.14  0.5775  324/11.25   10.15
+dxy_up63                    177/4.88    12.01   -3.15     1.0  372/11.64    7.51
+weinstein_4to1               61/2.54     9.27   -5.49  0.9862   59/10.39   10.73
+sahm_triggered                2/-13.05     8.19  -21.08    None   79/3.62   11.69
+hy_oas_ge5                    0/None    12.01            None    0/None    None
+hy_oas_ge6                    0/None    12.01            None    0/None    None
+baa_spread_ge2.5              0/None     8.03            None  347/11.73    7.72
+
+BASE 126d {'is': {'n': 516, 'med': 16.29, 'p10': -6.05, 'win': 80.0, 'months': 108, 'P_random': None, 'random_med': 9.18}, 'oos': {'n': 322, 'med': 14.95, 'p10': -19.82, 'win': 74.5, 'months': 49, 'P_random': 1.0, 'random_med': 8.2}}
+gate                          OOSon n/med  OFF med   dBase   p>off     ISon n/med   ISoff
+curve_inverted              136/25.8      6.0   10.85     0.0   24/16.16   16.29
+ig_oas_widening21            75/25.04    12.73   10.09  0.0362    0/None    None
+hy_oas_widening21            79/24.62    13.66    9.67  0.0745    0/None    None
+hy_oas_ge4                   19/23.99     20.1    9.04   0.364    0/None    None
+_ref_credit_widening        141/23.24     8.41    8.29     0.0  368/17.22   15.08
+dxy_spike_and_widening       22/20.18    14.55    5.23   0.022  149/20.6   14.81
+dxy_up_and_widening          48/18.91    14.17    3.96   0.024  257/18.54   14.81
+fed_hiking                  121/17.27    11.15    2.32  0.0027   63/12.17   17.09
+dxy_below200d               108/16.6    12.22    1.65  0.0257  122/12.6   18.35
+spy_below200d               171/16.05    13.53     1.1  0.0935  262/20.6    12.6
+baa_widening21              176/15.51    12.97    0.56  0.1505  324/16.82   15.15
+_ref_vix_gt30                64/15.38    14.82    0.43  0.3312  160/25.92   13.39
+breadth_washed_lt40         100/15.21    14.82    0.26  0.3362  162/26.14   13.06
+weinstein_4to1               61/14.92    14.98   -0.03  0.5242   59/15.14   16.61
+breadth_strong_ge70          45/14.92    14.98   -0.03   0.536  155/12.72   18.74
+weinstein_slope_up          201/14.53    15.32   -0.42  0.7192  362/14.82   20.16
+curve_uninverting            67/13.79    15.01   -1.16  0.6637   94/39.94    13.7
+dxy_spike                    75/13.69    15.23   -1.26  0.7192  179/20.01   14.35
+dxy_up21                    149/12.63    16.64   -2.32   0.954  324/16.82   15.24
+unrate_rising                51/10.58    15.96   -4.37  0.9968   34/23.61   15.92
+fed_cutting                  47/9.95    15.35    -5.0   0.972   98/36.84    13.7
+dxy_up63                    166/8.86    20.93   -6.09     1.0  371/17.99   12.89
+sahm_triggered                2/-29.38    14.99  -44.33    None   79/15.88   16.38
+hy_oas_ge5                    0/None    20.14            None    0/None    None
+hy_oas_ge6                    0/None    20.14            None    0/None    None
+baa_spread_ge2.5              0/None    14.95            None  347/18.16   13.18
+
+A trials {'N_new_splits': 24, 'bonferroni_p': 0.0021, 'median_gate_delta_oos126_pp': 0.26, 'gates_with_oos_on_n': 21, 'expected_false_pos_at_5pct': 1.2}
+base OOS sub 126 {'2022-23': {'n': 185, 'med': 12.57, 'p10': -21.98, 'win': 69.7}, '2024-25': {'n': 108, 'med': 24.92, 'p10': -17.29, 'win': 81.5}, '2026': {'n': 29, 'med': 11.15, 'p10': -7.4, 'win': 79.3}}
+curve_inverted sub {'2022-23': {'n': 74, 'med': 20.66, 'p10': 8.22, 'win': 93.2}, '2024-25': {'n': 62, 'med': 28.35, 'p10': -2.18, 'win': 88.7}, '2026': {'n': 0}} overlap_wid 84 range ['2022-10-27', '2025-08-06'] months 30
+dxy_spike_and_widening sub {'2022-23': {'n': 20, 'med': 20.18, 'p10': 2.95, 'win': 90.0}, '2024-25': {'n': 1, 'med': 33.65, 'p10': 33.65, 'win': 100.0}, '2026': {'n': 1, 'med': -7.92, 'p10': -7.92, 'win': 0.0}} overlap_wid 22 range ['2022-05-12', '2026-06-12'] months 8
+fed_hiking sub {'2022-23': {'n': 121, 'med': 17.27, 'p10': -3.67, 'win': 88.4}, '2024-25': {'n': 0}, '2026': {'n': 0}} overlap_wid 64 range ['2022-04-06', '2023-10-31'] months 17
+_ref_credit_widening sub {'2022-23': {'n': 69, 'med': 22.24, 'p10': 3.98, 'win': 92.8}, '2024-25': {'n': 62, 'med': 30.31, 'p10': -2.98, 'win': 87.1}, '2026': {'n': 10, 'med': 7.79, 'p10': -6.95, 'win': 80.0}} overlap_wid 141 range ['2022-05-12', '2026-06-17'] months 34
+breadth_washed_lt40 sub {'2022-23': {'n': 73, 'med': 11.86, 'p10': -9.48, 'win': 78.1}, '2024-25': {'n': 27, 'med': 26.36, 'p10': 10.97, 'win': 96.3}, '2026': {'n': 0}} overlap_wid 53 range ['2022-02-23', '2025-04-24'] months 13
+
+B monthly VOO base 252d {'is': {'n': 136, 'med': 14.54, 'p10': 0.09, 'win': 89.7}, 'oos': {'n': 48, 'med': 18.47, 'p10': 4.38, 'win': 91.7}}
+dxy_below200d              OOS  19/24.62 off 15.27 p 0.0 | IS  51/13.9 off 14.64
+dxy_up21                   OOS  22/16.94 off 18.96 p 0.8127 | IS  69/13.81 off 15.45
+dxy_up63                   OOS  30/15.7 off 24.62 p 1.0 | IS  74/14.58 off 14.39
+dxy_spike                  OOS  11/19.78 off 18.26 p 0.2767 | IS  34/13.3 off 14.61
+dxy_up_and_widening        OOS   3/18.15 off 18.69 p None | IS  36/13.84 off 14.87
+dxy_spike_and_widening     OOS   3/18.15 off 18.69 p None | IS  23/10.5 off 14.65
+hy_oas_ge4                 OOS   0/None off 18.47 p None | IS   0/None off None
+hy_oas_ge5                 OOS   0/None off 18.47 p None | IS   0/None off None
+hy_oas_ge6                 OOS   0/None off 18.47 p None | IS   0/None off None
+hy_oas_widening21          OOS  10/17.7 off 18.69 p 0.5955 | IS   0/None off None
+ig_oas_widening21          OOS   7/17.14 off 18.92 p 0.758 | IS   0/None off None
+baa_spread_ge2.5           OOS   0/None off 18.47 p None | IS  71/17.03 off 12.95
+baa_widening21             OOS  23/17.14 off 20.11 p 0.9237 | IS  60/14.04 off 15.27
+curve_inverted             OOS  31/21.99 off 13.42 p 0.0005 | IS   7/16.37 off 14.5
+curve_uninverting          OOS   7/16.4 off 18.69 p 0.6793 | IS  10/27.99 off 14.39/home/hatch/workspace/backtest/backtests/macro-gates/test.py:390: UserWarning: Tight layout not applied. The bottom and top margins cannot be made large enough to accommodate all axes decorations.
+  fig.tight_layout(); fig.savefig(f"{HERE}/img/chart.webp",dpi=130)
+
+fed_cutting                OOS   8/17.45 off 18.47 p 0.7428 | IS   9/23.64 off 14.21
+fed_hiking                 OOS  17/22.22 off 17.14 p 0.1165 | IS  10/13.54 off 15.08
+weinstein_4to1             OOS   8/22.23 off 17.92 p 0.0688 | IS  13/14.5 off 14.57
+weinstein_slope_up         OOS  36/19.46 off 14.58 p 0.0673 | IS 119/13.9 off 19.29
+breadth_washed_lt40        OOS   8/12.57 off 19.94 p 0.9988 | IS   8/26.25 off 14.05
+breadth_strong_ge70        OOS  22/18.92 off 18.2 p 0.4308 | IS  96/13.51 off 17.64
+spy_below200d              OOS  11/15.27 off 19.78 p 0.9493 | IS  16/18.91 off 13.84
+sahm_triggered             OOS   2/19.63 off 18.2 p None | IS  12/30.43 off 14.05
+unrate_rising              OOS  10/18.92 off 18.2 p 0.4293 | IS   9/36.32 off 14.27
+_ref_credit_widening       OOS  16/18.51 off 18.19 p 0.406 | IS  60/13.67 off 16.36
+_ref_vix_gt30              OOS   3/0.05 off 18.76 p None | IS  10/24.35 off 14.05
+
+B monthly VOO base 756d {'is': {'n': 136, 'med': 43.26, 'p10': 30.66, 'win': 100.0}, 'oos': {'n': 24, 'med': 75.17, 'p10': 39.61, 'win': 100.0}}
+dxy_below200d              OOS   9/75.99 off 71.12 p 0.0663 | IS  51/43.3 off 43.22
+dxy_up21                   OOS  12/76.66 off 73.72 p 0.2245 | IS  69/43.22 off 43.71
+dxy_up63                   OOS  15/75.19 off 75.14 p 0.4552 | IS  74/44.79 off 42.04
+dxy_spike                  OOS   5/77.6 off 75.14 p 0.29 | IS  34/41.44 off 44.79
+dxy_up_and_widening        OOS   1/71.12 off 75.19 p None | IS  36/42.18 off 44.2
+dxy_spike_and_widening     OOS   1/71.12 off 75.19 p None | IS  23/41.17 off 44.69
+hy_oas_ge4                 OOS   0/None off None p None | IS   0/None off None
+hy_oas_ge5                 OOS   0/None off None p None | IS   0/None off None
+hy_oas_ge6                 OOS   0/None off None p None | IS   0/None off None
+hy_oas_widening21          OOS   0/None off None p None | IS   0/None off None
+ig_oas_widening21          OOS   0/None off None p None | IS   0/None off None
+baa_spread_ge2.5           OOS   0/None off 75.17 p None | IS  71/48.25 off 37.84
+baa_widening21             OOS  14/71.71 off 75.25 p 0.7715 | IS  60/48.05 off 42.04
+curve_inverted             OOS  14/76.8 off 47.36 p 0.0013 | IS   7/35.12 off 43.71
+curve_uninverting          OOS   0/None off 75.17 p None | IS  10/46.59 off 43.2
+fed_cutting                OOS   0/None off 75.17 p None | IS   9/43.18 off 43.3
+fed_hiking                 OOS  17/75.72 off 40.12 p 0.0112 | IS  10/65.9 off 42.74
+weinstein_4to1             OOS   6/75.25 off 73.37 p 0.3485 | IS  13/56.04 off 42.36
+weinstein_slope_up         OOS  13/75.72 off 71.61 p 0.118 | IS 119/41.02 off 66.18
+breadth_washed_lt40        OOS   8/66.07 off 75.51 p 0.9042 | IS   8/68.28 off 42.04
+breadth_strong_ge70        OOS   7/75.14 off 75.72 p 0.6228 | IS  96/38.6 off 56.5
+spy_below200d              OOS   9/71.12 off 75.3 p 0.8357 | IS  16/69.08 off 40.65
+sahm_triggered             OOS   0/None off 75.17 p None | IS  12/35.82 off 45.4
+unrate_rising              OOS   2/72.33 off 75.17 p None | IS   9/44.69 off 43.22
+_ref_credit_widening       OOS   6/71.71 off 75.86 p 0.8632 | IS  60/42.18 off 44.2
+_ref_vix_gt30              OOS   3/41.66 off 75.19 p None | IS  10/56.34 off 43.2
+
+C {
+ "faber": {
+  "start": "1993-10-31",
+  "strat_full": {
+   "cagr": 9.02,
+   "maxdd": -23.2,
+   "months": 398
+  },
+  "spy_full": {
+   "cagr": 10.41,
+   "maxdd": -50.8,
+   "months": 398
+  },
+  "strat_is": {
+   "cagr": 10.3,
+   "maxdd": -16.8,
+   "months": 338
+  },
+  "spy_is": {
+   "cagr": 10.6,
+   "maxdd": -50.8,
+   "months": 338
+  },
+  "strat_oos": {
+   "cagr": 2.11,
+   "maxdd": -18.9,
+   "months": 60
+  },
+  "spy_oos": {
+   "cagr": 9.32,
+   "maxdd": -20.2,
+   "months": 60
+  },
+  "switches": 47,
+  "months_in_cash": 88
+ },
+ "spy_slices": {
+  "all_months": {
+   "252": {
+    "n": 383,
+    "med": 14.56,
+    "p10": -11.86,
+    "win": 81.7
+   },
+   "756": {
+    "n": 359,
+    "med": 40.42,
+    "p10": -15.86,
+    "win": 83.6
+   }
+  },
+  "ath_within1pct": {
+   "252": {
+    "n": 139,
+    "med": 14.52,
+    "p10": -0.64,
+    "win": 89.2
+   },
+   "756": {
+    "n": 128,
+    "med": 37.14,
+    "p10": -18.0,
+    "win": 85.9
+   }
+  },
+  "dd_le_20": {
+   "252": {
+    "n": 26,
+    "med": 19.17,
+    "p10": -12.35,
+    "win": 80.8
+   },
+   "756": {
+    "n": 26,
+    "med": 47.62,
+    "p10": 7.98,
+    "win": 100.0
+   }
+  },
+  "dd_10_20": {
+   "252": {
+    "n": 42,
+    "med": -2.37,
+    "p10": -26.85,
+    "win": 50.0
+   },
+   "756": {
+    "n": 42,
+    "med": 14.65,
+    "p10": -5.72,
+    "win": 83.3
+   }
+  },
+  "recession_months_descriptive": {
+   "252": {
+    "n": 28,
+    "med": -16.46,
+    "p10": -37.24,
+    "win": 35.7
+   },
+   "756": {
+    "n": 28,
+    "med": 5.57,
+    "p10": -6.25,
+    "win": 82.1
+   }
+  }
+ },
+ "recession_months": [
+  "2001-04-02",
+  "2001-05-01",
+  "2001-06-01",
+  "2001-07-02",
+  "2001-08-01",
+  "2001-09-04",
+  "2001-10-01",
+  "2001-11-01",
+  "2008-01-02",
+  "2008-02-01",
+  "2008-03-03",
+  "2008-04-01",
+  "2008-05-01",
+  "2008-06-02",
+  "2008-07-01",
+  "2008-08-01",
+  "2008-09-02",
+  "2008-10-01",
+  "2008-11-03",
+  "2008-12-01",
+  "2009-01-02",
+  "2009-02-02",
+  "2009-03-02",
+  "2009-04-01",
+  "2009-05-01",
+  "2009-06-01",
+  "2020-03-02",
+  "2020-04-01"
+ ]
+}
+{'dip+credit_widening': {'cagr_full': 21.63, 'cagr_oos': 35.63}, 'dip_ungated': {'cagr_full': 21.52, 'cagr_oos': 27.01}, 'universe_EW': {'cagr_full': 20.26, 'cagr_oos': 15.61}, 'VOO': {'cagr_full': 13.4, 'cagr_oos': 9.52}, 'beta_alpha_gated_vs_VOO_rf0': {'full': {'beta': 1.089, 'alpha_ann_pct': 7.27, 'days': 4265}, 'oos': {'beta': 1.064, 'alpha_ann_pct': 22.01, 'days': 1244}}, 'beta_alpha_ungated_vs_VOO_rf0': {'full': {'beta': 1.11, 'alpha_ann_pct': 6.71, 'days': 4265}, 'oos': {'beta': 1.086, 'alpha_ann_pct': 14.77, 'days': 1244}}}
+written results.json + chart
