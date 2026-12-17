@@ -6,6 +6,23 @@ A portable skill+workflow layer that turns **Claude Code, openclaw, or hermes** 
 
 The agent proposes; the human approves every order. Recommend-only, always.
 
+## Start here: the `financial-advisor` skill is the entrypoint (Dec 17, 2026)
+
+Any investing question starts at the governing `financial-advisor`
+skill in [dzianisv/skills](https://github.com/dzianisv/skills/tree/main/skills/financial-advisor),
+not in this repo. It routes to the specialists (Lynch, Weinstein,
+options, stocks-report, dip alert, credit regime) and to this repo
+for proof. The owner's `AGENTS.md` carries the standing line that
+loads it first in every chat.
+
+This repo supplies the evidence: `backtests/hypotheses.md` is the
+canonical ledger (one row per hypothesis, PASS/FAIL/UNTESTED), and
+each suite under `backtests/` is a citable result. No advice comes
+out of this repo without the proof gate — every suggestion cites a
+book (title + author) or a backtest we ran (suite + head + OOS + n);
+FAIL rows are banned advice, UNTESTED is watch-only. Don't reinvent
+the wheel: check the ledger and the literature before any new test.
+
 ## Architecture
 
 The `research-market-workflow` is an 8-phase dynamic pipeline where a **CIO agent (`research-manager`) discovers all skill components live at runtime** — no roster is hardcoded in the orchestrator. Phases execute as sequential gates; within each gate, work fans out in parallel across assets, keeping per-asset cost O(1) regardless of how many tickers the screener surfaces. A CIO-selectable `trend-discovery` strategy and a separate `holdings-sweep` mode extend the same workflow (see below).
