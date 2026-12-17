@@ -1,0 +1,185 @@
+Options levels on real chains — run log, Dec 17, 2026
+
+Hypothesis/design/split/verdict rule: declared in test.py docstring before the
+run (before any forward return was computed). Trials N=30 (10 signals x 3
+horizons), nothing tuned. IS <2022-01-01, OOS >=2022-01-01, 5 bps, entry next
+close, purge at boundary, 10,000 bootstrap, seed 20261217.
+
+Feasibility probes Dec 17, 2026 (live):
+- static.philippdubach.com/data/options/spy/options.parquet -> 404 (dead)
+- raw.githubusercontent.com/anahatsingh-ui/options-dataset-hist/main/spy/options_2024.parquet -> 200, 56,948,550 bytes, 2,292,800 rows, schema incl. open_interest
+- DoltHub DESCRIBE option_chain -> date, act_symbol, expiration, strike, call_put, bid, ask, vol, delta, gamma, theta, vega, rho (no OI/volume); SPY 2022-01-03 rows returned; aggregates 504
+- Downloaded 51 yearly files (SPY/IWM 2008-2025, QQQ 2011-2025), 1.6 GB, to ~/workspace/tmp/options-levels-cache (not committed)
+- Vendor facts (ORATS, DataShop, Alpaca, Massive, ThetaData, Tradier, Finnhub, CBOE, OptionsDX) from vendor docs/pricing read Dec 17, 2026; table in readme.md
+
+Command: ~/.venv-stocks/bin/python test.py   (exit 0, ~105s after download)
+Audit:   ~/.venv-stocks/bin/python test.py --audit -> audit OK
+
+=== RUN OUTPUT ===
+SPY 2008 snapshots so far 53
+SPY 2009 snapshots so far 106
+SPY 2010 snapshots so far 158
+SPY 2011 snapshots so far 210
+SPY 2012 snapshots so far 262
+SPY 2013 snapshots so far 315
+SPY 2014 snapshots so far 368
+SPY 2015 snapshots so far 421
+SPY 2016 snapshots so far 473
+SPY 2017 snapshots so far 525
+SPY 2018 snapshots so far 578
+SPY 2019 snapshots so far 631
+SPY 2020 snapshots so far 684
+SPY 2021 snapshots so far 736
+SPY 2022 snapshots so far 788
+SPY 2023 snapshots so far 840
+SPY 2024 snapshots so far 892
+SPY 2025 snapshots so far 942
+IWM 2008 snapshots so far 53
+IWM 2009 snapshots so far 106
+IWM 2010 snapshots so far 158
+IWM 2011 snapshots so far 210
+IWM 2012 snapshots so far 262
+IWM 2013 snapshots so far 315
+IWM 2014 snapshots so far 368
+IWM 2015 snapshots so far 421
+IWM 2016 snapshots so far 473
+IWM 2017 snapshots so far 525
+IWM 2018 snapshots so far 578
+IWM 2019 snapshots so far 631
+IWM 2020 snapshots so far 684
+IWM 2021 snapshots so far 736
+IWM 2022 snapshots so far 788
+IWM 2023 snapshots so far 840
+IWM 2024 snapshots so far 893
+IWM 2025 snapshots so far 944
+QQQ 2011 snapshots so far 41
+QQQ 2012 snapshots so far 93
+QQQ 2013 snapshots so far 146
+QQQ 2014 snapshots so far 199
+QQQ 2015 snapshots so far 252
+QQQ 2016 snapshots so far 304
+QQQ 2017 snapshots so far 356
+QQQ 2018 snapshots so far 409
+QQQ 2019 snapshots so far 462
+QQQ 2020 snapshots so far 515
+QQQ 2021 snapshots so far 567
+QQQ 2022 snapshots so far 619
+QQQ 2023 snapshots so far 671
+QQQ 2024 snapshots so far 724
+QQQ 2025 snapshots so far 775
+
+=== DATA AUDIT ===
+snapshots 2661 {'IWM': 944, 'QQQ': 775, 'SPY': 942} 2008-01-02 2025-12-15
+ATM put-call parity error / spot: median +0.009% p10 -0.350% p90 +0.374%
+straddle % of spot: median 4.18% p10 2.75% p90 7.02%
+straddle_low distance: median -4.2% p10 -7.0% p90 -2.7%  below spot 100%
+put_wall distance: median -5.0% p10 -16.3% p90 +0.3%  below spot 88%
+put_wall15 distance: median -5.1% p10 -11.6% p90 -1.1%  below spot 100%
+call_wall distance: median +2.7% p10 -1.5% p90 +9.8%  below spot 21%
+chance above spot: median 56.4% p10 51.6% p90 63.1% usable 100%
+verdict counts {'NEUTRAL': 1899, 'BEARISH': 572, 'BULLISH': 188, nan: 2}
+DTE median 32.0 range 18 50
+
+trigger rates (valid levels, triggered in 21d): {'straddle': [2661, 717], 'putwall15': [2653, 775], 'placebo4': [2661, 776], 'putwall': [2351, 601]}
+entries after cooldown: {'straddle': 225, 'putwall15': 263, 'placebo4': 215, 'verdict_NEUTRAL': 1899, 'chance_mid': 949, 'putwall': 239, 'chance_hi': 1693, 'verdict_BEARISH': 572, 'chance_lo': 17, 'verdict_BULLISH': 188}
+
+=== RESULTS (5bps, random same ticker/period, 10k bootstrap) ===
+straddle         IS 21d n= 169 med +3.03% rand +1.69% win 75% p10 -5.30% P=1.000 PASS
+straddle         OOS 21d n=  55 med +3.63% rand +1.20% win 67% p10 -6.57% P=0.998 PASS
+straddle         IS 42d n= 167 med +5.07% rand +2.86% win 77% p10 -5.40% P=1.000 PASS
+straddle         OOS 42d n=  55 med +4.23% rand +2.48% win 69% p10 -6.40% P=0.935 INCONCLUSIVE
+straddle         IS 63d n= 167 med +6.43% rand +4.32% win 80% p10 -6.75% P=1.000 PASS
+straddle         OOS 63d n=  55 med +5.65% rand +3.91% win 69% p10 -6.14% P=0.922 INCONCLUSIVE
+putwall15        IS 21d n= 199 med +2.38% rand +1.71% win 72% p10 -6.35% P=0.975 PASS
+putwall15        OOS 21d n=  63 med +2.14% rand +1.16% win 65% p10 -8.05% P=0.878 INCONCLUSIVE
+putwall15        IS 42d n= 197 med +4.10% rand +2.89% win 79% p10 -5.07% P=0.991 PASS
+putwall15        OOS 42d n=  63 med +3.11% rand +2.41% win 67% p10 -7.03% P=0.745 INCONCLUSIVE
+putwall15        IS 63d n= 197 med +6.08% rand +4.34% win 78% p10 -4.89% P=1.000 PASS
+putwall15        OOS 63d n=  63 med +5.95% rand +3.79% win 65% p10 -6.86% P=0.962 PASS
+placebo4         IS 21d n= 156 med +3.69% rand +1.70% win 72% p10 -5.76% P=1.000 PASS
+placebo4         OOS 21d n=  58 med +3.37% rand +1.17% win 69% p10 -7.35% P=0.996 PASS
+placebo4         IS 42d n= 155 med +6.04% rand +2.86% win 75% p10 -5.68% P=1.000 PASS
+placebo4         OOS 42d n=  58 med +4.86% rand +2.43% win 69% p10 -4.56% P=0.981 PASS
+placebo4         IS 63d n= 155 med +7.94% rand +4.32% win 75% p10 -5.31% P=1.000 PASS
+placebo4         OOS 63d n=  58 med +5.68% rand +3.84% win 71% p10 -7.15% P=0.934 INCONCLUSIVE
+verdict_NEUTRAL  IS 21d n=1398 med +1.65% rand +1.71% win 65% p10 -5.40% P=0.348 FAIL
+verdict_NEUTRAL  OOS 21d n= 494 med +1.76% rand +1.20% win 64% p10 -6.24% P=0.978 PASS
+verdict_NEUTRAL  IS 42d n=1388 med +2.97% rand +2.88% win 72% p10 -6.75% P=0.691 INCONCLUSIVE
+verdict_NEUTRAL  OOS 42d n= 494 med +2.79% rand +2.48% win 67% p10 -7.72% P=0.798 INCONCLUSIVE
+verdict_NEUTRAL  IS 63d n=1377 med +4.69% rand +4.34% win 74% p10 -7.34% P=0.962 PASS
+verdict_NEUTRAL  OOS 63d n= 494 med +4.13% rand +3.94% win 66% p10 -9.12% P=0.680 INCONCLUSIVE
+chance_mid       IS 21d n= 810 med +1.63% rand +1.64% win 66% p10 -5.75% P=0.481 FAIL
+chance_mid       OOS 21d n= 137 med +0.58% rand +0.90% win 55% p10 -7.72% P=0.276 FAIL
+chance_mid       IS 42d n= 806 med +2.82% rand +2.74% win 70% p10 -7.20% P=0.680 INCONCLUSIVE
+chance_mid       OOS 42d n= 137 med +2.35% rand +2.13% win 65% p10 -5.89% P=0.621 INCONCLUSIVE
+chance_mid       IS 63d n= 804 med +4.19% rand +4.17% win 73% p10 -8.08% P=0.531 INCONCLUSIVE
+chance_mid       OOS 63d n= 137 med +3.61% rand +3.20% win 65% p10 -5.03% P=0.677 INCONCLUSIVE
+putwall          IS 21d n= 182 med +2.23% rand +1.71% win 74% p10 -5.36% P=0.925 INCONCLUSIVE
+putwall          OOS 21d n=  57 med +2.14% rand +1.17% win 63% p10 -8.23% P=0.860 INCONCLUSIVE
+putwall          IS 42d n= 179 med +4.03% rand +2.90% win 79% p10 -4.21% P=0.981 PASS
+putwall          OOS 42d n=  57 med +5.19% rand +2.46% win 67% p10 -7.67% P=0.989 PASS
+putwall          IS 63d n= 179 med +5.64% rand +4.37% win 78% p10 -4.88% P=0.990 PASS
+putwall          OOS 63d n=  57 med +5.95% rand +3.81% win 65% p10 -7.15% P=0.951 PASS
+chance_hi        IS 21d n=1198 med +1.55% rand +1.76% win 65% p10 -4.64% P=0.073 FAIL
+chance_hi        OOS 21d n= 485 med +1.85% rand +1.27% win 65% p10 -6.07% P=0.975 PASS
+chance_hi        IS 42d n=1187 med +2.90% rand +3.04% win 73% p10 -6.33% P=0.229 FAIL
+chance_hi        OOS 42d n= 485 med +2.81% rand +2.63% win 67% p10 -8.42% P=0.701 INCONCLUSIVE
+chance_hi        IS 63d n=1177 med +4.47% rand +4.53% win 74% p10 -6.07% P=0.370 FAIL
+chance_hi        OOS 63d n= 485 med +4.19% rand +4.13% win 66% p10 -9.64% P=0.582 INCONCLUSIVE
+verdict_BEARISH  IS 21d n= 482 med +1.60% rand +1.72% win 68% p10 -4.24% P=0.301 FAIL
+verdict_BEARISH  OOS 21d n=  87 med +1.40% rand +1.27% win 59% p10 -6.58% P=0.584 INCONCLUSIVE
+verdict_BEARISH  IS 42d n= 479 med +2.87% rand +2.96% win 73% p10 -5.58% P=0.404 FAIL
+verdict_BEARISH  OOS 42d n=  87 med +2.88% rand +2.56% win 63% p10 -8.42% P=0.628 INCONCLUSIVE
+verdict_BEARISH  IS 63d n= 478 med +3.72% rand +4.41% win 74% p10 -7.25% P=0.016 FAIL
+verdict_BEARISH  OOS 63d n=  87 med +3.66% rand +4.11% win 70% p10 -7.85% P=0.317 FAIL
+chance_lo        IS 21d n=  17 med +3.04% rand +1.69% win 94% p10 +0.32% P=0.911 INCONCLUSIVE
+chance_lo        IS 42d n=  17 med +4.03% rand +2.80% win 82% p10 -3.20% P=0.772 INCONCLUSIVE
+chance_lo        IS 63d n=  17 med +5.63% rand +4.23% win 76% p10 -16.49% P=0.796 INCONCLUSIVE
+verdict_BULLISH  IS 21d n= 145 med +1.34% rand +1.76% win 65% p10 -4.97% P=0.147 FAIL
+verdict_BULLISH  OOS 21d n=  41 med +1.64% rand +1.22% win 61% p10 -9.26% P=0.664 INCONCLUSIVE
+verdict_BULLISH  IS 42d n= 143 med +2.50% rand +3.05% win 73% p10 -5.96% P=0.148 FAIL
+verdict_BULLISH  OOS 42d n=  41 med +2.12% rand +2.52% win 66% p10 -9.91% P=0.372 FAIL
+verdict_BULLISH  IS 63d n= 143 med +3.21% rand +4.54% win 74% p10 -4.13% P=0.014 FAIL
+verdict_BULLISH  OOS 63d n=  41 med +3.84% rand +3.98% win 61% p10 -10.39% P=0.471 FAIL
+
+=== OOS by year, 42d median (n) ===
+straddle {'2022': '+0.1% (n=19)', '2023': '+6.4% (n=12)', '2024': '+6.0% (n=15)', '2025': '+4.2% (n=9)'}
+putwall {'2022': '-0.4% (n=22)', '2023': '+7.5% (n=13)', '2024': '+3.1% (n=11)', '2025': '+7.5% (n=11)'}
+placebo4 {'2022': '+0.2% (n=20)', '2023': '+5.6% (n=13)', '2024': '+5.9% (n=14)', '2025': '+5.4% (n=11)'}
+verdict_NEUTRAL {'2022': '-0.4% (n=126)', '2023': '+4.8% (n=118)', '2024': '+3.1% (n=123)', '2025': '+4.4% (n=127)'}
+verdict_BULLISH {'2022': '-7.7% (n=11)', '2023': '+9.6% (n=9)', '2024': '+3.3% (n=12)', '2025': '+3.4% (n=9)'}
+verdict_BEARISH {'2022': '-0.6% (n=19)', '2023': '+4.0% (n=29)', '2024': '+3.4% (n=23)', '2025': '+2.3% (n=16)'}
+
+2x cost: every median -0.05pp (low turnover, one entry per episode)
+{
+ "Strategy: buy real straddle-low trigger, hold 63d": {
+  "cagr_full": 0.1151725535099366,
+  "cagr_oos": 0.06097993149274883,
+  "final": 7.894566901473238,
+  "maxdd": -0.5300552710624504
+ },
+ "Buy-and-hold: SPY/QQQ/IWM equal-weight": {
+  "cagr_full": 0.11504103219280482,
+  "cagr_oos": 0.08200544688733857,
+  "final": 7.87693793902572,
+  "maxdd": -0.5112225324452173
+ },
+ "S&P 500 (SPY)": {
+  "cagr_full": 0.10557226245334017,
+  "cagr_oos": 0.0929451889474171,
+  "final": 6.701263384327675,
+  "maxdd": -0.5187371994712009
+ },
+ "beta_alpha": {
+  "full": [
+   0.996875501043056,
+   0.011765192956455027
+  ],
+  "oos": [
+   0.9291052086641874,
+   -0.019281553098655455
+  ],
+  "in_market": 0.8731656184486373
+ }
+}
+saved results.json snapshots.json img/chart.webp
