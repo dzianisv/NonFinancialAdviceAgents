@@ -1,6 +1,6 @@
 ---
 name: dip-scanner
-description: "Unified dip scanner for BOTH equity (S&P 100) and crypto (BTC/ETH/SOL/BNB/AVAX/LINK) universes. Screens for assets trading >= 20%/25%/30% below their 52-week intraday high. Equity dips are gated on regime-detection (RISK_ON required for alerts). Crypto dips are gated on Fear & Greed < 25 (extreme fear). Fires immediate alerts on HIGH-conviction dips when the respective gate is satisfied. Use when asked \"what's on sale\", \"any dips\", \"what fell from highs\", \"is crypto cheap\", \"BTC dip opportunity\", \"catch the next Google dip\", \"should I buy the crypto dip\", \"crypto fear and greed\", \"fallen angels\", \"quality stocks on sale\", or on the daily proactive schedule."
+description: "Unified dip scanner with two modes. Universe scan: equity (S&P 100) and crypto (BTC/ETH/SOL/BNB/AVAX/LINK). Watchlist dip-alert mode (absorbed stocks-dip-alert): VOO/QQQ + top holdings at -15% levels, action-only notify, FPE/PEG table, STRONG BUY tier — see references/watchlist-dip-alert.md. Universe scan: Screens for assets trading >= 20%/25%/30% below their 52-week intraday high. Equity dips are gated on regime-detection (RISK_ON required for alerts). Crypto dips are gated on Fear & Greed < 25 (extreme fear). Fires immediate alerts on HIGH-conviction dips when the respective gate is satisfied. Use when asked \"what's on sale\", \"any dips\", \"what fell from highs\", \"is crypto cheap\", \"BTC dip opportunity\", \"catch the next Google dip\", \"should I buy the crypto dip\", \"crypto fear and greed\", \"fallen angels\", \"quality stocks on sale\", or on the daily proactive schedule."
 license: MIT
 compatibility: opencode
 metadata:
@@ -17,6 +17,16 @@ Scans **two universes daily** for assets meaningfully below their 52-week intrad
 2. **Crypto (BTC/ETH/SOL/BNB/AVAX/LINK)** — catch the next BTC at $61k. Gated on Fear & Greed < 25.
 
 Both emit to the **convergence pool** consumed by `signal-convergence-alert`.
+
+
+## Two modes — pick first, gates differ on purpose
+
+| Mode | Universe | Trigger | Gate | Notify |
+|---|---|---|---|---|
+| **Universe scan** (this file) | S&P 100 / crypto majors | −20/25/30% equity, −20/30/40% crypto vs 52w high | Equity RISK_ON (`regime-detection`); crypto Fear & Greed < 25 | HIGH + gate = immediate; MEDIUM → convergence pool |
+| **Watchlist dip alert** (`references/watchlist-dip-alert.md`) | VOO, QQQ + top holdings (20 names) | −15/20/25% levels, days-of-growth-wiped-out | Canonical BUY recipe (`analyse-smartmoney/references/signals-rulebook.md`): Lynch YES + level + look passed + momentum turned + no veto. **No RISK_ON gate, no above-50-day wait** | **Action only** — confident BUY/STRONG BUY or SELL/TRIM; HOLD/WAIT silent |
+
+Watchlist mode owns: FPE/PEG table every run, index (VOO/QQQ) entry check, STRONG BUY insider+options legs, dip chart (`scripts/build_dip_chart.py`), insider-warning display. Universe scan owns: `dip_scanner.py`, convergence pool, price-ground mode. 52w-high definitions differ by mode (watchlist: strict 365-day window ending last close; scan script: trailing-1y intraday max) — label which figure a row uses, never mix.
 
 ## Hard rule
 
