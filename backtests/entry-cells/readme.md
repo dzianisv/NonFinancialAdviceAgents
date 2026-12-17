@@ -16,7 +16,7 @@ episodes) and bolting it on would have muddied both.
 ## Verdict
 
 **A. The analyst level is nothing beyond the −20% trigger. It's a strictly
-worse version of it. FAIL (H-092).**
+worse version of it. FAIL (H-093).**
 
 A fixed limit and a rolling trigger look like the same idea on a chart, and
 they aren't. The trigger re-bases when the stock rises first, so a −20% close
