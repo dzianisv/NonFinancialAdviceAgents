@@ -6,21 +6,21 @@ Every investing hypothesis we have had, one row each (Den, Dec 17 2026: "gather 
 
 Verdicts use the house standard in `.agents/skills/backtest/SKILL.md` (benchmark always, IS/OOS declared first, OOS headline) unless marked legacy — legacy numbers predate it and are evidence trail, not citable. Educational analysis, not financial advice. No personal amounts in this file.
 
-## Counts (Dec 17 2026, after macro/options/13F/quality/tranche/rebalance/portfolio suites)
+## Counts (Dec 17 2026, reconciled after all Dec 17 suites incl. valuation/destination/book-proposals/underwater)
 
 | Status | n |
 |---|---:|
 | TESTED PASS | 11 |
-| TESTED FAIL | 38 |
-| TESTED INCONCLUSIVE | 19 |
-| RUNNING | 4 |
+| TESTED FAIL | 41 |
+| TESTED INCONCLUSIVE | 20 |
+| RUNNING | 0 |
 | UNTESTED | 12 |
 | UNTESTABLE | 1 |
 | DESCRIPTIVE | 4 |
 | NOT PURSUED | 1 |
 | **Total** | **90** |
 
-Only clean proven entry rule: first -20/-25% close, strongest when credit is widening. Income invests on arrival; VOO is not waited for.
+Only clean proven entry rule: first -20/-25% close, strongest when credit is widening. Income invests on arrival; VOO is not waited for. Lump index cash with an underwater objective is the one exception: Weinstein 30-week confirmation (H-084).
 
 
 ## 1. Dip entry + regime gates
@@ -36,7 +36,7 @@ Only clean proven entry rule: first -20/-25% close, strongest when credit is wid
 | H-007 | Weinstein market stage (SPY stage 2/4) gates single-name dips | Weinstein, *Secrets for Profiting in Bull and Bear Markets* | 2026-12-16 | TESTED INCONCLUSIVE — dip-regime-gates: stage2/4 PASS some cells, no consistent improvement; -25% 'other' FAIL | 2026-12-16 | Macro-gates 30w slope (H-021) |
 | H-008 | Tranches into a dip episode beat lump at -20% | Muse | 2026-12-16 | TESTED FAIL — dip-regime-gates: tranche median well below lump, worst decile better (insurance only); see H-031 | 2026-12-16 | Superseded by drop-deployment |
 | H-009 | Knife filters on dips: PEG<1, TTM EPS YoY>=0, no congress sell 45d, full stack | Muse/Den knife test | 2026-12-16 | TESTED FAIL — knife-stack: full stack FAIL 6/6 cells; PEG hurts 5/6, earnings hurts mildly 6/6, congress mixed/unproven | 2026-12-16 | Filters = risk facts, never return claim |
-| H-010 | Deeper is better: -30/-35/-40/-50% first closes | Den | 2026-12-16 | TESTED FAIL — deep-dip: -35/-40% FAIL all horizons, -30% mixed, -50% PASS 252d only (recovery median ~206d) | 2026-12-16 | Stop-add rules RUNNING (H-038) |
+| H-010 | Deeper is better: -30/-35/-40/-50% first closes | Den | 2026-12-16 | TESTED FAIL — deep-dip: -35/-40% FAIL all horizons, -30% mixed, -50% PASS 252d only (recovery median ~206d) | 2026-12-16 | Stop-add H-038 FAIL unconditional |
 | H-011 | Index dip tiers VOO/QQQ -10..-50%; wait in cash for a level | Den | 2026-12-16 | TESTED FAIL — index-dips (12ebce3): no VOO/QQQ tier proven OOS (n<=11 VOO), wait-for-20% VOO 7.21% vs hold 13.98% | 2026-12-16 | Hold/recurring VOO |
 | H-012 | Mag-7 pooled dip tiers; per-name tiers | Den | 2026-12-16 | TESTED PASS — index-dips: pooled -25% PASS 21/42d (42d +8.74% n=103), -40/-50% PASS 63-252d; per-name none proven, -10/-15% FAIL | 2026-12-16 | Pooled only |
 | H-013 | Dips are mostly whipsaws (median duration 3-8d) — alert timing fact | Muse | 2026-12-11 | DESCRIPTIVE — dip-duration seed Dec 11-12 (goal hidden_files), folded into Suite 1 | 2026-12-12 | None |
@@ -44,14 +44,14 @@ Only clean proven entry rule: first -20/-25% close, strongest when credit is wid
 | H-015 | DXY trend/change/spike gates dips, alone and combined with credit widening | Den | 2026-12-17 | TESTED FAIL — macro-gates ddac24d: DXY gates FAIL/no edge (rising $ hurt OOS, spike+widening +20.18% vs widening alone +23.24%); median gate +0.26pp, N=24 splits | 2026-12-17 | Dead as gate |
 | H-016 | Real credit cycle: HY OAS level thresholds, IG spread, 10y-3m curve, Fed cutting/hiking regime | Den; Marks; Ilmanen, *Expected Returns* | 2026-12-17 | TESTED INCONCLUSIVE — macro-gates ddac24d: HY OAS level thresholds UNTESTABLE free (series Dec2023+); IG/HY OAS widening corroborates credit, no IS; curve inverted INCONCLUSIVE (one episode); fed hiking/cutting no power/one episode | 2026-12-17 | Credit widening (H-004) stays the gate; levels need paid history |
 | H-017 | Breadth (% names above 200d) gates dips/deployment | Standard technical | 2026-12-17 | TESTED FAIL — macro-gates ddac24d: breadth/200d IS-strong OOS base; median gate +0.26pp, N=24 splits | 2026-12-17 | Dead as gate |
-| H-018 | 200d/10m trend filter (Faber GTAA) improves risk-adjusted return | Faber, GTAA 2007 | 2026-12-17 | TESTED FAIL — macro-gates ddac24d: Faber OOS 2.11% vs SPY 9.32% FAIL era (book-proposals exact form still RUNNING, H-034) | 2026-12-17 | Insurance framing only |
+| H-018 | 200d/10m trend filter (Faber GTAA) improves risk-adjusted return | Faber, GTAA 2007 | 2026-12-17 | TESTED FAIL — macro-gates ddac24d: Faber OOS 2.11% vs SPY 9.32% FAIL era (book-exact form H-034 FAIL on wealth, drawdown control real) | 2026-12-17 | Insurance framing only |
 | H-019 | Sahm rule / unemployment trend gates equity exposure | Sahm (Fed) | 2026-12-17 | TESTED INCONCLUSIVE — macro-gates ddac24d: Sahm no OOS power | 2026-12-17 | No gate claim |
 | H-020 | ISM PMI, margin debt, AAII sentiment as deployment gates | Standard macro | 2026-12-17 | NOT PURSUED — macro-gates ddac24d: ISM/AAII/margin debt NOT PURSUED | 2026-12-17 | Reopen only with exact rule + data |
 | H-021 | Weinstein gaps asserted on cards: stage 4->1 transition, 30w MA slope, market-stage timing alone | Weinstein book | 2026-12-17 | TESTED FAIL — macro-gates ddac24d: Weinstein market stage/4->1/30w slope nothing (FAIL as gate) | 2026-12-17 | Stage = description |
 | H-022 | Options levels: put/call, VIX/VIX3M term, IV rank as dip/deployment gates | Den | 2026-12-17 | UNTESTED — options-levels 7851fef did not test put/call, VIX/VIX3M term or IV rank gates (it tested straddle low/put wall/verdict, H-023/H-024) | - | Queued: exact gate test or drop |
 | H-023 | Straddle-low / put wall / call wall / gamma / max pain = better entry/exit levels | Muse whale-options-flow | 2026-12-01 | TESTED FAIL — options-levels 7851fef: straddle low/put wall TESTED — options part adds nothing vs fixed -4% placebo; single-stock put walls UNTESTABLE free, single-stock straddles testable (queued H-090) | 2026-12-17 | Reference levels only; queue H-090 |
 | H-024 | Unusual options flow (whale direction) predicts returns; options NEUTRAL verdict has predictive value | Muse | 2026-12-01 | TESTED FAIL — options-levels 7851fef: NEUTRAL verdict predicts nothing, BULLISH worst bucket; whale flow itself still has no free history | 2026-12-17 | Never a decision input |
-| H-025 | Valuation gate: CAPE/P-E/Buffett indicator/ERP improves deployment or contributions | Shiller, *Irrational Exuberance*; Buffett 2001; Asness et al. 2017 | 2026-12-17 | RUNNING — valuation-gate (1950-2026, eras declared) | - | Await suite |
+| H-025 | Valuation gate: CAPE/P-E/Buffett indicator/ERP improves deployment or contributions | Shiller, *Irrational Exuberance*; Buffett 2001; Asness et al. 2017 | 2026-12-17 | TESTED FAIL — valuation-gate 9a4a19d (1950-2026): no gate reliably beat immediate DCA for income; median gates say 'wait' 64-74% of history. Lump cash at extremes INCONCLUSIVE cheap insurance (CAPE>25 & near high +1.5% med, 59% win, 10m med wait; CAPE>30 n=46 = one 1997-2002 episode). Valuation predicts decade (CAPE>30 fwd 10y 1.5%/yr), timing doesn't convert | 2026-12-17 | No income gate; extreme+near-high labelled insurance at most |
 
 ## 2. Deployment: lump, split, DCA, reserves
 
@@ -61,11 +61,11 @@ Only clean proven entry rule: first -20/-25% close, strongest when credit is wid
 | H-027 | Lump sum VOO vs split 3/6/12m, 184 monthly starts 2010-2025 | Den; Vanguard 2012/2023 | 2026-12-16 | TESTED PASS — lump-vs-split c4f10e2: lump wins median (36m 1.450 vs split12 1.400, split won 17%); split = drawdown insurance; split3 ~ lump | 2026-12-16 | Sizing = Den's drawdown choice |
 | H-028 | Exact front-load 50/16.7/16.7/16.7 proposed Dec 16 (neighbors were NOT proof) | Muse | 2026-12-16 | TESTED INCONCLUSIVE — lump-vs-split ext. c4f10e2: G ~ split3, beats split6 82-90% in widening, gives up 0-3pp vs lump for ~2pp less DD; no 'optimal' | 2026-12-17 | Plateau lump-to-split3 |
 | H-029 | Lump sum at different times: drawdown/credit/episode slices | Den | 2026-12-16 | TESTED INCONCLUSIVE — lump-vs-split: dd 0..-10/-10..-20/<-20% (n=2), widening/narrowing, 2020 recession/2022 bear/2025 episodes; lump dominates deep, front-load helps fast crash not slow grind | 2026-12-17 | Missing exact slices H-030 |
-| H-030 | Missing lump slices: exact ATH starts, valuation (CAPE) buckets, recession-only starts with power | Den | 2026-12-17 | RUNNING — valuation-gate covers CAPE cohorts; macro-gates ddac24d done for lump slices: ATH starts fine (+14.52% 12m), -10..-20% bad, <=-20% positive 26/26 36m clustered | - | Await valuation-gate |
+| H-030 | Missing lump slices: exact ATH starts, valuation (CAPE) buckets, recession-only starts with power | Den | 2026-12-17 | TESTED INCONCLUSIVE — macro-gates ddac24d: ATH starts fine (+14.52% 12m), -10..-20% bad, <=-20% positive 26/26 36m clustered; valuation-gate 9a4a19d: CAPE buckets predict 10y return but completed CAPE>30 sample is one clustered episode, recession starts never got independent power | 2026-12-17 | Slices are context; underwater objective = H-084 |
 | H-031 | Drop deployment: lump vs price ladder vs time DCA vs hybrid 50/25/25 vs wait-momentum, credit-conditioned | Den | 2026-12-16 | TESTED PASS — drop-deployment bea875b: widening hybrid 1.260 > ladder 1.247 > lump 1.233 (Mag-7 -20% 252d OOS); narrowing ladder 0.944 > DCA 0.905 > lump 0.847; DCA/momentum dominated | 2026-12-16 | Skill credit-regime-dip-deployment |
 | H-032 | Credit-accelerated split (double in widening dip, skip narrowing) | Muse | 2026-12-16 | TESTED FAIL — lump-vs-split E: worst median, best drawdown | 2026-12-16 | Dead |
-| H-033 | Destination timing: income never waits, but routes to fresh -20% names vs VOO vs equal-weight control | Den/Muse | 2026-12-17 | RUNNING — destination-timing (Mag-7 + 2010-vintage universes) | - | Await suite |
-| H-034 | Book proposals head-to-head: Graham 50/50 bands, Edleson value averaging, Faber, Antonacci, Kitces-Pfau CAPE, Asness tilt, Shiller sector CAPE | Books (see 2026-12-17-books-continuous-investing.md) | 2026-12-17 | RUNNING — book-proposals | - | Await suite |
+| H-033 | Destination timing: income never waits, but routes to fresh -20% names vs VOO vs equal-weight control | Den/Muse | 2026-12-17 | TESTED FAIL — destination-timing eb0600b: routing lost to equal-weight DCA into same universe in every universe OOS; honest G2010 universe -0.8% vs VOO, beat 21% of cohorts; Mag-7 'win' is hindsight universe diluted | 2026-12-17 | Dead; income to VOO on arrival |
+| H-034 | Book proposals head-to-head: Graham 50/50 bands, Edleson value averaging, Faber, Antonacci, Kitces-Pfau CAPE, Asness tilt | Books (see 2026-12-17-books-continuous-investing.md) | 2026-12-17 | TESTED FAIL — book-proposals 5d42ea97: no published rule with author's parameters beat immediate monthly DCA on terminal wealth post-publication (Faber/GTAA/GEM/value averaging/Kitces-Pfau/Asness 9-56% behind); several delivered promised drawdown control (Faber -25% vs DCA -49% over 77y). Contributor already owns much protection rules sell | 2026-12-17 | Drawdown rules labelled insurance; income stays immediate |
 | H-035 | Rebalancing by contributions (redirect income to underweight) vs calendar/threshold selling | Bernstein; Vanguard | 2026-12-17 | TESTED PASS — rebalance-by-contributions b1c572d: PASS drift control equity-heavy, PARTIAL 60/40, FAIL return rule | 2026-12-17 | Use flow for drift, no return claim |
 | H-036 | SGOV reserve sizing for next -20% trigger (how much cash to hold) | Muse | 2026-12-16 | TESTED INCONCLUSIVE — portfolio-rules 3bcd759: H-036 reserve INCONCLUSIVE | 2026-12-17 | Sizing preference, not proven edge |
 | H-037 | Buy-plan 50/50 tranches, date-OR-price second tranche (exact MSFT/TSM form) | Muse, Den approved Dec 16 | 2026-12-16 | TESTED INCONCLUSIVE — tranche-rules 4ab811f: price-or-date sound compromise, date cap earns keep | 2026-12-17 | Keep date cap; no return-edge claim |
@@ -100,7 +100,7 @@ Only clean proven entry rule: first -20/-25% close, strongest when credit is wid
 | H-056 | Congress sells predict underperformance (standalone) | Muse | 2026-12-16 | UNTESTED — only tested as dip filter, never standalone sell signal | - | Queue: ptr sell leg |
 | H-057 | Insider buy clusters 3+ / officer >=$500k | Lynch (insiders buy for one reason) | 2026-12-12 | TESTED FAIL — insider Suite 5: clusters OOS n=4 FAIL, officer n=11 INCONCLUSIVE 21/42d FAIL 63d; mega-cap clusters ~nonexistent | 2026-12-16 | STRONG BUY insider leg unproven |
 | H-058 | 13F adds (Bridgewater/Renaissance/Millennium/top-5), filing date | Muse PLAN Suite 6 | 2026-12-12 | TESTED INCONCLUSIVE — 13f 4d2623a: copy INCONCLUSIVE (OOS +2-3pp 42-126d P .87-.93, IS opposite), quant copy FAIL, exits/trims mildly negative 21d then reverse; context not trigger | 2026-12-17 | Context in reports only |
-| H-059 | Smart-money chart claims (who sold/bought overlays) predict next move | Muse | 2026-12-16 | UNTESTED — charts are filings display; predictive claim never scored | - | Descriptive until 13F/ptr-sell land |
+| H-059 | Smart-money chart claims (who sold/bought overlays) predict next move | Muse | 2026-12-16 | UNTESTED — charts are filings display; predictive claim never scored | - | Descriptive; 13F H-058 inconclusive, ptr-sell H-056 queued |
 | H-060 | Berkshire 13F copy, Pelosi/McCaul/Green copy portfolios | Muse v2 | 2026-05-27 | TESTED FAIL — legacy congressional/archive insider_backtest: bull-market concentrated CAGR, does not survive ptr filing-date test | 2026-12-12 | Superseded |
 
 ## 5. Public.com / technical / trading
@@ -128,7 +128,7 @@ Only clean proven entry rule: first -20/-25% close, strongest when credit is wid
 | H-074 | All-weather/permanent/golden butterfly/trend crash protection 2000-2026 | Dalio/Browne style | 2026-05-27 | TESTED INCONCLUSIVE — crash_protection legacy: DD -16% vs S&P -55%, Sharpe 0.65 vs 0.38, lags bulls; no OOS house test | 2026-05-27 | Context for v3 |
 | H-075 | v3 Balanced allocation + dip ladder; v3 allocate today | Muse v3 | 2026-05-27 | TESTED INCONCLUSIVE — v3_proxy legacy: DD -27% vs -55%, 6.8% vs 8.3% CAGR; dip-reserve leg contradicted by H-026 | 2026-05-27 | Reconcile or retire v3 |
 | H-076 | Factor/selection ETFs (MOAT COWZ RPV VLUE SPHQ QUAL MTUM SCHD NOBL USMV) beat SPY | Muse | 2026-05-27 | TESTED FAIL — fundamental_screens legacy: selection != alpha | 2026-05-27 | Dead as alpha claim |
-| H-077 | Value/quality/momentum DIY factors, sector rotation, tech concentration, dual momentum | Antonacci, *Dual Momentum*; Muse | 2026-05-27 | TESTED INCONCLUSIVE — legacy 2020-2026 hindsight universes, CAGR inflated 5-15%; sector rotation fails 1999-2005. Antonacci exact = book-proposals RUNNING | 2026-05-27 | Only book-exact rerun counts |
+| H-077 | Value/quality/momentum DIY factors, sector rotation, tech concentration, dual momentum | Antonacci, *Dual Momentum*; Muse | 2026-05-27 | TESTED INCONCLUSIVE — legacy 2020-2026 hindsight universes, CAGR inflated 5-15%; sector rotation fails 1999-2005. Antonacci exact H-034 FAIL vs DCA | 2026-05-27 | Only book-exact rerun counts |
 | H-078 | Morningstar-proxy undervalued (>=20% below 52w high) | Muse v2 | 2026-05-27 | TESTED FAIL — morningstar legacy lost to VOO (flawed proxy; clean version = Suite 1) | 2026-05-27 | Superseded |
 | H-079 | Mid-risk bubble-trimmed equal-weight core; alternatives (TLT/GLD/GBTC); era 2005-2020 | Muse | 2026-06-03 | TESTED INCONCLUSIVE — midrisk/alternatives/era legacy: mid-risk 7.6% CAGR DD -43%, no house test | 2026-06-03 | Context |
 | H-080 | EDGAR filing-text discovery ('capacity constrained'), laggard rotation, argmax momentum | Muse | 2026-06-08 | TESTED FAIL — discovery_signal_summary: four hypotheses killed; momentum weak/decaying t=1.70 OOS; pipeline not built | 2026-06-08 | Honest law: cheap compute = priced |
@@ -138,7 +138,7 @@ Only clean proven entry rule: first -20/-25% close, strongest when credit is wid
 
 ## 7. Underwater-first deployment (Dec 17 2026)
 
-Objective is P(underwater) and duration, not median wealth. Suite: `underwater-deployment` (Shiller monthly 1950-2023 + SPY daily 1993-2026).
+Objective is P(underwater) and duration, not median wealth. Suite: `underwater-deployment` 5988348f (Shiller monthly 1950-2023 + SPY daily 1993-2026).
 
 | id | Hypothesis | Origin | Added | Status | Resolved | Next step |
 |---|---|---|---|---|---|---|
