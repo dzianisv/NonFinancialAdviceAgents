@@ -1,5 +1,14 @@
 # backtests/ — strategy registry
 
+> **Entrypoint: the `financial-advisor` skill** (dzianisv/skills,
+> `skills/financial-advisor/`, Dec 17 2026; the owner's `AGENTS.md`
+> loads it first for any investing advice). It routes questions to
+> the specialist skills and here for proof. [hypotheses.md](hypotheses.md)
+> is the ledger; no advice from this repo without its proof gate —
+> book citation (title + author) or suite + head + OOS + n, FAIL
+> rows banned, UNTESTED watch-only. Check the ledger and the
+> literature before running a new test; don't reinvent the wheel.
+
 > **Hypothesis ledger: [hypotheses.md](hypotheses.md)** — every investing hypothesis we have had, one row each (PASS/FAIL/INCONCLUSIVE/RUNNING/UNTESTED). A new hypothesis gets a row there before any suggestion based on it; UNTESTED = watch-only.
 
 Every strategy/backtest, documented, committed, synced with GitHub
