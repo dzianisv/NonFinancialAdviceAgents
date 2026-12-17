@@ -249,3 +249,14 @@ timing in-sample, match it out-of-sample at 21d/42d, and trail it at 63d;
 the DON'T BUY leg confirms weak discrimination, and the equity curve's
 outperformance is concentrated-mean compounding on a hindsight universe,
 not median edge. Watch-only as a decision input.
+
+## Out-of-sample limits — a filter, not a certificate
+
+OOS (>=2022) is the judge; full-period numbers are context, never evidence.
+Limits: one macro era (post-COVID, high rates, AI capex boom; no 2008-type
+crisis), entries cluster in crashes so effective independent sample is far
+below entry count, overlapping forward windows make bootstrap P optimistic,
+one split is one draw — a lucky rule can pass, especially after many
+variants. Mitigations in this suite: sub-period/regime consistency, trial
+count declared, parameter plateau where applicable. Escalation before real
+money: walk-forward, longer history, CPCV/PBO. (Backtest skill, Dec 16 2026.)

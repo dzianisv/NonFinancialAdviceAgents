@@ -1,10 +1,50 @@
-# backtests/ — the evidence scripts
+# backtests/ — strategy registry
 
-Self-contained Python backtests behind the strategy. Each downloads its own data (yfinance), runs the
-strategy, prints a report, and saves a chart to `../report/img/`. Cached text output lives in
-[`results/`](results/).
+Every strategy/backtest, documented, committed, synced with GitHub
+(audit Dec 16, 2026). Standard layout per suite: `test.py`, `readme.md`
+(recap, tables, verdict, beta/alpha vs S&P 500, OOS limits), `log`,
+`img/chart.webp` (strategy vs S&P 500 vs buy-and-hold, alpha/beta
+annotated). Method: backtest skill (`.agents/skills/backtest/SKILL.md`) —
+benchmark always (random-day + buy-and-hold + S&P 500), IS <2022 /
+OOS >=2022 headline, PASS = bootstrap P>=0.95 + OOS median > random +
+n>=20, FAIL = P<=0.50 or median < random, else INCONCLUSIVE.
+OOS is a filter, not a certificate (one macro era, clustered entries,
+overlapping windows). Educational analysis, not financial advice.
 
-> **Educational analysis only — not financial advice.**
+## Registry — sorted by verdict strength
+
+| Suite | Question | Verdict | OOS CAGR | Beta (OOS) | Alpha OOS | Readme |
+|---|---|---|---:|---:|---:|---|
+| dip-regime-gates | Buy -20% dips only when credit widening (HYG/LQD 21d <0)? | **PASS** (widening); narrowing FAIL | +35.4% | 1.06 | +22.0% | [readme](dip-regime-gates/readme.md) |
+| knife-stack | -20% dip + safety filters (PEG/earnings/congress)? | **PASS** base dip; filters FAIL (hurt) | +26.1% | 1.06 | +15.4% | [readme](knife-stack/readme.md) |
+| options-flow | Drawdown tiers + straddle-low proxy entry? | **PASS** -20/-25% tiers; straddle proxy INCONCLUSIVE, real straddle UNTESTABLE (paid data) | n/a (legacy) | n/a | n/a | [readme](options-flow/readme.md) |
+| index-dips | When to buy VOO/QQQ/Mag-7 dips (-10..-50%)? | VOO/QQQ **no tier proven**; Mag-7 pooled -25% **PASS** 21/42d | wait-20% VOO 7.21% full | 1.00 | ~0% | [readme](index-dips/readme.md) |
+| ptr | Copy congress PTR filings? | **PASS 21d only**, FAIL 63d; Pelosi FAIL | n/a (legacy) | n/a | n/a | [readme](ptr/readme.md) |
+| lump-vs-split | Lump sum vs split 3/6/12m into VOO? | Lump wins median; split = drawdown insurance (Den prefers split) | split12 median 1.400/36m | 1.00 | ~0% | [readme](lump-vs-split/readme.md) |
+| weinstein | Stage-2 entry / Stage-4 exit (100 names, 2010-2026)? | INCONCLUSIVE entry, FAIL 126d; Stage-4 exit PASS 21d only | +13.1% | 0.75 | +6.0% | [readme](weinstein/readme.md) |
+| lynch-agent-walkforward | Full Lynch agent walkforward, monthly? | INCONCLUSIVE 21/42d, FAIL 63d — no proven edge | n/a (full +24.4%) | 1.01 full | see readme | [readme](lynch-agent-walkforward/readme.md) |
+| deep-dip | Buy deeper dips -30..-50%? | FAIL -35/-40%; -50% PASS 252d only | +14.7% | 1.16 | +5.7% | [readme](deep-dip/readme.md) |
+| insider | Officer/insider buy clusters? | FAIL/INCONCLUSIVE; clusters ~nonexistent in mega-caps | +5.7% | 0.46 | +2.2% | [readme](insider/readme.md) |
+| public-smh | Public.com SMH dip-in-uptrend agent? | **FAIL** OOS, loses to SMH hold and VOO OOS | +7.4% | 0.48 | +4.8% | [readme](public-smh/readme.md) |
+| public-smh-improve | Improved SMH dip variants? | **FAIL**; -8% PASS = multiple-testing false positive | +7.4% | 0.48 | +4.8% | [readme](public-smh-improve/readme.md) |
+| peter-lynch-fundamentals | Trailing PEG <1 buy? | **FAIL** all horizons | n/a (legacy) | n/a | n/a | [readme](peter-lynch-fundamentals/readme.md) |
+| weinstein-technical | Stage-2 entry (first version)? | Superseded by `weinstein/` powered rerun | n/a (legacy) | n/a | n/a | [readme](weinstein-technical/readme.md) |
+| public-dip-in-uptrend | Public dip-in-uptrend asset sweep? | FAIL vs buy-and-hold; superseded by `public-smh/` | n/a (full-period only) | n/a | n/a | [readme](public-dip-in-uptrend/readme.md) |
+| public-mag7-golden-cross | Mag-7 golden cross template? | FAIL / watch-only (36% win, median -8.4%) | n/a (legacy) | n/a | n/a | [readme](public-mag7-golden-cross/readme.md) |
+| daytrade | Intraday crypto/equity candidates? | **FAIL** all, loses to buy-and-hold after costs | n/a (legacy) | n/a | n/a | [readme](daytrade/readme.md) |
+| archive | Superseded single-file scripts | Evidence trail only, not citable | n/a | n/a | n/a | [readme](archive/readme.md) |
+| results | Cached summaries of loose root scripts | Evidence trail only, not citable | n/a | n/a | n/a | [readme](results/readme.md) |
+
+S&P 500 (VOO) reference: CAGR full 2016-2026 +13.9%, OOS 2022-2026 +9.4%,
+beta 1.00, alpha 0. Pooled fully-invested construction + hindsight
+universe flatter strategy CAGR/alpha — stated in each readme. Legacy
+suites (n/a) predate the beta/alpha layout; verdict rests on the OOS
+median-vs-random test in their readme.
+
+**Only clean proven entry rule: buy first -20%/-25% close, strongest when
+credit is widening. VOO/QQQ: hold/recurring, do not wait for a dip level.**
+
+## Legacy loose scripts (pre-house-standard)
 
 ## How to run
 
