@@ -1,0 +1,40 @@
+story-break-sell run 2026-12-17
+command: ~/.venv-stocks/bin/python test.py (EDGAR companyfacts+submissions cached in ~/workspace/backtest/.cache/storybreak, yfinance closes)
+hypothesis/split/verdict rule: test.py docstring, recorded before the run. Trials 12 cells, primary ANY 252d OOS.
+note: one data fix after first run - pre-tax income fallback tag (NKE/LLY/PFE/IBM had no OperatingIncomeLoss); thresholds unchanged
+
+raw events 388 via8k 387
+prices 2010-09-09 2026-12-17 4094
+ANY episodes 178
+ IS 63d n=126 P(sell>hold)=46.8% bootPmean=0.095 diff med -0.005 mean -0.014 hold med 1.051 sell med 1.049 uw hold 33% sell 18%
+ OOS 63d n=50 P(sell>hold)=54.0% bootPmean=0.168 diff med +0.015 mean -0.021 hold med 1.055 sell med 1.043 uw hold 36% sell 22%
+ IS 126d n=125 P(sell>hold)=44.0% bootPmean=0.001 diff med -0.020 mean -0.056 hold med 1.115 sell med 1.081 uw hold 26% sell 14%
+ OOS 126d n=49 P(sell>hold)=51.0% bootPmean=0.143 diff med +0.015 mean -0.043 hold med 1.079 sell med 1.076 uw hold 33% sell 8%
+ IS 252d n=121 P(sell>hold)=34.7% bootPmean=0.000 diff med -0.077 mean -0.123 hold med 1.259 sell med 1.181 uw hold 14% sell 5%
+ OOS 252d n=46 P(sell>hold)=67.4% bootPmean=0.097 diff med +0.076 mean -0.107 hold med 1.137 sell med 1.202 uw hold 20% sell 4%
+IMPAIR episodes 66
+ IS 63d n=40 P(sell>hold)=45.0% bootPmean=0.084 diff med -0.019 mean -0.031 hold med 1.059 sell med 1.039 uw hold 30% sell 25%
+ OOS 63d n=26 P(sell>hold)=53.8% bootPmean=0.433 diff med +0.027 mean -0.005 hold med 0.995 sell med 1.037 uw hold 50% sell 31%
+ IS 126d n=40 P(sell>hold)=52.5% bootPmean=0.107 diff med +0.002 mean -0.032 hold med 1.083 sell med 1.053 uw hold 32% sell 15%
+ OOS 126d n=25 P(sell>hold)=56.0% bootPmean=0.737 diff med +0.026 mean +0.017 hold med 1.045 sell med 1.066 uw hold 36% sell 16%
+ IS 252d n=38 P(sell>hold)=36.8% bootPmean=0.008 diff med -0.120 mean -0.098 hold med 1.242 sell med 1.166 uw hold 16% sell 0%
+ OOS 252d n=22 P(sell>hold)=77.3% bootPmean=0.689 diff med +0.074 mean +0.026 hold med 1.114 sell med 1.200 uw hold 27% sell 9%
+DECLINE episodes 125
+ IS 63d n=97 P(sell>hold)=45.4% bootPmean=0.101 diff med -0.005 mean -0.017 hold med 1.050 sell med 1.049 uw hold 35% sell 18%
+ OOS 63d n=27 P(sell>hold)=59.3% bootPmean=0.247 diff med +0.019 mean -0.024 hold med 1.088 sell med 1.058 uw hold 26% sell 7%
+ IS 126d n=96 P(sell>hold)=39.6% bootPmean=0.000 diff med -0.030 mean -0.070 hold med 1.121 sell med 1.087 uw hold 23% sell 15%
+ OOS 126d n=27 P(sell>hold)=51.9% bootPmean=0.116 diff med +0.032 mean -0.085 hold med 1.130 sell med 1.102 uw hold 37% sell 11%
+ IS 252d n=95 P(sell>hold)=32.6% bootPmean=0.000 diff med -0.077 mean -0.138 hold med 1.262 sell med 1.183 uw hold 11% sell 6%
+ OOS 252d n=26 P(sell>hold)=57.7% bootPmean=0.073 diff med +0.086 mean -0.184 hold med 1.162 sell med 1.221 uw hold 15% sell 0%
+COLLAPSE episodes 69
+ IS 63d n=53 P(sell>hold)=45.3% bootPmean=0.348 diff med -0.020 mean -0.008 hold med 1.035 sell med 1.044 uw hold 36% sell 26%
+ OOS 63d n=14 P(sell>hold)=50.0% bootPmean=0.268 diff med -0.000 mean -0.028 hold med 1.100 sell med 1.044 uw hold 29% sell 29%
+ IS 126d n=52 P(sell>hold)=40.4% bootPmean=0.006 diff med -0.057 mean -0.078 hold med 1.168 sell med 1.091 uw hold 25% sell 15%
+ OOS 126d n=14 P(sell>hold)=50.0% bootPmean=0.289 diff med -0.007 mean -0.047 hold med 1.163 sell med 1.116 uw hold 21% sell 7%
+ IS 252d n=49 P(sell>hold)=26.5% bootPmean=0.000 diff med -0.112 mean -0.166 hold med 1.374 sell med 1.183 uw hold 10% sell 0%
+ OOS 252d n=14 P(sell>hold)=42.9% bootPmean=0.084 diff med -0.086 mean -0.251 hold med 1.307 sell med 1.210 uw hold 14% sell 0%
+chart {'IS': 127, 'OOS': 46}
+AUDIT OOS252 n 46 diff med 0.0765 mean -0.107 P 0.6739
+random252 {'IS': {'n': 49423, 'median': 1.1822710548229052, 'mean': 1.220939973734626, 'P_underwater': 0.19322987273131942}, 'OOS': {'n': 19900, 'median': 1.137007697369665, 'mean': 1.2072942936850808, 'P_underwater': 0.2921105527638191}}
+missing op income: ['CB', 'MRK']
+OOS ANY 252 by_year {'2022': {'n': 11, 'diff_mean': -0.3704151867924056}, '2023': {'n': 11, 'diff_mean': 0.013710399935821117}, '2024': {'n': 12, 'diff_mean': 0.14825404807499312}, '2025': {'n': 12, 'diff_mean': -0.2313853585679857}}
