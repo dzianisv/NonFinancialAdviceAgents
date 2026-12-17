@@ -246,3 +246,24 @@ Before finishing, run the End-validation checklist above in full — every box c
 ## First use (reference implementation)
 
 The Lynch monthly backtest (120 packets, 10 years) is the reference implementation: `backtests/lynch-agent-monthly/`. Build it first; later skills copy its packet builder and scoring scripts.
+
+## Hypothesis ledger — mandatory (Den, Dec 17 2026)
+
+`backtests/hypotheses.md` is the canonical ledger. Every new investing
+hypothesis — Den's, Muse's, or from a book — gets a row there when it is
+first raised, BEFORE any suggestion based on it: id, statement, origin
+(Den/Muse/book+author), date added, status, date resolved, next step.
+No row = the hypothesis doesn't exist; don't cite it, don't build on it.
+
+- UNTESTED = watch-only, per the proof rule: a suggestion needs either a
+  book (title + author + what it actually says) or a backtest of the
+  EXACT parameters. A neighboring variant tested is not proof of a
+  different schedule, level, or gate — run the exact one or label it
+  unproven inference.
+- The run that finishes a backtest updates the row in the same run:
+  TESTED PASS/FAIL/INCONCLUSIVE with suite, commit/head, OOS n, date
+  resolved, next step. RUNNING when a suite launches; UNTESTABLE needs
+  the reason and what would make it testable.
+- Legacy or superseded tests stay in the ledger, marked as such. Deleting
+  a dead idea invites re-proposing it.
+- Keep personal dollar amounts out of the ledger and the repo.
