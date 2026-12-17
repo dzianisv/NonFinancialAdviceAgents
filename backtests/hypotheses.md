@@ -11,10 +11,10 @@ Verdicts use the house standard in `.agents/skills/backtest/SKILL.md` (benchmark
 | Status | n |
 |---|---:|
 | TESTED PASS | 11 |
-| TESTED FAIL | 41 |
+| TESTED FAIL | 42 |
 | TESTED INCONCLUSIVE | 20 |
 | RUNNING | 0 |
-| UNTESTED | 12 |
+| UNTESTED | 11 |
 | UNTESTABLE | 1 |
 | DESCRIPTIVE | 4 |
 | NOT PURSUED | 1 |
@@ -86,7 +86,7 @@ Only clean proven entry rule: first -20/-25% close, strongest when credit is wid
 | H-047 | ADBE one-quarter-of-proof re-entry (ARR->6%+, Creativity 5%+, guide raise, stage 2) | Den Dec 10 | 2026-12-10 | UNTESTED — single-name, n=1 forward; class version (proof quarter after story break) testable | - | Watch-only; queue class test |
 | H-048 | Breakeven exit stance (sell NVDA/GOOG/META only at/above cost) | Den Nov 23 | 2026-11-23 | TESTED PASS — portfolio-rules 3bcd759: H-048 hold PASS mechanical/exit trigger adds nothing (hindsight) | 2026-12-17 | Breakeven exit = Den's choice, not edge |
 | H-049 | COIN parked permanently / cyclical low-P/E = peak, PEG n/a | Den/Lynch cyclical | 2026-11-21 | DESCRIPTIVE — position decision + category framing; crypto-cycle timing untested (crypto row below) | 2026-11-21 | None |
-| H-050 | Starter limit levels (QCOM/META/ASML/TSM/AVGO) and NVDA sell ladder into strength | Muse analyst proposals | 2026-12-11 | UNTESTED — levels from filed earnings, no backtest of exact limits/ladder; AVGO level is not a -20/-25% tier | - | Watch-only until tier or test |
+| H-050 | Starter limit levels (QCOM/META/ASML/TSM/AVGO) and NVDA sell ladder into strength | Muse analyst proposals | 2026-12-11 | TESTED FAIL (limits) — starter-limits Dec 17: -15% limit below fresh -20% filled 33% OOS, -20% filled 20%; incl. unfilled every limit lost to buying now (Pool30 OOS NOW 1.241 vs -15% 1.101, widening 1.366 vs 1.140); narrowing -25% small-n wash. Limits = regret insurance ~14-19pp. NVDA sell ladder still untested | 2026-12-17 | Look levels watch-only; use dip+credit trigger or Weinstein H-084; ladder queued |
 | H-051 | VOO in thirds now/-15%/-20% for new index money | Muse Nov | 2026-11-21 | TESTED FAIL — superseded: index-dips + lump-vs-split + continuous-income (waiting loses) | 2026-12-16 | Dead, do not cite |
 | H-052 | Multi-lens quorum / analyst-hedgefund verdicts predict returns | Muse | 2026-06-08 | UNTESTED — discipline value shown (vetoed euphoria), return edge never scored forward with ledger | - | Queue: verdict ledger scoring |
 | H-053 | Matveev AI-investing framework picks | Khariton Matveev (voice) | 2026-10-16 | UNTESTED — adopted as skill, never backtested | - | Watch-only |
