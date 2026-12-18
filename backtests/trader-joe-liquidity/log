@@ -1,0 +1,413 @@
+# trader-joe-liquidity — run log
+Date: 2026-12-18
+Command: python3 test.py (venv with yfinance 1.9.0; prices yfinance adjusted, stocks 2014-12-16..2026-12-17)
+Pre-declaration: readme.md top, written before any return; thresholds from hypotheses.md H-097 (2026-12-17).
+Trials: 5 dip splits + leg count + 2 credit crosses + index 2 variants x 3 assets, 4 horizons; no thresholds searched, no winner selected.
+Not committed/pushed per coordinator (local repo behind origin).
+
+/home/hatch/workspace/backtest/backtests/trader-joe-liquidity/test.py:78: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value 'nan' has dtype incompatible with bool, please explicitly cast to a compatible dtype first.
+  legs.loc[legs[["dxy_r21","btc_r21","kre_minus_spy21"]].isna().any(axis=1),
+
+Warning day counts (defined days):
+  strict: 35 of 3061 days (IS 23, OOS 12)
+  2of3: 237 of 3061 days (IS 111, OOS 126)
+  dxy: 507 of 3061 days (IS 253, OOS 254)
+  btc: 447 of 3061 days (IS 275, OOS 172)
+  kre: 605 of 3061 days (IS 308, OOS 297)
+  leg-count days: {0: 1774, 1: 1050, 2: 202, 3: 35}
+  BTC-USD first: 2014-09-17 | warning defined from: 2014-10-16
+
+Dip episodes: 636 (IS 266, OOS 370); first 2015-12-17
+  strict ON at entry: IS 15, OOS 5
+  two_of_3 ON at entry: IS 69, OOS 63
+  leg_dxy ON at entry: IS 29, OOS 103
+  leg_btc ON at entry: IS 91, OOS 90
+  leg_kre ON at entry: IS 117, OOS 79
+  widening ON at entry: IS 191, OOS 165
+  strict-ON entry dates: ['2020-03-20', '2020-03-23', '2020-03-25', '2020-04-01', '2020-04-03', '2025-11-04', '2026-12-10', '2026-12-11', '2026-12-15']
+  2of3-ON entry months: ['2016-01', '2016-02', '2018-10', '2018-12', '2020-03', '2020-04', '2021-12', '2022-03', '2022-04', '2022-05', '2022-06', '2022-07', '2022-08', '2022-09', '2022-12', '2023-03', '2023-05', '2024-12', '2025-01', '2025-03', '2025-11', '2026-03', '2026-06', '2026-09', '2026-10', '2026-11', '2026-12']
+
+Index strict episodes (6): ['2015-01-09', '2020-03-19', '2021-06-21', '2021-12-09', '2025-11-04', '2026-12-02']
+
+Index two_of_3 episodes (27): ['2014-12-19', '2016-01-15', '2016-07-05', '2017-03-24', '2018-05-23', '2018-07-10', '2018-10-24', '2018-12-13', '2020-02-18', '2021-06-14', '2021-12-03', '2022-03-22', '2022-06-23', '2022-08-26', '2022-12-01', '2023-03-07', '2023-05-25', '2023-08-22', '2024-02-13', '2024-04-10', '2024-12-19', '2025-03-10', '2025-11-03', '2026-03-02', '2026-06-03', '2026-09-23', '2026-11-18']
+
+===== DIP OOS =====
+
+-- 21d  ALL: n=365 med +2.95 mean +2.10 uw 40% p10 -11.5 SPYmed +1.60 excessMed +1.09 P>0.9981 rnd +1.12
+   strict   ON : n=1 med +5.40 mean +5.40 uw 0% p10 +5.4 SPYmed +1.36 excessMed +4.05 P>None rnd +1.12
+   strict   OFF: n=364 med +2.94 mean +2.09 uw 40% p10 -11.5 SPYmed +1.61 excessMed +1.06
+   two_of_3 ON : n=58 med +2.40 mean +0.06 uw 43% p10 -13.1 SPYmed -1.01 excessMed +0.57 P>0.7944 rnd +1.12
+   two_of_3 OFF: n=307 med +3.10 mean +2.48 uw 39% p10 -11.2 SPYmed +1.79 excessMed +1.11
+   leg_dxy  ON : n=98 med +4.59 mean +3.98 uw 32% p10 -10.1 SPYmed +2.85 excessMed +1.89 P>0.9997 rnd +1.12
+   leg_dxy  OFF: n=267 med +1.82 mean +1.40 uw 42% p10 -12.0 SPYmed +0.94 excessMed +0.94
+   leg_btc  ON : n=85 med -1.05 mean -1.24 uw 53% p10 -12.8 SPYmed -1.82 excessMed +1.02 P>0.0095 rnd +1.12
+   leg_btc  OFF: n=280 med +3.60 mean +3.11 uw 35% p10 -11.1 SPYmed +2.75 excessMed +1.10
+   leg_kre  ON : n=75 med +2.12 mean +0.20 uw 44% p10 -17.0 SPYmed +0.08 excessMed +0.57 P>0.7359 rnd +1.12
+   leg_kre  OFF: n=290 med +3.11 mean +2.58 uw 38% p10 -9.9 SPYmed +1.78 excessMed +1.13
+   nlegs: 0: n=166 med +2.92 mean +2.85 uw 36% p10 -7.8 SPYmed +2.82 excessMed +0.99 | 1: n=141 med +3.19 mean +2.04 uw 42% p10 -11.8 SPYmed +1.21 excessMed +1.24 | 2: n=57 med +2.39 mean -0.04 uw 44% p10 -13.1 SPYmed -1.01 excessMed +0.43 | 3: n=1 med +5.40 mean +5.40 uw 0% p10 +5.4 SPYmed +1.36 excessMed +4.05
+   SKIP strict (warn n=1): buy-all mean +2.10 med +2.95 | skip mean +2.08 med +2.93 uw 40% | delay mean +2.09 med +2.95
+   SKIP strict within widening (n=160, warn 1): buy mean +3.20 med +3.39 | skip mean +3.17 med +3.34
+   SKIP two_of_3 (warn n=58): buy-all mean +2.10 med +2.95 | skip mean +2.09 med +0.76 uw 33% | delay mean +2.13 med +2.89
+   SKIP two_of_3 within widening (n=160, warn 29): buy mean +3.20 med +3.39 | skip mean +2.79 med +0.00
+   CROSS widening+strict_on: n=1 med +5.40 mean +5.40 uw 0% p10 +5.4 SPYmed +1.36 excessMed +4.05
+   CROSS widening+strict_off: n=159 med +3.38 mean +3.19 uw 40% p10 -9.4 SPYmed +0.87 excessMed +1.29
+   CROSS widening+two_of_3_on: n=29 med +3.74 mean +2.26 uw 38% p10 -9.4 SPYmed -1.01 excessMed +1.31
+   CROSS widening+two_of_3_off: n=131 med +3.38 mean +3.41 uw 40% p10 -7.8 SPYmed +1.21 excessMed +1.29
+   CROSS narrowing+strict_on: n=0
+   CROSS narrowing+strict_off: n=205 med +2.39 mean +1.23 uw 40% p10 -12.5 SPYmed +1.76 excessMed +0.71
+   CROSS narrowing+two_of_3_on: n=29 med +0.22 mean -2.15 uw 48% p10 -20.4 SPYmed -2.56 excessMed +0.05
+   CROSS narrowing+two_of_3_off: n=176 med +2.88 mean +1.79 uw 38% p10 -11.6 SPYmed +1.95 excessMed +0.83
+
+-- 63d  ALL: n=343 med +8.03 mean +7.83 uw 32% p10 -14.2 SPYmed +3.95 excessMed +4.37 P>0.9999 rnd +3.61
+   strict   ON : n=1 med +6.87 mean +6.87 uw 0% p10 +6.9 SPYmed +0.65 excessMed +6.23 P>None rnd +3.61
+   strict   OFF: n=342 med +8.03 mean +7.83 uw 32% p10 -14.3 SPYmed +4.00 excessMed +4.33
+   two_of_3 ON : n=53 med +5.62 mean +5.50 uw 36% p10 -8.2 SPYmed +0.65 excessMed +6.17 P>0.6793 rnd +3.61
+   two_of_3 OFF: n=290 med +8.85 mean +8.25 uw 32% p10 -15.2 SPYmed +4.51 excessMed +3.56
+   leg_dxy  ON : n=92 med +7.16 mean +8.29 uw 36% p10 -10.1 SPYmed +2.74 excessMed +6.20 P>0.9585 rnd +3.61
+   leg_dxy  OFF: n=251 med +8.64 mean +7.66 uw 31% p10 -15.8 SPYmed +4.42 excessMed +3.55
+   leg_btc  ON : n=83 med +6.90 mean +7.11 uw 30% p10 -9.4 SPYmed +1.84 excessMed +5.92 P>0.8344 rnd +3.61
+   leg_btc  OFF: n=260 med +8.57 mean +8.05 uw 33% p10 -15.8 SPYmed +4.67 excessMed +3.32
+   leg_kre  ON : n=69 med +5.62 mean +4.75 uw 39% p10 -18.5 SPYmed +1.71 excessMed +6.17 P>0.6655 rnd +3.61
+   leg_kre  OFF: n=274 med +8.93 mean +8.60 uw 31% p10 -13.5 SPYmed +4.26 excessMed +3.87
+   nlegs: 0: n=153 med +9.27 mean +8.51 uw 29% p10 -15.9 SPYmed +5.91 excessMed +1.88 | 1: n=137 med +8.35 mean +7.96 uw 34% p10 -12.9 SPYmed +3.59 excessMed +5.64 | 2: n=52 med +5.55 mean +5.48 uw 36% p10 -8.3 SPYmed +0.53 excessMed +6.07 | 3: n=1 med +6.87 mean +6.87 uw 0% p10 +6.9 SPYmed +0.65 excessMed +6.23
+   SKIP strict (warn n=1): buy-all mean +7.83 med +8.03 | skip mean +7.81 med +8.03 uw 32% | delay mean +7.82 med +8.03
+   SKIP strict within widening (n=146, warn 1): buy mean +13.67 med +13.81 | skip mean +13.62 med +13.81
+   SKIP two_of_3 (warn n=53): buy-all mean +7.83 med +8.03 | skip mean +6.98 med +5.43 uw 27% | delay mean +7.85 med +8.26
+   SKIP two_of_3 within widening (n=146, warn 28): buy mean +13.67 med +13.81 | skip mean +11.82 med +9.13
+   CROSS widening+strict_on: n=1 med +6.87 mean +6.87 uw 0% p10 +6.9 SPYmed +0.65 excessMed +6.23
+   CROSS widening+strict_off: n=145 med +13.84 mean +13.72 uw 19% p10 -4.4 SPYmed +6.00 excessMed +9.22
+   CROSS widening+two_of_3_on: n=28 med +8.86 mean +9.65 uw 25% p10 -4.0 SPYmed +0.29 excessMed +7.43
+   CROSS widening+two_of_3_off: n=118 med +14.53 mean +14.63 uw 18% p10 -4.8 SPYmed +6.83 excessMed +9.50
+   CROSS narrowing+strict_on: n=0
+   CROSS narrowing+strict_off: n=197 med +4.39 mean +3.49 uw 42% p10 -17.8 SPYmed +2.69 excessMed +2.00
+   CROSS narrowing+two_of_3_on: n=25 med +0.78 mean +0.86 uw 48% p10 -15.9 SPYmed +1.06 excessMed +5.96
+   CROSS narrowing+two_of_3_off: n=172 med +5.21 mean +3.88 uw 41% p10 -17.8 SPYmed +3.27 excessMed +1.73
+
+-- 126d  ALL: n=322 med +14.95 mean +15.30 uw 26% p10 -19.8 SPYmed +9.47 excessMed +5.15 P>0.9996 rnd +8.19
+   strict   ON : n=1 med -1.56 mean -1.56 uw 100% p10 -1.6 SPYmed +8.96 excessMed -10.52 P>None rnd +8.19
+   strict   OFF: n=321 med +14.98 mean +15.35 uw 25% p10 -19.9 SPYmed +9.50 excessMed +5.18
+   two_of_3 ON : n=50 med +8.64 mean +9.75 uw 36% p10 -15.5 SPYmed +2.98 excessMed +5.12 P>0.2952 rnd +8.19
+   two_of_3 OFF: n=272 med +15.17 mean +16.32 uw 24% p10 -19.8 SPYmed +10.30 excessMed +5.15
+   leg_dxy  ON : n=89 med +10.75 mean +9.89 uw 34% p10 -16.1 SPYmed +3.17 excessMed +3.43 P>0.747 rnd +8.19
+   leg_dxy  OFF: n=233 med +15.87 mean +17.37 uw 22% p10 -20.9 SPYmed +10.27 excessMed +7.14
+   leg_btc  ON : n=79 med +15.87 mean +13.30 uw 32% p10 -13.8 SPYmed +3.05 excessMed +7.26 P>0.933 rnd +8.19
+   leg_btc  OFF: n=243 med +14.92 mean +15.95 uw 24% p10 -20.9 SPYmed +10.82 excessMed +3.71
+   leg_kre  ON : n=68 med +11.53 mean +10.00 uw 35% p10 -25.6 SPYmed +9.01 excessMed +4.16 P>0.5625 rnd +8.19
+   leg_kre  OFF: n=254 med +15.28 mean +16.72 uw 23% p10 -15.7 SPYmed +9.99 excessMed +5.30
+   nlegs: 0: n=137 med +16.98 mean +20.45 uw 16% p10 -17.3 SPYmed +12.35 excessMed +5.92 | 1: n=135 med +13.53 mean +12.14 uw 31% p10 -20.7 SPYmed +8.52 excessMed +3.69 | 2: n=49 med +8.68 mean +9.98 uw 35% p10 -16.3 SPYmed +2.98 excessMed +5.43 | 3: n=1 med -1.56 mean -1.56 uw 100% p10 -1.6 SPYmed +8.96 excessMed -10.52
+   SKIP strict (warn n=1): buy-all mean +15.30 med +14.95 | skip mean +15.31 med +14.95 uw 25% | delay mean +15.30 med +14.95
+   SKIP strict within widening (n=141, warn 1): buy mean +25.13 med +23.24 | skip mean +25.15 med +23.24
+   SKIP two_of_3 (warn n=50): buy-all mean +15.30 med +14.95 | skip mean +13.79 med +11.54 uw 20% | delay mean +15.33 med +14.95
+   SKIP two_of_3 within widening (n=141, warn 25): buy mean +25.13 med +23.24 | skip mean +20.88 med +18.40
+   CROSS widening+strict_on: n=1 med -1.56 mean -1.56 uw 100% p10 -1.6 SPYmed +8.96 excessMed -10.52
+   CROSS widening+strict_off: n=140 med +23.60 mean +25.32 uw 10% p10 +0.2 SPYmed +10.87 excessMed +13.41
+   CROSS widening+two_of_3_on: n=25 med +23.97 mean +23.97 uw 12% p10 +0.4 SPYmed +3.05 excessMed +20.67
+   CROSS widening+two_of_3_off: n=116 med +23.22 mean +25.38 uw 10% p10 +0.1 SPYmed +12.35 excessMed +10.99
+   CROSS narrowing+strict_on: n=0
+   CROSS narrowing+strict_off: n=181 med +8.41 mean +7.64 uw 37% p10 -22.9 SPYmed +8.00 excessMed +0.77
+   CROSS narrowing+two_of_3_on: n=25 med -4.37 mean -4.48 uw 60% p10 -26.8 SPYmed +1.22 excessMed -5.14
+   CROSS narrowing+two_of_3_off: n=156 med +11.00 mean +9.58 uw 33% p10 -22.6 SPYmed +8.52 excessMed +1.36
+
+-- 252d  ALL: n=291 med +24.75 mean +29.98 uw 16% p10 -21.7 SPYmed +18.56 excessMed +11.00 P>0.9114 rnd +17.03
+   strict   ON : n=1 med -3.27 mean -3.27 uw 100% p10 -3.3 SPYmed +9.73 excessMed -12.99 P>None rnd +17.03
+   strict   OFF: n=290 med +24.82 mean +30.09 uw 16% p10 -21.7 SPYmed +18.57 excessMed +11.05
+   two_of_3 ON : n=45 med +22.48 mean +22.25 uw 16% p10 -5.8 SPYmed +16.30 excessMed +9.90 P>0.5691 rnd +17.03
+   two_of_3 OFF: n=246 med +25.91 mean +31.39 uw 16% p10 -21.8 SPYmed +18.99 excessMed +11.22
+   leg_dxy  ON : n=80 med +22.00 mean +24.87 uw 20% p10 -20.1 SPYmed +16.78 excessMed +10.25 P>0.8436 rnd +17.03
+   leg_dxy  OFF: n=211 med +27.89 mean +31.91 uw 14% p10 -21.7 SPYmed +18.99 excessMed +11.35
+   leg_btc  ON : n=69 med +15.62 mean +20.81 uw 13% p10 -10.4 SPYmed +15.98 excessMed +11.00 P>0.0488 rnd +17.03
+   leg_btc  OFF: n=222 med +29.40 mean +32.82 uw 17% p10 -21.6 SPYmed +20.03 excessMed +10.97
+   leg_kre  ON : n=63 med +33.60 mean +30.68 uw 18% p10 -22.6 SPYmed +20.92 excessMed +13.63 P>0.9749 rnd +17.03
+   leg_kre  OFF: n=228 med +21.38 mean +29.78 uw 15% p10 -20.7 SPYmed +17.99 excessMed +9.66
+   nlegs: 0: n=125 med +29.57 mean +34.90 uw 14% p10 -18.5 SPYmed +20.22 excessMed +8.17 | 1: n=121 med +24.72 mean +27.76 uw 17% p10 -23.3 SPYmed +18.70 excessMed +12.98 | 2: n=44 med +22.87 mean +22.83 uw 14% p10 -5.8 SPYmed +16.37 excessMed +10.45 | 3: n=1 med -3.27 mean -3.27 uw 100% p10 -3.3 SPYmed +9.73 excessMed -12.99
+   SKIP strict (warn n=1): buy-all mean +29.98 med +24.75 | skip mean +29.99 med +24.75 uw 16% | delay mean +29.97 med +24.75
+   SKIP strict within widening (n=131, warn 1): buy mean +39.62 med +36.35 | skip mean +39.64 med +36.35
+   SKIP two_of_3 (warn n=45): buy-all mean +29.98 med +24.75 | skip mean +26.54 med +16.56 uw 13% | delay mean +29.99 med +24.72
+   SKIP two_of_3 within widening (n=131, warn 24): buy mean +39.62 med +36.35 | skip mean +33.85 med +29.57
+   CROSS widening+strict_on: n=1 med -3.27 mean -3.27 uw 100% p10 -3.3 SPYmed +9.73 excessMed -12.99
+   CROSS widening+strict_off: n=130 med +36.39 mean +39.95 uw 6% p10 +4.4 SPYmed +19.92 excessMed +13.89
+   CROSS widening+two_of_3_on: n=24 med +28.00 mean +31.47 uw 4% p10 +10.8 SPYmed +16.99 excessMed +15.02
+   CROSS widening+two_of_3_off: n=107 med +38.08 mean +41.45 uw 8% p10 +3.3 SPYmed +21.71 excessMed +13.65
+   CROSS narrowing+strict_on: n=0
+   CROSS narrowing+strict_off: n=160 med +14.13 mean +22.08 uw 23% p10 -28.8 SPYmed +15.10 excessMed +7.20
+   CROSS narrowing+two_of_3_on: n=21 med +7.90 mean +11.71 uw 29% p10 -28.4 SPYmed +15.70 excessMed -3.76
+   CROSS narrowing+two_of_3_off: n=139 med +15.62 mean +23.65 uw 22% p10 -27.5 SPYmed +14.50 excessMed +7.57
+
+===== DIP IS =====
+
+-- 21d  ALL: n=263 med +5.87 mean +5.12 uw 30% p10 -9.5 SPYmed +3.60 excessMed +1.27 P>1.0 rnd +1.75
+   strict   ON : n=15 med +18.43 mean +16.94 uw 0% p10 +6.9 SPYmed +14.89 excessMed +1.40 P>1.0 rnd +1.75
+   strict   OFF: n=248 med +5.66 mean +4.41 uw 32% p10 -9.9 SPYmed +3.43 excessMed +1.23
+   two_of_3 ON : n=66 med +13.41 mean +12.67 uw 14% p10 -0.4 SPYmed +11.76 excessMed +2.58 P>1.0 rnd +1.75
+   two_of_3 OFF: n=197 med +4.48 mean +2.60 uw 35% p10 -12.6 SPYmed +3.23 excessMed +0.70
+   leg_dxy  ON : n=29 med +12.33 mean +10.79 uw 17% p10 -2.6 SPYmed +14.66 excessMed +1.88 P>1.0 rnd +1.75
+   leg_dxy  OFF: n=234 med +5.66 mean +4.42 uw 31% p10 -10.1 SPYmed +3.47 excessMed +0.96
+   leg_btc  ON : n=88 med +9.51 mean +10.34 uw 17% p10 -0.6 SPYmed +7.19 excessMed +2.99 P>1.0 rnd +1.75
+   leg_btc  OFF: n=175 med +4.55 mean +2.50 uw 36% p10 -12.8 SPYmed +3.39 excessMed +0.06
+   leg_kre  ON : n=114 med +8.36 mean +7.50 uw 25% p10 -10.1 SPYmed +7.19 excessMed +0.85 P>1.0 rnd +1.75
+   leg_kre  OFF: n=149 med +4.41 mean +3.30 uw 33% p10 -7.9 SPYmed +3.21 excessMed +1.80
+   nlegs: 0: n=113 med +4.41 mean +3.18 uw 34% p10 -8.0 SPYmed +3.36 excessMed +0.45 | 1: n=84 med +4.66 mean +1.81 uw 37% p10 -16.4 SPYmed +2.84 excessMed +0.96 | 2: n=51 med +12.07 mean +11.41 uw 18% p10 -0.5 SPYmed +11.76 excessMed +2.86 | 3: n=15 med +18.43 mean +16.94 uw 0% p10 +6.9 SPYmed +14.89 excessMed +1.40
+   SKIP strict (warn n=15): buy-all mean +5.12 med +5.87 | skip mean +4.16 med +4.80 uw 30% | delay mean +4.72 med +5.79
+   SKIP strict within widening (n=188, warn 15): buy mean +5.84 med +6.46 | skip mean +4.49 med +4.95
+   SKIP two_of_3 (warn n=66): buy-all mean +5.12 med +5.87 | skip mean +1.94 med +0.00 uw 26% | delay mean +2.81 med +4.08
+   SKIP two_of_3 within widening (n=188, warn 66): buy mean +5.84 med +6.46 | skip mean +1.39 med +0.00
+   CROSS widening+strict_on: n=15 med +18.43 mean +16.94 uw 0% p10 +6.9 SPYmed +14.89 excessMed +1.40
+   CROSS widening+strict_off: n=173 med +5.87 mean +4.88 uw 31% p10 -11.9 SPYmed +3.69 excessMed +1.63
+   CROSS widening+two_of_3_on: n=66 med +13.41 mean +12.67 uw 14% p10 -0.4 SPYmed +11.76 excessMed +2.58
+   CROSS widening+two_of_3_off: n=122 med +4.51 mean +2.15 uw 36% p10 -16.1 SPYmed +3.41 excessMed +0.80
+   CROSS narrowing+strict_on: n=0
+   CROSS narrowing+strict_off: n=75 med +4.34 mean +3.33 uw 33% p10 -7.7 SPYmed +3.05 excessMed +0.12
+   CROSS narrowing+two_of_3_on: n=0
+   CROSS narrowing+two_of_3_off: n=75 med +4.34 mean +3.33 uw 33% p10 -7.7 SPYmed +3.05 excessMed +0.12
+
+-- 63d  ALL: n=257 med +15.13 mean +14.32 uw 19% p10 -7.0 SPYmed +8.97 excessMed +5.39 P>1.0 rnd +5.07
+   strict   ON : n=15 med +25.95 mean +30.31 uw 0% p10 +14.5 SPYmed +26.71 excessMed -4.75 P>1.0 rnd +5.07
+   strict   OFF: n=242 med +14.57 mean +13.33 uw 20% p10 -7.4 SPYmed +8.06 excessMed +5.51
+   two_of_3 ON : n=66 med +25.92 mean +27.51 uw 3% p10 +11.6 SPYmed +21.87 excessMed +4.52 P>1.0 rnd +5.07
+   two_of_3 OFF: n=191 med +12.57 mean +9.77 uw 25% p10 -9.8 SPYmed +6.66 excessMed +5.39
+   leg_dxy  ON : n=27 med +21.28 mean +23.54 uw 11% p10 +1.1 SPYmed +23.76 excessMed -1.59 P>1.0 rnd +5.07
+   leg_dxy  OFF: n=230 med +14.48 mean +13.24 uw 20% p10 -8.8 SPYmed +8.36 excessMed +5.44
+   leg_btc  ON : n=88 med +21.40 mean +23.94 uw 4% p10 +6.2 SPYmed +18.55 excessMed +6.17 P>1.0 rnd +5.07
+   leg_btc  OFF: n=169 med +11.48 mean +9.32 uw 27% p10 -10.1 SPYmed +6.81 excessMed +5.07
+   leg_kre  ON : n=114 med +21.03 mean +20.45 uw 10% p10 +0.6 SPYmed +17.31 excessMed +4.82 P>1.0 rnd +5.07
+   leg_kre  OFF: n=143 med +10.50 mean +9.44 uw 27% p10 -9.5 SPYmed +6.40 excessMed +5.49
+   nlegs: 0: n=109 med +8.00 mean +8.06 uw 30% p10 -10.7 SPYmed +5.93 excessMed +3.83 | 1: n=82 med +14.39 mean +12.04 uw 17% p10 -7.2 SPYmed +7.59 excessMed +5.77 | 2: n=51 med +25.90 mean +26.69 uw 4% p10 +10.6 SPYmed +18.92 excessMed +6.49 | 3: n=15 med +25.95 mean +30.31 uw 0% p10 +14.5 SPYmed +26.71 excessMed -4.75
+   SKIP strict (warn n=15): buy-all mean +14.32 med +15.13 | skip mean +12.56 med +13.73 uw 19% | delay mean +13.86 med +14.64
+   SKIP strict within widening (n=185, warn 15): buy mean +16.22 med +16.93 | skip mean +13.76 med +15.09
+   SKIP two_of_3 (warn n=66): buy-all mean +14.32 med +15.13 | skip mean +7.26 med +3.93 uw 18% | delay mean +11.62 med +13.16
+   SKIP two_of_3 within widening (n=185, warn 66): buy mean +16.22 med +16.93 | skip mean +6.40 med +0.00
+   CROSS widening+strict_on: n=15 med +25.95 mean +30.31 uw 0% p10 +14.5 SPYmed +26.71 excessMed -4.75
+   CROSS widening+strict_off: n=170 med +16.13 mean +14.97 uw 18% p10 -6.3 SPYmed +9.64 excessMed +5.86
+   CROSS widening+two_of_3_on: n=66 med +25.92 mean +27.51 uw 3% p10 +11.6 SPYmed +21.87 excessMed +4.52
+   CROSS widening+two_of_3_off: n=119 med +13.64 mean +9.95 uw 24% p10 -9.2 SPYmed +6.66 excessMed +5.67
+   CROSS narrowing+strict_on: n=0
+   CROSS narrowing+strict_off: n=72 med +7.95 mean +9.46 uw 25% p10 -10.5 SPYmed +6.58 excessMed +5.23
+   CROSS narrowing+two_of_3_on: n=0
+   CROSS narrowing+two_of_3_off: n=72 med +7.95 mean +9.46 uw 25% p10 -10.5 SPYmed +6.58 excessMed +5.23
+
+-- 126d  ALL: n=255 med +21.95 mean +25.71 uw 13% p10 -2.6 SPYmed +15.94 excessMed +6.69 P>1.0 rnd +9.53
+   strict   ON : n=15 med +33.32 mean +48.26 uw 0% p10 +27.6 SPYmed +37.20 excessMed -4.59 P>1.0 rnd +9.53
+   strict   OFF: n=240 med +20.28 mean +24.30 uw 14% p10 -4.0 SPYmed +15.22 excessMed +6.99
+   two_of_3 ON : n=66 med +39.94 mean +45.89 uw 4% p10 +19.0 SPYmed +33.74 excessMed +8.69 P>1.0 rnd +9.53
+   two_of_3 OFF: n=189 med +16.66 mean +18.66 uw 16% p10 -5.7 SPYmed +11.11 excessMed +6.68
+   leg_dxy  ON : n=27 med +28.48 mean +37.54 uw 7% p10 +17.5 SPYmed +31.84 excessMed +8.39 P>1.0 rnd +9.53
+   leg_dxy  OFF: n=228 med +20.80 mean +24.31 uw 14% p10 -4.6 SPYmed +15.62 excessMed +6.33
+   leg_btc  ON : n=88 med +32.46 mean +38.15 uw 6% p10 +8.4 SPYmed +26.21 excessMed +6.91 P>1.0 rnd +9.53
+   leg_btc  OFF: n=167 med +17.64 mean +19.16 uw 17% p10 -6.0 SPYmed +13.40 excessMed +6.69
+   leg_kre  ON : n=114 med +30.69 mean +34.76 uw 12% p10 -1.8 SPYmed +25.12 excessMed +5.26 P>1.0 rnd +9.53
+   leg_kre  OFF: n=141 med +16.38 mean +18.40 uw 14% p10 -2.6 SPYmed +10.53 excessMed +7.23
+   nlegs: 0: n=107 med +17.03 mean +18.47 uw 15% p10 -4.6 SPYmed +11.49 excessMed +6.69 | 1: n=82 med +16.10 mean +18.92 uw 18% p10 -6.0 SPYmed +10.69 excessMed +6.13 | 2: n=51 med +42.36 mean +45.19 uw 6% p10 +18.0 SPYmed +30.81 excessMed +9.86 | 3: n=15 med +33.32 mean +48.26 uw 0% p10 +27.6 SPYmed +37.20 excessMed -4.59
+   SKIP strict (warn n=15): buy-all mean +25.71 med +21.95 | skip mean +22.87 med +19.39 uw 13% | delay mean +25.19 med +21.69
+   SKIP strict within widening (n=185, warn 15): buy mean +28.55 med +25.28 | skip mean +24.63 med +21.44
+   SKIP two_of_3 (warn n=66): buy-all mean +25.71 med +21.95 | skip mean +13.83 med +10.83 uw 12% | delay mean +22.58 med +18.98
+   SKIP two_of_3 within widening (n=185, warn 66): buy mean +28.55 med +25.28 | skip mean +12.18 med +8.91
+   CROSS widening+strict_on: n=15 med +33.32 mean +48.26 uw 0% p10 +27.6 SPYmed +37.20 excessMed -4.59
+   CROSS widening+strict_off: n=170 med +23.41 mean +26.81 uw 12% p10 -2.6 SPYmed +17.28 excessMed +6.71
+   CROSS widening+two_of_3_on: n=66 med +39.94 mean +45.89 uw 4% p10 +19.0 SPYmed +33.74 excessMed +8.69
+   CROSS widening+two_of_3_off: n=119 med +17.45 mean +18.93 uw 14% p10 -6.0 SPYmed +12.58 excessMed +5.50
+   CROSS narrowing+strict_on: n=0
+   CROSS narrowing+strict_off: n=70 med +15.68 mean +18.22 uw 20% p10 -5.2 SPYmed +7.22 excessMed +7.35
+   CROSS narrowing+two_of_3_on: n=0
+   CROSS narrowing+two_of_3_off: n=70 med +15.68 mean +18.22 uw 20% p10 -5.2 SPYmed +7.22 excessMed +7.35
+
+-- 252d  ALL: n=249 med +36.68 mean +41.52 uw 8% p10 +4.3 SPYmed +25.30 excessMed +6.15 P>1.0 rnd +19.73
+   strict   ON : n=15 med +42.81 mean +55.02 uw 0% p10 +35.8 SPYmed +65.36 excessMed -23.44 P>0.9993 rnd +19.73
+   strict   OFF: n=234 med +35.65 mean +40.66 uw 8% p10 +3.9 SPYmed +24.11 excessMed +6.90
+   two_of_3 ON : n=66 med +53.38 mean +57.03 uw 0% p10 +29.3 SPYmed +61.12 excessMed -2.51 P>1.0 rnd +19.73
+   two_of_3 OFF: n=183 med +32.32 mean +35.93 uw 10% p10 -2.4 SPYmed +19.11 excessMed +8.02
+   leg_dxy  ON : n=27 med +37.59 mean +46.90 uw 0% p10 +15.4 SPYmed +60.44 excessMed -8.31 P>0.9993 rnd +19.73
+   leg_dxy  OFF: n=222 med +36.40 mean +40.87 uw 9% p10 +2.7 SPYmed +24.91 excessMed +6.66
+   leg_btc  ON : n=88 med +47.61 mean +52.37 uw 1% p10 +15.8 SPYmed +46.11 excessMed +2.93 P>1.0 rnd +19.73
+   leg_btc  OFF: n=161 med +32.72 mean +35.59 uw 11% p10 -3.3 SPYmed +21.01 excessMed +7.36
+   leg_kre  ON : n=114 med +49.40 mean +52.72 uw 4% p10 +15.5 SPYmed +43.82 excessMed +4.03 P>1.0 rnd +19.73
+   leg_kre  OFF: n=135 med +28.90 mean +32.07 uw 10% p10 -1.7 SPYmed +17.78 excessMed +7.30
+   nlegs: 0: n=101 med +27.54 mean +30.13 uw 13% p10 -3.6 SPYmed +18.43 excessMed +6.15 | 1: n=82 med +35.50 mean +43.06 uw 7% p10 +4.8 SPYmed +21.12 excessMed +12.36 | 2: n=51 med +55.84 mean +57.62 uw 0% p10 +27.7 SPYmed +58.68 excessMed +3.20 | 3: n=15 med +42.81 mean +55.02 uw 0% p10 +35.8 SPYmed +65.36 excessMed -23.44
+   SKIP strict (warn n=15): buy-all mean +41.52 med +36.68 | skip mean +38.21 med +34.71 uw 8% | delay mean +40.96 med +35.66
+   SKIP strict within widening (n=184, warn 15): buy mean +45.51 med +40.81 | skip mean +41.03 med +36.96
+   SKIP two_of_3 (warn n=66): buy-all mean +41.52 med +36.68 | skip mean +26.40 med +17.72 uw 8% | delay mean +38.08 med +35.64
+   SKIP two_of_3 within widening (n=184, warn 66): buy mean +45.51 med +40.81 | skip mean +25.06 med +12.81
+   CROSS widening+strict_on: n=15 med +42.81 mean +55.02 uw 0% p10 +35.8 SPYmed +65.36 excessMed -23.44
+   CROSS widening+strict_off: n=169 med +40.46 mean +44.67 uw 6% p10 +8.0 SPYmed +26.12 excessMed +6.76
+   CROSS widening+two_of_3_on: n=66 med +53.38 mean +57.03 uw 0% p10 +29.3 SPYmed +61.12 excessMed -2.51
+   CROSS widening+two_of_3_off: n=118 med +35.33 mean +39.07 uw 8% p10 +4.3 SPYmed +20.58 excessMed +9.55
+   CROSS narrowing+strict_on: n=0
+   CROSS narrowing+strict_off: n=65 med +24.76 mean +30.22 uw 14% p10 -5.8 SPYmed +18.07 excessMed +7.04
+   CROSS narrowing+two_of_3_on: n=0
+   CROSS narrowing+two_of_3_off: n=65 med +24.76 mean +30.22 uw 14% p10 -5.8 SPYmed +18.07 excessMed +7.04
+
+===== INDEX strict episodes vs all days =====
+
+-- oos 21d
+   SPY      ep n=1 med +1.36 mean +1.36 uw 0% | all n=1224 med +1.40 mean +0.99 uw 36%
+   QQQ      ep n=1 med +0.60 mean +0.60 uw 0% | all n=1224 med +1.49 mean +1.20 uw 38%
+   IWM      ep n=1 med +4.40 mean +4.40 uw 0% | all n=1224 med +0.76 mean +0.70 uw 44%
+   QQQ-SPY  ep n=1 med -0.76 mean -0.76 uw 100% | all n=1224 med +0.13 mean +0.21 uw 48%
+   IWM-SPY  ep n=1 med +3.05 mean +3.05 uw 0% | all n=1224 med -0.44 mean -0.29 uw 56%
+   SPY maxDD within: {'n': 1, 'median_pct': -3.36, 'mean_pct': -3.36, 'p10_pct': -3.36, 'underwater_pct': 100.0}
+
+-- oos 63d
+   SPY      ep n=1 med +0.65 mean +0.65 uw 0% | all n=1182 med +4.23 mean +3.38 uw 27%
+   QQQ      ep n=1 med -3.46 mean -3.46 uw 100% | all n=1182 med +4.91 mean +4.26 uw 32%
+   IWM      ep n=1 med +6.42 mean +6.42 uw 0% | all n=1182 med +2.82 mean +2.31 uw 39%
+   QQQ-SPY  ep n=1 med -4.11 mean -4.11 uw 100% | all n=1182 med +0.62 mean +0.89 uw 44%
+   IWM-SPY  ep n=1 med +5.77 mean +5.77 uw 0% | all n=1182 med -0.63 mean -1.07 uw 56%
+   SPY maxDD within: {'n': 1, 'median_pct': -3.36, 'mean_pct': -3.36, 'p10_pct': -3.36, 'underwater_pct': 100.0}
+
+-- oos 126d
+   SPY      ep n=1 med +8.96 mean +8.96 uw 0% | all n=1119 med +8.76 mean +7.71 uw 19%
+   QQQ      ep n=1 med +12.51 mean +12.51 uw 0% | all n=1119 med +11.61 mean +9.99 uw 22%
+   IWM      ep n=1 med +17.62 mean +17.62 uw 0% | all n=1119 med +5.10 mean +5.66 uw 30%
+   QQQ-SPY  ep n=1 med +3.55 mean +3.55 uw 0% | all n=1119 med +1.49 mean +2.27 uw 36%
+   IWM-SPY  ep n=1 med +8.66 mean +8.66 uw 0% | all n=1119 med -2.05 mean -2.05 uw 59%
+   SPY maxDD within: {'n': 1, 'median_pct': -5.88, 'mean_pct': -5.88, 'p10_pct': -5.88, 'underwater_pct': 100.0}
+
+-- oos 252d
+   SPY      ep n=1 med +9.73 mean +9.73 uw 0% | all n=993 med +18.18 mean +17.84 uw 8%
+   QQQ      ep n=1 med +4.98 mean +4.98 uw 0% | all n=993 med +25.12 mean +23.60 uw 8%
+   IWM      ep n=1 med +13.49 mean +13.49 uw 0% | all n=993 med +11.72 mean +12.65 uw 18%
+   QQQ-SPY  ep n=1 med -4.74 mean -4.74 uw 100% | all n=993 med +4.98 mean +5.76 uw 22%
+   IWM-SPY  ep n=1 med +3.76 mean +3.76 uw 0% | all n=993 med -7.09 mean -5.19 uw 74%
+   SPY maxDD within: {'n': 1, 'median_pct': -5.88, 'mean_pct': -5.88, 'p10_pct': -5.88, 'underwater_pct': 100.0}
+
+-- is 21d
+   SPY      ep n=3 med +3.25 mean +7.43 uw 0% | all n=1795 med +1.66 mean +1.27 uw 30%
+   QQQ      ep n=3 med +4.99 mean +8.91 uw 0% | all n=1795 med +2.18 mean +1.82 uw 29%
+   IWM      ep n=3 med +1.74 mean +5.40 uw 33% | all n=1795 med +1.41 mean +1.09 uw 38%
+   QQQ-SPY  ep n=3 med +1.74 mean +1.49 uw 0% | all n=1795 med +0.66 mean +0.56 uw 37%
+   IWM-SPY  ep n=3 med -1.19 mean -2.03 uw 67% | all n=1795 med -0.20 mean -0.18 uw 53%
+   SPY maxDD within: {'n': 3, 'median_pct': -2.56, 'mean_pct': -3.11, 'p10_pct': -5.92, 'underwater_pct': 66.7}
+
+-- is 63d
+   SPY      ep n=3 med +3.46 mean +12.23 uw 0% | all n=1753 med +4.29 mean +3.70 uw 20%
+   QQQ      ep n=3 med +6.31 mean +16.36 uw 0% | all n=1753 med +5.42 mean +5.41 uw 19%
+   IWM      ep n=3 med +7.24 mean +13.47 uw 33% | all n=1753 med +3.59 mean +3.34 uw 32%
+   QQQ-SPY  ep n=3 med +2.85 mean +4.13 uw 0% | all n=1753 med +1.66 mean +1.71 uw 29%
+   IWM-SPY  ep n=3 med +4.41 mean +1.24 uw 33% | all n=1753 med -0.92 mean -0.35 uw 56%
+   SPY maxDD within: {'n': 3, 'median_pct': -2.56, 'mean_pct': -3.11, 'p10_pct': -5.92, 'underwater_pct': 66.7}
+
+-- is 126d
+   SPY      ep n=3 med +10.00 mean +18.25 uw 0% | all n=1690 med +7.15 mean +7.38 uw 18%
+   QQQ      ep n=3 med +11.90 mean +23.96 uw 0% | all n=1690 med +11.18 mean +11.00 uw 14%
+   IWM      ep n=3 med +7.55 mean +17.33 uw 33% | all n=1690 med +5.83 mean +6.57 uw 33%
+   QQQ-SPY  ep n=3 med +3.57 mean +5.71 uw 0% | all n=1690 med +2.98 mean +3.62 uw 22%
+   IWM-SPY  ep n=3 med +3.89 mean -0.92 uw 33% | all n=1690 med -2.70 mean -0.81 uw 62%
+   SPY maxDD within: {'n': 3, 'median_pct': -2.56, 'mean_pct': -3.11, 'p10_pct': -5.92, 'underwater_pct': 66.7}
+
+-- is 252d
+   SPY      ep n=2 med +30.75 mean +30.75 uw 50% | all n=1564 med +15.27 mean +15.33 uw 9%
+   QQQ      ep n=2 med +39.98 mean +39.98 uw 0% | all n=1564 med +24.62 mean +23.49 uw 6%
+   IWM      ep n=2 med +55.41 mean +55.41 uw 50% | all n=1564 med +11.73 mean +14.14 uw 29%
+   QQQ-SPY  ep n=2 med +9.23 mean +9.23 uw 0% | all n=1564 med +6.08 mean +8.17 uw 16%
+   IWM-SPY  ep n=2 med +24.66 mean +24.66 uw 50% | all n=1564 med -3.55 mean -1.19 uw 63%
+   SPY maxDD within: {'n': 2, 'median_pct': -7.11, 'mean_pct': -7.11, 'p10_pct': -7.39, 'underwater_pct': 100.0}
+
+===== INDEX two_of_3 episodes vs all days =====
+
+-- oos 21d
+   SPY      ep n=15 med -0.14 mean -0.92 uw 53% | all n=1224 med +1.40 mean +0.99 uw 36%
+   QQQ      ep n=15 med -1.38 mean -1.85 uw 60% | all n=1224 med +1.49 mean +1.20 uw 38%
+   IWM      ep n=15 med -1.86 mean -1.74 uw 53% | all n=1224 med +0.76 mean +0.70 uw 44%
+   QQQ-SPY  ep n=15 med -0.63 mean -0.93 uw 73% | all n=1224 med +0.13 mean +0.21 uw 48%
+   IWM-SPY  ep n=15 med -0.73 mean -0.82 uw 73% | all n=1224 med -0.44 mean -0.29 uw 56%
+   SPY maxDD within: {'n': 15, 'median_pct': -3.24, 'mean_pct': -3.77, 'p10_pct': -9.06, 'underwater_pct': 86.7}
+
+-- oos 63d
+   SPY      ep n=14 med +2.88 mean +2.50 uw 36% | all n=1182 med +4.23 mean +3.38 uw 27%
+   QQQ      ep n=14 med +3.29 mean +3.36 uw 43% | all n=1182 med +4.91 mean +4.26 uw 32%
+   IWM      ep n=14 med +1.92 mean +1.21 uw 36% | all n=1182 med +2.82 mean +2.31 uw 39%
+   QQQ-SPY  ep n=14 med -0.05 mean +0.86 uw 50% | all n=1182 med +0.62 mean +0.89 uw 44%
+   IWM-SPY  ep n=14 med -0.88 mean -1.29 uw 64% | all n=1182 med -0.63 mean -1.07 uw 56%
+   SPY maxDD within: {'n': 14, 'median_pct': -5.05, 'mean_pct': -5.96, 'p10_pct': -11.52, 'underwater_pct': 85.7}
+
+-- oos 126d
+   SPY      ep n=14 med +9.30 mean +6.86 uw 21% | all n=1119 med +8.76 mean +7.71 uw 19%
+   QQQ      ep n=14 med +11.60 mean +8.88 uw 29% | all n=1119 med +11.61 mean +9.99 uw 22%
+   IWM      ep n=14 med +4.16 mean +4.14 uw 29% | all n=1119 med +5.10 mean +5.66 uw 30%
+   QQQ-SPY  ep n=14 med +1.75 mean +2.02 uw 43% | all n=1119 med +1.49 mean +2.27 uw 36%
+   IWM-SPY  ep n=14 med -2.73 mean -2.72 uw 64% | all n=1119 med -2.05 mean -2.05 uw 59%
+   SPY maxDD within: {'n': 14, 'median_pct': -7.05, 'mean_pct': -7.45, 'p10_pct': -13.83, 'underwater_pct': 92.9}
+
+-- oos 252d
+   SPY      ep n=12 med +17.57 mean +17.15 uw 8% | all n=993 med +18.18 mean +17.84 uw 8%
+   QQQ      ep n=12 med +26.39 mean +23.32 uw 8% | all n=993 med +25.12 mean +23.60 uw 8%
+   IWM      ep n=12 med +14.28 mean +9.56 uw 17% | all n=993 med +11.72 mean +12.65 uw 18%
+   QQQ-SPY  ep n=12 med +4.72 mean +6.17 uw 25% | all n=993 med +4.98 mean +5.76 uw 22%
+   IWM-SPY  ep n=12 med -9.01 mean -7.59 uw 83% | all n=993 med -7.09 mean -5.19 uw 74%
+   SPY maxDD within: {'n': 12, 'median_pct': -6.46, 'mean_pct': -7.51, 'p10_pct': -14.44, 'underwater_pct': 91.7}
+
+-- is 21d
+   SPY      ep n=10 med +1.48 mean -1.64 uw 40% | all n=1795 med +1.66 mean +1.27 uw 30%
+   QQQ      ep n=10 med +2.15 mean -0.59 uw 40% | all n=1795 med +2.18 mean +1.82 uw 29%
+   IWM      ep n=10 med +0.56 mean -2.95 uw 40% | all n=1795 med +1.41 mean +1.09 uw 38%
+   QQQ-SPY  ep n=10 med +0.87 mean +1.05 uw 40% | all n=1795 med +0.66 mean +0.56 uw 37%
+   IWM-SPY  ep n=10 med +1.05 mean -1.31 uw 50% | all n=1795 med -0.20 mean -0.18 uw 53%
+   SPY maxDD within: {'n': 10, 'median_pct': -1.85, 'mean_pct': -5.2, 'p10_pct': -12.94, 'underwater_pct': 90.0}
+
+-- is 63d
+   SPY      ep n=10 med +4.27 mean +3.19 uw 20% | all n=1753 med +4.29 mean +3.70 uw 20%
+   QQQ      ep n=10 med +7.70 mean +5.55 uw 20% | all n=1753 med +5.42 mean +5.41 uw 19%
+   IWM      ep n=10 med +5.42 mean +2.28 uw 30% | all n=1753 med +3.59 mean +3.34 uw 32%
+   QQQ-SPY  ep n=10 med +1.98 mean +2.37 uw 30% | all n=1753 med +1.66 mean +1.71 uw 29%
+   IWM-SPY  ep n=10 med +0.83 mean -0.90 uw 30% | all n=1753 med -0.92 mean -0.35 uw 56%
+   SPY maxDD within: {'n': 10, 'median_pct': -2.37, 'mean_pct': -6.7, 'p10_pct': -13.4, 'underwater_pct': 90.0}
+
+-- is 126d
+   SPY      ep n=10 med +8.49 mean +6.28 uw 20% | all n=1690 med +7.15 mean +7.38 uw 18%
+   QQQ      ep n=10 med +11.85 mean +8.86 uw 20% | all n=1690 med +11.18 mean +11.00 uw 14%
+   IWM      ep n=10 med +7.71 mean +4.21 uw 40% | all n=1690 med +5.83 mean +6.57 uw 33%
+   QQQ-SPY  ep n=10 med +2.84 mean +2.58 uw 30% | all n=1690 med +2.98 mean +3.62 uw 22%
+   IWM-SPY  ep n=10 med -2.40 mean -2.07 uw 60% | all n=1690 med -2.70 mean -0.81 uw 62%
+   SPY maxDD within: {'n': 10, 'median_pct': -3.13, 'mean_pct': -8.24, 'p10_pct': -16.93, 'underwater_pct': 90.0}
+
+-- is 252d
+   SPY      ep n=9 med +15.93 mean +14.29 uw 11% | all n=1564 med +15.27 mean +15.33 uw 9%
+   QQQ      ep n=9 med +23.12 mean +21.27 uw 0% | all n=1564 med +24.62 mean +23.49 uw 6%
+   IWM      ep n=9 med +15.48 mean +13.38 uw 33% | all n=1564 med +11.73 mean +14.14 uw 29%
+   QQQ-SPY  ep n=9 med +4.66 mean +6.98 uw 0% | all n=1564 med +6.08 mean +8.17 uw 16%
+   IWM-SPY  ep n=9 med -3.88 mean -0.90 uw 67% | all n=1564 med -3.55 mean -1.19 uw 63%
+   SPY maxDD within: {'n': 9, 'median_pct': -11.16, 'mean_pct': -10.61, 'p10_pct': -18.76, 'underwater_pct': 88.9}
+
+===== OOS BY YEAR, 2-of-3 (descriptive, clustered) =====
+  63d 2022: ON {'n': 33, 'median_pct': 5.48, 'mean_pct': 4.44, 'p10_pct': -9.81, 'underwater_pct': 36.4} | OFF {'n': 101, 'median_pct': -0.98, 'mean_pct': -0.12, 'p10_pct': -22.69, 'underwater_pct': 52.5}
+  63d 2023: ON {'n': 3, 'median_pct': 15.83, 'mean_pct': 15.81, 'p10_pct': 1.23, 'underwater_pct': 33.3} | OFF {'n': 48, 'median_pct': 18.06, 'mean_pct': 17.76, 'p10_pct': 0.83, 'underwater_pct': 8.3}
+  63d 2024: ON {'n': 1, 'median_pct': 5.34, 'mean_pct': 5.34, 'p10_pct': 5.34, 'underwater_pct': 0.0} | OFF {'n': 25, 'median_pct': 14.91, 'mean_pct': 12.7, 'p10_pct': -10.85, 'underwater_pct': 16.0}
+  63d 2025: ON {'n': 8, 'median_pct': 7.45, 'mean_pct': 3.43, 'p10_pct': -14.01, 'underwater_pct': 25.0} | OFF {'n': 74, 'median_pct': 11.86, 'mean_pct': 12.52, 'p10_pct': -4.92, 'underwater_pct': 18.9}
+  63d 2026: ON {'n': 8, 'median_pct': 8.04, 'mean_pct': 8.11, 'p10_pct': -5.06, 'underwater_pct': 50.0} | OFF {'n': 42, 'median_pct': 8.48, 'mean_pct': 7.33, 'p10_pct': -14.95, 'underwater_pct': 40.5}
+  126d 2022: ON {'n': 33, 'median_pct': 8.45, 'mean_pct': 8.27, 'p10_pct': -13.31, 'underwater_pct': 36.4} | OFF {'n': 101, 'median_pct': 3.56, 'mean_pct': 3.44, 'p10_pct': -24.35, 'underwater_pct': 40.6}
+  126d 2023: ON {'n': 3, 'median_pct': 19.06, 'mean_pct': 19.12, 'p10_pct': 12.4, 'underwater_pct': 0.0} | OFF {'n': 48, 'median_pct': 19.88, 'mean_pct': 28.64, 'p10_pct': 12.11, 'underwater_pct': 6.2}
+  126d 2024: ON {'n': 1, 'median_pct': -37.61, 'mean_pct': -37.61, 'p10_pct': -37.61, 'underwater_pct': 100.0} | OFF {'n': 25, 'median_pct': 10.36, 'mean_pct': 12.01, 'p10_pct': -23.97, 'underwater_pct': 24.0}
+  126d 2025: ON {'n': 8, 'median_pct': 28.88, 'mean_pct': 23.63, 'p10_pct': -10.36, 'underwater_pct': 37.5} | OFF {'n': 74, 'median_pct': 27.56, 'mean_pct': 28.07, 'p10_pct': -3.29, 'underwater_pct': 13.5}
+  126d 2026: ON {'n': 5, 'median_pct': 7.35, 'mean_pct': 1.16, 'p10_pct': -11.75, 'underwater_pct': 40.0} | OFF {'n': 24, 'median_pct': 14.83, 'mean_pct': 14.17, 'p10_pct': -5.54, 'underwater_pct': 16.7}
+
+Current legs (last 8 trading days):
+            dxy_r21  btc_r21  kre_minus_spy21 leg_dxy leg_btc leg_kre nlegs  strict  two_of_3
+Date                                                                                         
+2026-12-08   0.0239  -0.3756          -0.0761    True    True    True     3    True      True
+2026-12-09   0.0295  -0.3297          -0.0759    True    True    True     3    True      True
+2026-12-10   0.0336  -0.3641          -0.0659    True    True    True     3    True      True
+2026-12-11   0.0253  -0.3655          -0.0709    True    True    True     3    True      True
+2026-12-14   0.0267  -0.3595          -0.0724    True    True    True     3    True      True
+2026-12-15   0.0223  -0.3519          -0.0846    True    True    True     3    True      True
+2026-12-16   0.0296  -0.3217          -0.1022    True    True    True     3    True      True
+2026-12-17   0.0247  -0.3101          -0.1162    True    True    True     3    True      True
+Credit HYG/LQD 21d last: -1.07 % on 2026-12-17
+
+===== AUDIT (second code path) =====
+audit strict ON oos 63d: n=1 median 6.87 mean 6.87
+audit strict OFF oos 63d: n=342 median 8.03 mean 7.83
+audit strict ON oos 126d: n=1 median -1.56 mean -1.56
+audit strict OFF oos 126d: n=321 median 14.98 mean 15.35
+audit two_of_3 ON oos 63d: n=53 median 5.62 mean 5.5
+audit two_of_3 OFF oos 63d: n=290 median 8.85 mean 8.25
+audit two_of_3 ON oos 126d: n=50 median 8.64 mean 9.75
+audit two_of_3 OFF oos 126d: n=272 median 15.17 mean 16.32
+audit two_of_3 ON is 63d: n=66 median 25.92 mean 27.51
+
+===== CHART / BETA-ALPHA (rf=0) =====
+Buy all -20% dips, hold 126d: CAGR full +11.23% OOS +10.54% final $3.21 | beta full 0.466 OOS 0.523 | alpha full +4.27%/yr OOS +4.71%/yr (n 2756/1245)
+Skip strict Joe warning: CAGR full +10.58% OOS +10.52% final $3.01 | beta full 0.451 OOS 0.522 | alpha full +3.86%/yr OOS +4.70%/yr (n 2756/1245)
+Skip 2-of-3 warning: CAGR full +8.03% OOS +9.70% final $2.33 | beta full 0.316 OOS 0.421 | alpha full +3.31%/yr OOS +4.90%/yr (n 2756/1245)
+Credit-widening dips only (H-004): CAGR full +8.52% OOS +7.62% final $2.45 | beta full 0.300 OOS 0.215 | alpha full +4.01%/yr OOS +5.06%/yr (n 2756/1245)
+Buy-and-hold 30-name universe: CAGR full +20.97% OOS +16.03% final $8.04 | beta full 0.969 OOS 0.908 | alpha full +6.34%/yr OOS +6.16%/yr (n 2756/1245)
+S&P 500 (VOO): CAGR full +14.06% OOS +10.07% final $4.23 | beta full 1.000 OOS 1.000 | alpha full -0.00%/yr OOS +0.00%/yr (n 2756/1245)
+chart: img/chart.webp
