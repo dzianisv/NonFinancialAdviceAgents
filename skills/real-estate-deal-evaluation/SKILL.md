@@ -30,6 +30,15 @@ One table, only properties that make sense. Columns, in order:
 - Properties that fail get one line under the table naming the reason they are out. Do not pad the table with inventory.
 - **Honesty check before sending:** re-test every row against the standing filters. If a row only survives via an exception or a seller capitulation, say so in its verdict cell. A shortlist Den has to correct is a failed report (Dec 18, 2026: a 3-row "makes sense" table where 2 rows quietly violated his own stated filters).
 
+## When STR is dead — the "earns nothing" test and the yield-derived price (Den, Dec 18, 2026, from 200 Clubhouse)
+
+A property with no obtainable VHR permit earns only long-term rent. Test it before calling it an investment:
+
+- Net yield = (market long-term rent × 12 − HOA/yr − tax − insurance − ~10% vacancy/maintenance) ÷ price. Compare against the risk-free/opportunity hurdle (SGOV ~4–5%, S&P 500 ~8%): a net yield below the hurdle means the property **earns nothing** — the money works harder in an index fund, and every year of HOA increases widens the gap.
+- **Cost segregation does not rescue it:** without STR, the material-participation shortcut (Reg. §1.469-5T) does not apply, so the Year-1 losses are passive and trapped — they cannot shelter Den's W-2 income. A dead STR kills the tax play, not just the rent play.
+- **Makes-sense price = NOI ÷ target yield** (use 5%: risk-free + illiquidity premium). State both prices when they differ: the investment price (yield-derived) and the lifestyle/base price (comp-derived). Worked example, 200 Clubhouse Dec 18, 2026: rent $2,879/mo → NOI ≈ $19–20k after $652/mo HOA, tax, insurance, vacancy → investment price ≈ **$400–430k** vs $599k ask; base price ≈ $575–590k from comps. Same house, two prices, two different purchases.
+- **Price cuts:** read them as market evidence, not seller biography — DOM with no pending status plus step cuts = the ask was above what buyers will pay; state the inference as inference and name the DOM/cut pattern as the proof.
+
 ## Offer method (Den, Dec 18, 2026)
 
 - Fair value = sold-comp model and sold-median $/sqft (both, from the comps section below), midpoint when they disagree.
