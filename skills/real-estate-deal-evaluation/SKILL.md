@@ -16,7 +16,9 @@ This is the entry-point skill for Den's property purchases. Related skills: `cos
 
 One table, only properties that make sense. Columns, in order:
 
-| Property (address as a link to the listing) | Type | Ask | HOA (amount + what it covers) | Makes sense at | Verdict |
+| Property (address as a link to the listing) | Type | Ask | HOA (amount + what it covers) | Makes sense at | Score /10 | Verdict |
+
+- Score /10 = fit as an investment/base for Den specifically: base quality (view, location, livability) + investment (price vs fair, growth segment, STR/tax mechanics), judged against his filters. Sort by score descending. Nothing in the Dec 2026 Stateline search scored above 7 — say so when the ceiling is low, and score the rent-instead option too when it beats the field.
 
 - Type is spelled out in plain words: House (detached, own land) / Townhome / Condo. Never leave the reader guessing which it is.
 - HOA is a column, never a footnote: amount per month plus what it covers, and "no utilities" stated plainly when true.
