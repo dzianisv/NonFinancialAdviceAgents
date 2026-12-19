@@ -18,12 +18,11 @@ One table, only properties that make sense. Columns, in order:
 
 | Property (address as a link to the listing) | Type | Ask | HOA (amount + what it covers) | Makes sense at | Score /10 | Verdict |
 
-- Score /10 = fit as an investment/base for Den specifically, built from 4 components of 0–2.5 each (Den asked for the breakdown on Dec 18, 2026 — show the components in a small table whenever he asks "why this score"):
-  1. **Price vs fair** — ask vs sold-comp fair value; full points only at or below fair, partial when the gap is negotiable, near zero at +20% or more over fair.
-  2. **Growth segment** — is this property type appreciating or falling in this market (Dec 2026 Stateline: detached houses at record $/sf = high; 1970s condos −5%/yr = low). Location permanence counts here (STR-capped-forever neighborhoods score low).
-  3. **Base quality** — view (lake view is the top criterion), location, livability as Den's own base. A property he would not enjoy living in cannot score high here no matter the math.
-  4. **Mechanics** — STR permit obtainable, cost-seg land share and Year-1 saving, HOA drag. Failing his HOA filter caps this component unless he grants the exception; a dead STR (permit full) zeroes the STR part.
-  Sort by score descending. Nothing in the Dec 2026 Stateline search scored above 7 — say so when the ceiling is low, and score the rent-instead option too when it beats the field.
+- Scoring (revised Dec 18, 2026, on Den's review — the earlier single blended score let fatal flaws be averaged away and mixed two different jobs into one number):
+  1. **Gates first.** A property that fails the HOA rule, has a dead STR when STR is the point of the purchase, or has no acceptable view is **capped at 4/10** in the affected score, with the gate named. An exception Den explicitly grants lifts the cap for that property only.
+  2. **Two scores, never one:** **Base /10** (view, location, livability as his home, segment strength/appreciation) and **Investment /10** (price vs fair, growth, rent + cost-seg mechanics). Score each from the evidence in this skill (sold comps, GIS VHR check, Assessor land, HOA coverage). A property may win one job and lose the other — report both; the #9 lesson was that "one property does both jobs" is how a value trap gets bought.
+  3. **Achievability tag** next to every offer price: **Likely** (seller cutting / long DOM / distress signals), **Anchor** (fresh listing or anchored seller — the offer plants a number, acceptance unlikely now), **Distress-only** (only a forced process — foreclosure, estate, divorce — plausibly reaches the price). Base the tag on DOM, price-cut history, and seller signals, and state them.
+  Sort by the score relevant to Den's stated purpose for that search. When no property clears the gates above 4, say the field is empty and score the rent-instead option too when it beats the field.
 
 - Type is spelled out in plain words: House (detached, own land) / Townhome / Condo. Never leave the reader guessing which it is.
 - HOA is a column, never a footnote: amount per month plus what it covers, and "no utilities" stated plainly when true.
