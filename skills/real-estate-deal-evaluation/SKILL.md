@@ -1,0 +1,172 @@
+# Real Estate Deal Evaluation
+
+Evaluate one property for sale and answer two questions in one pass. Is the price good and how much can be written off through cost segregation.
+
+This is the entry-point skill for Den's property purchases. Related skills: `cost-segregation-evaluation` (the tax method — eligibility gates, land, material participation), `housing-listing-table` (rentals only — do not use its format for purchases).
+
+## Den's standing filters — apply before any verdict (set Dec 18, 2026)
+
+- **HOA rule (hard filter):** a property passes only if (a) there is no HOA or the HOA is nominal (≤ ~$150/mo), or (b) the HOA verifiably covers gas AND electricity AND water/sewer for the unit. An HOA that charges real money but leaves utilities on the owner fails — e.g. Snowdown $521/mo covers cable/insurance/maintenance only = FAIL. "HOA not published" = unverified = does not pass. An exception is allowed only when Den explicitly approves it for that property; label it an exception in every output, never include it silently.
+- **View:** a base property needs a real view (lake view preferred). "No nice view from window" killed a rental for Den; it kills a purchase too.
+- **VHR:** verify the parcel's neighborhood on the Douglas County GIS VHR layer (point query), never from listing text. Tahoe Village = open (196 of 358 remaining, Dec 18, 2026); Upper Kingsbury Multi-Family (incl. Summit Village) and Lake Village = full/waitlist = STR dead.
+- **Money reporting:** state Den's available cash as ONE number. Never split a total by settlement/arrival dates.
+- **Budget:** cash on hand is not a hard cap — Den can add a Robinhood margin loan. State the cash+margin split when a price needs it.
+
+## Reporting table — the only format for purchase candidates (Den, Dec 18, 2026)
+
+One table, only properties that make sense. Columns, in order:
+
+| Property (address as a link to the listing) | Type | Ask | HOA (amount + what it covers) | Makes sense at | Verdict |
+
+- Type is spelled out in plain words: House (detached, own land) / Townhome / Condo. Never leave the reader guessing which it is.
+- HOA is a column, never a footnote: amount per month plus what it covers, and "no utilities" stated plainly when true.
+- "Makes sense at" is the offer price from the offer method below — not the ask.
+- Properties that fail get one line under the table naming the reason they are out. Do not pad the table with inventory.
+- **Honesty check before sending:** re-test every row against the standing filters. If a row only survives via an exception or a seller capitulation, say so in its verdict cell. A shortlist Den has to correct is a failed report (Dec 18, 2026: a 3-row "makes sense" table where 2 rows failed his own HOA filter).
+
+## Offer method (Den, Dec 18, 2026)
+
+- Fair value = sold-comp model and sold-median $/sqft (both, from the comps section below), midpoint when they disagree.
+- Opening offer = fair value − 12 months of expected decline at the segment's measured pace (Tahoe Village condos −5%/yr base, Dec 2026) − a risk margin for credit widening (mortgage ~7%+).
+- State the walk-away price with every offer: paying above today's fair value pre-pays the decline.
+- Fresh listings (<30 DOM) rarely accept a full decline-adjusted offer — say so; the offer is an anchor.
+- Structure Den prefers: seller pays all closing costs on the settlement statement, price grossed up so the seller nets the same. No side payments outside escrow.
+- Cash + unrepresented buyer (no buyer-agent commission, ~2.5%) is a stated lever in every negotiation.
+
+## Collect the listing facts first
+
+- Record the address, subdivision, beds, baths, square feet, year built, and lot size.
+- Record the asking price, the price history, and the days on market.
+- Record the Zestimate and the Redfin estimate with their ranges when available.
+- Record HOA dues, HOA name, parking, and whether the unit is furnished.
+- Open the official Douglas County Assessor parcel page for the exact APN and record land, building, extra features, and taxable value from the 2026 column. Portal: https://douglasnv-search.gsacorp.io/ — parcel URL: https://douglasnv-search.gsacorp.io/parcel/<APN without dashes>
+- Verify Land + Building + Extra Features = Taxable Value on that page. Do not quote a land number from memory, a listing, or a flat percentage.
+- Record whether the listing states short term rental permits are available.
+- Open the listing photos and note window orientation, natural light, view, and condition.
+- Do not treat listing text alone as proof of light, condition, or permit status.
+
+## Judge the price against comps — sold prices only, how to look them up
+
+- Never judge price from asking prices, Zestimate, or a listing's price history alone. The verdict is anchored on verified sold transactions.
+- How to look up sold prices, in order:
+  1. Zillow Sold / Redfin Sold / Realtor Sold filter for the subdivision, last 12 months. Open each listing and read its Price history — the row marked Sold, with sold date and sold price.
+  2. realestatetahoe.com MLS pages — Status Closed, Sold Date, Sold Price, Price/Sq Ft, MLS number, APN. This is the MLS closed-sale record.
+  3. Douglas County Assessor parcel page for the APN — deed / transfer record confirms the sale. Portal: https://douglasnv-search.gsacorp.io/parcel/<APN without dashes>
+  4. Same-unit price history — a unit that sold before (e.g. 331 Tramway Dr #9 sold Oct 2025 $319,000) is a comp for itself.
+- Record every comp with address, sold date, sold price, sqft, beds/baths, year built, $/sqft (= sold price ÷ sqft, recompute it, do not copy a site's $/sqft), list price if known, sale-to-list %, MLS number, APN, and the source URL opened.
+- Use only comps you opened live. Do not invent a sold price, date, or comp. If the sold sample is small (n<10), say so and give the sold $/sqft median and range instead of a precise verdict.
+- Compute sold $/sqft median, mean, and range. Tahoe Village, Dec 2025–Dec 2026, n=11: median $476/sqft, mean $492, range $406–$625, median sold price $390,000, sale-to-list median 94.4%. Asking median $581/sqft was +22% above sold median — asking prices are set off each other, not off transactions.
+- Fit the price model on sold prices only: price = intercept + coefficient × sqft (Tahoe Village sold fit: $120,131 + $334.95 × sqft, R²=0.696, RMSE $36,923). Sqft is the only significant driver at n=11; beds, age, baths, HOA, DOM, brightness are not testable on sold records. Keep an asking-only fit only as a comparison — never as the verdict.
+- Verdict bands vs the sold model: good = asking >5% below sold-implied price; fair = within ±5%; overpriced = >5% above. Treat fair as "within noise" — leave-one-out error on sold data is −13% to +23%.
+- Flag extrapolations: a unit smaller than the smallest sold comp or larger than the largest sold comp is out of range — say so, do not hide it.
+
+## Compute total cost
+
+- Add the asking price, estimated closing costs, and the VHR permit fee.
+- Add the fire inspection fee for a Tahoe Township short term rental.
+- Add furniture cost when the unit is sold unfurnished.
+- Add annual HOA dues, property tax, insurance, and the 14 percent room tax plus 5 dollars per room per night when rented.
+- Show monthly carrying cost with HOA, tax, insurance, and mortgage at the stated rate.
+- Show total cash needed at closing with down payment plus closing costs plus furniture plus permit fees.
+- Compare total cost to the user budget before calling a deal good.
+
+## Check short term rental viability — and how to look up VHR permits
+
+- Confirm the unit is in a zone that allows rentals of 28 days or less.
+- Confirm the HOA and CC&Rs allow short term rental use.
+- How to look up VHR permits — do this for every property, online, before any offer:
+  1. Open the Douglas County VHR page: https://www.douglascountynv.gov/GOVERNMENT/departments/community-development/vacation-home-rentals/apply-permitting-process-for-new-vhr — find "Search a Geographic Map of VHRs", the interactive VHR map. Search by address or APN and read the neighborhood, its density, and the permit status for that exact parcel, in real time.
+  2. Open the county VHR Waitlist page (linked from the same VHR page) — the fastest way to see which neighborhoods are full / at cap today.
+  3. Record, with the date checked: neighborhood name, cap (allowed permits), issued, open (cap − issued), Zone Green / Red, and whether this parcel has a STR permit on file. Example, Dec 1 2026 snapshot: Tahoe Village 358 allowed / ~161 used / ~196 open; Lake Village 50 allowed / 49 issued / 1 open; Tahoe Beach Club 14 allowed / 14 issued / 0 open, waitlist only. A snapshot is not live — always re-check the map on the day of the verdict.
+  4. Do not take a permit from listing text alone. "STR permits available" in a listing is a claim — verify it on the county map. If the map is unclear, call Douglas County Community Development to confirm that exact parcel.
+  5. A VHR permit does not transfer with a sale. The new owner must apply. State this in every verdict.
+  6. To apply: OPAL online portal only, since Mar 23 2026 — all new permits and renewals go through OPAL. A passing Tahoe Douglas Fire life-safety inspection is required before approval — book it at (775) 588-3591, appointments can take up to 60 days, fees paid at scheduling.
+- Put the permit result in the table: VHR open count for the neighborhood (cap / issued / open, date checked), VHR status for this parcel (Allowed / At cap / Waitlist / Unverified), and whether a permit is obtainable for a new buyer (Yes / No). If permits are not free — at cap or waitlist — say so plainly and do not call the property STR-eligible for a new buyer, even if the HOA allows STR in principle. Tahoe Beach Club is the proof: HOA allows STR, but 14/14 permits issued, so no new STR.
+- If the permit is the last one left in the neighborhood (e.g. Lake Village 1 open), flag it as a permit race: the permit must be won after closing, it can be taken before closing, and the deal is not STR-safe until the county confirms it live.
+- Estimate gross rent from comparable Airbnb and Vrbo listings nearby with similar beds and baths.
+- Use occupancy and nightly rate from those comps and state the source.
+- Subtract cleaning, management, platform fees, utilities, HOA, tax, and insurance to get net operating income.
+- Compute the cap rate as net operating income divided by total cost.
+- Treat a cap rate above the local STR median as strong and below it as weak.
+- Flag a property with no STR income history as unproven on income.
+
+## Apply cost segregation
+
+- Follow the cost segregation evaluation skill for the full method.
+- Start with purchase price plus capitalized closing costs and subtract land value.
+- Treat the remaining building basis as 27.5 year property by default.
+- Use 20 to 30 percent of depreciable basis as a screening range for a furnished short term rental condo.
+- Do not present the screening range as a filed deduction.
+- Multiply bonus eligible basis by the bonus percentage for the placed in service year.
+- Add first year 27.5 year depreciation on the remaining building basis.
+- Apply the mid month convention to that regular depreciation.
+- Use 0.5 months of regular depreciation when placed in service in December and 1.5 months when placed in service in November.
+- Do not use a full year of regular depreciation for a December purchase.
+- Show the year one deduction as a range with low and high screening percentages.
+- Multiply the deduction by the marginal federal rate to get the tax saving range.
+- Subtract the study fee and any CPA fee to get net saving.
+- Check the eligibility gates from the cost segregation skill before quoting any saving.
+- Check average stay of 7 days or less and material participation under Reg. §1.469-5T(a) — any one of seven tests, not only >100 hours; the substantially-all test can pass with under 100 hours if the taxpayer does substantially all the work himself. Hours count only in the same tax year as the loss.
+- Check placed in service timing against the December 31 deadline and the VHR permit timeline.
+- Treat the saving as deferred when material participation fails.
+- Flag depreciation recapture on a later sale.
+
+## Run the assessment table
+
+- Build one table row per property when the user asks for a comparison.
+- Use the user marginal rate for the tax saving column and state the rate in the table title.
+- Use 35 percent when the user states a 35 percent tax rate.
+- Use the assessor land dollar value for the exact APN from the Douglas County Assessor parcel record, opened live. Portal: https://douglasnv-search.gsacorp.io/
+- Do not use a flat 10 percent land share. That was wrong. Tahoe Village assessor land in 2026, verified Dec 10 2026: 120,000 dollars for 754 Boulder Suite 2 (https://douglasnv-search.gsacorp.io/parcel/131930512007) and 313 Tramway 19 (https://douglasnv-search.gsacorp.io/parcel/131930520020), 170,000 dollars for 317 Quaking Aspen 6 (https://douglasnv-search.gsacorp.io/parcel/131930540006), 240,000 dollars for 495 Tramway 7 (https://douglasnv-search.gsacorp.io/parcel/131930710007), and 290,000 dollars for 754 Milky Way B (https://douglasnv-search.gsacorp.io/parcel/131930612002).
+- Do not allocate by land / taxable ratio. Assessor building is depreciated replacement cost, so the ratio understates basis.
+- Compute depreciable basis as price minus that land dollar value.
+- Flag the deal as land heavy when land is more than 40 percent of price.
+- Compute bonus deduction low as depreciable basis times 20 percent and high as depreciable basis times 30 percent.
+- Compute tax saving low as bonus deduction low times the marginal rate and high as bonus deduction high times the marginal rate.
+- Add first year 27.5 year depreciation on the remaining basis to the bonus deduction to get total year one deduction.
+- Show total tax saving including that regular depreciation in a separate column when the user asks for total saving.
+- Subtract the study fee from the tax saving to get net saving and show the fee used.
+- Include price per square foot and the price verdict in the same table.
+- Include beds, baths, and square feet in the same table.
+- Always add these columns to the comparison table, for every property: sold $/sqft median used, sold-implied price from the sold model, ask vs sold-implied %, price verdict (good / fair / overpriced), VHR permits open in the neighborhood (cap / issued / open, with the date checked), VHR status for this parcel, and permit obtainable for a new buyer (Yes / No). No table ships without the sold-price columns and the permit columns.
+- Sort the table by net tax saving descending unless the user asks for a different sort.
+- State the assumptions under the table in one line with land share, segregated range, bonus percentage, and tax rate.
+- Do not present the table values as a filed deduction.
+
+## Check the Tahoe Village case
+
+- Confirm the unit is in Tahoe Village in Stateline Nevada in Douglas County Tahoe Township.
+- Confirm the VHR density limit is 40 percent in Tahoe Village versus 15 percent elsewhere in the township.
+- Check the current open VHR count on the Douglas County VHR map before making an offer.
+- Treat about 196 open spots out of 358 allowed as of December 1 2026 as a snapshot that can change.
+- Require a fire and life safety inspection by Tahoe Douglas Fire before the OPAL application can be approved.
+- Check east facing or westerly sunny exposure and extra windows when the user asks for bright rooms.
+- Check proximity to Stagecoach Lodge or Boulder Lodge and shuttle access as rental value factors.
+- Check pool, spa, clubhouse, elevator, and parking as rental value factors.
+
+## Present the verdict
+
+- Lead with a one line verdict of good price, fair price, or overpriced with the comp median behind it.
+- Give the assessment table from the assessment table section when the user asks for a comparison.
+- Give asking price, price per square foot, comp median price per square foot, and Zestimate range.
+- Give total cash needed at closing and monthly carrying cost.
+- Give the year one cost segregation deduction as a range and the net tax saving as a range.
+- Give the single largest price risk and the single largest tax risk.
+- Name the next check that would change the verdict such as an appraisal, a study, or the VHR map.
+- State clearly that a cost segregation study, an appraisal, and a CPA review are required before filing or making an offer.
+- Link the listing, the comps, and the county VHR source for every property specific claim.
+
+## Available connectors
+
+- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## Websites
+
+- Douglas County Assessor parcel search, official land / building / taxable values: https://douglasnv-search.gsacorp.io/
+- Parcel pages, direct links: https://douglasnv-search.gsacorp.io/parcel/131930710007, https://douglasnv-search.gsacorp.io/parcel/131930540006, https://douglasnv-search.gsacorp.io/parcel/131930512007, https://douglasnv-search.gsacorp.io/parcel/131930612002, https://douglasnv-search.gsacorp.io/parcel/131930520020
+- Listings: https://www.zillow.com/homedetails/495-Tramway-Dr-7-Stateline-NV-89449/7247324_zpid/, https://www.zillow.com/homedetails/754-Boulder-Ct-SUITE-2-Stateline-NV-89449/7247277_zpid/, https://www.zillow.com/homedetails/754-Milky-Way-Ct-B-Stateline-NV-89449/7247243_zpid/, https://www.zillow.com/homedetails/313-Tramway-Dr-19-Stateline-NV-89449/7247134_zpid/
+- Use Zillow, Redfin, and Realtor for listings, price history, estimates, and sold comps.
+- Use Douglas County VHR permit pages and the interactive VHR map for Tahoe Township availability.
+- Use Airbnb and Vrbo for short term rental rate and occupancy comps.
+- Search results find sources. They never confirm price, availability, permit status, or a completed tax filing. Open the assessor parcel page itself and cite its land, building, and taxable lines before quoting any land number.

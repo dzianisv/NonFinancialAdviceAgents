@@ -1,0 +1,33 @@
+---
+name: housing-listing-table
+description: "Format every housing report for Den as one table — Address | Price | Rooms | Amenities | Link — with the recommendation in one line underneath. Use for rentals, house sits, Airbnb/monthly stays, property candidates, and any comparison of places to live."
+---
+
+# Housing listing table (Den, 2026-12-18)
+
+Scope: rentals and places to live. For properties FOR SALE, use `real-estate-deal-evaluation` instead — it has its own table format (linked address | Type | Ask | HOA + coverage | Makes sense at | Verdict) and Den's purchase filters.
+
+Den: "Show a final table, address, price, rooms, amenities" / "And link" / "This is how you have to post."
+
+## Format — every housing post, no exceptions
+
+One markdown table, exactly these columns:
+
+| Address | Price | Rooms | Amenities | Link |
+|---|---|---|---|---|
+
+- **Address:** street address or named area + town + state (NV/CA matters). Never hide the state.
+- **Price:** bold the best fit. Say what the number really is: all-in, or rent + gas/elec, or utilities unknown with `?`. Never present rent-only as the cost.
+- **Rooms:** `2bd/2ba`, `Studio`, `1bd`. Add sqft only if it decides something.
+- **Amenities:** the deciding facts only, comma-separated, one line: hot tub (private/shared/none stated), brightness from photos, availability date, minimum term, garage/laundry/snow removal, distance to Heavenly or the anchor place, and the one catch (FICO gate, stale listing, dark interior, term unstated). Catch goes in this cell — a row without its catch is a sales pitch.
+- **Link:** direct listing link with a short label (`[Zillow](...)`). If the source has no stable link, name the source plainly (FB Marketplace) — never invent a URL.
+
+Under the table: **one line** of recommendation with the reason, then what needs Den's decision. Nothing else.
+
+## Rules
+
+- No prose listing dumps, no numbered essays per property, no intro recap. Detail that doesn't fit the table wasn't deciding detail.
+- Rank rows by fit, best first. Near-misses stay in the table, labeled by their catch — not filtered out, not in a separate section unless Den asks.
+- Already-contacted or dead options: keep only if they still compete, marked in Amenities (`inquiry sent`, `Feb 7 — out`). Dead ones usually leave the table.
+- Estimates are labeled estimates. Unstated is `?`, not a guess.
+- Inquiries go out only for rows Den picks (or already authorized). The table ends by asking which rows, when that decision is open.
