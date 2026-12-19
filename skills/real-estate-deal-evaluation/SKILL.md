@@ -24,11 +24,14 @@ Ask / confirm how Den will use the property: **live-in base** (e.g. he lives the
 
 One table, only properties that make sense. Columns, in order:
 
-| Property (address as a link to the listing) | Type | Ask | HOA (amount + what it covers) | Makes sense at | Score /10 | Verdict |
+| Property (address as a link to the listing) | Type | Ask | HOA (amount + what it covers) | Makes sense at | Livable /10 | Investment /10 | Verdict |
 
-- Scoring (revised Dec 18, 2026, on Den's review — the earlier single blended score let fatal flaws be averaged away and mixed two different jobs into one number):
+- Scoring (revised Dec 18, 2026, twice — Den's final definition the same evening):
   1. **Gates first.** A property that has a dead STR when STR is the point of the purchase, or no acceptable view, is **capped at 4/10** in the affected score, with the gate named. (HOA is not a gate — see the HOA stance above; it is priced into the Investment score instead.)
-  2. **Two scores, never one:** **Base /10** (view, location, livability as his home, segment strength/appreciation) and **Investment /10** (price vs fair, growth, rent + cost-seg mechanics). Score each from the evidence in this skill (sold comps, GIS VHR check, Assessor land, HOA coverage). A property may win one job and lose the other — report both; the #9 lesson was that "one property does both jobs" is how a value trap gets bought.
+  2. **Two scores, never one — Livable and Investment (Den, Dec 18, 2026):**
+     - **Livable /10** — how good it is to actually live in: distance to the lake, distance to the ski resort, distance to grocery / daily needs, view, natural light, size and layout for a full season, condition, winter access. Proximity is measured, not vibes: state the distances the score rests on.
+     - **Investment /10** — the price against what the property can rent for: net yield (NOI ÷ price) at the makes-sense price and at the ask, STR legality (VHR) as it affects rent, HOA drag priced in, segment trend, and the cost-seg tax mechanics under the actual use pattern (§280A — a live-in year traps the losses; say so in the verdict, it does not change the rent math).
+     Score each from the evidence in this skill (sold comps, GIS VHR check, Assessor land, HOA coverage, live rent listings). A property may win one job and lose the other — report both; the #9 lesson was that "one property does both jobs" is how a value trap gets bought.
   3. **Achievability tag** next to every offer price: **Likely** (seller cutting / long DOM / distress signals), **Anchor** (fresh listing or anchored seller — the offer plants a number, acceptance unlikely now), **Distress-only** (only a forced process — foreclosure, estate, divorce — plausibly reaches the price). Base the tag on DOM, price-cut history, and seller signals, and state them.
   Sort by the score relevant to Den's stated purpose for that search. When no property clears the gates above 4, say the field is empty and score the rent-instead option too when it beats the field.
 
