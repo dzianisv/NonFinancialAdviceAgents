@@ -198,6 +198,8 @@ A property with no obtainable VHR permit earns long-term and mid-term rent — n
 - State in every offer: cash, no financing contingency, close time (21 days), buyer unrepresented (no buyer-agent commission), proof of funds on request. Never state the walk-away price in the email.
 - Check the MLS special listing condition before offering (standard / short sale / pre-foreclosure / estate): a short sale means the lender decides and the timeline stretches — it changes the achievability tag and the expected close.
 - Record every sent offer in the watch job's memory file the same day (property, price, agent, date) so no job or session ever re-sends or contradicts it.
+- **Per-unit math check before any offer is sent (Dec 18, 2026 — the #10 error):** recompute the model value and the cost-seg saving from THIS unit's own sqft, beds, and land value, and cross-check against a same-size live listing in the same complex. Never carry numbers from a different unit — a 1bd's math was nearly used to price a 360sf studio at $250k when its own model said $241k and a same-size unit listed at $214,900. If the two checks disagree by more than ~10%, stop and reconcile before sending.
+- **Standing delegation (Den, Dec 18, 2026 — "act as owner, act as my realtor"):** offers at or below the makes-sense price, built by this skill's method, may be sent under Den's delegation without asking per-offer. What still goes to Den: any counter above the walk-away, accepting a counter, signing a contract, and any deposit or payment. Report each sent offer to Den the same day with price, agent, and walk-away.
 
 ## Available connectors
 
