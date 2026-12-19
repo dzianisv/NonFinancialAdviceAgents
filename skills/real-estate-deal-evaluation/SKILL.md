@@ -62,6 +62,7 @@ A property with no obtainable VHR permit earns long-term and mid-term rent — n
 
 ## Collect the listing facts first
 
+- **Links: verbatim only.** Every listing link in a report must be copied exactly from a search/listing tool result. Never construct a URL or guess an ID (Zillow zpid, MLS page slug) from the address or from a neighboring unit's ID — a guessed zpid renders as a wrong or off-market property and Den reads it as the property being gone (Dec 18, 2026: four wrong zpids in one evening, incl. a sibling-guessed +1). If no verbatim URL exists for a property, link the MLS search/category page that lists it, or give the address unlinked.
 - Record the address, subdivision, beds, baths, square feet, year built, and lot size.
 - Record the asking price, the price history, and the days on market.
 - Record the Zestimate and the Redfin estimate with their ranges when available.
