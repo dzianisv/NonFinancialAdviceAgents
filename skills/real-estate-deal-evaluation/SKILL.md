@@ -119,6 +119,16 @@ A property with no obtainable VHR permit earns long-term and mid-term rent — n
 - Treat a cap rate above the local STR median as strong and below it as weak.
 - Flag a property with no STR income history as unproven on income.
 
+## STR income tables — itemized or they do not ship (Den, Dec 19, 2026 — the #9 error)
+
+The Dec 18, 2026 #9 table said gross ~$26,500 → net ~$10,200 with only the HOA line shown; the other ~$10,000 was a lumped allowance Den could not audit ("where did you lose 10k?"). The rebuild found two errors: gross was above the 1bd median, and the VHR permit renewal (~$1,842/yr) was missing entirely. Real net: ~$8,100. Rules so this never recurs:
+
+- **Every income table is fully itemized.** Gross minus each named expense line equals net — no lumped "operating costs" line, ever. Any line that cannot be sourced is labeled "estimate" with its basis stated. A net figure quoted without the itemized lines behind it is a failed report.
+- **Gross = the segment median for the unit's size class** (studio/1bd, 2bd, …) in that market, from a named source with its data date (Fairly / AirROI / Rabbu size-segment tables). Never the all-listing market average — in Stateline it is dominated by large houses ($48,366 all-listing vs $23,210 studio/1bd median, Oct 2026). Never present a top-quartile figure as typical. State ADR, occupancy, and the segment range next to the gross.
+- **Mandatory expense lines — none optional:** HOA (verified figure); property tax (the actual bill — Assessor / MLS tax history, not an estimate); **VHR permit renewal at the current county fee schedule** (Tier 2 renewal was $1,601.60, +15% from Nov 1, 2026 → ~$1,842/yr — fees change, look the schedule up, never carry last year's number); utilities split by who actually pays them (from the verified HOA coverage); platform fee %; insurance; supplies/linen; repairs reserve. Cleaning fee and room tax (14% + $5/night) are guest-paid pass-throughs: show them as $0 lines so the reader sees they were considered, not forgotten.
+- **Arithmetic check before presenting:** recompute gross − Σ lines = net, and yield = net ÷ price at the ask AND at the offer price. If Den asks where any dollar went, the table itself must answer line by line.
+- **Offers inherit the table.** Any offer price or walk-away derived from a net figure is only as good as that table: if a rebuild moves net by >10%, every live offer and walk-away based on the old net is re-flagged to Den the same day with the new math (Dec 19, 2026: #9's strict investor price fell $205k → ~$161k on the rebuild).
+
 ## Apply cost segregation
 
 - Follow the cost segregation evaluation skill for the full method.
