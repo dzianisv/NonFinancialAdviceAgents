@@ -2,7 +2,7 @@
 
 Evaluate whether a short term rental purchase earns a first year bonus depreciation deduction through cost segregation and how large that deduction can be.
 
-Entry point for property purchases is `real-estate-deal-evaluation` — it owns Den's standing filters (HOA rule, view, VHR-GIS check), the reporting table format, and the offer method. This skill is the tax method it calls.
+Entry point for property purchases is `real-estate-deal-evaluation` — it owns Den's standing criteria (HOA stance — critical but not a gate, view, VHR-GIS check), the reporting table format, and the offer method. This skill is the tax method it calls.
 
 ## Check the eligibility gates first
 

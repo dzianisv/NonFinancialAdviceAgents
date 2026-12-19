@@ -6,7 +6,7 @@ This is the entry-point skill for Den's property purchases. Related skills: `cos
 
 ## Den's standing filters — apply before any verdict (set Dec 18, 2026)
 
-- **HOA rule (hard filter):** a property passes only if (a) there is no HOA or the HOA is nominal (≤ ~$150/mo), or (b) the HOA verifiably covers gas AND electricity AND water/sewer for the unit. An HOA that charges real money but leaves utilities on the owner fails — e.g. Snowdown $521/mo covers cable/insurance/maintenance only = FAIL. "HOA not published" = unverified = does not pass. An exception is allowed only when Den explicitly approves it for that property; label it an exception in every output, never include it silently.
+- **HOA stance (Den, Dec 18, 2026 — replaces the earlier hard filter the same day):** HOA is NOT a gate. Be critical about it, but accept it when the deal works. Judge every HOA on value: what the fee actually buys (utilities covered? insurance? snow? amenities Den will use?) versus what it costs per year, and price a bad HOA into the verdict and the offer — a fee that buys nothing (e.g. Snowdown $521/mo, no utilities) is a heavy negative; a fee that covers real services is a carrying cost like any other. Still verify coverage from the HOA/MLS, never from listing adjectives; "HOA not published" stays unverified and is flagged, not excluded.
 - **View:** a base property needs a real view (lake view preferred). "No nice view from window" killed a rental for Den; it kills a purchase too.
 - **VHR:** verify the parcel's neighborhood on the Douglas County GIS VHR layer (point query), never from listing text. Tahoe Village = open (196 of 358 remaining, Dec 18, 2026); Upper Kingsbury Multi-Family (incl. Summit Village) and Lake Village = full/waitlist = STR dead.
 - **Money reporting:** state Den's available cash as ONE number. Never split a total by settlement/arrival dates.
@@ -19,7 +19,7 @@ One table, only properties that make sense. Columns, in order:
 | Property (address as a link to the listing) | Type | Ask | HOA (amount + what it covers) | Makes sense at | Score /10 | Verdict |
 
 - Scoring (revised Dec 18, 2026, on Den's review — the earlier single blended score let fatal flaws be averaged away and mixed two different jobs into one number):
-  1. **Gates first.** A property that fails the HOA rule, has a dead STR when STR is the point of the purchase, or has no acceptable view is **capped at 4/10** in the affected score, with the gate named. An exception Den explicitly grants lifts the cap for that property only.
+  1. **Gates first.** A property that has a dead STR when STR is the point of the purchase, or no acceptable view, is **capped at 4/10** in the affected score, with the gate named. (HOA is not a gate — see the HOA stance above; it is priced into the Investment score instead.)
   2. **Two scores, never one:** **Base /10** (view, location, livability as his home, segment strength/appreciation) and **Investment /10** (price vs fair, growth, rent + cost-seg mechanics). Score each from the evidence in this skill (sold comps, GIS VHR check, Assessor land, HOA coverage). A property may win one job and lose the other — report both; the #9 lesson was that "one property does both jobs" is how a value trap gets bought.
   3. **Achievability tag** next to every offer price: **Likely** (seller cutting / long DOM / distress signals), **Anchor** (fresh listing or anchored seller — the offer plants a number, acceptance unlikely now), **Distress-only** (only a forced process — foreclosure, estate, divorce — plausibly reaches the price). Base the tag on DOM, price-cut history, and seller signals, and state them.
   Sort by the score relevant to Den's stated purpose for that search. When no property clears the gates above 4, say the field is empty and score the rent-instead option too when it beats the field.
@@ -28,7 +28,7 @@ One table, only properties that make sense. Columns, in order:
 - HOA is a column, never a footnote: amount per month plus what it covers, and "no utilities" stated plainly when true.
 - "Makes sense at" is the offer price from the offer method below — not the ask.
 - Properties that fail get one line under the table naming the reason they are out. Do not pad the table with inventory.
-- **Honesty check before sending:** re-test every row against the standing filters. If a row only survives via an exception or a seller capitulation, say so in its verdict cell. A shortlist Den has to correct is a failed report (Dec 18, 2026: a 3-row "makes sense" table where 2 rows failed his own HOA filter).
+- **Honesty check before sending:** re-test every row against the standing filters. If a row only survives via an exception or a seller capitulation, say so in its verdict cell. A shortlist Den has to correct is a failed report (Dec 18, 2026: a 3-row "makes sense" table where 2 rows quietly violated his own stated filters).
 
 ## Offer method (Den, Dec 18, 2026)
 
