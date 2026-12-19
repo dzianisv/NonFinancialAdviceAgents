@@ -4,6 +4,14 @@ Evaluate one property for sale and answer two questions in one pass. Is the pric
 
 This is the entry-point skill for Den's property purchases. Related skills: `cost-segregation-evaluation` (the tax method — eligibility gates, land, material participation), `housing-listing-table` (rentals only — do not use its format for purchases).
 
+## FIRST — establish the intended use, before any math (Den, Dec 18, 2026)
+
+Ask / confirm how Den will use the property: **live-in base** (e.g. he lives there all winter), **pure rental**, or **split** (live some months, rent the rest). Every number downstream depends on it, and assuming rental-first was the Dec 18, 2026 Clubhouse/#A error. Three consequences are mandatory checks, not footnotes:
+
+- **Personal use kills the STR tax play for that year.** If Den's personal use exceeds the greater of 14 days or 10% of fair-rental days, the unit is a "dwelling used as a home" (§280A) — the STR material-participation loophole does not apply and the Year-1 cost-seg loss cannot shelter W-2 income. A winter of living there (~90 days) is disqualifying, period. Score the Investment side under the actual use pattern: a tax vehicle Den lives in all winter is not a tax vehicle that year.
+- **Live-in properties are judged against rent, not yield.** The comparison is the rent Den would otherwise pay for an equivalent place (pull the live same-complex rental listing) versus the cash carrying cost of owning (HOA + tax + insurance + maintenance). State the opportunity cost of the purchase cash separately — never blend it into the carrying cost to make owning look expensive; it applies equally to every alternative.
+- **Income only counts for months he is not there.** A split-use property earns rent only in the months he is away; annualize honestly (e.g. STR in summer, his base in winter) instead of multiplying a peak-season month by 12.
+
 ## Den's standing filters — apply before any verdict (set Dec 18, 2026)
 
 - **HOA stance (Den, Dec 18, 2026 — replaces the earlier hard filter the same day):** HOA is NOT a gate. Be critical about it, but accept it when the deal works. Judge every HOA on value: what the fee actually buys (utilities covered? insurance? snow? amenities Den will use?) versus what it costs per year, and price a bad HOA into the verdict and the offer — a fee that buys nothing (e.g. Snowdown $521/mo, no utilities) is a heavy negative; a fee that covers real services is a carrying cost like any other. Still verify coverage from the HOA/MLS, never from listing adjectives; "HOA not published" stays unverified and is flagged, not excluded.
