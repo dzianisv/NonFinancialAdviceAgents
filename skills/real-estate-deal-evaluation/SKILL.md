@@ -18,7 +18,12 @@ One table, only properties that make sense. Columns, in order:
 
 | Property (address as a link to the listing) | Type | Ask | HOA (amount + what it covers) | Makes sense at | Score /10 | Verdict |
 
-- Score /10 = fit as an investment/base for Den specifically: base quality (view, location, livability) + investment (price vs fair, growth segment, STR/tax mechanics), judged against his filters. Sort by score descending. Nothing in the Dec 2026 Stateline search scored above 7 — say so when the ceiling is low, and score the rent-instead option too when it beats the field.
+- Score /10 = fit as an investment/base for Den specifically, built from 4 components of 0–2.5 each (Den asked for the breakdown on Dec 18, 2026 — show the components in a small table whenever he asks "why this score"):
+  1. **Price vs fair** — ask vs sold-comp fair value; full points only at or below fair, partial when the gap is negotiable, near zero at +20% or more over fair.
+  2. **Growth segment** — is this property type appreciating or falling in this market (Dec 2026 Stateline: detached houses at record $/sf = high; 1970s condos −5%/yr = low). Location permanence counts here (STR-capped-forever neighborhoods score low).
+  3. **Base quality** — view (lake view is the top criterion), location, livability as Den's own base. A property he would not enjoy living in cannot score high here no matter the math.
+  4. **Mechanics** — STR permit obtainable, cost-seg land share and Year-1 saving, HOA drag. Failing his HOA filter caps this component unless he grants the exception; a dead STR (permit full) zeroes the STR part.
+  Sort by score descending. Nothing in the Dec 2026 Stateline search scored above 7 — say so when the ceiling is low, and score the rent-instead option too when it beats the field.
 
 - Type is spelled out in plain words: House (detached, own land) / Townhome / Condo. Never leave the reader guessing which it is.
 - HOA is a column, never a footnote: amount per month plus what it covers, and "no utilities" stated plainly when true.
