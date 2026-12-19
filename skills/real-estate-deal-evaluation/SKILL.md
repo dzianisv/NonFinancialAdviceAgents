@@ -181,6 +181,20 @@ A property with no obtainable VHR permit earns long-term and mid-term rent — n
 - State clearly that a cost segregation study, an appraisal, and a CPA review are required before filing or making an offer.
 - Link the listing, the comps, and the county VHR source for every property specific claim.
 
+## Recurring watch jobs — memory discipline (Den, Dec 18, 2026)
+
+- Every recurring property-search job (purchase watch, rental watch) owns ONE memory file in its own goal workspace: `~/workspace/goals/<goal-slug>/hidden_files/memory.md`. Two jobs never share a file — the rental watch and the purchase watch have separate files, separate criteria, separate contacted/rejected lists (Den caught the mixing risk explicitly, Dec 18, 2026).
+- The job body must instruct, in this order: (1) read the memory file FIRST, before searching; (2) run the search; (3) update the memory file LAST with what changed — new listings seen, properties contacted (never recontact), properties rejected and why, offers sent and at what price.
+- The memory file holds: current criteria, dead/rejected properties with the reason, contacted sellers/agents with dates, offers outstanding. Keep it pruned — it is a working list, not a log.
+- Report only deltas (new listing, price cut ≥ $10k, reply to an offer, watched item pending/sold). Nothing new = silence.
+
+## Sending an investor-price offer (Den, Dec 18, 2026)
+
+- When the offer is far below ask, put the math in the email: the rent evidence, the NOI, the target yield, the live risk-free rate. A priced offer reads as analysis; a bare low number reads as a lowball and gets ignored.
+- State in every offer: cash, no financing contingency, close time (21 days), buyer unrepresented (no buyer-agent commission), proof of funds on request. Never state the walk-away price in the email.
+- Check the MLS special listing condition before offering (standard / short sale / pre-foreclosure / estate): a short sale means the lender decides and the timeline stretches — it changes the achievability tag and the expected close.
+- Record every sent offer in the watch job's memory file the same day (property, price, agent, date) so no job or session ever re-sends or contradicts it.
+
 ## Available connectors
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
