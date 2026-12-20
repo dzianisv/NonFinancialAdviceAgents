@@ -1,6 +1,6 @@
 # Analyst — Housing
 
-Entry point for all of Den's housing work: buying, renting, and the tax math behind a purchase. This skill routes and sets the evidence rules — the method lives in the three skills below.
+Entry point for all of Den's housing work: buying, renting, and the tax math behind a purchase. This skill routes, holds the canonical sources, and sets the evidence rules — the method lives in the three skills below.
 
 ## Which skill to use when
 
@@ -11,6 +11,23 @@ Entry point for all of Den's housing work: buying, renting, and the tax math beh
 | Rentals, house sits, monthly stays — finding, comparing, or reporting places to live (not buy) | `housing-rental-table` |
 | A purchase where the tax saving is part of the verdict | `housing-deal-evaluation` first for price/yield, then `housing-cost-segregation` for the deduction — never quote a tax saving the cost-seg skill has not produced |
 | A watch/daily search job | The job's own memory file + the skill for its kind (deal-evaluation for purchases, rental-table for rentals) |
+
+## Source registry — canonical sources, fetch from here
+
+Method lives in the skills; **numbers live in `analyst-housing/data/<market>.md`** (Tahoe: `data/tahoe.md`), each figure with its source and as-of date. Skill text carries no live numbers.
+
+| Need | Source | What to extract |
+| --- | --- | --- |
+| VHR neighborhood, cap/issued/open for a parcel | Douglas County GIS REST — point query: https://gisservices.douglasnv.us/server/rest/services/LT_Neighborhoods/MapServer/5/query?geometry=<lon,lat>&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json | Neighborhood name, allowed, issued, remaining — with the date checked |
+| VHR rules, fee schedule, waitlist | https://www.douglascountynv.gov/GOVERNMENT/departments/community-development/vacation-home-rentals/apply-permitting-process-for-new-vhr | Current fee schedule (fees change — never carry last year's), waitlisted neighborhoods, OPAL link |
+| Land / building / taxable value | Assessor parcel page: https://douglasnv-search.gsacorp.io/parcel/<APN without dashes> | Land, building, extra features, taxable value — verify the three sum to taxable |
+| STR revenue by size segment | Fairly market page (Stateline): https://www.fairly.com/vacation-rental-management/us/nevada/stateline | Segment median gross, range, ADR, occupancy; source set is Airbnb + Vrbo, 4.8+ rated, 300+ days |
+| STR monthly pattern | AirROI Stateline: https://www.airroi.com/airbnb-data/united-states/nevada/stateline · Kingsbury: https://www.airroi.com/airbnb-data/united-states/nevada/kingsbury | Monthly revenue + occupancy; market revenue per home |
+| Risk-free yield (SGOV) | iShares SGOV fund page (cross-check: https://yieldfinder.app/funds/sgov/) | 30-day SEC yield and distribution yield, dated the day of the evaluation |
+| Listings + sold comps | MLS portals first (realestatetahoe.com, nevadarealestategroup.com), then Zillow / Redfin | MLS is the fresher record — Zillow lagged a live price by $23,500 on Dec 18, 2026; sold rows from price history / MLS closed records only |
+| Sold-comp model | Dataset + fit script: ~/workspace/research_notes/tahoe-village-price-regression/ (data.csv, model.py, report.md) | Refit when new sales land; coefficients and medians live in the data file, not in skill text |
+
+Freshness limits: SGOV yield — same day. VHR counts, fee schedule, sold comps, segment medians — 30 days. A figure past its limit is re-fetched before it is quoted, and the data file is updated with the new as-of date.
 
 ## Evidence rule — links or it did not happen (Den, Dec 20, 2026)
 
@@ -23,10 +40,11 @@ Anti-hallucination rule, no exceptions: **every factual statement in a reply to 
 ## Validation checklist — run before every report ships
 
 1. **Traceability:** every number in the report maps to a source opened in this work episode; the link for each is in the reply or the Notion page's Sources section.
-2. **Arithmetic:** itemized lines sum to the stated total; net = gross − expenses recomputed, not copied; yield = net ÷ price recomputed at each price shown.
-3. **Segment check:** revenue/rent figures come from the property's own size segment (studio/1bd, 2bd…), never an all-listing market average; ADR and occupancy stated.
-4. **Per-unit check:** this unit's own sqft/beds/land in every calculation — never a sister unit's numbers; cross-check against a same-size live listing in the same complex; disagreement >10% → stop and reconcile before reporting.
-5. **Status check:** listing status, price, and DOM read live this episode — a stale snapshot is labeled with its date, never presented as current.
-6. **Links check:** every link in the output was returned by a tool this episode; click-risky IDs (zpid, MLS slug) re-verified against the listing they claim to point to.
-7. **Completeness:** no found option silently dropped — every candidate is in the table with its catch, or named as out with the reason.
-8. **Offers:** any offer at or below the makes-sense price follows `housing-deal-evaluation`'s delegation; counters above walk-away, acceptances, contracts, and payments go to Den, and every sent offer is recorded in the watch memory the same day.
+2. **Freshness:** every figure is inside its freshness limit (registry above) or was re-fetched this episode; the data file's as-of dates match what was quoted.
+3. **Arithmetic:** itemized lines sum to the stated total; net = gross − expenses recomputed, not copied; yield = net ÷ price recomputed at each price shown.
+4. **Segment check:** revenue/rent figures come from the property's own size segment (studio/1bd, 2bd…), never an all-listing market average; ADR and occupancy stated.
+5. **Per-unit check:** this unit's own sqft/beds/land in every calculation — never a sister unit's numbers; cross-check against a same-size live listing in the same complex; disagreement >10% → stop and reconcile before reporting.
+6. **Status check:** listing status, price, and DOM read live this episode — a stale snapshot is labeled with its date, never presented as current.
+7. **Links check:** every link in the output was returned by a tool this episode; click-risky IDs (zpid, MLS slug) re-verified against the listing they claim to point to.
+8. **Completeness:** no found option silently dropped — every candidate is in the table with its catch, or named as out with the reason.
+9. **Offers:** any offer at or below the makes-sense price follows `housing-deal-evaluation`'s delegation; counters above walk-away, acceptances, contracts, and payments go to Den, and every sent offer is recorded in the watch memory the same day.
