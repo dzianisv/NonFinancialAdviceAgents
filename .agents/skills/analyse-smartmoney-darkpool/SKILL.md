@@ -4,8 +4,9 @@ description: >-
   Use when a market read needs the dark pool / off-exchange institutional
   accumulation signal. Fetches and interprets the Dark Pool Index (DIX), FINRA
   TRF short-volume data, and large block prints. The key inversion: high
-  dark-pool SHORT volume = market makers hedging institutional BUYS, so HIGH DIX
-  >= 45% = ACCUMULATING / bullish tilt (SqueezeMetrics "Short is Long"). Trigger
+  dark-pool SHORT volume = market makers hedging institutional BUYS, so HIGH DIX = ACCUMULATING / bullish tilt (SqueezeMetrics "Short is Long").
+  Read DIX as trailing-252-session percentile, not fixed 45/40 bands: our backtest
+  (backtests/dix/dix_backtest.py) shows fixed bands died after the 2022 level shift. Trigger
   phrases: "dark pool activity", "DIX read", "are institutions accumulating
   off-exchange", "dark pool index", "block prints on TICKER", "is smart money
   buying in dark pools", "off-exchange volume signal". DIX is index-level (S&P
@@ -59,9 +60,18 @@ even though the underlying economic direction is a large institutional buy.
 **High dark-pool short volume therefore signals institutional BUYING routed through MM hedging, not
 naked short selling or bearish accumulation.**
 
-SqueezeMetrics documents this empirically in "Short is Long": DIX at or above ~45% has been associated
-with positive forward S&P 500 returns over the following 1–3 months. DIX below ~40% on a declining trend
-skews toward distribution. This inversion is the single most-cited misread in retail dark-pool commentary
+SqueezeMetrics documents this empirically in "Short is Long" (2018): DIX at or above ~45% was associated
+with positive forward S&P 500 returns over the following 1–3 months. **Our backtest
+(`backtests/dix/dix_backtest.py`, results `backtests/dix/results/dix_summary.txt`, run 2026-12-15 on
+2011-05-02..2026-12-14) reproduced the paper in its sample** (>=45%: mean +5.36% next 60 sessions,
+90.1% hit, vs +2.42% base, 2011-2018) **and found the fixed bands dead after the 2022 level shift**
+(median DIX 39.5% in 2014 -> 47.3% in 2025; 2022+ >=45% mean +2.90% vs +2.91% base, <=40% occurred
+7 sessions). Trailing-252-session percentile quintiles also inverted at 60 sessions in 2022+
+(bottom quintile +4.27%/88.2% hit, top quintile +0.97%/57.0%): high relative DIX no longer predicts
+higher returns, low relative DIX preceded rebounds. GEX sign is the robust half: GEX<0 days had median
+forward 21-session realized vol 20.8% vs 11.5% for GEX>=0, with higher (rebound) mean returns.
+**Rule: report DIX level + 252-session percentile + trend; never verdict on fixed 45/40 bands alone;
+treat DIX as weak/contextual since 2022 and weight GEX sign for volatility.** This inversion is the single most-cited misread in retail dark-pool commentary
 and must be stated explicitly in every verdict this lens produces.
 
 ### 2. Anonymous and un-attributable
@@ -91,8 +101,12 @@ limitation explicitly.*
    short volume for a named ticker to get its dark-pool short percentage — but apply the un-attributable
    caveat before drawing any directional conclusion about that ticker.
 
-3. **Apply the inverted read.** DIX ≥ 45% and rising → ACCUMULATING (bullish tilt). DIX ≤ 40% and
-   falling → DISTRIBUTING (bearish tilt). DIX between 40–45% with no clear multi-day trend → NEUTRAL.
+3. **Apply the inverted read, percentile-first (backtested 2026-12-15, see above).** Report level +
+   trailing-252-session percentile + multi-day trend. Top-quintile percentile and rising =
+   ACCUMULATING tilt only pre-2022 evidence; since 2022 that tilt is unproven/inverted at 60 sessions,
+   so cap conviction at NEUTRAL-to-mild and say so. Bottom-quintile percentile is NOT distributing
+   evidence since 2022 (it preceded rebounds); label NEUTRAL unless FINRA block prints confirm selling.
+   Fixed >=45% / <=40% may be quoted as historical reference only, never as the verdict rule.
    Report the actual numeric level, the 5-session trend direction, and whether the reading is consistent
    with the prior week's average.
 
@@ -125,7 +139,7 @@ Dark Pool:    DIX <level>% (<trend: rising/falling/flat>, <N>-session context)
 GEX regime:  <long-gamma (pinning) / short-gamma (amplifying) / neutral>
 Verdict:      ACCUMULATING / DISTRIBUTING / NEUTRAL
 Scope:        INDEX-LEVEL (S&P 500 aggregate) — not ticker-specific
-Invalidation: <what would change the read, e.g. DIX drops below 40% on expanding volume, GEX flips negative>
+Invalidation: <what would change the read, e.g. DIX percentile collapses with confirming block selling, GEX flips negative>
 ```
 
 When asked about a single ticker, add a `Single-name note:` field: "Block prints exist in FINRA TRF data

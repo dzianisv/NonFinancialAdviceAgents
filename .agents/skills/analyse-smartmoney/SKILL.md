@@ -14,6 +14,11 @@ metadata:
 
 This skill is the **conductor lens** of the smart-money family. It does **not** fetch raw data. It **routes** to the eight specialist spoke skills, **collects** each spoke's per-signal verdict, and **synthesizes** one actionable read per asset. The synthesis logic is explicit: signals are reliability-weighted, cross-class confirmation is required, and when signals conflict the default is NEUTRAL rather than a forced call.
 
+
+## Canonical rulebook — `references/signals-rulebook.md` (absorbed from smart-money-signals)
+
+One rulebook governs every spoke and every consumer (`stocks-report`, `dip-scanner` watchlist mode, `analyst-hedgefund`): data sources and lags per form (Form 4 exact price / PTR close on trade date / 13F quarter-end close), price-freshness (15-day rule), INSIDER WARNING definition and corroboration gate, congress-exit veto, signal weighting, TRIM/SELL triggers, and the final BUY/WAIT/HOLD/TRIM recipe. **If a spoke or consumer disagrees with `references/signals-rulebook.md`, the rulebook wins.** Spokes fetch and interpret; they do not re-define warning thresholds, price rules or weights. There is no separate `smart-money-signals` skill — do not point at it.
+
 ## The unifying worldview (everything connects to this)
 
 **Smart money is what informed players DO, not what they say.** The worldview splits into two independent windows onto informed capital:
