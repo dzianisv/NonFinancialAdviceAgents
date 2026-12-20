@@ -1,8 +1,8 @@
-# Real Estate Deal Evaluation
+# Housing Deal Evaluation
 
 Evaluate one property for sale and answer two questions in one pass. Is the price good and how much can be written off through cost segregation.
 
-This is the entry-point skill for Den's property purchases. Related skills: `cost-segregation-evaluation` (the tax method — eligibility gates, land, material participation), `housing-listing-table` (rentals only — do not use its format for purchases).
+This is the entry-point skill for Den's property purchases. Related skills: `housing-cost-segregation` (the tax method — eligibility gates, land, material participation), `housing-rental-table` (rentals only — do not use its format for purchases).
 
 ## FIRST — establish the intended use, before any math (Den, Dec 18, 2026)
 
