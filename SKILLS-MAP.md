@@ -43,8 +43,11 @@ QUESTION TYPE
      │        → strategy-discovery-backtest FIRST (THE GATE — PASS required)
      │          → crypto-daytrading or stock-daytrading (only on PASS + human approval)
      │
-     └── "manage my crypto book"
-              → crypto-advisor  (loads analyse-onchain internally — don't double-call)
+     ├── "manage my crypto book"
+     │        → crypto-advisor  (loads analyse-onchain internally — don't double-call)
+     │
+     └── any crypto / DeFi / staking / vault / perp question
+              → analyst-crypto  (`skills/analyst-crypto/` — registry + case checklists; never Lynch/Weinstein)
 ```
 
 ---
