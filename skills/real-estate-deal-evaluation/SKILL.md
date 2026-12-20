@@ -24,7 +24,9 @@ Ask / confirm how Den will use the property: **live-in base** (e.g. he lives the
 
 One table, only properties that make sense. Columns, in order:
 
-| Property (address as a link to the listing) | Type | Ask | HOA (amount + what it covers) | Makes sense at | Livable /10 | Investment /10 | Verdict |
+| Property (address as a link to the listing) | Type | Rooms | Ask | HOA (amount + what it covers) | Makes sense at | Livable /10 | Investment /10 | Reasoning — why it fits or why not |
+
+- **Every property in every report goes in this table — including a single new listing in a daily-watch delta (Den, Dec 20, 2026).** No prose-only property reports: the Dec 20 watch sent 416 Quaking Aspen as prose and Den had to ask for the table. One property = a one-row table. The Reasoning column states in plain words why the property is or is not a good fit — the catch goes there, never buried in text under the table.
 
 - Scoring (revised Dec 18, 2026, twice — Den's final definition the same evening):
   1. **Gates first.** A property that has a dead STR when STR is the point of the purchase, or no acceptable view, is **capped at 4/10** in the affected score, with the gate named. (HOA is not a gate — see the HOA stance above; it is priced into the Investment score instead.)
