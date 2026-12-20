@@ -12,6 +12,19 @@ Ask / confirm how Den will use the property: **live-in base** (e.g. he lives the
 - **Live-in properties are judged against rent, not yield.** The comparison is the rent Den would otherwise pay for an equivalent place (pull the live same-complex rental listing) versus the cash carrying cost of owning (HOA + tax + insurance + maintenance). State the opportunity cost of the purchase cash separately — never blend it into the carrying cost to make owning look expensive; it applies equally to every alternative.
 - **Income only counts for months he is not there.** A split-use property earns rent only in the months he is away; annualize honestly (e.g. STR in summer, his base in winter) instead of multiplying a peak-season month by 12.
 
+## Notion property report — one page per finalist property (Den, Dec 20, 2026)
+
+When Den asks for a report on a property (or names a Notion page for it), build/update a Notion page titled with the address (first built: "331 Tramway #9", https://app.notion.com/p/331-Tramway-9-43cac25eb49f8015a733f8c8873a297d). Exact structure, dense — tables and numbers, no prose essays:
+
+1. **Данные (sources + seasonality), one short paragraph:** where the revenue figure comes from (source name, segment, period — e.g. Fairly, studio/1bd median, 12 months to Oct 2026, ADR, occupancy) and the seasonal split (winter $ and %, summer $ and %, shoulder $/mo), with the reason the peak months earn (ski / trails / lake) stated from the data, not assumed.
+2. **Доход и расходы table:** gross, then every expense line itemized (HOA, utilities, VHR renewal, property tax with its year, platform fee, insurance, supplies, repairs reserve), net last. Estimates labeled "оценка".
+3. **Доходность по цене table:** yield at ask, at our offer, and at the prices where it crosses 4% and 5%.
+4. **Cost segregation table** at the offer price: land (Assessor), building basis, Year-1 deduction, Year-1 tax saving at Den's bracket, Years 2–5 saving.
+5. **Вывод, 2–3 sentences:** the fair investor price and its formula (net ÷ target yield, target = live SGOV + illiquidity premium), the ceiling after the one-time tax saving, why the ask/offer is or is not выгодно для инвестора, the §280A consequence if Den lives there, and the offer status (sent to whom, when, reply or none).
+6. **Источники — перепроверить:** every source as a **full visible URL** (the URL itself as the link text — Den, Dec 20, 2026: links hidden behind anchor text were rejected twice; he re-checks the numbers himself).
+
+Write it through the Notion connector (`notion-cli`): fetch the page first, `insert_content` / `update_content`, then fetch again and verify the tables and links actually landed before reporting done.
+
 ## Den's standing filters — apply before any verdict (set Dec 18, 2026)
 
 - **HOA stance (Den, Dec 18, 2026 — replaces the earlier hard filter the same day):** HOA is NOT a gate. Be critical about it, but accept it when the deal works. Judge every HOA on value: what the fee actually buys (utilities covered? insurance? snow? amenities Den will use?) versus what it costs per year, and price a bad HOA into the verdict and the offer — a fee that buys nothing (e.g. Snowdown $521/mo, no utilities) is a heavy negative; a fee that covers real services is a carrying cost like any other. Still verify coverage from the HOA/MLS, never from listing adjectives; "HOA not published" stays unverified and is flagged, not excluded.
