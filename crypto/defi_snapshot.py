@@ -3,7 +3,8 @@
 DeFi portfolio snapshot: pulls live positions for a fixed wallet list via
 Zerion (EVM + Solana) and TONAPI (TON), writes crypto/report/defi_snapshot.csv.
 
-Run:   ZERION_API_KEY=... /Users/engineer/.venv/bin/python3 crypto/defi_snapshot.py
+Run:   ZERION_API_KEY=... python3 crypto/defi_snapshot.py
+Wallets load from gitignored `.cache/crypto-portfolio/wallets.yaml`.
 Output: crypto/report/defi_snapshot.csv, crypto/report/defi_snapshot_totals.json
 """
 from __future__ import annotations
@@ -25,17 +26,31 @@ TONAPI_BASE = "https://tonapi.io/v2"
 DUST_FLOOR = 0.50
 KEEP_ALL_DUST = {"T1", "S1", "S2"}  # never dust-filtered
 
-WALLET_ORDER = ["L1", "L3", "B1", "B3", "B5", "T1", "S1", "S2"]
-WALLETS = [
-    ("L1", "evm", "0x5c1b7a3ab7797e237cc9ec1e30a18048c364174a"),
-    ("L3", "evm", "0x5d039ece117073323ade5057a516864f4c40e653"),
-    ("B1", "evm", "0x9945Ba0a781200B90b4c28528cced309aBB90871"),
-    ("B3", "evm", "0xd6b5587944a2bf537ef9cf04695ed093f4805e75"),
-    ("B5", "evm", "0xaefdc2b58f5a15b6e5e3d6d7ac707c76967ab4ae"),
-    ("T1", "ton", "UQBkT-XTPTbYeVNsWmC5Dxnw6DUygKOgTMTooA7SIz7BE19N"),
-    ("S1", "solana", "jetmpL3H387ck44FNiAZsyGNNRad3mvHgSs1mbppqdG"),
-    ("S2", "solana", "6iQHaQyTwZHqXKcVMoBUWELvRQTD2bXJ5AJouJjx8jRD"),
-]
+def _load_wallets():
+    """Load wallet list from gitignored registry; never hardcode personal addresses."""
+    import yaml
+    repo = os.path.dirname(HERE)
+    path = os.path.join(repo, ".cache", "crypto-portfolio", "wallets.yaml")
+    if not os.path.exists(path):
+        print(
+            "STOP: missing .cache/crypto-portfolio/wallets.yaml — copy "
+            ".agents/skills/crypto-portfolio/wallets.example.yaml and fill addresses.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    cfg = yaml.safe_load(open(path)) or {}
+    wallets = []
+    for w in cfg.get("wallets") or []:
+        addr = str(w.get("address") or "")
+        if not addr or addr.startswith("<"):
+            print("STOP: wallets.yaml still contains placeholders.", file=sys.stderr)
+            sys.exit(1)
+        wallets.append((w["label"], w["chain"], addr))
+    return wallets, [w[0] for w in wallets]
+
+
+WALLETS = []  # filled in main() from wallets.yaml
+WALLET_ORDER = []
 
 TYPE_MAP = {
     "wallet": "—",
@@ -184,6 +199,9 @@ def main():
 
     os.makedirs(REPORT_DIR, exist_ok=True)
     os.makedirs(RAW_DIR, exist_ok=True)
+
+    global WALLETS, WALLET_ORDER
+    WALLETS, WALLET_ORDER = _load_wallets()
 
     all_rows = []
     wallet_totals = {}

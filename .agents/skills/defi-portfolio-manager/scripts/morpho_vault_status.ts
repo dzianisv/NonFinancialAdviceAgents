@@ -17,7 +17,7 @@
  *
  * Usage:
  *   bun morpho_vault_status.ts <walletAddress> [--chains 1,8453] [--json]
- *   bun morpho_vault_status.ts 0x5D039ECe117073323ADE5057a516864F4c40e653
+ *   bun morpho_vault_status.ts <EVM_WALLET_1>
  *
  * Output (default): one row per held vault — chain · v1/v2 · name · listed · netAPY% · $USD · warnings ·
  * STATUS (DEAD/ok), sorted by USD desc, then a FLAGGED summary ($ and count of dead/0% positions).

@@ -9,29 +9,29 @@ Each is self-contained with YAML frontmatter (`name`, `description`, `license`, 
 
 ## Quick Install (any AI agent)
 
-One command installs the full skill set from `dzianisv/backtest`:
+One command installs the full skill set from `dzianisv/NonFinancialAdviceAgents`:
 
 ```bash
 # Claude Code
-npx -y skills add dzianisv/backtest --agent claude-code
+npx -y skills add dzianisv/NonFinancialAdviceAgents --agent claude-code
 
 # opencode
-npx -y skills add dzianisv/backtest --agent opencode
+npx -y skills add dzianisv/NonFinancialAdviceAgents --agent opencode
 
 # hermes-agent
-npx -y skills add dzianisv/backtest --agent hermes-agent
+npx -y skills add dzianisv/NonFinancialAdviceAgents --agent hermes-agent
 
 # openclaw  (with script files — required for watch.py / ledger.py)
-npx --yes skills add dzianisv/backtest \
+npx --yes skills add dzianisv/NonFinancialAdviceAgents \
   --agent openclaw --yes --copy --dangerously-accept-openclaw-risks
 ```
 
 Or install individual skills by adding `--skill <name>`:
 ```bash
-npx -y skills add dzianisv/backtest --skill analyse-smartmoney-13f --agent claude-code
-npx -y skills add dzianisv/backtest --skill analyse-smartmoney-13d --agent claude-code
-npx -y skills add dzianisv/backtest --skill analyse-smartmoney-ptr --agent opencode
-npx -y skills add dzianisv/backtest --skill analyse-smartmoney-form4 --agent claude-code
+npx -y skills add dzianisv/NonFinancialAdviceAgents --skill analyse-smartmoney-13f --agent claude-code
+npx -y skills add dzianisv/NonFinancialAdviceAgents --skill analyse-smartmoney-13d --agent claude-code
+npx -y skills add dzianisv/NonFinancialAdviceAgents --skill analyse-smartmoney-ptr --agent opencode
+npx -y skills add dzianisv/NonFinancialAdviceAgents --skill analyse-smartmoney-form4 --agent claude-code
 ```
 
 > The `skills` npm package (v1.5+) supports all agents above. If `npx` isn't available, install once:
@@ -41,10 +41,10 @@ npx -y skills add dzianisv/backtest --skill analyse-smartmoney-form4 --agent cla
 
 ```bash
 # Install individual skills by raw URL
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/analyse-smartmoney-13f/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/analyse-smartmoney-ptr/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/stocks-trend-screener/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/hedge-fund-manager/SKILL.md
+hermes skills install https://raw.githubusercontent.com/dzianisv/NonFinancialAdviceAgents/main/.agents/skills/analyse-smartmoney-13f/SKILL.md
+hermes skills install https://raw.githubusercontent.com/dzianisv/NonFinancialAdviceAgents/main/.agents/skills/analyse-smartmoney-ptr/SKILL.md
+hermes skills install https://raw.githubusercontent.com/dzianisv/NonFinancialAdviceAgents/main/.agents/skills/stocks-trend-screener/SKILL.md
+hermes skills install https://raw.githubusercontent.com/dzianisv/NonFinancialAdviceAgents/main/.agents/skills/hedge-fund-manager/SKILL.md
 ```
 
 ### Setup prompt (all agents)
@@ -202,7 +202,7 @@ USER QUESTION + PORTFOLIO + DATE
 
 ### 3. crypto-advisor (the crypto desk orchestrator)
 
-Routes any crypto buy/sell/allocation question through the right sub-skills. Orchestrates the analyse-* seats (onchain/macro/sentiment/defi/smartmoney) internally — do NOT run those seats separately in parallel (redundant).
+Routes any crypto buy/sell/allocation question through the right sub-skills. Orchestrates the analyse-* seats (onchain/macro/sentiment/defi/smartmoney) internally — do NOT run those seats separately in parallel (redundant). Do NOT route crypto through stock-only Lynch or Weinstein frameworks.
 
 ```
 USER → crypto-advisor (classifier + invariant enforcer)

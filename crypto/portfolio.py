@@ -10,7 +10,7 @@ given sheet layout, the agent reads the sheet directly via `gws` and reasons ove
 Holdings load from the Google Sheet (CRYPTO_SHEET_ID) or the offline POSITIONS snapshot; APY and
 collateral are pulled live from DefiLlama and the Morpho GraphQL API at runtime.
 
-Run:   /Users/engineer/.venv/bin/python3 crypto/portfolio.py
+Run:   python3 crypto/portfolio.py
 Output: console report + crypto/report/portfolio.md + crypto/report/img/*.png
 
 Educational tooling, not financial advice. Verify against your own wallet before acting.
@@ -64,57 +64,9 @@ class Pos:
     collateral: str = field(default="", init=False)
 
 
-POSITIONS: list[Pos] = [
-    # --- clean stable yield (already done right) ---
-    Pos("Maple Syrup USDC (app)", "Ethereum", "USDC", "stable", 9005.24, dl="43641cf5-a92e-416b-bce9-27113d3c0db6"),
-    Pos("Maple Syrup USDC (CB)",  "Ethereum", "USDC", "stable", 8269.00, dl="43641cf5-a92e-416b-bce9-27113d3c0db6"),
-    # --- IDLE Morpho USDC (audit: genuinely ~0%, verify addresses!) ---
-    Pos("Seamless USDC @ Morpho",   "Base", "USDC", "stable", 37770.00, msym="smUSDC", note="21% of book; verify not deprecated cp-smUSDC"),
-    Pos("Extrafi XLend USDC @ Morpho","Base","USDC","stable", 10000.00, msym="exmUSDC"),
-    Pos("Universal USDC @ Morpho L3","Base","USDC","stable", 10000.00, msym="uUSDC"),
-    Pos("Universal USDC @ Morpho",  "Base", "USDC", "stable",  4093.65, msym="uUSDC"),
-    Pos("Re7 eUSD @ Morpho",        "Base", "eUSD", "stable",  2805.96, apy=1.28, note="tracked vault may be empty/deprecated"),
-    Pos("R7 USDe @ Morpho",         "Base", "USDe", "stable",  6148.84, apy=1.28, note="USDe = synthetic dollar"),
-    # --- sub-frontier stables ---
-    Pos("save.finance USDC", "Solana", "USDC", "stable", 16307.00, dl="dde4c16c-72cd-43d1-9c2e-4d3a7f5b8a91", apy=2.2),
-    Pos("Woo.Fi USDC vault", "Avalanche","USDC","stable", 2054.00, apy=2.54),
-    Pos("sUSDe @ ethena.fi", "Ethereum","USDe","stable", 2887.00, apy=3.77, note="synthetic dollar"),
-    Pos("jup.ag USDC LP",    "Solana","USDC","stable", 1237.00, apy=5.07, note="sheet said 0.09% — tracking error"),
-    Pos("Telegram Wallet USDT","TON","USDT","stable", 66.00, apy=4.0),
-    # --- idle raw stables (zero yield, sweep) ---
-    Pos("Hyperliquid USDC idle","Hyperliquid","USDC","stable", 5676.28, apy=0.0),
-    Pos("USDC idle (Solana)",  "Solana","USDC","stable", 4000.00, apy=0.0),
-    Pos("DeFi.app USDC idle",  "Base","USDC","stable", 1000.00, apy=0.0),
-    Pos("USDC @ Asterdex idle","Asterdex","USDC","stable", 964.17, apy=0.0),
-    # --- satellite / high-risk yield ---
-    Pos("Avantis LP USDC", "Base","USDC","satellite", 1000.00, apy=11.0, note="perp-LP: you are the house; real but tail-risk"),
-    Pos("HLP @ Hyperliquid","Hyperliquid","USDC","satellite", 5000.00, apy=0.0, note="market-maker vault; JELLY tail risk"),
-    Pos("SOL farm @ lighter.xyz","Ethereum","USDC","satellite", 608.56, apy=0.0, note="48% sheet = airdrop/points, not income"),
-    # --- TON perp-LP (audit: exit — counterparty to leveraged traders) ---
-    Pos("USDT-SLPT @ Storm","TON","USDT","satellite", 8876.82, apy=6.68, note="EXIT: perp-LP counterparty risk"),
-    Pos("TON-SLP @ Storm","TON","TON","directional", 8520.00, apy=5.53, note="EXIT: perp-LP + TON beta"),
-    Pos("TON-USDT @ DeDust","TON","USDT","satellite", 6382.82, apy=0.01, note="EXIT: IL with ~0 yield"),
-    Pos("TON wallet","TON","TON","directional", 140.58, apy=0.0),
-    # --- blue-chip directional (keep) ---
-    Pos("stETH","Ethereum","ETH","eth", 3141.04, apy=2.73),
-    Pos("cbETH","Ethereum","ETH","eth", 233.24, apy=2.94),
-    Pos("fragSOL","Solana","SOL","sol", 3935.32, apy=5.5, note="sheet 0.55% = tracking error; LST ~5.5%"),
-    Pos("SOL @ Hyperliquid","Hyperliquid","SOL","sol", 1489.69, apy=0.0, note="prefer self-custody"),
-    Pos("PAXG (gold)","Ethereum","gold","gold", 4359.00, apy=0.0, note="defensive; fully reserved"),
-    # --- speculative / high-vol directional (trim/exit) ---
-    Pos("HYPE @ Hyperliquid","Hyperliquid","HYPE","directional", 5174.77, apy=0.0, note="TRIM: ATH, ~100x rev, unlocks"),
-    Pos("ASTER @ Asterdex","Asterdex","ASTER","directional", 3546.73, apy=0.0, note="EXIT: speculative, 8-mo-old venue"),
-    Pos("LINEA","Ethereum","LINEA","directional", 997.28, apy=0.0),
-    Pos("JUP / USDS","Solana","JUP","directional", 668.43, apy=0.0),
-    Pos("STRK","Ethereum","STRK","directional", 485.77, apy=0.0),
-    Pos("LINEA @ Asterdex","Asterdex","LINEA","directional", 102.81, apy=0.0),
-    Pos("TRUMP @ Hyperliquid","Hyperliquid","TRUMP","directional", 104.12, apy=0.0, note="meme"),
-    # --- dust (sweep) ---
-    Pos("solana dust","Base","SOL","directional", 63.90, apy=0.0),
-    Pos("avalanche dust","Base","AVAX","directional", 11.52, apy=0.0),
-    Pos("POL","Ethereum","POL","directional", 9.39, apy=0.0),
-    Pos("OP","Optimism","OP","directional", 8.65, apy=0.0),
-]
+# Personal holdings must never be committed. Load from the Google Sheet
+# (CRYPTO_SHEET_ID) or a gitignored crypto/positions.json snapshot.
+POSITIONS: list[Pos] = []
 
 
 # ---------------------------------------------------------------------------
@@ -137,16 +89,20 @@ def fetch_defillama():
 
 def fetch_morpho():
     """Return ({lower(addr): rec}, {lower(symbol): rec}) for chains 1 + 8453.
-    rec = {apy, col, tvl}. Symbol index keeps the highest-TVL vault per symbol."""
-    q = ('{ vaults(first:600, where:{chainId_in:[1,8453]}) { items { address symbol '
+    rec = {apy, col, tvl}. Includes MetaMorpho v1 and vault v2.
+    GraphQL is deprecated (removal 2027-01-31); address lookup should prefer
+    crypto/morpho_vaults.py REST. Symbol index keeps the highest-TVL vault per symbol."""
+    q = ('{ vaults(first:600, where:{chainId_in:[1,8453]}) { items { address symbol name '
          'state { netApy totalAssetsUsd allocation { supplyAssetsUsd '
-         'market { collateralAsset { symbol } } } } } } }')
+         'market { collateralAsset { symbol } } } } } } '
+         'vaultV2s(first:600, where:{chainId_in:[1,8453]}) { items { address name listed netApy } } }')
     by_addr, by_sym = {}, {}
     try:
         body = json.dumps({"query": q}).encode()
         data = _get("https://api.morpho.org/graphql", data=body,
                     headers={"Content-Type": "application/json"})
-        for v in data["data"]["vaults"]["items"]:
+        payload = data.get("data") or {}
+        for v in (payload.get("vaults") or {}).get("items") or []:
             st = v.get("state") or {}
             tot = st.get("totalAssetsUsd") or 0
             allocs = sorted((a for a in (st.get("allocation") or [])
@@ -156,9 +112,17 @@ def fetch_morpho():
                             for a in allocs[:3]) if tot else "idle"
             rec = {"apy": (st.get("netApy") or 0) * 100, "col": col or "idle", "tvl": tot}
             by_addr[(v.get("address") or "").lower()] = rec
-            sym = (v.get("symbol") or "").lower()
+            sym = (v.get("symbol") or v.get("name") or "").lower()
             if sym and rec["tvl"] >= by_sym.get(sym, {}).get("tvl", -1):
                 by_sym[sym] = rec
+        for v in (payload.get("vaultV2s") or {}).get("items") or []:
+            rec = {"apy": (v.get("netApy") or 0) * 100, "col": "v2", "tvl": 0}
+            addr = (v.get("address") or "").lower()
+            if addr:
+                by_addr[addr] = rec
+            name = (v.get("name") or "").lower()
+            if name:
+                by_sym[name] = rec
     except Exception as e:
         print(f"  ! Morpho fetch failed ({e}); using manual APYs", file=sys.stderr)
     return by_addr, by_sym
@@ -447,6 +411,13 @@ def load_positions():
             print(f"  ! sheet load failed ({e}); using offline snapshot", file=sys.stderr)
     else:
         print("  CRYPTO_SHEET_ID unset; using offline snapshot (set it to read the live book)",
+              file=sys.stderr)
+    snap = os.path.join(HERE, "positions.json")
+    if os.path.exists(snap):
+        raw = json.loads(open(snap).read())
+        return [Pos(**row) if isinstance(row, dict) else row for row in raw]
+    if not POSITIONS:
+        print("  [UNAVAILABLE] no holdings loaded — set CRYPTO_SHEET_ID or crypto/positions.json",
               file=sys.stderr)
     return POSITIONS
 

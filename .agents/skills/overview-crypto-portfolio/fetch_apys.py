@@ -3,10 +3,14 @@
 Fetch live APYs for DeFi protocols in the crypto portfolio, plus the best
 available stablecoin pools from DeFiLlama for the agent to reason about.
 No API key required. Sources:
-  - Morpho Blue: blue-api.morpho.org/graphql      (Base + ETH vaults)
+  - Morpho: api.morpho.org GraphQL v1+v2, REST /v0/vaults-v{1,2} fallback
+    (blue-api.morpho.org is the deprecated hostname; GraphQL removal 2027-01-31)
   - DeFiLlama:  yields.llama.fi/pools             (Maple Syrup, LIDO, ExtraFi XLend, Avantis + pool discovery)
   - Ethena:     ethena.fi/api/yields/...           (sUSDe staking yield)
-  - Hyperliquid: api.hyperliquid.xyz/info          (HLP vault APR via userVaultEquities)
+  - Hyperliquid: api.hyperliquid.xyz/info          (HLP vault APR; wallet from HYPERLIQUID_USER)
+
+DefiLlama lending TVL is available liquidity, not total deposits. Pair a
+Save/Kamino capacity read with api.save.finance / api.kamino.finance.
 
 Output:
   1. Live portfolio APYs (Morpho, DeFiLlama, Ethena, Hyperliquid)
@@ -16,9 +20,11 @@ Output:
 
 Usage:
   python3 fetch_apys.py
+  HYPERLIQUID_USER=<EVM_WALLET_1> python3 fetch_apys.py
 """
 
 import json
+import os
 import sys
 import urllib.request
 
@@ -44,8 +50,12 @@ MIN_TVL_M = 1
 # How many pools to show per chain
 TOP_N = 20
 
+MORPHO_GQL = "https://api.morpho.org/graphql"
+
+
 def fetch(url, method="GET", data=None, headers=None, timeout=30):
     req = urllib.request.Request(url, method=method)
+    req.add_header("User-Agent", "overview-crypto-portfolio/fetch_apys")
     if headers:
         for k, v in headers.items():
             req.add_header(k, v)
@@ -57,16 +67,24 @@ def fetch(url, method="GET", data=None, headers=None, timeout=30):
     except Exception as e:
         return {"error": str(e)}
 
+
 def morpho_apys():
-    """Query Morpho Blue GraphQL for vault APYs (Base + ETH mainnet)."""
+    """Query Morpho GraphQL for v1 + v2 vault APYs (Base + ETH mainnet)."""
     query = {
-        "query": "{ vaults(first:1000, where:{chainId_in:[1,8453]}) { items { name chain { id } address state { netApy } } } }"
+        "query": """{
+          vaults(first:1000, where:{chainId_in:[1,8453]}) {
+            items { name chain { id } address state { netApy } }
+          }
+          vaultV2s(first:1000, where:{chainId_in:[1,8453]}) {
+            items { name chain { id } address listed netApy }
+          }
+        }"""
     }
     result = fetch(
-        "https://blue-api.morpho.org/graphql",
+        MORPHO_GQL,
         method="POST",
         data=query,
-        headers={"Content-Type": "application/json"}
+        headers={"Content-Type": "application/json"},
     )
     if "error" in result or "data" not in result:
         return {"error": result.get("error", "unknown")}
@@ -77,17 +95,36 @@ def morpho_apys():
         "universal usdc": "morpho_universal_usdc_base",
         "morpho eusd": "morpho_eusd_base",
         "gauntlet eusd core": "morpho_eusd_eth",
+        "steakhouse usdc": "morpho_steakhouse_usdc",
+        "steakhouse prime": "morpho_steakhouse_prime",
+        "gauntlet usdc prime": "morpho_gauntlet_usdc_prime",
     }
     out = {}
-    for v in result["data"]["vaults"]["items"]:
-        name_lower = v["name"].lower().strip()
-        state = v.get("state") or {}
-        raw_apy = state.get("netApy")  # None = missing data; 0.0 = genuinely idle
-        for pattern, key in name_map.items():
-            if pattern in name_lower:
-                out[key] = None if raw_apy is None else round(raw_apy * 100, 2)
-                break
+
+    def _ingest(items, apy_from_state):
+        for v in items or []:
+            name_lower = (v.get("name") or "").lower().strip()
+            if apy_from_state:
+                raw_apy = (v.get("state") or {}).get("netApy")
+            else:
+                raw_apy = v.get("netApy")
+            for pattern, key in name_map.items():
+                if pattern in name_lower:
+                    # Morpho netApy is a decimal fraction (0.045 = 4.5%). Reject insane
+                    # prints (>100%) from deprecated lookalike vaults that share a name.
+                    if raw_apy is not None and raw_apy > 1.0:
+                        continue
+                    new_val = None if raw_apy is None else round(raw_apy * 100, 2)
+                    # Prefer a listed / non-null print; don't overwrite a live match with idle 0.
+                    if key not in out or (out[key] in (None, 0.0) and new_val):
+                        out[key] = new_val
+                    break
+
+    data = result["data"]
+    _ingest((data.get("vaults") or {}).get("items"), apy_from_state=True)
+    _ingest((data.get("vaultV2s") or {}).get("items"), apy_from_state=False)
     return out
+
 
 def defi_llama_apys():
     """Single DeFiLlama fetch for portfolio APYs + pool discovery data."""
@@ -143,6 +180,7 @@ def defi_llama_apys():
 
     return portfolio_apys, all_pools
 
+
 def ethena_apy():
     """Fetch Ethena sUSDe staking yield."""
     result = fetch("https://ethena.fi/api/yields/protocol-and-staking-yield")
@@ -154,13 +192,14 @@ def ethena_apy():
         return {"error": "stakingYield.value missing in API response"}
     return {"ethena_susde": round(value, 2)}
 
+
 def hyperliquid_vault_apr(user_addr, vault_addr=None):
     """Fetch Hyperliquid HLP vault APR for a given user address."""
     equities = fetch(
         "https://api.hyperliquid.xyz/info",
         method="POST",
         data={"type": "userVaultEquities", "user": user_addr},
-        headers={"Content-Type": "application/json"}
+        headers={"Content-Type": "application/json"},
     )
     if "error" in equities or not isinstance(equities, list) or not equities:
         return {"error": f"no vault equities for {user_addr}"}
@@ -173,13 +212,14 @@ def hyperliquid_vault_apr(user_addr, vault_addr=None):
         "https://api.hyperliquid.xyz/info",
         method="POST",
         data={"type": "vaultDetails", "vaultAddress": target},
-        headers={"Content-Type": "application/json"}
+        headers={"Content-Type": "application/json"},
     )
     if "error" in details or "apr" not in details:
         return {"error": f"no APR for vault {target}"}
 
     apr_pct = round((details["apr"] or 0) * 100, 2)
     return {"hyperliquid_hlp_vault": apr_pct, "_vault_name": details.get("name", target)}
+
 
 def print_apy_section(results):
     """Print the LIVE APYs section."""
@@ -197,15 +237,18 @@ def print_apy_section(results):
         else:
             print(f"  {label}: {v}%")
 
+
 def print_pools_section(all_pools):
     """Print available pools tables for Base and Ethereum, top N each, sorted by APY desc."""
     for chain_name in ["Base", "Ethereum"]:
         chain_pools = sorted(
             [p for p in all_pools if p["chain"] == chain_name],
-            key=lambda x: -x["apy"]
+            key=lambda x: -x["apy"],
         )[:TOP_N]
 
         print(f"\n--- AVAILABLE POOLS ({chain_name}) ---")
+        print("  NOTE: DefiLlama tvlUsd on LENDING reserves is available liquidity,")
+        print("  not total deposits. Confirm capacity on the protocol API before sizing.")
         if not chain_pools:
             print("  [NONE — DeFiLlama unavailable or no matching pools]")
             continue
@@ -217,16 +260,17 @@ def print_pools_section(all_pools):
             sym = p["symbol"] + meta
             print(f"{i:<5}  {p['apy']:>6.2f}%  {p['project']:<25}  {sym:<18}  {p['tvl_m']:>7.1f}  {p['url']}")
 
+
 def main():
     results = {"sources": {}}
 
-    print("Fetching Morpho Blue vaults...", file=sys.stderr, flush=True)
+    print("Fetching Morpho vaults (v1+v2)...", file=sys.stderr, flush=True)
     morpho = morpho_apys()
     if "error" in morpho:
         results["sources"]["morpho"] = f"[UNAVAILABLE: {morpho['error']}]"
     else:
         results.update(morpho)
-        results["sources"]["morpho"] = "blue-api.morpho.org/graphql"
+        results["sources"]["morpho"] = "api.morpho.org/graphql (v1 vaults + v2 vaultV2s; REST /v0/vaults-v2 for address lookup)"
 
     print("Fetching DeFiLlama (Maple/LIDO/ExtraFi/Avantis + pool discovery)...", file=sys.stderr, flush=True)
     llama_apys, all_pools = defi_llama_apys()
@@ -235,7 +279,10 @@ def main():
         all_pools = []
     else:
         results.update(llama_apys)
-        results["sources"]["defi_llama"] = f"yields.llama.fi/pools ({len(all_pools)} trusted pools indexed)"
+        results["sources"]["defi_llama"] = (
+            f"yields.llama.fi/pools ({len(all_pools)} trusted pools indexed; "
+            "lending TVL = available liquidity, not total deposits)"
+        )
 
     print("Fetching Ethena sUSDe...", file=sys.stderr, flush=True)
     ethena = ethena_apy()
@@ -245,15 +292,20 @@ def main():
         results.update(ethena)
         results["sources"]["ethena"] = "ethena.fi/api/yields"
 
-    print("Fetching Hyperliquid HLP vault (L3)...", file=sys.stderr, flush=True)
-    hlp = hyperliquid_vault_apr("0x5d039ece117073323ade5057a516864f4c40e653")
-    if "error" in hlp:
+    hl_user = os.environ.get("HYPERLIQUID_USER", "").strip()
+    if not hl_user:
         results["hyperliquid_hlp_vault"] = None
-        results["sources"]["hyperliquid"] = f"[UNAVAILABLE: {hlp['error']}]"
+        results["sources"]["hyperliquid"] = "[UNAVAILABLE: set HYPERLIQUID_USER to an EVM wallet]"
     else:
-        results["hyperliquid_hlp_vault"] = hlp["hyperliquid_hlp_vault"]
-        results["_hyperliquid_vault_name"] = hlp.get("_vault_name", "")
-        results["sources"]["hyperliquid"] = f"api.hyperliquid.xyz ({hlp.get('_vault_name', '')})"
+        print("Fetching Hyperliquid HLP vault...", file=sys.stderr, flush=True)
+        hlp = hyperliquid_vault_apr(hl_user)
+        if "error" in hlp:
+            results["hyperliquid_hlp_vault"] = None
+            results["sources"]["hyperliquid"] = f"[UNAVAILABLE: {hlp['error']}]"
+        else:
+            results["hyperliquid_hlp_vault"] = hlp["hyperliquid_hlp_vault"]
+            results["_hyperliquid_vault_name"] = hlp.get("_vault_name", "")
+            results["sources"]["hyperliquid"] = f"api.hyperliquid.xyz ({hlp.get('_vault_name', '')})"
 
     print_apy_section(results)
     print_pools_section(all_pools)
@@ -261,6 +313,7 @@ def main():
     print("\n--- SOURCES ---")
     for k, v in results["sources"].items():
         print(f"  {k}: {v}")
+
 
 if __name__ == "__main__":
     main()

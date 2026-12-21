@@ -12,10 +12,9 @@ description: >
 license: MIT
 compatibility: >
   Needs a browser session (claude-in-chrome / chrome-use) for debank.com, plus network
-  access to api.zerion.io (key required), backend.swap.coffee + tokens.swap.coffee
-  (public, ~1 req/s), tonapi.io, api.hyperliquid.xyz, lite-api.jup.ag, api.mainnet-beta.solana.com
-  and api.solend.fi (all public, no key). Python 3 with `requests` + `PyYAML` + `base58`
-  (venv: /Users/engineer/.venv).
+  access to api.zerion.io (key required — keyless calls return 402), backend.swap.coffee + tokens.swap.coffee
+  (public, ~1 req/s), tonapi.io, api.hyperliquid.xyz, lite-api.jup.ag (price v3), api.mainnet-beta.solana.com
+  and api.save.finance / api.solend.fi (all public, no key). Python 3 with `requests` + `PyYAML` + `base58`.
 metadata:
   author: engineer
   version: "2.1"
@@ -28,7 +27,7 @@ Read-only snapshot of the investor's whole DeFi book, one normalized row per pos
 
 **Hierarchy (owner's decision, 2026-07): DeBank owns COMPLETENESS for EVM; per-venue APIs
 own VALUATION where they exist; the Zerion pipeline is the automated cross-check.** Zerion
-missed Hyperliquid (~$21k) and Lighter ($584, DeBank-only); DeBank's per-venue adapters have
+missed Hyperliquid and Lighter (DeBank-only); DeBank's per-venue adapters have
 the widest EVM coverage, so the browser read is the primary position list, not the verifier.
 
 ## Workflow
@@ -40,15 +39,15 @@ the widest EVM coverage, so the browser read is the primary position list, not t
    is the primary EVM position list.
 2. **API pipeline cross-check + machine-readable balances.**
    ```bash
-   cd <backtest repo>
-   set -a; source .env; set +a   # provides ZERION_API_KEY (mirrored in Bitwarden 'dev')
-   /Users/engineer/.venv/bin/python3 .agents/skills/crypto-portfolio/scripts/defi_positions.py
+   cd <repo root of dzianisv/NonFinancialAdviceAgents>
+   set -a; source .env; set +a   # provides ZERION_API_KEY — keyless Zerion returns 402
+   python3 .agents/skills/crypto-portfolio/scripts/defi_positions.py
    ```
    Outputs to `.cache/crypto-portfolio/` (overwritten each run): `defi_positions.csv` +
    `defi_positions_totals.json` (per-wallet totals pre-dust-filter, honest against raw
    sources). Reconcile per-wallet totals against DeBank: ≤3% is price drift, ignore. A
    protocol present on DeBank but absent from the API read is a COVERAGE GAP — flag it
-   (standing example: Lighter on L3 ≈ $584). Wire a module (like `hyperliquid_positions.py`)
+   (standing example: Lighter on a DeBank-only wallet). Wire a module (like `hyperliquid_positions.py`)
    or list it under Known gaps with its DeBank value.
 3. **Non-EVM stays API-primary.** TON = swap.coffee (DeBank has no TON coverage). Solana =
    Zerion (DeBank Solana coverage is partial).
@@ -67,21 +66,22 @@ Per-wallet modules are runnable standalone for debugging:
 | Chain / venue | Completeness (position list) | Valuation / machine-readable | Why |
 |---|---|---|---|
 | EVM wallets + protocols | **DeBank browser read** (`debank.com/profile/<addr>`) | Zerion `GET /v1/wallets/{addr}/positions/` (Basic auth: key as username, `filter[positions]=no_filter`) — cross-check | DeBank's adapters cover venues Zerion doesn't (Lighter, HL listing) |
-| Solana | Zerion (same endpoint; `filter[positions]` unsupported) | + Jupiter `lite-api.jup.ag/price/v2` for tokens Zerion returns unpriced (fragSOL, jlUSDS); + `solend_positions.py` (raw Solana RPC `getProgramAccounts` + `api.solend.fi/v1/reserves`) for Save/Solend obligation deposits, invisible to both Zerion and Solscan | DeBank Solana coverage is partial |
+| Solana | Zerion (same endpoint; `filter[positions]` unsupported; **API key required**, keyless = 402) | + Jupiter `lite-api.jup.ag/price/v3` (v2 is 404) with DefiLlama coins fallback for tokens Zerion returns unpriced; + `solend_positions.py` (raw Solana RPC `getProgramAccounts` + `api.save.finance/v1/reserves/`, fallback `api.solend.fi`) for Save/Solend obligation deposits, invisible to both Zerion and Solscan | DeBank Solana coverage is partial. DefiLlama Save TVL is available liquidity only — confirm total deposits on the Save API. |
 | TON | swap.coffee: `backend.swap.coffee/v1/ton/wallet/{addr}/balance` + `tokens.swap.coffee/api/v3/accounts/{addr}/jettons` | same (jettons carry `market_stats.price_usd`) | DeBank has no TON; TON DeFi is held as receipt jettons, so jettons ARE the position list |
-| Hyperliquid | DeBank lists it (and the investor names it) | HL info API `POST api.hyperliquid.xyz/info` (`spotClearinghouseState`, `clearinghouseState`, `userVaultEquities`, marks from `metaAndAssetCtxs`) | Zerion can't see HL at all (~$21k); DeBank misprices its illiquid spot |
-| AsterDEX | **invisible to BOTH DeBank and Zerion** (off-chain engine, no adapter; verified 2026-07-08) | Aster V3 futures API `GET fapi.asterdex.com/fapi/v3/{balance,positionRisk}`, EIP-712-signed | **Automated module still DISABLED**: no `asterdex:` flag in `wallets.yaml`, no `ASTER_*` creds — and even if enabled, the L3 account has privacy mode ON, which blocks the keyless-style V3 read the module expects. To activate: mint the API wallet at asterdex.com/en/api-wallet, set `ASTER_USER`/`ASTER_SIGNER`/`ASTER_SIGNER_PRIVATE_KEY` in `.env` (key can TRADE — hot), flag the wallet `asterdex: true`. Module skips with a warning when creds absent. **3 rows now on the sheet as a MANUAL/static snapshot** (L3: ASTER $3,322.32, USDC $964.17, LINEA $83.16 — user-provided 2026-07-10, qty n/a for ASTER/LINEA since only USD value was given) — same carry-forward treatment as Lighter, see Known gaps |
+| Hyperliquid | DeBank lists it (and the investor names it) | HL info API `POST api.hyperliquid.xyz/info` (`spotClearinghouseState`, `clearinghouseState`, `userVaultEquities`, marks from `metaAndAssetCtxs`) | Zerion can't see HL at all; DeBank misprices its illiquid spot |
+| AsterDEX | **invisible to BOTH DeBank and Zerion** (off-chain engine, no adapter; verified 2026-07-08) | Aster V3 futures API `GET fapi.asterdex.com/fapi/v3/{balance,positionRisk}`, EIP-712-signed | **Automated module still DISABLED** unless `asterdex:` is flagged in the gitignored `wallets.yaml` and `ASTER_*` creds are set. Privacy-mode accounts block the keyless-style V3 read. To activate: mint the API wallet at asterdex.com/en/api-wallet, set `ASTER_USER`/`ASTER_SIGNER`/`ASTER_SIGNER_PRIVATE_KEY` in `.env` (key can TRADE — hot), flag the wallet `asterdex: true`. Module skips with a warning when creds absent. Manual sheet rows stay carry-forward until the live module is enabled — see Known gaps |
 
-Wallet registry: `.cache/crypto-portfolio/wallets.yaml` — labels match the DeFi tab of the
-Portfolio Google Sheet (`1aunLbpNGo85WqrMHiIsy6nFUija4Lnjot-rIhE-pGU8`).
+Wallet registry: gitignored `.cache/crypto-portfolio/wallets.yaml` (copy from
+`.agents/skills/crypto-portfolio/wallets.example.yaml`). Labels match the DeFi tab of the
+investor's portfolio Google Sheet (`$CRYPTO_SHEET_ID`). Never commit wallet addresses.
 
 ## Data-integrity rules for the API pipeline (each one earned by a real corruption)
 
 1. **Zerion is eventually-consistent** — the same request seconds apart returns different
    position sets (rewards flicker). Every wallet is fetched twice and unioned by position id.
 2. **Receipt-token double count** — with `no_filter` Zerion may return the protocol position
-   AND its wallet receipt token (Maple deposit + syrupUSDC = same money, observed +$9.2k
-   phantom). Known receipts (`RECEIPT_TOKENS` in `zerion_positions.py`) are dropped when the
+   AND its wallet receipt token (Maple deposit + syrupUSDC = same money, a phantom double
+   count). Known receipts (`RECEIPT_TOKENS` in `zerion_positions.py`) are dropped when the
    protocol position is present, relabeled to their protocol when it is not.
 3. **swap.coffee jetton prices can be stale on thin receipt tokens** (USDT-SLP quoted +8% vs
    TONAPI). Every jetton price is cross-checked against TONAPI; >5% divergence → TONAPI price
@@ -89,7 +89,7 @@ Portfolio Google Sheet (`1aunLbpNGo85WqrMHiIsy6nFUija4Lnjot-rIhE-pGU8`).
 4. **HL spot tokens without a perp oracle fall back to their own HL spot-pair mark**
    (flagged in Note as spot-priced, more slippage risk than perp-quoted). Stables at $1,
    perp-listed tokens off perp marks. Only a token with no price anywhere (neither perp nor
-   spot) is valued $0. Fixed 2026-07-10: a real, moderate position (UPUMP, ~$644 on L1) was
+   spot) is valued $0. Fixed 2026-07-10: a real, moderate position (UPUMP on an EVM wallet) was
    being silently zeroed by the old blanket "no perp oracle = $0" rule. The fallback itself
    has one sharp edge, caught by testing against live balances before shipping: HL's
    `spotMetaAndAssetCtxs` returns `ctxs` indexed by each pair's `index` field, NOT by its
@@ -153,23 +153,18 @@ of sync with the real repo more than once, so it was retired 2026-07-09 — clon
 
 ## Known gaps (state them, don't hide them)
 
-- **Lighter** (zkSync perp DEX): no public read API wired up — its deposits (~$595 on L3,
-  negligible <$0.01 dust on B3, 2026-07-10) are visible ONLY on DeBank; the browser read
+- **Lighter** (zkSync perp DEX): no public read API wired up — deposits are visible ONLY on DeBank; the browser read
   (step 1) is currently the only way to read it. Lighter does have a public read endpoint
   (`GET mainnet.zklighter.elliot.ai/api/v1/account?by=l1_address&value=<addr>`) but its
   cross-margin accounting (separate `available_balance`/`collateral`/per-position
   `cross_initial_margin_requirement` fields whose exact relationship to "how much is really
   the investor's money" isn't fully pinned down) risks a wrong auto-computed total worse than
   a manual, DeBank-verified carry-forward — don't wire it up until that's resolved.
-- **AsterDEX (L3, added 2026-07-10):** `aster_positions.py` exists and would auto-fetch via
-  the V3 futures API, but the L3 account has privacy mode enabled, which blocks the keyless
-  read the module relies on (no `asterdex:` flag/creds wired either — see Source map). 3 rows
-  carried forward as a MANUAL, user-provided snapshot: ASTER $3,322.32, USDC $964.17 (balance
-  = value, 1:1), LINEA $83.16 — ASTER/LINEA quantities were not provided (value-only, `n/a` in
-  the Balance column rather than a guessed token count). Re-verify and refresh by hand each
-  snapshot until privacy mode is disabled or the module is adapted to read a privacy-enabled
-  account. Do not confuse with the unrelated Hyperliquid `ASTER/USDC (Long 3x)` perp row on
-  L1 — that's a leveraged position on the ASTER token, not an AsterDEX-venue balance.
+- **AsterDEX:** `aster_positions.py` exists and would auto-fetch via the V3 futures API, but
+  privacy-mode accounts block the keyless read the module relies on (no `asterdex:` flag/creds
+  wired unless the investor enables them — see Source map). Manual sheet rows stay
+  carry-forward until privacy mode is disabled or the module is adapted. Do not confuse a
+  Hyperliquid ASTER perp with an AsterDEX-venue balance.
 - swap.coffee staking balances endpoint needs a TON-proof header (wallet signature) — liquid
   staking read that way is out; staked TON appears only if held as a receipt jetton.
 - Perp rows report **margin** as the position value (matches the sheet convention), with
@@ -199,9 +194,10 @@ of sync with the real repo more than once, so it was retired 2026-07-09 — clon
   Automated 2026-07-10 via `solend_positions.py`: `getProgramAccounts` memcmp-filtered on the
   Obligation account's `owner` field (offset 42) finds every obligation for a wallet with no
   address to derive up front; byte layout transcribed from `solendprotocol/solend-sdk`
-  (`src/state/obligation.ts`); value computed live from `api.solend.fi/v1/reserves`'
+  (`src/state/obligation.ts`); value computed live from Save reserves
+  (`api.save.finance/v1/reserves/?ids=...`, fallback `api.solend.fi`)
   `cTokenExchangeRate` + oracle `marketPrice`, never from the obligation's own cached
   (frequently-stale) `marketValue` field. Wired into `defi_positions.py` for every `solana`
   wallet unconditionally — empty obligations just decode to zero rows, no per-wallet flag
-  needed. Confirmed materially correct: $16,648.23 live vs. $16,647.74 prior manual figure
-  (the ~$0.50 gap is ~2 weeks of accrued interest, not error).
+  needed. **DefiLlama Save TVL is available liquidity, not total deposits** (example:
+  Save USDC ~$4.3M available vs ~$17.8M deposits) — size capacity off the Save API.

@@ -27,7 +27,7 @@
  *
  * Examples:
  *   bun portfolio_cache.ts wallets
- *   bun portfolio_cache.ts latest 0x5D039ECe117073323ADE5057a516864F4c40e653
+ *   bun portfolio_cache.ts latest <EVM_WALLET_1>
  *   echo '[{"snapshot_date":"2026-06-24","address":"0xabc","chain":"Base","protocol":"Morpho","position_type":"Yield","symbol":"USDC","usd_value":"29384"}]' | bun portfolio_cache.ts append -
  */
 import { existsSync, readFileSync, appendFileSync, writeFileSync } from "node:fs";

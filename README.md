@@ -10,10 +10,13 @@ The agent proposes; the human approves every order. Recommend-only, always.
 
 Any investing question starts at the governing `financial-advisor`
 skill in [dzianisv/skills](https://github.com/dzianisv/skills/tree/main/skills/financial-advisor),
-not in this repo. It routes to the specialists (Lynch, Weinstein,
-options, stocks-report, dip alert, credit regime) and to this repo
-for proof. The owner's `AGENTS.md` carries the standing line that
-loads it first in every chat.
+not in this repo. Equity questions route to the stock specialists
+(Lynch, Weinstein, options, stocks-report, dip alert, credit regime).
+Crypto questions route to this repo's crypto desk (`crypto-advisor`,
+`crypto-onchain-data`, `analyse-onchain`, `defi-portfolio-manager`) —
+Lynch/Weinstein are stock-only frameworks and must not be applied to
+tokens, vaults, LSTs, or perps. This repo supplies proof. The owner's
+`AGENTS.md` carries the standing line that loads it first in every chat.
 
 This repo supplies the evidence: `backtests/hypotheses.md` is the
 canonical ledger (one row per hypothesis, PASS/FAIL/UNTESTED), and

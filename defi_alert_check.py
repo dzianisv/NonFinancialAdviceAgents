@@ -6,7 +6,7 @@ Covers the 5 scenarios from usr-retro.md:
   2. lostAssets > 0 on any Morpho vault
   3. Utilization > 90%
   4. Vault deprecated / whitelist removed
-  5. Vault APY < T-bill (DGS3MO) - 0.5% for 3 consecutive days
+  5. Vault APY < T-bill (Treasury.gov 3 Mo; FRED DGS3MO fallback) - 0.5% for 3 consecutive days
 
 Usage:
   python defi_alert_check.py                  # check all vaults, alert via Telegram
@@ -17,7 +17,7 @@ Env vars:
   TELEGRAM_CHAT_ID    — your Telegram user/chat ID
   ETH_RPC_URL         — Ethereum mainnet RPC (e.g. Infura/Alchemy)
   BASE_RPC_URL        — Base mainnet RPC
-  FRED_API_KEY        — free key from fredaccount.stlouisfed.org/apikeys (optional, CSV fallback)
+  FRED_API_KEY        — optional FRED fallback if Treasury.gov is unreachable
 """
 from __future__ import annotations
 import os, sys, json, argparse, datetime
@@ -63,12 +63,19 @@ def _morpho_query(query: str, variables: dict | None = None) -> dict:
         timeout=20,
     )
     r.raise_for_status()
-    return r.json()["data"]
+    payload = r.json()
+    return payload.get("data") or {}
 
 
 def get_vault_data(address: str, chain_id: int) -> dict:
-    """Fetch APY, utilization, listing status, and market collateral/oracle per vault."""
-    q = """
+    """Fetch APY, utilization, listing status, and market collateral/oracle per vault.
+
+    Tries MetaMorpho v1 first, then vault v2 (v1 vaultByAddress returns NOT_FOUND
+    for v2 vaults such as Steakhouse / Gauntlet Prime). REST fallback:
+    GET /v0/vaults-v2/{chain}:{addr} then /v0/vaults-v1/{chain}:{addr}.
+    GraphQL is deprecated (removal 2027-01-31).
+    """
+    q_v1 = """
     query GetVault($addr: String!, $chainId: Int!) {
       vaultByAddress(address: $addr, chainId: $chainId) {
         address name
@@ -88,8 +95,60 @@ def get_vault_data(address: str, chain_id: int) -> dict:
       }
     }
     """
-    data = _morpho_query(q, {"addr": address, "chainId": chain_id})
-    return data.get("vaultByAddress") or {}
+    try:
+        data = _morpho_query(q_v1, {"addr": address, "chainId": chain_id})
+        v1 = data.get("vaultByAddress") or {}
+        if v1:
+            return v1
+    except Exception as e:
+        print(f"  [warn] Morpho v1 lookup failed for {address}: {e}")
+
+    q_v2 = """
+    query GetVaultV2($addr: String!, $chainId: Int!) {
+      vaultV2ByAddress(address: $addr, chainId: $chainId) {
+        address name listed netApy
+      }
+    }
+    """
+    try:
+        data = _morpho_query(q_v2, {"addr": address, "chainId": chain_id})
+        v2 = data.get("vaultV2ByAddress") or {}
+        if v2:
+            return {
+                "address": v2.get("address") or address,
+                "name": v2.get("name"),
+                "listed": v2.get("listed"),
+                "asset": {},
+                "state": {"netApy": v2.get("netApy"), "totalAssetsUsd": None, "allocation": []},
+            }
+    except Exception as e:
+        print(f"  [warn] Morpho v2 lookup failed for {address}: {e}")
+
+    for kind in ("v2", "v1"):
+        try:
+            r = requests.get(
+                f"https://api.morpho.org/v0/vaults-{kind}/{chain_id}:{address}",
+                timeout=20,
+            )
+            if r.status_code == 404:
+                continue
+            r.raise_for_status()
+            raw = r.json().get("data") or r.json()
+            state = raw.get("state") or {}
+            return {
+                "address": raw.get("address") or address,
+                "name": raw.get("name"),
+                "listed": raw.get("listed"),
+                "asset": raw.get("asset") or {},
+                "state": {
+                    "netApy": raw.get("netApy") or state.get("netApy") or raw.get("avgNetApy"),
+                    "totalAssetsUsd": raw.get("totalAssetsUsd") or state.get("totalAssetsUsd"),
+                    "allocation": state.get("allocation") or [],
+                },
+            }
+        except Exception as e:
+            print(f"  [warn] Morpho REST {kind} lookup failed for {address}: {e}")
+    return {}
 
 
 def get_dex_price(chain: str, token_address: str) -> Optional[float]:
@@ -132,32 +191,19 @@ def get_oracle_price(oracle_address: str, chain: str,
 
 
 def get_tbill_rate() -> Optional[float]:
-    """FRED DGS3MO — 3-month T-bill rate. Returns fraction (e.g. 0.0427 for 4.27%)."""
-    api_key = os.environ.get("FRED_API_KEY")
+    """3-month T-bill rate. Treasury.gov daily curve first; FRED DGS3MO fallback.
+
+    Returns fraction (e.g. 0.0427 for 4.27%). FRED CSV often 403/timeouts from
+    headless boxes, so it is not the primary source.
+    """
+    sys.path.insert(0, str(Path(__file__).parent / "crypto"))
     try:
-        if api_key:
-            r = requests.get(
-                "https://api.stlouisfed.org/fred/series/observations",
-                params={"series_id": "DGS3MO", "api_key": api_key,
-                        "file_type": "json", "sort_order": "desc", "limit": 10},
-                timeout=10,
-            )
-            for obs in r.json()["observations"]:
-                if obs["value"] != ".":
-                    return float(obs["value"]) / 100
-        else:
-            # CSV fallback — no key required
-            import io, csv
-            r = requests.get(
-                "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO", timeout=10
-            )
-            rows = list(csv.DictReader(io.StringIO(r.text)))
-            for row in reversed(rows):
-                val = row.get("DGS3MO", ".")
-                if val and val != ".":
-                    return float(val) / 100
+        from tbill_rate import get_tbill_rate as _shared
+        rec = _shared()
+        if rec:
+            return rec["rate"]
     except Exception as e:
-        print(f"  [warn] FRED fetch failed: {e}")
+        print(f"  [warn] shared T-bill helper failed: {e}")
     return None
 
 
@@ -303,7 +349,7 @@ def main() -> None:
 
     state = load_state()
     tbill = get_tbill_rate()
-    print(f"T-bill (DGS3MO): {tbill:.2%}" if tbill else "T-bill: unavailable")
+    print(f"T-bill (3 Mo): {tbill:.2%}" if tbill else "T-bill: unavailable")
 
     vaults = load_vaults()
     if not vaults:

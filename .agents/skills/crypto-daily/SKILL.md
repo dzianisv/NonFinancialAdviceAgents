@@ -503,7 +503,7 @@ WARNING: LOW SCORE — consider re-running crypto-advisor with stricter guardrai
 
 For cron, add to `crontab`:
 ```
-0 9 * * * cd /Users/engineer/workspace/backtest && copilot "run /crypto-daily"
+0 9 * * * cd <repo root of dzianisv/NonFinancialAdviceAgents> && copilot "run /crypto-daily"
 ```
 
 ---

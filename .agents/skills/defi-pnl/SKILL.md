@@ -32,7 +32,7 @@ bun yield_trace.ts <wallet> --ledger [--chains base,ethereum,arbitrum,optimism] 
 Outputs a flat JSON fact table (`rows[]`). Each row is one ERC-20 transfer:
 - `direction` ("in"/"out" relative to wallet), `counterparty`, `amountFloat`, `usd`
 - `isStable` (true if token in built-in stables map), `symbol`, `tokenAddr`, `chain`
-- `counterpartyIsContract` (bool, resolved via Blockscout v2 `/api/v2/addresses/{addr}`)
+- `counterpartyIsContract` (bool, resolved via RPC `eth_getCode` — Blockscout is 403 from headless boxes)
 
 Spam tokens appear in ledger with `usd` ≈ null/zero (SPAM_REGEX match). No filtering at
 this stage — the judgment layer in Stage 2 decides relevance.
@@ -241,15 +241,17 @@ vaults or when Stage 2 returns $0 for a provably-open position.
 
 **Working keyless archive RPCs (drpc.org returned 400/500 for archive `eth_call` — do not use):**
 
-| Chain | RPC | Blockscout |
+| Chain | RPC | Token history |
 |---|---|---|
-| Base | `https://mainnet.base.org` | `https://base.blockscout.com/api` |
-| Ethereum | `https://eth.llamarpc.com` | `https://eth.blockscout.com/api` |
-| Arbitrum | `https://arb1.arbitrum.io/rpc` | `https://arbitrum.blockscout.com/api` |
-| Optimism | `https://mainnet.optimism.io` | `https://optimism.blockscout.com/api` |
+| Base | `https://mainnet.base.org` | Routescan etherscan-compat, then RPC `eth_getLogs` |
+| Ethereum | `https://ethereum.publicnode.com` | `https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=account&action=tokentx` |
+| Arbitrum | `https://arb1.arbitrum.io/rpc` | Routescan, then RPC logs |
+| Optimism | `https://mainnet.optimism.io` | Routescan, then RPC logs |
+
+Blockscout (`*.blockscout.com`) returns 403 from headless boxes — do not use it.
+Rabby `api.rabby.io` is not a position source. Keyless Zerion returns 402.
 
 Block by timestamp: `https://coins.llama.fi/block/{chain}/{ts}`
-Blockscout token history: `?module=account&action=tokentx&address=X&sort=asc`
 
 | Protocol | Position type | Current-value source (keyless) | Gotcha |
 |---|---|---|---|
@@ -257,7 +259,7 @@ Blockscout token history: `?module=account&action=tokentx&address=X&sort=asc`
 | **Aerodrome / Velodrome** | ERC-20 LP + optional gauge | RPC only (`api.aerodrome.finance` DNS dead). `getReserves()` → share fraction × reserve prices | Check **both** `lpToken.balanceOf` and `gauge.balanceOf` — staked LP is held by gauge. AERO/VELO emissions are separate AND are the primary yield; they are NOT auto-compounded unless Beefy wraps the position. |
 | **Uniswap V3** | NFT from `NonfungiblePositionManager` | RPC: `positions(tokenId)` + tick math + `slot0()` sqrtPriceX96 | Out-of-range earns zero fees (effectively a limit order). `tokensOwed0/1` = claimable fees now; accruing fees need `feeGrowthInside` delta. Negative ticks need sign extension. |
 | **Curve** | ERC-20 LP + optional gauge | `api.curve.finance/api/getPools/{network}/{type}` → `virtualPrice` (÷1e18). **Not** `api.curve.fi` (301 dead) | Tricrypto pools: `virtualPrice` is NOT USD — multiply by cheapest token price. Convex staking: LP may be in Convex booster, not Curve gauge. CRV rewards tracked separately. |
-| **Pendle** | PT / YT / LP (PLP) | `api-v2.pendle.finance/core/v1/{chainId}/markets` → PT/YT/LP price USD. No user-positions endpoint (404) — track via Blockscout `balanceOf` | PT discount is NOT a loss — redeems 1:1 at maturity. YT decays to $0 at expiry. PENDLE gauge rewards not in `lp_price_usd`. |
+| **Pendle** | PT / YT / LP (PLP) | `api-v2.pendle.finance/core/v1/{chainId}/markets` → PT/YT/LP price USD. No user-positions endpoint (404) — track via RPC `balanceOf` | PT discount is NOT a loss — redeems 1:1 at maturity. YT decays to $0 at expiry. PENDLE gauge rewards not in `lp_price_usd`. |
 | **ERC-4626** (Morpho, Yearn, Maple…) | Vault shares | RPC: `totalAssets() / totalSupply()` = `pricePerShare`; `currentValue = balanceOf × pricePerShare` | Oracle freeze risk: deprecated vault's `convertToAssets` may still read face value while real value ≈ $0 (see USR/ExtraFi). Always check vault is not deprecated before trusting the number. |
 
 Key selectors (for fallback RPC calls):

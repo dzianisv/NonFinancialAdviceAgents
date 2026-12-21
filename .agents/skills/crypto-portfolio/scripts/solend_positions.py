@@ -5,9 +5,9 @@ Why this module exists: Solscan and Zerion do NOT surface Solend/Save deposits i
 clean summary. When a wallet deposits into Solend, its cTokens move OUT of the
 wallet's own token account and into the protocol's pooled collateral-supply vault,
 recorded only inside an on-chain "Obligation" account owned by the Solend program.
-A naive wallet-balance scan sees nothing. Confirmed via manual audit 2026-07-10:
-SOL.L1 held a live ~$16.6k USDC deposit invisible to both Solscan's token list and
-Zerion's positions endpoint. This module reads it directly, no browser/manual step.
+A naive wallet-balance scan sees nothing. Save/Solend deposits live in an
+Obligation account, invisible to both Solscan's token list and Zerion's
+positions endpoint. This module reads it directly, no browser/manual step.
 
 Method (all public, no API key):
   1. getProgramAccounts on the Solend/Save mainnet program, filtered by memcmp on
@@ -63,7 +63,7 @@ is why this module recomputes value live from the reserve's current exchange rat
 and oracle price rather than trusting that field.)
 
 Run:
-  /Users/engineer/.venv/bin/python3 solend_positions.py <label> <solana-address>
+  python3 solend_positions.py <label> <solana-address>
 """
 from __future__ import annotations
 import sys
@@ -74,7 +74,7 @@ import requests
 
 SOLANA_RPC_URL = "https://api.mainnet-beta.solana.com"
 SOLEND_PROGRAM_ID = "So1endDq2YkqhipRh3WViPa8hdiSpxWy6z3Z6tMCpAo"  # solend-sdk constants.ts
-SAVE_API_BASE = "https://api.solend.fi"
+SAVE_API_BASES = ("https://api.save.finance", "https://api.solend.fi")
 
 OBLIGATION_SIZE = 1300
 OWNER_OFFSET = 42
@@ -97,12 +97,22 @@ def _mint_symbol(mint):
     if _mint_symbol_cache is None:
         _mint_symbol_cache = {}
         try:
-            resp = requests.get(
-                f"{SAVE_API_BASE}/v1/markets/configs",
-                params={"deployment": "production", "scope": "all"},
-                timeout=30,
-            )
-            resp.raise_for_status()
+            resp = None
+            last_err = None
+            for base in SAVE_API_BASES:
+                try:
+                    resp = requests.get(
+                        f"{base}/v1/markets/configs",
+                        params={"deployment": "production", "scope": "all"},
+                        timeout=30,
+                    )
+                    resp.raise_for_status()
+                    break
+                except Exception as e:
+                    last_err = e
+                    resp = None
+            if resp is None:
+                raise last_err or RuntimeError("Save markets configs unavailable")
             for market in resp.json():
                 for r in market.get("reserves", []):
                     tok = r.get("liquidityToken") or {}
@@ -209,20 +219,32 @@ def decode_obligation(data):
 
 
 def fetch_reserve_info(reserve_address):
-    """GET api.solend.fi/v1/reserves?ids=<reserve_address> -> live exchange rate + price.
+    """GET api.save.finance/v1/reserves/?ids=<reserve> (fallback api.solend.fi).
 
     Returns dict: {symbol_mint, decimals, ctoken_exchange_rate, market_price_usd}
     or None if the reserve isn't found / API call fails.
+    DefiLlama Save TVL is available liquidity only — this endpoint is the
+    deposit/borrow truth for capacity.
     """
-    resp = requests.get(
-        f"{SAVE_API_BASE}/v1/reserves",
-        params={"ids": reserve_address},
-        timeout=30,
-    )
-    if resp.status_code == 429 or resp.status_code >= 500:
-        time.sleep(4)
-        resp = requests.get(f"{SAVE_API_BASE}/v1/reserves", params={"ids": reserve_address}, timeout=30)
-    resp.raise_for_status()
+    resp = None
+    last_err = None
+    for base in SAVE_API_BASES:
+        try:
+            resp = requests.get(
+                f"{base}/v1/reserves/",
+                params={"ids": reserve_address},
+                timeout=30,
+            )
+            if resp.status_code == 429 or resp.status_code >= 500:
+                time.sleep(4)
+                resp = requests.get(f"{base}/v1/reserves/", params={"ids": reserve_address}, timeout=30)
+            resp.raise_for_status()
+            break
+        except Exception as e:
+            last_err = e
+            resp = None
+    if resp is None:
+        raise last_err or RuntimeError("Save reserves unavailable")
     results = resp.json().get("results") or []
     if not results:
         return None

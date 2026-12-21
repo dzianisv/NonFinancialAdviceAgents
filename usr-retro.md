@@ -27,7 +27,7 @@ Estimated exit window: **~2-6 hours** between USR first breaking $0.90 on Uniswa
 - Daily check: fetch `supplyApy` / `netApy` from `api.morpho.org/graphql` per vault
 - For Maple: on-chain `totalAssets / totalSupply` delta over 7d → annualize
 - For Beefy: `pricePerFullShare` delta
-- Compare against T-bill proxy: FRED `DGS3MO` (free API) or hardcode ~5.25%
+- Compare against T-bill proxy: Treasury.gov daily yield-curve CSV (`3 Mo` column) via `python3 crypto/tbill_rate.py`; FRED `DGS3MO` is fallback only
 - Alert if pool APY < t_bill - 0.5% for 3 consecutive days (avoid noise)
 
 ### 3. Utilization Spike (liquidity risk)
@@ -55,7 +55,7 @@ Estimated exit window: **~2-6 hours** between USR first breaking $0.90 on Uniswa
 | DEX price | `coins.llama.fi/prices/current/chain:addr` | ✅ Free, no key, fast |
 | Oracle price | On-chain RPC `IOracle.price()` | ✅ Canonical |
 | Vault APY | `api.morpho.org/graphql` → `supplyApy` | ✅ Works |
-| T-bill rate | FRED `https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO` | ✅ Free, daily |
+| T-bill rate | Treasury.gov `daily-treasury-rates.csv/<YEAR>/all?type=daily_treasury_yield_curve` (`3 Mo`); FRED DGS3MO fallback | ✅ Free, daily |
 | Vault utilization | On-chain `totalBorrowAssets / totalSupplyAssets` | ✅ Canonical |
 | lostAssets | On-chain `lostAssets()` on MetaMorpho | ✅ Canonical |
 | Vault deprecated | `api.morpho.org/graphql` `whitelisted` field | ✅ Works |
@@ -78,7 +78,7 @@ Estimated exit window: **~2-6 hours** between USR first breaking $0.90 on Uniswa
    f. If lostAssets > 0 → ALERT CRITICAL
    g. If whitelisted = false → ALERT
 3. For Maple: compute 7d pricePerShare delta → annualized APY
-4. Compare all APYs to T-bill (FRED DGS3MO)
+4. Compare all APYs to T-bill (`python3 crypto/tbill_rate.py`)
 5. If APY < T-bill - 0.5% for 3d → ALERT
 6. Send Telegram message with table: pool | apy | t-bill | status | action
 ```
