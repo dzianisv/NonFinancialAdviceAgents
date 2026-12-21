@@ -91,6 +91,7 @@ test("summarizeWallets returns distinct addresses with latest date + USD total, 
 test("resolveCachePath honors --file then env then repo-root walk", () => {
   expect(resolveCachePath(["latest", "--file", "/x/y.csv"])).toBe("/x/y.csv");
   expect(resolveCachePath(["latest"], { CRYPTO_PORTFOLIO_CSV: "/e/v.csv" } as any)).toBe("/e/v.csv");
-  const p = resolveCachePath(["wallets"], {} as any, "/Users/engineer/workspace/backtest/.agents/skills");
-  expect(p).toBe("/Users/engineer/workspace/backtest/.cache/defi-portfolio-manager/crypto-portfolio.csv");
+  const repoRoot = join(import.meta.dir, "..", "..", "..", "..");
+  const p = resolveCachePath(["wallets"], {} as any, join(repoRoot, ".agents/skills"));
+  expect(p).toBe(join(repoRoot, ".cache/defi-portfolio-manager/crypto-portfolio.csv"));
 });

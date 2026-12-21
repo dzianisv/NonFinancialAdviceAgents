@@ -73,8 +73,12 @@ def _fetch_once(chain, address, auth):
         f"{ZERION_BASE}/wallets/{address}/positions/",
         headers={"accept": "application/json"}, auth=auth, params=params,
     )
-    if resp.status_code in (401, 403):
-        print(f"STOP: Zerion auth failed ({resp.status_code}): {resp.text[:300]}", file=sys.stderr)
+    if resp.status_code in (401, 402, 403):
+        print(
+            f"STOP: Zerion auth failed ({resp.status_code}): {resp.text[:300]}. "
+            "Keyless Zerion returns 402 — set ZERION_API_KEY.",
+            file=sys.stderr,
+        )
         sys.exit(1)
     resp.raise_for_status()
     return resp.json()
@@ -98,16 +102,33 @@ def _solana_mint(attrs):
 
 
 def _jupiter_prices(mints):
-    """mint -> USD price; missing/unpriced mints absent from the result."""
+    """mint -> USD price; missing/unpriced mints absent from the result.
+
+    Jupiter price v2 is 404. Use lite-api v3, then DefiLlama coins as fallback.
+    """
     if not mints:
         return {}
+    prices = {}
     try:
         resp = _get_with_retry(JUPITER_PRICE_URL, params={"ids": ",".join(mints)})
         resp.raise_for_status()
-        return {m: float(v["usdPrice"]) for m, v in resp.json().items() if v and v.get("usdPrice")}
+        prices = {m: float(v["usdPrice"]) for m, v in resp.json().items() if v and v.get("usdPrice")}
     except Exception as e:
-        print(f"WARN: Jupiter price lookup failed: {e}", file=sys.stderr)
-        return {}
+        print(f"WARN: Jupiter v3 price lookup failed: {e}", file=sys.stderr)
+    missing = [m for m in mints if m not in prices]
+    if missing:
+        try:
+            keys = ",".join(f"solana:{m}" for m in missing)
+            resp = _get_with_retry(f"https://coins.llama.fi/prices/current/{keys}")
+            resp.raise_for_status()
+            coins = (resp.json() or {}).get("coins") or {}
+            for m in missing:
+                entry = coins.get(f"solana:{m}")
+                if entry and entry.get("price") is not None:
+                    prices[m] = float(entry["price"])
+        except Exception as e:
+            print(f"WARN: DefiLlama coins fallback failed: {e}", file=sys.stderr)
+    return prices
 
 
 def fetch_positions(label, chain, address):
@@ -162,7 +183,7 @@ def fetch_positions(label, chain, address):
         price = prices.get(mint)
         if price:
             row["usd_value"] = row["balance"] * price
-            row["note"] = "priced via Jupiter"
+            row["note"] = "priced via Jupiter v3 / DefiLlama coins"
 
     # Receipt-token dedup / relabel
     deduped = []

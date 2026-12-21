@@ -26,12 +26,17 @@ to the active BTC entry signal to identify rotation candidates.
 
 ## Wallets (defaults — override via ARGUMENTS)
 
+Load addresses from the gitignored registry
+`.cache/crypto-portfolio/wallets.yaml` (copy from
+`.agents/skills/crypto-portfolio/wallets.example.yaml`). Never hardcode personal
+addresses in this skill.
+
 ```
-L1: 0x5c1b7a3ab7797e237cc9ec1e30a18048c364174a
-L3: 0x5d039ece117073323ade5057a516864f4c40e653
-B1: 0x9945Ba0a781200B90b4c28528cced309aBB90871
-B3: 0xd6b5587944a2bf537ef9cf04695ed093f4805e75
-B5: 0xaefdc2b58f5a15b6e5e3d6d7ac707c76967ab4ae
+W1: <EVM_WALLET_1>
+W2: <EVM_WALLET_2>
+W3: <EVM_WALLET_3>
+W4: <EVM_WALLET_4>
+W5: <EVM_WALLET_5>
 ```
 
 If ARGUMENTS contains wallet addresses (e.g. `wallet=0x...`), use those instead.
@@ -45,7 +50,7 @@ If ARGUMENTS contains wallet addresses (e.g. `wallet=0x...`), use those instead.
 </constraints>
 
 ```bash
-CHROME=/Users/engineer/.claude/skills/chrome-use/scripts/chrome-use
+CHROME="${CHROME:-chrome-use}"
 ```
 
 ### Tab-preload strategy (~15s total vs ~40s sequential)
@@ -55,11 +60,11 @@ Open all wallet tabs first (fast, no wait), then read each — tabs finish loadi
 **Step 1 — open all tabs (no sleep between opens):**
 
 ```bash
-$CHROME open "https://debank.com/profile/0x5c1b7a3ab7797e237cc9ec1e30a18048c364174a"  # L1 → tab t_L1
-$CHROME tab new "https://debank.com/profile/0x5d039ece117073323ade5057a516864f4c40e653"  # L3 → tab t_L3
-$CHROME tab new "https://debank.com/profile/0x9945Ba0a781200B90b4c28528cced309aBB90871"  # B1 → tab t_B1
-$CHROME tab new "https://debank.com/profile/0xd6b5587944a2bf537ef9cf04695ed093f4805e75"  # B3 → tab t_B3
-$CHROME tab new "https://debank.com/profile/0xaefdc2b58f5a15b6e5e3d6d7ac707c76967ab4ae"  # B5 → tab t_B5
+$CHROME open "https://debank.com/profile/<EVM_WALLET_1>"  # W1 → tab t_W1
+$CHROME tab new "https://debank.com/profile/<EVM_WALLET_2>"  # W2 → tab t_W2
+$CHROME tab new "https://debank.com/profile/<EVM_WALLET_3>"  # W3 → tab t_W3
+$CHROME tab new "https://debank.com/profile/<EVM_WALLET_4>"  # W4 → tab t_W4
+$CHROME tab new "https://debank.com/profile/<EVM_WALLET_5>"  # W5 → tab t_W5
 
 # Single wait after all tabs opened — React app + protocol data loads in parallel
 sleep 8
@@ -68,20 +73,20 @@ sleep 8
 **Step 2 — read each tab sequentially (note the tab ID from `$CHROME tab` output):**
 
 ```bash
-$CHROME tab <t_L1>
-$CHROME eval "document.body.innerText" 2>&1   # L1 data
+$CHROME tab <t_W1>
+$CHROME eval "document.body.innerText" 2>&1   # W1 data
 
-$CHROME tab <t_L3>
-$CHROME eval "document.body.innerText" 2>&1   # L3 data
+$CHROME tab <t_W2>
+$CHROME eval "document.body.innerText" 2>&1   # W2 data
 
-$CHROME tab <t_B1>
-$CHROME eval "document.body.innerText" 2>&1   # B1 data
+$CHROME tab <t_W3>
+$CHROME eval "document.body.innerText" 2>&1   # W3 data
 
-$CHROME tab <t_B3>
-$CHROME eval "document.body.innerText" 2>&1   # B3 data
+$CHROME tab <t_W4>
+$CHROME eval "document.body.innerText" 2>&1   # W4 data
 
-$CHROME tab <t_B5>
-$CHROME eval "document.body.innerText" 2>&1   # B5 data
+$CHROME tab <t_W5>
+$CHROME eval "document.body.innerText" 2>&1   # W5 data
 ```
 
 **If a tab's innerText is empty or only shows tokens (popup fully blocking):** switch to that tab, reload, sleep 4, re-eval. The Rabby popup renders slower than page content — a reload usually clears it.
@@ -99,7 +104,7 @@ Pool       Balance          USD Value
 ```
 
 Extract: protocol name, position type, pool name, asset(s), balance, USD value.
-Chain breakdown (e.g. "Base $56,177 79%") appears above the wallet token list.
+Chain breakdown (e.g. "Base $<amount> <pct>%") appears above the wallet token list.
 
 ## Output format
 
@@ -108,29 +113,24 @@ Chain breakdown (e.g. "Base $56,177 79%") appears above the wallet token list.
 ### Per-wallet table (one per wallet)
 
 ```
-WALLET L3 — $87,299  (0x5d03...e653)
+WALLET W2 — $<wallet_total>  (<EVM_WALLET_2 truncated>)
 Protocol        Type      Pool                    Asset      Balance       USD
-Morpho          Yield     Seamless USDC Vault     USDC       29,342        $29,366
-Morpho          Yield     Extrafi XLend USDC      USDC       10,224        $10,232
-Morpho          Yield     Universal USDC          USDC       10,178        $10,186
-Morpho          Yield     eUSD                    eUSD        6,206         $6,204
-Maple           Yield     Syrup USDC              USDC        9,200         $9,207
-Ethena          Staked    sUSDe                   USDe        2,938         $2,938
-LIDO            Staked    stETH                   ETH         1.41          $2,442
-Hyperliquid     Deposit   Spot                    HYPE+USOL  —            $10,421
-Hyperliquid     Yield     Vaults                  USDC        5,340         $5,340
-Merkl           Rewards   —                       SEAM+misc  —               $189
-Wallet tokens   —         —                       cbETH/ETH  —               $243
+Morpho          Yield     <vault name>            USDC       <qty>         $<usd>
+Maple           Yield     Syrup USDC              USDC       <qty>         $<usd>
+Ethena          Staked    sUSDe                   USDe       <qty>         $<usd>
+LIDO            Staked    stETH                   ETH        <qty>         $<usd>
+Hyperliquid     Deposit   Spot                    <assets>   —             $<usd>
+Wallet tokens   —         —                       <tokens>   —             $<usd>
 ```
 
 ### Cross-wallet summary (all positions, sorted by USD desc)
 
 ```
-TOTAL PORTFOLIO: $XXX,XXX across N wallets
+TOTAL PORTFOLIO: $<total> across N wallets
 
 Rank  Wallet  Protocol         Asset   USD        APY (est)
-1     L3      Morpho Seamless  USDC    $29,366    ~7-9%
-2     B3      Idle USDT        USDT    $15,616    0%
+1     W2      Morpho <vault>   USDC    $<usd>     <live %>
+2     W4      Idle USDT        USDT    $<usd>     0%
 ...
 ```
 
@@ -140,12 +140,12 @@ For each stablecoin/yield position compare APY to BTC opportunity:
 
 ```
 Position                Wallet  USD       APY     BTC 12m opp-cost*   Verdict
-Idle USDT               B3      $15,616   0%      ~$17,646            ROTATE → BTC
-Maple Syrup USDC        B3      $8,456    4.7%    ~$9,555             ROTATE → BTC
-Maple Syrup USDC        L3      $9,207    4.7%    ~$10,404            ROTATE → BTC
-Morpho Universal USDC   L3      $10,186   ~8%     ~$11,510            ROTATE → BTC
+Idle USDT               W4      $<usd>    0%      $<opp>              ROTATE → BTC
+Maple Syrup USDC        W4      $<usd>    <apy>   $<opp>              ROTATE → BTC
+Maple Syrup USDC        W2      $<usd>    <apy>   $<opp>              ROTATE → BTC
+Morpho <vault>          W2      $<usd>    <apy>   $<opp>              ROTATE → BTC
 ...
-LIDO stETH              L3      $2,442    3.5%    ETH yield           HOLD (diff asset class)
+LIDO stETH              W2      $<usd>    <apy>   ETH yield           HOLD (diff asset class)
 ```
 
 *BTC opp-cost = position_size × 113% (historical median 12-month return from 200-week MA entries).
@@ -238,33 +238,20 @@ Every current position has an implied collateral tier. Every recommended pool mu
 **Do not use the static table below — it drifts. Always fetch live first.**
 
 ```bash
-python3 /Users/engineer/workspace/backtest/.agents/skills/overview-crypto-portfolio/fetch_apys.py
+python3 .agents/skills/overview-crypto-portfolio/fetch_apys.py
 ```
 
 This script outputs two things:
-1. **Live portfolio APYs** — Morpho Blue, DeFiLlama (Maple/LIDO/ExtraFi/Avantis), Ethena, Hyperliquid
-2. **Best available USDC/stablecoin pools** from DeFiLlama — top ~20 per chain (Base + Ethereum), sorted by APY descending; trusted protocols, single-asset, no-IL, TVL >$1M
+1. **Live portfolio APYs** — Morpho v1+v2 (`api.morpho.org`), DeFiLlama (Maple/LIDO/ExtraFi/Avantis), Ethena, Hyperliquid (wallet from `HYPERLIQUID_USER`)
+2. **Best available USDC/stablecoin pools** from DeFiLlama — top ~20 per chain (Base + Ethereum), sorted by APY descending; trusted protocols, single-asset, no-IL, TVL >$1M. **Lending TVL on DefiLlama is available liquidity, not total deposits** — confirm Save/Kamino capacity on `api.save.finance` / `api.kamino.finance` before sizing.
 
 After running the script, compare the **AVAILABLE POOLS** table against your portfolio positions and give concrete upgrade suggestions — include DeFiLlama links, estimated +$X/yr gain, and gas cost note (Base ~$0.10, mainnet ~$15-30).
 
 If a vault returns `[UNAVAILABLE]`, mark its APY as `[VERIFY LIVE]` in the decision matrix rather than guessing.
 
-**Live APY snapshot (2026-06-20 — re-run script for current):**
+**Do not reuse a dated APY table.** Re-run `fetch_apys.py` every time. Morpho GraphQL is deprecated (removal 2027-01-31); v1 `vaultByAddress` returns `NOT_FOUND` for v2 vaults (Steakhouse / Gauntlet Prime) — look those up with `python3 crypto/morpho_vaults.py <chainId> <vault>` which tries REST `/v0/vaults-v2` then `/v0/vaults-v1`.
 
-| Protocol / Pool | Live APY | Source |
-|---|---|---|
-| Morpho Seamless USDC (Base) | 4.48% | blue-api.morpho.org |
-| Morpho eUSD (Base) | 2.59% | blue-api.morpho.org |
-| Morpho Universal USDC (Base) | **0% ⚠️ IDLE** | blue-api.morpho.org (confirmed) |
-| ExtraFi XLend USDC (Base) | **1.29%** | yields.llama.fi (extra-finance-xlend) |
-| Maple Syrup USDC | 4.82% | yields.llama.fi |
-| Maple Syrup USDT | 4.15% | yields.llama.fi |
-| Ethena sUSDe | 3.50% | ethena.fi/api |
-| LIDO stETH | 2.39% | yields.llama.fi |
-| Avantis Junior USDC | **10.25%** | yields.llama.fi |
-| Hyperliquid HLP Vault | **0.13%** | api.hyperliquid.xyz |
-
-**Critical: Universal USDC (Base) confirmed 0% APY.** L3 has $10,186 and L1 has $4,295 earning nothing. These are the highest-priority moves after idle USDT.
+If a held Morpho vault prints 0% APY, treat it as idle until the vault address (not the name) is confirmed live.
 
 ## BTC entry signal context
 

@@ -26,7 +26,7 @@ A token deserves a BULLISH vote only when it passes the **value-accrual test**: 
 Three questions in order:
 
 1. **Is there real revenue?** `protocol_revenue_30d > 0` — fees paid by users to the protocol (not to LPs). Revenue is the hardest signal to fake.
-2. **Is TVL healthy?** `tvl` is non-zero and not in freefall. TVL is a leading indicator of protocol usage and future revenue.
+2. **Is TVL healthy?** `tvl` is non-zero and not in freefall. TVL is a leading indicator of protocol usage and future revenue. On lending protocols, DefiLlama TVL is available liquidity, not total deposits — confirm Save/Kamino reserve size on the protocol API before treating TVL as capacity.
 3. **Does the token capture value?** `fee_distribution` describes the mechanism. Only these count as value-accrual:
    - Buyback and burn (reduces supply → price-accretive)
    - Buyback and distribute (direct token holder yield)

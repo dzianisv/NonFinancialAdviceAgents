@@ -17,7 +17,7 @@ from urllib.error   import URLError, HTTPError
 from collections    import defaultdict
 from datetime       import datetime, timezone
 
-WALLET   = "0x5c1b7a3ab7797e237cc9ec1e30a18048c364174a"
+WALLET   = "<EVM_WALLET_1>"
 WALLET_L = WALLET.lower()
 W1Y_TS   = 1750809600   # 2025-06-25
 W2Y_TS   = 1719273600   # 2024-06-25

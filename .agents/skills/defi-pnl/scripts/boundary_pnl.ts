@@ -89,13 +89,15 @@ const CHAIN_CONFIG = {
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
-export const OWNED_WALLETS: Set<string> = new Set([
-  "0x5c1b7a3ab7797e237cc9ec1e30a18048c364174a",
-  "0x5d039ece117073323ade5057a516864f4c40e653",
-  "0x9945ba0a781200b90b4c28528cced309abb90871",
-  "0xd6b5587944a2bf537ef9cf04695ed093f4805e75",
-  "0xaefdc2b58f5a15b6e5e3d6d7ac707c76967ab4ae",
-].map((a) => a.toLowerCase()));
+function loadOwnedWallets(): Set<string> {
+  const raw = process.env.CRYPTO_OWNED_WALLETS ?? "";
+  return new Set(
+    raw.split(",").map((a) => a.trim().toLowerCase()).filter((a) => /^0x[0-9a-f]{40}$/.test(a)),
+  );
+}
+
+/** Investor wallets from CRYPTO_OWNED_WALLETS (comma-separated). Never hardcode personal addresses. */
+export const OWNED_WALLETS: Set<string> = loadOwnedWallets();
 
 export const EXTERNAL_CEX = "0x10fc069bd3cd4a0734139b292fa64d76f98fd25b";
 
@@ -167,12 +169,11 @@ export const NAMED_MISC_PROTOS: Map<string, string> = new Map(
 );
 
 export const CURRENT_VALUES = {
-  idle_usdc_base: 44637.08,
-  stable_vault: 28727.99,
+  idle_usdc_base: 0,
+  stable_vault: 0,
   // directional: not computed per-wallet — requires ETH price feed + per-wallet RPC balance.
-  // Was hardcoded to L3's stETH/cbETH value ($2,427.93), which leaked into every other wallet.
   directional: 0,
-  total: 75793.00,
+  total: 0,
 };
 
 export const WINDOW_1Y_TS = 1750896000;
@@ -2346,10 +2347,13 @@ async function main() {
   const raw = JSON.parse(require("fs").readFileSync(ledgerPath, "utf8"));
   const rows: LedgerRow[] = raw.rows ?? raw;
 
-  // Read wallet from ledger's top-level "wallet" field; fall back to known active wallet.
-  const wallet: string = (
-    (raw.wallet as string | undefined) ?? "0x5d039ece117073323ade5057a516864f4c40e653"
-  ).toLowerCase();
+  // Read wallet from ledger's top-level "wallet" field; require it rather than a hardcoded default.
+  const walletRaw = (raw.wallet as string | undefined) ?? process.env.CRYPTO_WALLET;
+  if (!walletRaw) {
+    console.error("ledger JSON missing wallet field — set wallet on the ledger or CRYPTO_WALLET");
+    process.exit(1);
+  }
+  const wallet: string = walletRaw.toLowerCase();
 
   console.log(`\nBoundary PnL — window=${windowArg} — NOW=${NOW} windowStart=${windowTs}`);
   console.log("=".repeat(78));

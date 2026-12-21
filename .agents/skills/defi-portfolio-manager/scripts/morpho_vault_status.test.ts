@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /**
  * Tests for morpho_vault_status.ts — the pure deprecation classifier (no network).
- * Fixtures are the REAL Morpho-API rows for 0x5D03…e653 that motivated this check.
+ * Fixtures are Morpho-API rows that motivated this check (wallet address omitted).
  *   bun test ./.agents/skills/defi-portfolio-manager/scripts/morpho_vault_status.test.ts
  */
 import { expect, test } from "bun:test";

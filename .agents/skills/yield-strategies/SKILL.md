@@ -63,6 +63,8 @@ Use `include_borrow: true` to ensure borrow columns are populated.
 
 When allocating capital, check pool TVL. Allocating more than 10% of a pool's TVL may cause significant rate impact or slippage. Larger pools absorb capital more easily.
 
+**Lending TVL caveat:** DefiLlama `tvl` / `tvlUsd` on lending reserves is **available liquidity**, not total deposits. Example: Save USDC can print ~$4.3M available while the reserve holds ~$17.8M deposits. For Save/Solend and Kamino, pair the DefiLlama print with the protocol APIs (`https://api.save.finance/v1/reserves/?ids=<reserve>`, `https://api.kamino.finance/kamino-market/<market>/reserves/metrics`) before sizing a deposit.
+
 ## Examples
 
 **Example 1:**

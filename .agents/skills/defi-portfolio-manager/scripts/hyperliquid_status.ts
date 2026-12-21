@@ -21,7 +21,7 @@
  *
  * Usage:
  *   bun hyperliquid_status.ts <walletAddress> [--json]
- *   bun hyperliquid_status.ts 0x5D039ECe117073323ADE5057a516864F4c40e653
+ *   bun hyperliquid_status.ts <EVM_WALLET_1>
  *
  * Exit: 2 if anything is flagged (HLP/perp-LP held, or illiquid dust), 1 on API error, else 0.
  */

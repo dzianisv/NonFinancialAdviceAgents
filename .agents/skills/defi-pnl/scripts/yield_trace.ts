@@ -129,33 +129,35 @@ export const SEL_TOTAL_ASSETS    = "0x01e1d114";
 export const SEL_TOTAL_SUPPLY    = "0x18160ddd";
 
 export const CHAIN_CONFIG: Record<string, {
-  blockscout: string; rpcs: string[]; llama: string; chainId: number;
+  explorer: string; rpcs: string[]; llama: string; chainId: number;
 }> = {
   base: {
-    blockscout: "https://base.blockscout.com/api",
+    explorer: "https://api.routescan.io/v2/network/mainnet/evm/8453/etherscan/api",
     rpcs: ["https://mainnet.base.org"],
     llama: "base",
     chainId: 8453,
   },
   ethereum: {
-    blockscout: "https://eth.blockscout.com/api",
+    explorer: "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api",
     rpcs: ["https://ethereum.publicnode.com", "https://1rpc.io/eth"],
     llama: "ethereum",
     chainId: 1,
   },
   arbitrum: {
-    blockscout: "https://arbitrum.blockscout.com/api",
+    explorer: "https://api.routescan.io/v2/network/mainnet/evm/42161/etherscan/api",
     rpcs: ["https://arb1.arbitrum.io/rpc"],
     llama: "arbitrum",
     chainId: 42161,
   },
   optimism: {
-    blockscout: "https://optimism.blockscout.com/api",
+    explorer: "https://api.routescan.io/v2/network/mainnet/evm/10/etherscan/api",
     rpcs: ["https://mainnet.optimism.io"],
     llama: "optimism",
     chainId: 10,
   },
 };
+
+const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 
 // ── Pure helpers ───────────────────────────────────────────────────────────────
 
@@ -796,16 +798,77 @@ async function receiptUsd(
   return { value: 0, method: "unpriced" };
 }
 
+function padAddr(addr: string): string {
+  return "0x" + addr.toLowerCase().replace(/^0x/, "").padStart(64, "0");
+}
+
+async function fetchTransfersViaExplorer(cfg: { explorer: string }, wallet: string): Promise<Transfer[] | null> {
+  const url = `${cfg.explorer}?module=account&action=tokentx&address=${wallet}&sort=asc&page=1&offset=10000`;
+  const data = await httpGet(url) as Record<string, unknown> | null;
+  if (!data || data["status"] !== "1" || !Array.isArray(data["result"])) return null;
+  return data["result"] as Transfer[];
+}
+
+async function fetchTransfersViaLogs(cfg: { rpcs: string[] }, wallet: string): Promise<Transfer[]> {
+  const topic = padAddr(wallet);
+  const latestHex = await (async () => {
+    for (const rpc of cfg.rpcs) {
+      const res = await rpcPost(rpc, { jsonrpc: "2.0", id: 1, method: "eth_blockNumber", params: [] }) as { result?: string } | null;
+      if (res?.result) return res.result;
+    }
+    return null;
+  })();
+  if (!latestHex) return [];
+  const latest = Number.parseInt(latestHex, 16);
+  const window = 200_000; // ~1 month on L2s; full history still needs an indexer when available
+  const from = Math.max(0, latest - window);
+  const out: Transfer[] = [];
+  const step = 2_000;
+  for (const rpc of cfg.rpcs) {
+    try {
+      for (let start = from; start <= latest; start += step) {
+        const end = Math.min(latest, start + step - 1);
+        for (const topics of [[TRANSFER_TOPIC, topic], [TRANSFER_TOPIC, null, topic]]) {
+          const res = await rpcPost(rpc, {
+            jsonrpc: "2.0", id: 1, method: "eth_getLogs",
+            params: [{ fromBlock: "0x" + start.toString(16), toBlock: "0x" + end.toString(16), topics }],
+          }) as { result?: Array<Record<string, unknown>> } | null;
+          for (const log of res?.result ?? []) {
+            const data = String(log.data ?? "0x0");
+            out.push({
+              hash: String(log.transactionHash ?? ""),
+              blockNumber: String(Number.parseInt(String(log.blockNumber ?? "0x0"), 16)),
+              timeStamp: "0",
+              from: "0x" + String((log.topics as string[])[1] ?? "").slice(26),
+              to: "0x" + String((log.topics as string[])[2] ?? "").slice(26),
+              contractAddress: String(log.address ?? ""),
+              value: BigInt(data).toString(),
+              tokenSymbol: "",
+              tokenName: "",
+              tokenDecimal: "18",
+            });
+          }
+        }
+      }
+      if (out.length) return out;
+    } catch {
+      continue;
+    }
+  }
+  return out;
+}
+
 export async function fetchTransfers(chain: string, wallet: string): Promise<Transfer[]> {
   const cfg = CHAIN_CONFIG[chain];
   if (!cfg) throw new Error(`Unknown chain: ${chain}`);
-  const url = `${cfg.blockscout}?module=account&action=tokentx&address=${wallet}&sort=asc&page=1&offset=10000`;
-  const data = await httpGet(url) as Record<string, unknown> | null;
-  if (!data || data["status"] !== "1") {
-    console.warn(`  [WARN] tokentx empty for ${chain}: ${JSON.stringify(data)?.slice(0, 80)}`);
-    return [];
+  const viaExplorer = await fetchTransfersViaExplorer(cfg, wallet);
+  if (viaExplorer && viaExplorer.length) return viaExplorer;
+  console.warn(`  [WARN] explorer tokentx unavailable for ${chain} (Blockscout 403 / Routescan gap) — falling back to RPC logs`);
+  const viaLogs = await fetchTransfersViaLogs(cfg, wallet);
+  if (!viaLogs.length) {
+    console.warn(`  [WARN] tokentx empty for ${chain}`);
   }
-  return (data["result"] as Transfer[]) || [];
+  return viaLogs;
 }
 
 /**
@@ -860,8 +923,8 @@ export async function priceEmissions(
 
 // ── Ledger I/O helpers (additive output mode) ─────────────────────────────────
 
-/** Memoized contract-vs-EOA detector via Blockscout v2 /addresses/{addr}.
- *  Returns true/false from the `is_contract` field, or null on any error/missing field. */
+/** Memoized contract-vs-EOA detector via eth_getCode on a public RPC.
+ *  Blockscout is 403 from headless boxes. Returns true/false, or null on RPC failure. */
 const _isContractCache = new Map<string, boolean | null>();
 
 export async function isContractAddr(chain: string, addr: string): Promise<boolean | null> {
@@ -871,13 +934,18 @@ export async function isContractAddr(chain: string, addr: string): Promise<boole
   const key = `${chain}:${addrLower}`;
   if (_isContractCache.has(key)) return _isContractCache.get(key)!;
 
-  const base = cfg.blockscout.replace(/\/api$/, "");
-  const url  = `${base}/api/v2/addresses/${addrLower}`;
-  const data = await httpGet(url) as Record<string, unknown> | null;
-
   let result: boolean | null = null;
-  if (data && typeof data["is_contract"] === "boolean") {
-    result = data["is_contract"] as boolean;
+  for (const rpc of cfg.rpcs) {
+    const res = await rpcPost(rpc, {
+      jsonrpc: "2.0", id: 1, method: "eth_getCode", params: [addrLower, "latest"],
+    }) as { result?: string } | null;
+    if (res && typeof res.result === "string") {
+      const code = res.result.toLowerCase();
+      // EIP-7702 delegated EOAs carry a 0xef0100 designator — still EOAs, not contracts.
+      const delegatedEoa = code.startsWith("0xef0100");
+      result = code !== "0x" && code !== "0x0" && !delegatedEoa;
+      break;
+    }
   }
   _isContractCache.set(key, result);
   return result;

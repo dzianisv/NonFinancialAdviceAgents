@@ -8,9 +8,9 @@ CHAINS = {
     "eth":  "https://eth.blockscout.com/api/v2",
 }
 WALLETS = {
-    "L3": "0x5d039ece117073323ade5057a516864f4c40e653",
-    "B3": "0xd6b5587944a2bf537ef9cf04695ed093f4805e75",
-    "L1": "0x5c1b7a3ab7797e237cc9ec1e30a18048c364174a",
+    "L3": "<EVM_WALLET_2>",
+    "B3": "<EVM_WALLET_4>",
+    "L1": "<EVM_WALLET_1>",
 }
 
 # Underlying stablecoins per chain (lower-case addr -> (symbol, decimals))

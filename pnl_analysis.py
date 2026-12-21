@@ -2,8 +2,8 @@
 """
 PnL and cost basis analysis for Hyperliquid wallets + stETH.
 Wallets:
-  L1 = 0x5c1b7a3ab7797e237cc9ec1e30a18048c364174a
-  L3 = 0x5d039ece117073323ade5057a516864f4c40e653
+  L1 = <EVM_WALLET_1>
+  L3 = <EVM_WALLET_2>
 """
 
 import json
@@ -16,8 +16,8 @@ from collections import defaultdict
 # ─── helpers ──────────────────────────────────────────────────────────────────
 
 HL_URL = "https://api.hyperliquid.xyz/info"
-L1 = "0x5c1b7a3ab7797e237cc9ec1e30a18048c364174a"
-L3 = "0x5d039ece117073323ade5057a516864f4c40e653"
+L1 = "<EVM_WALLET_1>"
+L3 = "<EVM_WALLET_2>"
 STETH = "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
 
 def hl_post(body: dict) -> any:

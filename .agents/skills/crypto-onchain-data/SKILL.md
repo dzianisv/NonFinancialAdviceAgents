@@ -34,8 +34,11 @@ DATA ONLY. No buy/sell call, no thesis. Return numbers with `as-of` + `source`; 
   python3 .agents/skills/crypto-onchain-data/onchain_fetch.py   # MVRV-Z, NUPL, Puell, realized price + as-of
   ```
   This replaces the flaky `checkonchain`/`lookintobitcoin` WebFetch path that returned `[UNAVAILABLE]` (403/428)
-  intermittently. If the script reports a metric in its `unavailable` list, THEN best-effort WebFetch
-  `newhedge.io/bitcoin/*` as fallback; if still gated, mark that metric `[UNAVAILABLE]` — never infer it.
+  intermittently. **Freshness:** the free bitcoin-data.com / bgeometrics tier is delayed (~7 days;
+  `"delayed": true`). If `stale: true` or `lag_days` > 2, label the metric STALE with its real as-of —
+  never treat a delayed print as live. If the script reports a metric in its `unavailable` list, THEN
+  best-effort WebFetch `newhedge.io/bitcoin/*` as fallback; if still gated, mark that metric
+  `[UNAVAILABLE]` — never infer it.
 - **Price + 200d/200-week MA:** `yfinance` (`BTC-USD`, `range=5y` for the 200-week) or Yahoo chart API.
 - If MVRV-Z and price disagree wildly, re-pull; report both, don't average.
 

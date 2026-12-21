@@ -17,6 +17,7 @@ QUESTION TYPE
      │
      ├── "should I buy/sell X?" (known ticker)
      │        → research-market-workflow  (crypto OR equity path auto-detected)
+     │          crypto: crypto-advisor / analyse-onchain — never Lynch or Weinstein
      │
      ├── "what should I buy this week?" (open universe)
      │        → hedge-fund-committee-workflow  (weekly, no ticker needed)

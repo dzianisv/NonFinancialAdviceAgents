@@ -5,7 +5,7 @@ Sources: Zerion (EVM + Solana), swap.coffee (TON), Hyperliquid info API (HL book
 Zerion can't see it). Wallet list lives in <repo>/.cache/crypto-portfolio/wallets.yaml.
 
 Run:
-  ZERION_API_KEY=... /Users/engineer/.venv/bin/python3 defi_positions.py [--out DIR]
+  ZERION_API_KEY=... python3 defi_positions.py [--out DIR]
 
 Outputs (default DIR = <repo>/.cache/crypto-portfolio/):
   defi_positions.csv         one row per position (Wallet,Protocol,Type,Pool,Asset,Balance,USD Value,Note)
@@ -33,8 +33,24 @@ CACHE_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".cache",
 
 def load_config():
     import yaml
-    with open(os.path.join(CACHE_DIR, "wallets.yaml")) as f:
-        return yaml.safe_load(f)
+    candidates = [
+        os.path.join(CACHE_DIR, "wallets.yaml"),
+        os.path.join(HERE, "..", "wallets.example.yaml"),
+    ]
+    for path in candidates:
+        if os.path.exists(path):
+            with open(path) as f:
+                cfg = yaml.safe_load(f) or {}
+            for w in cfg.get("wallets") or []:
+                addr = str(w.get("address") or "")
+                if addr.startswith("<") or not addr:
+                    raise SystemExit(
+                        "STOP: wallets.yaml still has placeholders. Copy "
+                        ".agents/skills/crypto-portfolio/wallets.example.yaml to "
+                        ".cache/crypto-portfolio/wallets.yaml and fill real addresses."
+                    )
+            return cfg
+    raise SystemExit("STOP: no wallets.yaml found (see wallets.example.yaml)")
 
 
 def main():
