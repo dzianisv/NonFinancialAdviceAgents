@@ -41,20 +41,27 @@ Never judge price from asks, Zestimate, or price history alone.
 4. HOA allowing STR means nothing when the county cap is full — report county status, not HOA permission.
 5. **Mid-term check is mandatory:** VHR governs stays under 28 days only. Before any income conclusion on a capped property, pull live same-complex listings for long-term rent AND 28+ day rentals (ski leases, Furnished Finder, travel-nurse). An "earns nothing" verdict without this check is a failed report. Use real listings for the rent input, never the Rent Zestimate alone; vacancy ~15% mid-term, ~10% long-term.
 
-## 6. Income — itemized or it does not ship
+## 6. Carrying cost, licenses, liens — computed and checked for every finalist
 
-- **Gross = the size-segment median** (studio/1bd, 2bd…) from a named source with its data date (data file). Never the all-listing market average, never a top-quartile figure as typical. State ADR, occupancy, and the segment range next to the gross.
+- **Carrying cost (computed, never estimated as a lump):** annual HOA + property tax (actual bill) + insurance (HO-6/landlord quote or labeled estimate) + maintenance reserve + owner-paid utilities = **annual carrying cost**, stated per year and per month. One-time cash at closing stated separately: price + closing costs + new VHR permit fee + fire inspection + furniture when unfurnished = **total cash at closing**. Both figures appear in every report.
+- **Licenses and permits — check each, report status per item:** VHR permit (§5); fire life-safety inspection; **room-tax registration** — in Douglas County the 14% + $5/night room tax is NOT collected by Airbnb; the owner registers and files monthly with the county's administrator (HdL); Nevada state business license when the rental is operated as a business/LLC; HOA rental registration when the CC&Rs require one. Verify the current list on the county VHR page (registry in `analyst-housing`) — never from memory.
+- **Liens and title issues — check before any offer:** MLS special listing condition (standard / short sale / pre-foreclosure / estate); Assessor tax status (current or delinquent); County Recorder index search on the parcel and seller name (deeds, liens, judgments, lis pendens); HOA lien and special-assessment risk on older complexes (ask for the HOA resale/estoppel package at contract). A preliminary title report from the title company closes the check at contract stage — the public checks above are the screen, not the guarantee. Findings go in the report (§10), not in chat memory.
+
+## 7. Income — itemized or it does not ship
+
+- **Gross = the size-segment median** (studio/1bd, 2bd…) from a named source with its data date (data file). Never the all-listing market average, never a top-quartile figure as typical. State ADR, occupancy, and the segment range next to the gross. When an exact-address estimate exists (AirROI calculator / Fairly for the specific property), pull it too — if it disagrees with the segment median by >15%, reconcile before quoting either.
 - **Every expense line named; gross − Σ lines = net.** Mandatory lines: HOA (verified), property tax (actual bill), VHR renewal at the **current** county fee schedule, utilities split by who pays (from verified HOA coverage), platform fee %, insurance, supplies/linen, repairs reserve. Cleaning fee and room tax (14% + $5/night) are guest-paid pass-throughs — show them as $0 lines so they read as considered, not forgotten. Unsourced lines are labeled "estimate" with their basis.
 - Recompute the arithmetic before presenting; state yield at the ask AND at the offer price.
 - **STR-dead pricing:** makes-sense price = NOI ÷ target yield (target = live SGOV + ~1–1.4 pts, in the data file). When the yield price and the comp price differ, state both — investment price and base price are two different purchases. Also run own-vs-rent: identical unit's rent vs all-in owning cost at ask.
 - Cost segregation does not rescue a dead STR: without STR the Year-1 loss is passive (deferred to sale or later passive income), it cannot shelter W-2 now.
 - **Offers inherit the table:** if a rebuild moves net >10%, every live offer and walk-away built on the old net is re-flagged to Den the same day with the new math.
+- **ROI comparison — mandatory for every finalist, three ways:** (1) net yield at the offer price vs the **live SGOV yield** (data file, same-day) side by side — a property yielding at or below SGOV pays savings-account money for landlord risk; (2) **Bought for cash:** ROI = net ÷ total cash in (price + closing + one-time fees); (3) **Bought with mortgage:** state the terms used (down %, rate, term — a live quote or a labeled assumption, never an unnamed number), ROI = (net − annual debt service) ÷ cash in (down payment + closing + fees). When the mortgage rate exceeds the net yield, leverage lowers ROI — say so plainly (negative leverage); Den's default is cash, the mortgage column exists to price the option, not to recommend it.
 
-## 7. Cost segregation — pointer
+## 8. Cost segregation — pointer
 
 Basis = price + capitalized closing costs − Assessor land for the exact APN. Land >40% of price = land-heavy, flag it. The deduction, saving range, and eligibility gates come from `housing-cost-segregation` — run it and quote its output; never re-derive the tax math here, and never present a screening range as a filed deduction.
 
-## 8. Offer method
+## 9. Offer method
 
 - Fair value = sold-comp model and sold-median $/sqft, midpoint when they disagree.
 - Opening offer = fair value − 12 months of expected decline at the segment's measured pace (data file) − a risk margin. Walk-away stated with every offer; paying above today's fair value pre-pays the decline.
@@ -64,7 +71,7 @@ Basis = price + capitalized closing costs − Assessor land for the exact APN. L
 - **Investor-price offers carry the math in the email:** rent evidence, NOI, target yield, live risk-free rate. State: cash, no financing contingency, 21-day close, unrepresented, proof of funds on request. Never state the walk-away in the email. Check the MLS special listing condition first (short sale / pre-foreclosure / estate changes the timeline and the achievability tag).
 - **Standing delegation:** offers at or below the makes-sense price, built by this method, may be sent without asking per-offer. To Den: any counter above walk-away, accepting a counter, signing a contract, any deposit/payment. Report each sent offer the same day (price, agent, walk-away) and record it in the watch job's memory file the same day.
 
-## 9. Reporting
+## 10. Reporting
 
 **Chat — one table, only properties that make sense:**
 
@@ -82,15 +89,16 @@ Basis = price + capitalized closing costs − Assessor land for the exact APN. L
 **Notion report — one page per finalist** (first built: "331 Tramway #9", https://app.notion.com/p/331-Tramway-9-43cac25eb49f8015a733f8c8873a297d), dense, tables only:
 
 1. **Данные** — one short paragraph: revenue source, segment, period, ADR, occupancy; the seasonal split (winter $/%, summer $/%, shoulder $/mo) with the demand reason the data shows.
-2. **Доход и расходы** table — the itemized table from §6.
-3. **Доходность по цене** table — yield at ask, at our offer, at the 4% and 5% prices.
+2. **Доход и расходы** table — the itemized table from §7.
+3. **Доходность и сравнение** table — yield at ask, at our offer, at the 4% and 5% prices; the live SGOV yield next to them; and ROI in two columns — **Bought for cash** / **Bought with mortgage** (mortgage terms stated: down %, rate, term).
 4. **Cost segregation** table at the offer price — land, building basis, Year-1 deduction, Year-1 saving, Years 2–5 saving (from `housing-cost-segregation`).
-5. **Вывод** — 2–3 sentences: the fair investor price and its formula, the ceiling after the one-time tax saving, why the ask/offer is or is not выгодно для инвестора, the §280A consequence under Den's use, offer status (to whom, when, reply or none).
-6. **Источники** — every source as a full visible URL (the URL itself as link text; Den re-checks the numbers himself).
+5. **Проверки** — one line per check from §6, with status: annual carrying cost and total cash at closing; VHR permit; fire inspection; room-tax registration; business license; liens / tax status / recorder findings.
+6. **Вывод** — 2–3 sentences: the fair investor price and its formula, the ceiling after the one-time tax saving, why the ask/offer is or is not выгодно для инвестора, the §280A consequence under Den's use, offer status (to whom, when, reply or none).
+7. **Источники** — every source as a full visible URL (the URL itself as link text; Den re-checks the numbers himself).
 
 Write via the Notion connector: fetch the page first, insert/update, fetch again and verify the tables and links landed before reporting done.
 
-## 10. Watch jobs — memory discipline
+## 11. Watch jobs — memory discipline
 
 - Every recurring search job owns ONE memory file in its own goal workspace (`~/workspace/goals/<goal-slug>/hidden_files/memory.md`). Two jobs never share a file — purchase and rental watches have separate files, criteria, and contacted/rejected lists.
 - Job body order: (1) read the memory file FIRST; (2) search; (3) update the memory file LAST — new listings, contacted sellers/agents (never recontact), rejections with reasons, offers sent with prices.
