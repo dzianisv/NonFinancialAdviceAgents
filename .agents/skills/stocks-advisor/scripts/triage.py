@@ -321,7 +321,34 @@ def check_momentum_state(ctx):
                     f"RSI(14) {rsi:.0f} — mid-range, no momentum extreme")
 
 
-THESIS_FIELDS = ("earnings_growth", "revenue_growth", "operating_margin", "fcf_yield")
+THESIS_FIELDS = ("eps_growth", "revenue_growth", "operating_margin", "fcf_yield")
+
+# Growth is read fiscal-year first: FY-over-FY and 3y CAGR from the annual income
+# statement. The 1-quarter YoY fields (revenue_growth / earnings_growth from
+# yfinance info) are distorted by acquisitions and divestitures (a merger can
+# print +90% revenue, a disposal -60%), so they are a labelled fallback only.
+GROWTH_KEYS = {
+    "eps_growth": (("eps_growth_fy", "FY YoY"), ("eps_cagr_3y", "3y CAGR"), ("earnings_growth", "1Q YoY")),
+    "revenue_growth": (("revenue_growth_fy", "FY YoY"), ("revenue_cagr_3y", "3y CAGR"), ("revenue_growth", "1Q YoY")),
+}
+DIVERGENCE_PP = 25.0
+
+
+def _growth_reads(d, field):
+    """[(value, basis)] for the annual bases present; the 1Q value only when no
+    annual basis exists. Plus a divergence note when 1Q and FY disagree."""
+    fy = [(_num(d, k), b) for k, b in GROWTH_KEYS[field][:2] if _num(d, k) is not None]
+    q_key, q_basis = GROWTH_KEYS[field][2]
+    q = _num(d, q_key)
+    note = None
+    if fy and q is not None and abs(q - fy[0][0]) > DIVERGENCE_PP:
+        note = (f"{field} 1Q YoY {q:.0f}% vs {fy[0][1]} {fy[0][0]:.0f}% — likely M&A/one-off; "
+                f"annual basis used")
+    if fy:
+        return fy, note
+    if q is not None:
+        return [(q, q_basis + " only — M&A/one-off risk, no annual basis")], note
+    return [], note
 
 
 def check_thesis_deterioration(ctx):
@@ -333,17 +360,19 @@ def check_thesis_deterioration(ctx):
                         "basket/fund instrument — no company fundamentals to deteriorate "
                         "(see NO_FUNDAMENTAL_BASIS)")
     d = ctx["raw"]
-    present = {f: _num(d, f) for f in THESIS_FIELDS}
+    growth = {f: _growth_reads(d, f) for f in GROWTH_KEYS}
+    present = {f: (growth[f][0] or None) if f in growth else _num(d, f) for f in THESIS_FIELDS}
     absent = [f for f, v in present.items() if v is None]
+    notes = [growth[f][1] for f in growth if growth[f][1]]
     if len(absent) == len(THESIS_FIELDS):
         return _finding("THESIS_DETERIORATION", CLASS_THESIS, MISSING, REVIEW_NOW,
                         "an EQUITY with every fundamental input absent (" + ", ".join(absent) +
                         ") — the fundamental read is BLIND, not neutral", absent)
     bad = []
-    if present["earnings_growth"] is not None and present["earnings_growth"] < 0:
-        bad.append(f"EPS growth {present['earnings_growth']:.0f}%")
-    if present["revenue_growth"] is not None and present["revenue_growth"] < 0:
-        bad.append(f"revenue {present['revenue_growth']:.0f}%")
+    for f, label in (("eps_growth", "EPS growth"), ("revenue_growth", "revenue")):
+        for v, basis in (present[f] or []):
+            if v < 0:
+                bad.append(f"{label} {v:.0f}% ({basis})")
     if present["operating_margin"] is not None and present["operating_margin"] < 0:
         bad.append(f"op margin {present['operating_margin']:.0f}%")
     if present["fcf_yield"] is not None and present["fcf_yield"] < 0:
@@ -355,13 +384,17 @@ def check_thesis_deterioration(ctx):
                   "confirm or reject thesis impairment with evidence.")
         if absent:
             detail += " Partial data — absent: " + ", ".join(absent) + "."
+        if notes:
+            detail += " " + " ".join(notes)
         return _finding("THESIS_DETERIORATION", CLASS_THESIS, FIRED, sev, detail, absent)
     if absent:
         return _finding("THESIS_DETERIORATION", CLASS_THESIS, MISSING, REVIEW,
                         "no deterioration in the fundamentals present, but absent: " +
-                        ", ".join(absent) + " — partial read, not a clean bill of health", absent)
+                        ", ".join(absent) + " — partial read, not a clean bill of health" +
+                        ((" " + " ".join(notes)) if notes else ""), absent)
     return _finding("THESIS_DETERIORATION", CLASS_THESIS, CLEAR, NO_ACTION,
-                    "no negative EPS growth / revenue / op margin / FCF yield")
+                    "no negative EPS growth / revenue (FY, 3y) / op margin / FCF yield" +
+                    ((" " + " ".join(notes)) if notes else ""))
 
 
 def check_no_fundamental_basis(ctx):

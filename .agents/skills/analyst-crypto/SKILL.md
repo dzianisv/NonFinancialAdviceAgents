@@ -16,7 +16,7 @@ Gap filled: no existing skill is the crypto registry-plus-checklist. Specialists
 
 ## Hard boundary
 
-Never apply stock-only frameworks to crypto: `analyst-peter-lynch`, `analyst-weinstein`, `investor-peter-lynch`, `analyst-hedgefund`, `stocks-report`, `stocks-dip-alert`, `smart-money-signals`. Do not translate P/E, P/S, PEG, Lynch categories, Weinstein stages, earnings, dividends, or equity sell criteria onto a token, vault, LST, or perp.
+Never apply stock-only frameworks to crypto: `analyst-stocks`, `analyst-peter-lynch`, `analyst-weinstein`, `analyst-hedgefund`, `stocks-report`, `stocks-dip-alert`, `smart-money-signals`. Do not translate P/E, P/S, PEG, Lynch categories, Weinstein stages, earnings, dividends, or equity sell criteria onto a token, vault, LST, or perp.
 
 Judge crypto strictly on crypto-native evidence:
 
@@ -120,7 +120,7 @@ Each rule and workflow lives in exactly one skill. This hub routes to it and run
 
 Deprecated: `crypto-news-store` → use `read-news`.
 
-Stock-only — never route a crypto question here: `analyst-peter-lynch`, `analyst-weinstein`, `investor-peter-lynch`, `analyst-hedgefund`, `stocks-report`, `stocks-dip-alert`, `smart-money-signals`.
+Stock-only — never route a crypto question here: `analyst-stocks`, `analyst-peter-lynch`, `analyst-weinstein`, `analyst-hedgefund`, `stocks-report`, `stocks-dip-alert`, `smart-money-signals`.
 
 ## Operating rules
 

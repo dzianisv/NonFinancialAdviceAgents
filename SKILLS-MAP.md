@@ -47,6 +47,12 @@ QUESTION TYPE
      ├── "manage my crypto book"
      │        → crypto-advisor  (loads analyse-onchain internally — don't double-call)
      │
+     ├── any individual-stock question (broken story? buy? trim? tax?) or "how is the market?"
+     │        → analyst-stocks  (`.agents/skills/analyst-stocks/` — hub/router + Cases A–E; never crypto)
+     │            ├── A: stocks-advisor triage.py → analyst-peter-lynch lynch_metrics.py → financial-advisor sell gate + rotation
+     │            ├── B: analyst-peter-lynch · analyst-weinstein / analyse-technical · stocks-dip-alert · analyst-trader-joe (UNTESTED)
+     │            ├── C: regime-detection   D: risk-desk (TRIM SIZING only)   E: tax-loss-harvesting · stocks-portfolio
+     │
      └── any crypto / DeFi / staking / vault / perp question
               → analyst-crypto  (`.agents/skills/analyst-crypto/` — hub/router + case checklists; never Lynch/Weinstein)
                   ├── crypto-portfolio-sentry · crypto-defi-portfolio-manager · crypto-alert-uptrend

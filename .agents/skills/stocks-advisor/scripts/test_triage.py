@@ -478,5 +478,70 @@ class TestSkillContract(unittest.TestCase):
         self.assertIn("13F", self.md)
 
 
+class TestAnnualGrowthBasis(unittest.TestCase):
+    """THESIS_DETERIORATION reads fiscal-year growth first. 1-quarter YoY is
+    distorted by acquisitions / divestitures and is a labelled fallback only."""
+
+    POS = {"context": "HELD", "weight": 6.0, "gain_pct": -30.0}
+
+    def _rec(self, **f):
+        d = make_input(-50.0, 35.0, -20.0, -10.0, "EQUITY", fundamentals=False)
+        d.update({"operating_margin": 9.0, "fcf_yield": 4.5, "forward_pe": 20.0,
+                  "short_percent": 2.0, "days_to_earnings": 90})
+        d.update(f)
+        rec = T.triage_one(d, self.POS)
+        return rec, [x for x in rec["findings"] if x["code"] == "THESIS_DETERIORATION"][0]
+
+    def test_depressed_eps_brand_fires_on_annual_basis(self):
+        # declining brand: FY EPS -2.8%, 3y EPS CAGR -13.4%, revenue 3y -3.2%
+        rec, th = self._rec(eps_growth_fy=-2.8, eps_cagr_3y=-13.4, revenue_growth_fy=0.2,
+                            revenue_cagr_3y=-3.2, earnings_growth=-31.1, revenue_growth=-11.3)
+        self.assertEqual(th["status"], T.FIRED)
+        self.assertIn("3y CAGR", th["detail"])
+        self.assertIn("THESIS_DETERIORATION", rec["sell_origination_eligible"])
+
+    def test_acquisition_inflated_quarter_does_not_mask_annual_decline(self):
+        # 1Q YoY +38% EPS / +27% revenue from a deal, while FY EPS fell 72%
+        _, th = self._rec(eps_growth_fy=-72.0, eps_cagr_3y=None, revenue_growth_fy=5.4,
+                          revenue_cagr_3y=3.2, earnings_growth=38.0, revenue_growth=27.1)
+        self.assertEqual(th["status"], T.FIRED)
+        self.assertIn("FY YoY", th["detail"])
+        self.assertIn("M&A", th["detail"])
+
+    def test_merger_revenue_jump_is_noted_not_trusted(self):
+        _, th = self._rec(eps_growth_fy=5.0, eps_cagr_3y=4.0, revenue_growth_fy=8.0,
+                          revenue_cagr_3y=7.0, earnings_growth=6.0, revenue_growth=94.0)
+        self.assertEqual(th["status"], T.CLEAR)
+        self.assertIn("M&A", th["detail"])
+
+    def test_one_quarter_only_is_labelled(self):
+        _, th = self._rec(earnings_growth=-12.0, revenue_growth=3.0)
+        self.assertEqual(th["status"], T.FIRED)
+        self.assertIn("1Q YoY only", th["detail"])
+
+    def test_missing_fcf_is_partial_not_clean(self):
+        _, th = self._rec(eps_growth_fy=6.0, eps_cagr_3y=5.0, revenue_growth_fy=4.0,
+                          revenue_cagr_3y=4.0, fcf_yield=None)
+        self.assertEqual(th["status"], T.MISSING)
+        self.assertIn("fcf_yield", th["detail"])
+
+    def test_annual_fundamentals_fcf_fallback_and_cagr(self):
+        import pandas as pd
+        import fundamentals as FU
+        cols = pd.to_datetime(["2023-05-31", "2024-05-31", "2025-05-31", "2026-05-31"])
+        inc = pd.DataFrame([[51.2e9, 51.4e9, 46.3e9, 46.4e9], [3.23, 3.73, 2.16, 2.10]],
+                           index=["Total Revenue", "Diluted EPS"], columns=cols)
+        cf = pd.DataFrame([[5.0e9, 6.6e9, 3.3e9, 2.18e9]], index=["Free Cash Flow"], columns=cols)
+
+        class FakeTicker:
+            income_stmt = inc
+            cashflow = cf
+        a = FU.annual_fundamentals(FakeTicker())
+        self.assertEqual(a["fy_latest"], "FY2026")
+        self.assertAlmostEqual(a["eps_growth_fy"], -2.8, places=1)
+        self.assertLess(a["eps_cagr_3y"], -10)
+        self.assertEqual(a["fcf_annual"], 2.18e9)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

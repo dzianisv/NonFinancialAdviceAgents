@@ -423,7 +423,7 @@ Six-phase dynamic workflow. **`research-manager`** (intake/triage desk head) rea
 
 ### Skills
 
-Skills live in `.agents/skills/`. Portable specialist skills also live in `skills/` (for example `skills/analyst-trader-joe/`). The governing crypto registry and decision checklist is `.agents/skills/analyst-crypto/`. A `.claude/skills` symlink already points at `.agents/skills/`, making every skill in that directory available to Claude Code when you open the repo:
+Skills live in `.agents/skills/`. Portable specialist skills also live in `skills/` (for example `skills/analyst-trader-joe/`). The governing crypto registry and decision checklist is `.agents/skills/analyst-crypto/`; the stock one is `.agents/skills/analyst-stocks/`. A `.claude/skills` symlink already points at `.agents/skills/`, making every skill in that directory available to Claude Code when you open the repo:
 
 ```
 .claude/skills -> ../.agents/skills   # already present in the repo
@@ -439,6 +439,26 @@ To install skills onto another runtime (openclaw, hermes, Cursor):
 
 `--copy` ships the bundled Python scripts alongside each `SKILL.md` (needed for data-pulling skills). Without `--copy`, skills install but the `.py` helpers that pull live prices are absent.
 
+
+#### Stock skills map
+
+Stock questions route through `analyst-stocks` (Cases A–E), which sends each job to the specialist that owns it and hands every buy / sell back to `financial-advisor`'s proof gate. Lynch work lives in one canonical skill, `analyst-peter-lynch` (dzianisv/skills, with `scripts/lynch_metrics.py`).
+
+```mermaid
+graph TD
+    FA[financial-advisor<br/>Proof gate + 7-item sell gate] --> AS[analyst-stocks<br/>Hub: Cases A–E]
+
+    AS -->|A: underwater / broken story| TRI[stocks-advisor triage.py<br/>attention only, FY-basis growth]
+    TRI --> LYN[analyst-peter-lynch<br/>lynch_metrics.py, PEG guard]
+    LYN --> GATE[financial-advisor sell gate<br/>+ rotation into a stronger name]
+    AS -->|B: new entry| LYN
+    AS -->|B: timing| TECH[analyst-weinstein / analyse-technical<br/>timing only]
+    AS -->|B: dips| DIP[stocks-dip-alert]
+    AS -->|B/C: leads, UNTESTED| TJ[analyst-trader-joe]
+    AS -->|C: market regime| REG[regime-detection]
+    AS -->|D: sizing| RISK[risk-desk<br/>TRIM SIZING only]
+    AS -->|E: tax / sync| TAX[tax-loss-harvesting + stocks-portfolio]
+```
 
 #### Crypto skills map
 
@@ -769,6 +789,7 @@ fetches, normalizes, and dedupes the financial-news pipeline. Remaining standalo
 | Skill | Description |
 |---|---|
 | `crypto-defi-portfolio-manager` | DeFi portfolio management |
+| `analyst-stocks` | Stock hub/router and decision checklists (Cases A-E) |
 | `analyst-crypto` | Crypto hub/router and decision checklists (Cases A-E) |
 | `crypto-portfolio-sentry` | Daily DeFi watch, deep protocol-exposure scan, realized-yield history audit |
 | `crypto-alert-uptrend` | BTC cycle alerts: KNIFE / INTEREST / CAPITULATION |

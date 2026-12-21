@@ -111,6 +111,50 @@ def trading_days_between(start, end):
     return days
 
 
+def _annual_row(df, names):
+    """Annual series oldest-first plus FY labels for the first matching row."""
+    if df is None or getattr(df, "empty", True):
+        return [], []
+    for n in names:
+        if n in df.index:
+            ser = df.loc[n].dropna().sort_index()
+            return [float(v) for v in ser.values], [str(getattr(i, "year", i)) for i in ser.index]
+    return [], []
+
+
+def _yoy(series):
+    if len(series) < 2 or series[-2] == 0 or series[-2] < 0:
+        return None
+    return round((series[-1] / series[-2] - 1.0) * 100.0, 1)
+
+
+def _cagr(series, years=3):
+    if len(series) < 2:
+        return None
+    n = min(years, len(series) - 1)
+    a, b = series[-1 - n], series[-1]
+    if a <= 0 or b <= 0:
+        return None
+    return round(((b / a) ** (1.0 / n) - 1.0) * 100.0, 1)
+
+
+def annual_fundamentals(t):
+    """Fiscal-year growth from the annual income statement + annual FCF.
+
+    1-quarter YoY (info.revenueGrowth / earningsGrowth) is distorted by M&A and
+    one-offs; these FY / 3y figures are what triage reads first."""
+    inc = t.income_stmt
+    rev, rev_fy = _annual_row(inc, ["Total Revenue", "Operating Revenue"])
+    eps, _ = _annual_row(inc, ["Diluted EPS", "Basic EPS"])
+    fcf, _ = _annual_row(t.cashflow, ["Free Cash Flow"])
+    return {
+        "fy_latest": ("FY" + rev_fy[-1]) if rev_fy else None,
+        "revenue_growth_fy": _yoy(rev), "eps_growth_fy": _yoy(eps),
+        "revenue_cagr_3y": _cagr(rev), "eps_cagr_3y": _cagr(eps),
+        "fcf_annual": fcf[-1] if fcf else None,
+    }
+
+
 def fundamentals(symbol, period="1y"):
     import yfinance as yf
 
@@ -158,6 +202,18 @@ def fundamentals(symbol, period="1y"):
 
     market_cap = info.get("marketCap")
     fcf = info.get("freeCashflow")
+    fcf_source = "yfinance info.freeCashflow (TTM)" if fcf is not None else None
+    annual = {}
+    try:
+        annual = annual_fundamentals(t)
+    except Exception as e:
+        data_errors.append(f"annual statements: {type(e).__name__}: {e} "
+                           f"(FY growth / 3y CAGR / annual FCF null)")
+    if fcf is None and annual.get("fcf_annual") is not None:
+        fcf = annual["fcf_annual"]
+        fcf_source = f"yfinance annual cashflow Free Cash Flow ({annual.get('fy_latest')})"
+    if fcf is None:
+        data_errors.append("fcf: absent from info and annual cashflow (fcf_yield null)")
 
     # Earnings date: yfinance .calendar is BEST-EFFORT -- often stale or missing for
     # small-caps/ADRs, and "Earnings Date" may come back as a multi-day estimated
@@ -216,6 +272,14 @@ def fundamentals(symbol, period="1y"):
         "roe": to_pct(info.get("returnOnEquity")),
         # Cash flow
         "fcf": fcf,
+        "fcf_source": fcf_source,
+        # Annual, fiscal-year based growth (preferred by triage over the 1-quarter
+        # YoY fields above, which acquisitions / divestitures distort).
+        "fy_latest": annual.get("fy_latest"),
+        "revenue_growth_fy": annual.get("revenue_growth_fy"),
+        "eps_growth_fy": annual.get("eps_growth_fy"),
+        "revenue_cagr_3y": annual.get("revenue_cagr_3y"),
+        "eps_cagr_3y": annual.get("eps_cagr_3y"),
         "market_cap": market_cap,
         "fcf_yield": ratio_pct(fcf, market_cap),
         # Positioning / sentiment

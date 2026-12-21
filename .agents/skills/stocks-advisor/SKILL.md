@@ -402,7 +402,7 @@ independently, and each returns **exactly one** finding with status `FIRED | CLE
 | `TREND_BREAK_50D` | PRICE | below the 50d | **no** |
 | `DRAWDOWN` | PRICE | drawdown from 52w high past the band thresholds | **no** |
 | `MOMENTUM_STATE` | PRICE | RSI washed out or extended | **no** |
-| `THESIS_DETERIORATION` | **THESIS** | declining EPS / shrinking revenue / margin compression | **YES — routes to the fundamentals seat to adjudicate** |
+| `THESIS_DETERIORATION` | **THESIS** | declining EPS / shrinking revenue on a fiscal-year basis (FY YoY or 3y CAGR from `fundamentals.py`; 1-quarter YoY only as a labelled fallback, with an M&A divergence note when it disagrees by >25pp) / negative op margin / negative FCF yield | **YES — routes to the fundamentals seat to adjudicate** |
 | `VALUATION_STRETCH` | PRICE | multiple/FCF-yield stretched | **no** (this is the removed rule 3) |
 | `SHORT_INTEREST` | DATA | short % of float elevated | no — routes to smart-money |
 | `EVENT_SOON` | DATA | earnings inside the window | no |
