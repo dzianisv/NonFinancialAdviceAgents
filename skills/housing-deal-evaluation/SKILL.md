@@ -52,7 +52,7 @@ Never judge price from asks, Zestimate, or price history alone.
 - **Gross = the size-segment median** (studio/1bd, 2bd…) from a named source with its data date (data file). Never the all-listing market average, never a top-quartile figure as typical. State ADR, occupancy, and the segment range next to the gross. When an exact-address estimate exists (AirROI calculator / Fairly for the specific property), pull it too — if it disagrees with the segment median by >15%, reconcile before quoting either.
 - **Every expense line named; gross − Σ lines = net.** Mandatory lines: HOA (verified), property tax (actual bill), VHR renewal at the **current** county fee schedule, utilities split by who pays (from verified HOA coverage), platform fee %, insurance, supplies/linen, repairs reserve. Cleaning fee and room tax (14% + $5/night) are guest-paid pass-throughs — show them as $0 lines so they read as considered, not forgotten. Unsourced lines are labeled "estimate" with their basis.
 - Recompute the arithmetic before presenting; state yield at the ask AND at the offer price.
-- **STR-dead pricing:** makes-sense price = NOI ÷ target yield (target = live SGOV + ~1–1.4 pts, in the data file). When the yield price and the comp price differ, state both — investment price and base price are two different purchases. Also run own-vs-rent: identical unit's rent vs all-in owning cost at ask.
+- **STR-dead pricing:** makes-sense price = NOI ÷ target yield (target = live SGOV + ~1–1.4 pts, in the data file). When the yield price and the comp price differ, they are two different purchases. In the chat table the ~5% yield price is the single **5% ROI price** column (live SGOV + ~1% illiquidity premium); the base price and the own-vs-rent result are a brief Reasoning note, not extra columns (§10). Also run own-vs-rent: identical unit's rent vs all-in owning cost at ask.
 - Cost segregation does not rescue a dead STR: without STR the Year-1 loss is passive (deferred to sale or later passive income), it cannot shelter W-2 now.
 - **Offers inherit the table:** if a rebuild moves net >10%, every live offer and walk-away built on the old net is re-flagged to Den the same day with the new math.
 - **ROI comparison — mandatory for every finalist, three ways:** (1) net yield at the offer price vs the **live SGOV yield** (data file, same-day) side by side — a property yielding at or below SGOV pays savings-account money for landlord risk; (2) **Bought for cash:** ROI = net ÷ total cash in (price + closing + one-time fees); (3) **Bought with mortgage:** state the terms used (down %, rate, term — a live quote or a labeled assumption, never an unnamed number), ROI = (net − annual debt service) ÷ cash in (down payment + closing + fees). When the mortgage rate exceeds the net yield, leverage lowers ROI — say so plainly (negative leverage); Den's default is cash, the mortgage column exists to price the option, not to recommend it.
@@ -73,19 +73,28 @@ Basis = price + capitalized closing costs − Assessor land for the exact APN. L
 
 ## 10. Reporting
 
-**Chat — one table, only properties that make sense:**
+**Chat — one 4-column table (Den, Dec 21, 2026).** The 9-column table (`Property | Type | Rooms | Ask | HOA | Makes sense at | Livable /10 | Investment /10 | Reasoning`) is retired. Do not add those columns back. Same contract as `analyst-housing`:
 
-| Property (address as a link to the listing) | Type | Rooms | Ask | HOA (amount + what it covers) | Makes sense at | Livable /10 | Investment /10 | Reasoning — why it fits or why not |
+| Address | Listing price | 5% ROI price | Reasoning |
 
-- Every property in every report goes in this table — including a single new listing in a watch delta. No prose-only property reports. Properties that fail get one line under the table naming why they are out.
-- Type spelled out: House / Townhome / Condo. Rooms = bd/ba + sqft. The catch lives in the Reasoning cell, never buried in text under the table.
-- **Two prices, always labeled (Dec 20, 2026 — the #9 confusion):** when a property is evaluated for Den's own use, the Makes-sense cell shows BOTH prices with their labels — "Investment $161–200k / Base $250k" — never one bare number. The bare phrase "makes sense" without its basis is banned in tables, chat, and memory files. A price Den himself named is recorded as "Den's target," never merged into or substituted for the computed price; when the two differ, both appear and the Reasoning cell says which job the recommendation follows.
-- **Never reverse-fit math to a number Den tosses out (Dec 20, 2026 — the $250k failure):** a round number in a chat message ("would be nice to get it for 250k") is a wish, not a priced decision — Den relies on this skill for pricing. Compute independently, report the computed price and the gap to his number plainly, and never construct a justification that lands on his figure or record a rationale he did not state. Attributing Muse's math to Den as his "target" is a falsified record.
-- **Gates first:** dead STR (when STR is the point) or no acceptable view caps the affected score at 4/10, gate named. HOA is not a gate — it is priced into Investment.
-- **Livable /10:** distance to lake, ski resort, grocery/daily needs (state the distances), view, natural light, size/layout for a full season, condition, winter access.
-- **Investment /10:** net yield at makes-sense price and at ask, STR legality, HOA drag, segment trend, cost-seg mechanics under the actual use pattern (§280A stated in the verdict).
-- **Achievability tag** on every offer price: Likely (cutting / long DOM / distress) / Anchor (fresh or anchored seller) / Distress-only (foreclosure, estate, divorce). State the DOM and cut history behind the tag.
-- Sort by the score matching Den's stated purpose. When nothing clears the gates above 4, say the field is empty — and score the rent-instead option when it beats the field.
+- **Address:** linked verbatim listing URL, e.g. `[331 Tramway #13](https://...)`. Copied from a tool result, never constructed or guessed.
+- **Listing price:** the current live ask, with its source link inline in the cell.
+- **5% ROI price:** the purchase price where net yield hits ~5% (live SGOV + ~1% illiquidity premium), from the itemized net in §7. `None` if NOI is negative even at $0. When the property is for Den's own use, the base / personal-use value is one brief labeled note in Reasoning ("base $X") — never a fifth column and never a bare "makes sense". A price Den himself named is "Den's target" in Reasoning only, never merged into this cell; when the two differ, Reasoning says which job the recommendation follows. The bare phrase "makes sense" without its basis stays banned in tables, chat, and memory files.
+- **Reasoning:** concise — rooms/sqft, the HOA/tax/permit catch, NOI/yield at the ask and at the 5% price, comp value or the achievability tag, and why it works or fails (view, light, layout, winter access, and distance belong here only when they decide the row). Inline-link every figure (evidence rule in `analyst-housing`).
+
+Every candidate being reported goes in this table, including a single new listing in a watch delta. No prose-only property reports. The catch lives in Reasoning, not in text under the table. A hard out (Den's explicit rejection of that unit, unavailable, or a gate fail that removes it) is not a row — it goes on the line under the table. Nothing found is dropped silently.
+
+Under the table, exactly two lines, then stop:
+
+1. Rejected / out listings — one line naming each and why it is out.
+2. One-line recommendation — which row, how the ask sits against the 5% ROI price, and the decision still open. When nothing clears the gates, this line says the field is empty, and names the rent-instead option when it beats the field.
+
+Judgment that used to be its own columns still binds the row, inside Reasoning:
+
+- **Gates first.** Dead STR (when STR is the point) or no acceptable view is a gate fail. Name the gate in Reasoning when the listing stays in the table, or on the out line when it is removed — do not drop it. HOA is not a gate — price it into the 5% ROI price and name the drag. When §280A or the cost-seg result changes whether the yield is usable this year, say so in Reasoning.
+- **Achievability tag** on every offer price, inside Reasoning: Likely (cutting / long DOM / distress) / Anchor (fresh or anchored seller) / Distress-only (foreclosure, estate, divorce). State the DOM and cut history behind the tag.
+- **Never reverse-fit math to a number Den tosses out (Dec 20, 2026 — the $250k failure):** a round number in a chat message ("would be nice to get it for 250k") is a wish, not a priced decision. Compute the 5% ROI price independently, report the gap to his number in Reasoning, and never construct a justification that lands on his figure or record a rationale he did not state. Attributing this skill's math to Den as his "target" is a falsified record.
+- Rank rows by fit for the stated purpose (gates first, then the ask versus the 5% ROI price).
 - **Honesty check:** re-test every row against the standing filters before sending. A row that survives only via an exception or seller capitulation says so in its Reasoning cell. A shortlist Den has to correct is a failed report.
 
 **Notion report — one page per finalist** (first built: "331 Tramway #9", https://app.notion.com/p/331-Tramway-9-43cac25eb49f8015a733f8c8873a297d), dense, tables only:

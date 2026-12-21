@@ -1,6 +1,6 @@
 # Analyst — Housing
 
-Entry point for all of Den's housing work: buying, renting, and the tax math behind a purchase. This skill routes, holds the canonical sources, and sets the evidence rules — the method lives in the three skills below.
+Entry point for all of Den's housing work: buying, renting, and the tax math behind a purchase. This skill routes, holds the canonical sources, and sets the evidence rules and the purchase chat-table format — the method lives in the three skills below.
 
 ## Which skill to use when
 
@@ -48,6 +48,19 @@ A Sources list at the bottom of a page or reply does not satisfy the evidence ru
 - **Unverified estimates** are labeled "unverified" or "estimate" with their basis, and carry no source link they did not come from.
 - Before a report ships, scan every number: if it has no inline link, formula, or unverified label, fix it before sending.
 
+## Chat report — purchase table (Den, Dec 21, 2026)
+
+The old 9-column purchase table (`Property | Type | Rooms | Ask | HOA | Makes sense at | Livable /10 | Investment /10 | Reasoning`) is retired. A purchase chat report is one table with exactly these columns, then two lines under it. `housing-deal-evaluation` §10 uses this same contract — do not keep a second column list.
+
+| Address | Listing price | 5% ROI price | Reasoning |
+
+- **Address:** linked verbatim listing URL, e.g. `[331 Tramway #13](https://...)`. Copied from a tool result, never constructed or guessed.
+- **Listing price:** the current live ask, with its source link inline in the cell.
+- **5% ROI price:** the purchase price where net yield hits ~5% (live SGOV + ~1% illiquidity premium). `None` if NOI is negative even at $0. When personal-use or base value matters, that note stays a brief clause in Reasoning — never another column.
+- **Reasoning:** concise — rooms/sqft, HOA/tax/permit catch, NOI/yield, comp value or achievability, and why it works or fails. Every figure in the cell still carries its inline primary-source link (evidence rule above).
+
+Under the table: one line naming rejected or out listings and why, then one line of recommendation. No prose-only property report, and no extra columns. Rental and monthly-stay reports keep `housing-rental-table` (`Address | Price | Rooms | Amenities | Link`) — that format is for places to live, not for purchases.
+
 ## Validation checklist — run before every report ships
 
 1. **Traceability:** every number in the report maps to a source opened in this work episode, and its link sits **inline next to the number** (sentence, bullet, or table cell) — a bottom Sources section alone does not count. Computed numbers show their formula/inputs; unverified estimates are labeled.
@@ -57,6 +70,6 @@ A Sources list at the bottom of a page or reply does not satisfy the evidence ru
 5. **Per-unit check:** this unit's own sqft/beds/land in every calculation — never a sister unit's numbers; cross-check against a same-size live listing in the same complex; disagreement >10% → stop and reconcile before reporting.
 6. **Status check:** listing status, price, and DOM read live this episode — a stale snapshot is labeled with its date, never presented as current.
 7. **Links check:** every link in the output was returned by a tool this episode; click-risky IDs (zpid, MLS slug) re-verified against the listing they claim to point to.
-8. **Completeness:** no found option silently dropped — every candidate is in the table with its catch, or named as out with the reason.
-9. **Completeness of the evaluation:** carrying cost computed (HOA + tax + insurance + maintenance + owner utilities), licenses/permits checked, liens/tax status checked, ROI shown against SGOV and in both columns (cash / mortgage with terms stated) — a report missing any of these is not finished (`housing-deal-evaluation` §6–§7).
+8. **Completeness:** no found option silently dropped — every purchase candidate is a row in the 4-column chat table (`Address | Listing price | 5% ROI price | Reasoning`) with its catch in Reasoning, or named in the one rejected/out line under the table, followed by a one-line recommendation. Rental reports use `housing-rental-table`.
+9. **Completeness of the evaluation:** carrying cost computed (HOA + tax + insurance + maintenance + owner utilities), licenses/permits checked, liens/tax status checked, ROI shown against SGOV and as cash vs mortgage (terms stated) — a report missing any of these is not finished (`housing-deal-evaluation` §6–§7). Cash vs mortgage is the Notion доходность table, not extra columns on the 4-column chat table.
 10. **Offers:** any offer at or below the makes-sense price follows `housing-deal-evaluation`'s delegation; counters above walk-away, acceptances, contracts, and payments go to Den, and every sent offer is recorded in the watch memory the same day.
