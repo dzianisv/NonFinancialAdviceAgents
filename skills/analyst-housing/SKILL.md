@@ -39,9 +39,18 @@ Anti-hallucination rule, no exceptions: **every factual statement in a reply to 
 - Market data names its source, segment, and period next to the number (e.g. "Fairly, studio/1bd median, 12 months to Oct 2026").
 - Estimates are labeled "estimate" with their basis; they never borrow a verified figure's link.
 
+### Inline links next to every number (Dec 21, 2026)
+
+A Sources list at the bottom of a page or reply does not satisfy the evidence rule. **Every external figure — price, fee, tax, yield, revenue, rent, comp, permit count, rate, metric — carries a direct, working link to its primary source inline, right where the number appears**: in the same sentence or bullet, and in the same table cell (or an adjacent Source cell in that row). This applies to chat replies, tables, and Notion/document reports alike.
+
+- A bottom Sources section may stay as a duplicate index, but it never replaces the inline link.
+- **Computed numbers** (net, yield, price ceiling, % change, totals) show their formula and inputs where they appear (e.g. "net = gross − expenses = …"), and each input links its own source.
+- **Unverified estimates** are labeled "unverified" or "estimate" with their basis, and carry no source link they did not come from.
+- Before a report ships, scan every number: if it has no inline link, formula, or unverified label, fix it before sending.
+
 ## Validation checklist — run before every report ships
 
-1. **Traceability:** every number in the report maps to a source opened in this work episode; the link for each is in the reply or the Notion page's Sources section.
+1. **Traceability:** every number in the report maps to a source opened in this work episode, and its link sits **inline next to the number** (sentence, bullet, or table cell) — a bottom Sources section alone does not count. Computed numbers show their formula/inputs; unverified estimates are labeled.
 2. **Freshness:** every figure is inside its freshness limit (registry above) or was re-fetched this episode; the data file's as-of dates match what was quoted.
 3. **Arithmetic:** itemized lines sum to the stated total; net = gross − expenses recomputed, not copied; yield = net ÷ price recomputed at each price shown.
 4. **Segment check:** revenue/rent figures come from the property's own size segment (studio/1bd, 2bd…), never an all-listing market average; ADR and occupancy stated.

@@ -53,4 +53,4 @@ For each end of the screening range, line by line: purchase price → land → d
 - Year-1 deduction as a range (low/high screening %), tax saving as a range at the stated rate, study fee and net saving named.
 - The single largest risk to the claim (permit timing, participation hours, §280A use) named in one line.
 - One closing line: a cost-segregation study, an appraisal, and a CPA review are required before filing.
-- Every property-specific claim links its source (listing, Assessor parcel page, county VHR record) — the evidence rule in `analyst-housing`.
+- Every property-specific claim links its source (listing, Assessor parcel page, county VHR record) **inline, next to the figure** — the evidence rule in `analyst-housing`. Deduction and saving figures show their formula and inputs.

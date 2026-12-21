@@ -96,7 +96,7 @@ Basis = price + capitalized closing costs − Assessor land for the exact APN. L
 4. **Cost segregation** table at the offer price — land, building basis, Year-1 deduction, Year-1 saving, Years 2–5 saving (from `housing-cost-segregation`).
 5. **Проверки** — one line per check from §6, with status: annual carrying cost and total cash at closing; VHR permit; fire inspection; room-tax registration; business license; liens / tax status / recorder findings.
 6. **Вывод** — 2–3 sentences: the fair investor price and its formula, the ceiling after the one-time tax saving, why the ask/offer is or is not выгодно для инвестора, the §280A consequence under Den's use, offer status (to whom, when, reply or none).
-7. **Источники** — every source as a full visible URL (the URL itself as link text; Den re-checks the numbers himself).
+7. **Источники** — every source as a full visible URL (the URL itself as link text; Den re-checks the numbers himself). This list is an index only: every number in sections 1–6 still links its source **inline**, in the same sentence or table cell (inline-links rule in `analyst-housing`). Computed values show their formula and inputs; unverified estimates are labeled.
 
 Write via the Notion connector: fetch the page first, insert/update, fetch again and verify the tables and links landed before reporting done.
 
