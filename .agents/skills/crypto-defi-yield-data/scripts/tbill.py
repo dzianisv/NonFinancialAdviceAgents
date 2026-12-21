@@ -20,7 +20,7 @@ import io
 import sys
 import urllib.request
 
-UA = "crypto-analyst/1.0"
+UA = "analyst-crypto/1.0"
 URL = (
     "https://home.treasury.gov/resource-center/data-chart-center/"
     "interest-rates/daily-treasury-rates.csv/{year}/all"

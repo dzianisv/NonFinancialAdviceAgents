@@ -5,7 +5,7 @@ description: "Watch Bitcoin in three states — KNIFE (falling knife, don't buy:
 
 # Alert Crypto Uptrend
 
-Routing: `crypto-analyst` is the crypto hub/router that sends BTC cycle and state-alert questions here. This skill is the canonical home for the KNIFE / INTEREST / CAPITULATION rules; daily DeFi position monitoring belongs to `crypto-portfolio-sentry`, and weekly allocation to `crypto-defi-portfolio-manager`.
+Routing: `analyst-crypto` is the crypto hub/router that sends BTC cycle and state-alert questions here. This skill is the canonical home for the KNIFE / INTEREST / CAPITULATION rules; daily DeFi position monitoring belongs to `crypto-portfolio-sentry`, and weekly allocation to `crypto-defi-portfolio-manager`.
 
 > Renamed from strong-hands-watch on Dec 4, 2026 — same signals, same thresholds (3h premium streak, 2× volume); only the name, home and state path changed. Two-state update Dec 5, 2026: KNIFE + INTEREST RETURNED added. The hourly signal was gated inside a knife by agent implementation — the user did NOT approve that gating (corrected Dec 7, 2026); gate REMOVED Dec 7, 2026 on the user's order — see Gating. Third state Dec 6, 2026 (user decision, voice call, after rounds 15–16): CAPITULATION funding-cross marker added — informational only, the knife still governs buy language, the hourly signal is unchanged. This repo copy (`skills/crypto-alert-uptrend/` in dzianisv/skills) is the canonical skill. `scripts/watch.py`, `scripts/funding_chart.py` and `scripts/volume_chart.py` live next to this file.
 

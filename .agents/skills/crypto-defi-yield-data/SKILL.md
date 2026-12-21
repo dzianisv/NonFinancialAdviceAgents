@@ -1,6 +1,6 @@
 ---
 name: crypto-defi-yield-data
-description: "Shared crypto/DeFi data core for crypto-analyst, crypto-portfolio-sentry, crypto-defi-portfolio-manager and crypto-alert-uptrend. Canonical home of the live net APY after curator/performance fees rule (Morpho v1/v2 GraphQL + REST fee note, 2027-01-31 GraphQL retirement, Fluid/Aave/Kamino/Maple/Euler/Beefy, match by chain + contract address, never DeFiLlama alone). Owns the shared fetchers: tbill.py, fetch_apys.py, morpho_vault_status.ts, hyperliquid_status.ts, merkl_rewards.ts, portfolio_cache.ts, the multi-chain lister/ scripts, and references for pool discovery and position listing. Use when a crypto skill or question needs a live net APY, vault lifecycle status, Hyperliquid/Merkl figures, the T-bill yardstick, pool discovery, or a multi-chain position list."
+description: "Shared crypto/DeFi data core for analyst-crypto, crypto-portfolio-sentry, crypto-defi-portfolio-manager and crypto-alert-uptrend. Canonical home of the live net APY after curator/performance fees rule (Morpho v1/v2 GraphQL + REST fee note, 2027-01-31 GraphQL retirement, Fluid/Aave/Kamino/Maple/Euler/Beefy, match by chain + contract address, never DeFiLlama alone). Owns the shared fetchers: tbill.py, fetch_apys.py, morpho_vault_status.ts, hyperliquid_status.ts, merkl_rewards.ts, portfolio_cache.ts, the multi-chain lister/ scripts, and references for pool discovery and position listing. Use when a crypto skill or question needs a live net APY, vault lifecycle status, Hyperliquid/Merkl figures, the T-bill yardstick, pool discovery, or a multi-chain position list."
 ---
 
 # crypto-defi-yield-data — shared crypto/DeFi data core
@@ -9,12 +9,12 @@ One home for the data rules and fetchers the crypto skills share, so each of the
 
 | Skill | Its job | Uses this core for |
 |---|---|---|
-| `crypto-analyst` | Hub/router; decision checklists Cases A–E | Live net APY, T-bill yardstick, pool discovery, risk-free comparison inputs |
+| `analyst-crypto` | Hub/router; decision checklists Cases A–E | Live net APY, T-bill yardstick, pool discovery, risk-free comparison inputs |
 | `crypto-portfolio-sentry` | Daily broken-story watch, deep scan, history audit | Live net APY, multi-chain position lister, T-bill |
 | `crypto-defi-portfolio-manager` | Weekly review, caps, from→to tickets, scan workflow | Live net APY, pool discovery, vault status, Hyperliquid, Merkl, wallet cache |
 | `crypto-alert-uptrend` | BTC cycle alerts | Nothing required; T-bill if a yield comparison is requested |
 
-Routing in: `crypto-analyst` is the hub. This core is a data layer; it does not make buy/hold/exit decisions.
+Routing in: `analyst-crypto` is the hub. This core is a data layer; it does not make buy/hold/exit decisions.
 
 Privacy: this skill is generic. Never write wallet addresses, wallet labels, personal names, portfolio totals or sheet URLs into it. Addresses come from the command line or the gitignored cache at run time.
 

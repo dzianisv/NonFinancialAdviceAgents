@@ -11,7 +11,7 @@ Daily broken-story watch for DeFi yield positions. A position's story is the cla
 
 Privacy: this skill lives in a public repo. Never write wallet labels paired with deposit amounts, wallet addresses, personal names, portfolio totals, or sheet URLs into it. Addresses and labels come from the command line or the cron body at run time.
 
-Routing: `crypto-analyst` is the crypto hub that sends position, watch, scan and realized-PnL questions here. Weekly allocation and from→to tickets belong to `crypto-defi-portfolio-manager`. BTC cycle alerts belong to `crypto-alert-uptrend`. Live net APYs, the T-bill yardstick and the multi-chain position lister live in `crypto-defi-yield-data`.
+Routing: `analyst-crypto` is the crypto hub that sends position, watch, scan and realized-PnL questions here. Weekly allocation and from→to tickets belong to `crypto-defi-portfolio-manager`. BTC cycle alerts belong to `crypto-alert-uptrend`. Live net APYs, the T-bill yardstick and the multi-chain position lister live in `crypto-defi-yield-data`.
 
 ## Modes
 

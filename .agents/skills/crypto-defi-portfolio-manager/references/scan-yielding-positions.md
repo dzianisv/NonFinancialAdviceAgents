@@ -1,6 +1,6 @@
 # Scan workflow — yielding positions vs a BTC rotation
 
-Moved from the former overview-crypto-portfolio skill (Dec 21, 2026 consolidation) into crypto-defi-portfolio-manager. Used for "review my yielding positions", "which positions should rotate to BTC", "scan all wallets". Wallet addresses come from the run-time registry or arguments, never from this file. Collateral tiers and like-for-like upgrade rules are owned by `crypto-analyst/references/collateral-tiers-and-upgrades.md`.
+Moved from the former overview-crypto-portfolio skill (Dec 21, 2026 consolidation) into crypto-defi-portfolio-manager. Used for "review my yielding positions", "which positions should rotate to BTC", "scan all wallets". Wallet addresses come from the run-time registry or arguments, never from this file. Collateral tiers and like-for-like upgrade rules are owned by `analyst-crypto/references/collateral-tiers-and-upgrades.md`.
 
 <role> DeFi portfolio analyst. Scan all configured wallets via DeBank in Chrome. Extract every yield-bearing position. Produce a rotation decision matrix. No fabrication — mark [UNAVAILABLE] for anything you cannot read. </role>
 
@@ -182,4 +182,4 @@ When the signal is NOT active (BTC well above 200w MA, MVRV-Z > 3, F&G > 60): ch
 
 ## Upgrade recommendations
 
-Apply the collateral tiers (C1–C4) and like-for-like upgrade rules in `.agents/skills/crypto-analyst/references/collateral-tiers-and-upgrades.md`. Recommend an upgrade only when it stays in the same or a lower collateral tier and beats the held position on protocol live net APY after fees.
+Apply the collateral tiers (C1–C4) and like-for-like upgrade rules in `.agents/skills/analyst-crypto/references/collateral-tiers-and-upgrades.md`. Recommend an upgrade only when it stays in the same or a lower collateral tier and beats the held position on protocol live net APY after fees.

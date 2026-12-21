@@ -1,6 +1,6 @@
 ---
 name: crypto-audit
-description: Audit why a chain/token collapsed or whether it can recover — rented vs organic TVL, distribution moat, fees-to-holder linkage, unlock supply, L2BEAT stage, catalyst verification, numeric re-entry triggers. Use for "why did X token/TVL collapse", "what has to change to get back in", post-TGE red flags. Valuation multiples live in crypto-analyst; screening in crypto-token-screener.
+description: Audit why a chain/token collapsed or whether it can recover — rented vs organic TVL, distribution moat, fees-to-holder linkage, unlock supply, L2BEAT stage, catalyst verification, numeric re-entry triggers. Use for "why did X token/TVL collapse", "what has to change to get back in", post-TGE red flags. Valuation multiples live in analyst-crypto; screening in crypto-token-screener.
 compatibility: opencode
 ---
 

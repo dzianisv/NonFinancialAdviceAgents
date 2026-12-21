@@ -41,7 +41,7 @@ These are the data sources behind pillars 2–3; readings **decay** and must be 
 - **`investor-stanley-druckenmiller`** — liquidity/timing lens; complements pillar 1.
 - **`analyse-technical`** — the discretionary, weak-evidence counterpart this skill answers
   (hypothesis-only; not a timing edge).
-- **`risk-management`** / **`crypto-analyst`** — downside, position survival, DeFi/protocol risk for `06`.
+- **`risk-management`** / **`analyst-crypto`** — downside, position survival, DeFi/protocol risk for `06`.
 
 ## Cross-referenced repo docs
 - **`crypto/`** — the live ~$177k conservative crypto treasury this skill is the analysis brain for;

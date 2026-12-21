@@ -48,7 +48,7 @@ QUESTION TYPE
      │        → crypto-advisor  (loads analyse-onchain internally — don't double-call)
      │
      └── any crypto / DeFi / staking / vault / perp question
-              → crypto-analyst  (`.agents/skills/crypto-analyst/` — hub/router + case checklists; never Lynch/Weinstein)
+              → analyst-crypto  (`.agents/skills/analyst-crypto/` — hub/router + case checklists; never Lynch/Weinstein)
                   ├── crypto-portfolio-sentry · crypto-defi-portfolio-manager · crypto-alert-uptrend
                   └── crypto-defi-yield-data (shared core: live net APY after fees, fetchers, lister)
 ```

@@ -500,7 +500,7 @@ crypto-defi-portfolio-manager (PM — delegates to subagent team)
 └── execution planner ──── read-only; investor signs
 │
 ├── uses: crypto-token-screener (6-point value-accrual + BTC hurdle)
-├── uses: crypto-analyst (protocol/DeFi risk signals, references/risk-assessment.md)
+├── uses: analyst-crypto (protocol/DeFi risk signals, references/risk-assessment.md)
 ├── uses: crypto-defi-yield-data (DeFi yield discovery, references/yield-strategies.md; live net APY rule)
 └── uses: crypto-portfolio-sentry / crypto-alert-uptrend (daily watch & history audit; BTC cycle alerts)
 │
@@ -662,7 +662,7 @@ robinhood-connector ───── Robinhood agentic MCP (notification → live
 | [crypto-liquidity-data](crypto-liquidity-data/SKILL.md) | Howell global liquidity, Fed BS, RRP, TGA, M2, DXY |
 | [crypto-onchain-data](crypto-onchain-data/SKILL.md) | MVRV-Z, NUPL, realized price, Puell, hashrate |
 | [crypto-defi-portfolio-manager](crypto-defi-portfolio-manager/SKILL.md) | DeFi book: yield + risk + protocol audit (crypto-native) |
-| [crypto-analyst](crypto-analyst/SKILL.md) | Crypto hub/router + decision checklists |
+| [analyst-crypto](analyst-crypto/SKILL.md) | Crypto hub/router + decision checklists |
 | [crypto-portfolio-sentry](crypto-portfolio-sentry/SKILL.md) | Daily watch, deep scan, history audit |
 | [crypto-alert-uptrend](crypto-alert-uptrend/SKILL.md) | BTC cycle alerts |
 | [crypto-defi-yield-data](crypto-defi-yield-data/SKILL.md) | Shared data core: net APY rule, fetchers, lister |

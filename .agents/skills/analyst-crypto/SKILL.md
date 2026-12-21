@@ -1,5 +1,5 @@
 ---
-name: crypto-analyst
+name: analyst-crypto
 description: "Governing crypto skills registry and decision checklist. Use when any crypto, token, DeFi, staking, LST, vault, LP, perp, wallet, or on-chain question is asked — buy, hold, exit, deposit, stake, leverage, consolidate, or which crypto skill to load. Routes to the real crypto/DeFi skills, including the sibling skills crypto-portfolio-sentry, crypto-defi-portfolio-manager and crypto-alert-uptrend, and runs the case checklists. Never apply stock-only frameworks (analyst-peter-lynch, analyst-weinstein, investor-peter-lynch) to crypto."
 compatibility: opencode
 ---

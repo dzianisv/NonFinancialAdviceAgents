@@ -423,7 +423,7 @@ Six-phase dynamic workflow. **`research-manager`** (intake/triage desk head) rea
 
 ### Skills
 
-Skills live in `.agents/skills/`. Portable specialist skills also live in `skills/` (for example `skills/analyst-trader-joe/`). The governing crypto registry and decision checklist is `.agents/skills/crypto-analyst/`. A `.claude/skills` symlink already points at `.agents/skills/`, making every skill in that directory available to Claude Code when you open the repo:
+Skills live in `.agents/skills/`. Portable specialist skills also live in `skills/` (for example `skills/analyst-trader-joe/`). The governing crypto registry and decision checklist is `.agents/skills/analyst-crypto/`. A `.claude/skills` symlink already points at `.agents/skills/`, making every skill in that directory available to Claude Code when you open the repo:
 
 ```
 .claude/skills -> ../.agents/skills   # already present in the repo
@@ -442,11 +442,11 @@ To install skills onto another runtime (openclaw, hermes, Cursor):
 
 #### Crypto skills map
 
-Crypto questions route through `crypto-analyst`, which sends each job to the sibling that owns it. Shared data rules and fetchers live once in `crypto-defi-yield-data`.
+Crypto questions route through `analyst-crypto`, which sends each job to the sibling that owns it. Shared data rules and fetchers live once in `crypto-defi-yield-data`.
 
 ```mermaid
 graph TD
-    FA[financial-advisor] --> AC[crypto-analyst<br/>Hub: Cases A–E & decisions]
+    FA[financial-advisor] --> AC[analyst-crypto<br/>Hub: Cases A–E & decisions]
 
     AC --> SENTRY[crypto-portfolio-sentry<br/>Daily watch, exposure & PnL audit]
     AC --> MGR[crypto-defi-portfolio-manager<br/>Weekly caps & from→to tickets]
@@ -769,7 +769,7 @@ fetches, normalizes, and dedupes the financial-news pipeline. Remaining standalo
 | Skill | Description |
 |---|---|
 | `crypto-defi-portfolio-manager` | DeFi portfolio management |
-| `crypto-analyst` | Crypto hub/router and decision checklists (Cases A-E) |
+| `analyst-crypto` | Crypto hub/router and decision checklists (Cases A-E) |
 | `crypto-portfolio-sentry` | Daily DeFi watch, deep protocol-exposure scan, realized-yield history audit |
 | `crypto-alert-uptrend` | BTC cycle alerts: KNIFE / INTEREST / CAPITULATION |
 | `crypto-defi-yield-data` | Shared core: live net APY after fees, T-bill, pool discovery, vault status, position lister |
