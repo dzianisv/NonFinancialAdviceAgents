@@ -79,6 +79,7 @@ Basis = price + capitalized closing costs − Assessor land for the exact APN. L
 
 - Every property in every report goes in this table — including a single new listing in a watch delta. No prose-only property reports. Properties that fail get one line under the table naming why they are out.
 - Type spelled out: House / Townhome / Condo. Rooms = bd/ba + sqft. The catch lives in the Reasoning cell, never buried in text under the table.
+- **Two prices, always labeled (Dec 20, 2026 — the #9 confusion):** when a property is evaluated for Den's own use, the Makes-sense cell shows BOTH prices with their labels — "Investment $161–200k / Base $250k" — never one bare number. The bare phrase "makes sense" without its basis is banned in tables, chat, and memory files. A price Den himself named is recorded as "Den's target," never merged into or substituted for the computed price; when the two differ, both appear and the Reasoning cell says which job the recommendation follows.
 - **Gates first:** dead STR (when STR is the point) or no acceptable view caps the affected score at 4/10, gate named. HOA is not a gate — it is priced into Investment.
 - **Livable /10:** distance to lake, ski resort, grocery/daily needs (state the distances), view, natural light, size/layout for a full season, condition, winter access.
 - **Investment /10:** net yield at makes-sense price and at ask, STR legality, HOA drag, segment trend, cost-seg mechanics under the actual use pattern (§280A stated in the verdict).
