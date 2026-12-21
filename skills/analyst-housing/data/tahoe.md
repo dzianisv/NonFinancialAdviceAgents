@@ -74,3 +74,7 @@ Full parcel record: https://douglasnv-search.gsacorp.io/parcel/<APN without dash
 | 313 Tramway Dr #19 (APN 131930520020) | $120,000 | Dec 10, 2026 |
 | 748 Tina Ct | $220,000 | Dec 18, 2026 |
 | 111 Roxanne Ct | $245,000 | Dec 18, 2026 |
+
+## External cross-check — GrokBot winter STR screen (Dec 21, 2026)
+
+Independent screen of 9 winter STR markets (Granby CO, Sunriver OR, Killington VT, Sandpoint ID, Big Bear CA, Brian Head UT, Lake Harmony PA, Mammoth Lakes CA, Stateline NV): no market beats SGOV 3.99% as pure STR or under winter-split; recommendation rent + SGOV. Agrees with our Dec 21, 2026 candidate table's conclusion. Method differs — do NOT merge its numbers into our tables: its NOI stack deducts a 15.5% Airbnb host fee + 20% management in every scenario (ours: 3% host fee self-managed, management as a separate column); gross from AirROI medians (ours: Fairly segment medians); taxes mostly third-party effective-rate estimates. Open conflict: it reports 17 VHR slots open at 162 Juniper Dr's parcel (its own GIS query, Dec 21, 2026) vs our Dec 16, 2026 Kingsbury Village count of 1 of 36 left — re-query the parcel before quoting either. Report: https://app.notion.com/p/2026-12-21-Winter-STR-Market-Comparison-43dac25eb49f817babcae8999f6167c7
