@@ -16,7 +16,7 @@ A crypto lens earns trust by being honest about what it **cannot** do. It cannot
 - **Custody risk** — exchange insolvency / commingling (FTX); "not your keys, not your coins."
 - **Liquidity risk** — thin order books, especially for alts; exit slippage can dwarf entry math.
 - **Yield-traps** — advertised APYs that are emissions/Ponzi dynamics, not real cash flow (ties to `05` filter #1).
-- **Self-custody preference** — for a treasury, prefer cold/self-custody and minimize smart-contract surface; size any on-chain yield by its *risk*, not its headline APY (see `risk-management` and `analyst-crypto`).
+- **Self-custody preference** — for a treasury, prefer cold/self-custody and minimize smart-contract surface; size any on-chain yield by its *risk*, not its headline APY (see `risk-management` and `crypto-analyst`).
 
 ## How to APPLY (the honesty pass)
 1. **State the pillar tension out loud** in every call (e.g. "on-chain cheap, liquidity ebbing → tilted DCA, not lump").

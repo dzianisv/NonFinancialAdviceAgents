@@ -1,6 +1,6 @@
 # Real-book rebalance — 2026-06-01 (MODERATE) · red-teamed v2
 
-Produced by the `defi-portfolio-manager` hedge-fund team on the investor's actual ~$177,145 book,
+Produced by the `crypto-defi-portfolio-manager` hedge-fund team on the investor's actual ~$177,145 book,
 then **adversarially red-teamed and corrected** (5 must-fix errors found & fixed — see end).
 **Read-only: the investor executes every transaction.** Confirm current balances and re-pull every
 APY + verify every on-chain address before signing.

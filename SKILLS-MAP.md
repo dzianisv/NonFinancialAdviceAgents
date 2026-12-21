@@ -48,7 +48,9 @@ QUESTION TYPE
      │        → crypto-advisor  (loads analyse-onchain internally — don't double-call)
      │
      └── any crypto / DeFi / staking / vault / perp question
-              → analyst-crypto  (`.agents/skills/analyst-crypto/` — hub/router + case checklists; never Lynch/Weinstein)
+              → crypto-analyst  (`.agents/skills/crypto-analyst/` — hub/router + case checklists; never Lynch/Weinstein)
+                  ├── crypto-portfolio-sentry · crypto-defi-portfolio-manager · crypto-alert-uptrend
+                  └── crypto-defi-yield-data (shared core: live net APY after fees, fetchers, lister)
 ```
 
 ---
@@ -84,7 +86,7 @@ QUESTION TYPE
 | tradfi-portfolio-manager | weekly note | REVIEW→ASSESS→RESEARCH→DECIDE→ORDER |
 | hedge-fund-manager | "run the fund" | PM/CIO that delegates all of the above |
 | crypto-advisor | "manage crypto book" | includes analyse-onchain internally |
-| defi-portfolio-manager | "manage DeFi positions" | separate from tradfi book |
+| crypto-defi-portfolio-manager | "manage DeFi positions" | separate from tradfi book |
 
 ### Always-first gate (invariant — never bypass)
 

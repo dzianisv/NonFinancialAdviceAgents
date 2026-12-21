@@ -13,14 +13,14 @@ that actually exist and govern crypto today are:
 
 | Audit target (as named) | Actual file in repo | Status |
 |---|---|---|
-| crypto-advisor | [`.agents/skills/defi-portfolio-manager/SKILL.md`](../../.agents/skills/defi-portfolio-manager/SKILL.md) (v2.4) | exists — the de-facto crypto advisor |
+| crypto-advisor | [`.agents/skills/crypto-defi-portfolio-manager/SKILL.md`](../../.agents/skills/crypto-defi-portfolio-manager/SKILL.md) (v2.4) | exists — the de-facto crypto advisor |
 | dip-tranches-strategy | [`.agents/skills/dip-tranches-strategy/SKILL.md`](../../.agents/skills/dip-tranches-strategy/SKILL.md) | exists — but it is an **S&P-500-ETF** skill, not crypto |
 | crypto-daytrading | — | **not built** (GOAL workstream C) |
 | strategy-discovery-backtest | — | **not built** (GOAL workstream B; cost-model rules live in `AGENTS.md` + `risk-management`) |
 | (shared trading-discipline backbone) | [`.agents/skills/risk-management`](../../.agents/skills/risk-management/SKILL.md), [`.agents/skills/trend-following`](../../.agents/skills/trend-following/SKILL.md) | exist — generic, equity-flavoured |
 | Crypto policy docs | [`GOAL.md §Book 2`](../../GOAL.md), [`crypto/STRATEGY.md`](../../crypto/STRATEGY.md), [`crypto/AGENTS.md`](../../crypto/AGENTS.md), [`crypto/btc-dex.md`](../../crypto/btc-dex.md) | exist |
 
-**The single biggest structural finding:** the live crypto skill (`defi-portfolio-manager`) is a *yield/DeFi*
+**The single biggest structural finding:** the live crypto skill (`crypto-defi-portfolio-manager`) is a *yield/DeFi*
 manager. It is excellent on smart-contract / depeg / custody-venue risk, but it has **no token-valuation
 framework, no BTC-as-benchmark hurdle, no reflexivity discipline, and no R-multiple / expectancy machinery** —
 because those belong to the *directional* and *day-trading* mandates that aren't built yet. The book canon
@@ -52,7 +52,7 @@ below is exactly the material those unbuilt skills should be authored from. So t
 
 ## 2. Per-skill audit
 
-### 2a. `defi-portfolio-manager` (the live crypto advisor, v2.4)
+### 2a. `crypto-defi-portfolio-manager` (the live crypto advisor, v2.4)
 
 | Principle | Covered? | Gap / note |
 |---|---|---|
@@ -99,7 +99,7 @@ of accumulated coin (P8). Do **not** reuse the equity tiers.
 
 ## 3. Prioritized top-10 highest-impact edits (book-cited)
 
-Ranked by impact × how cheaply it closes a real gap. Edits 1–6 target the live `defi-portfolio-manager`;
+Ranked by impact × how cheaply it closes a real gap. Edits 1–6 target the live `crypto-defi-portfolio-manager`;
 7–10 are spec items for the unbuilt skills (the same gaps, where they'll bite hardest).
 
 > Notation: **CURRENT** quotes the live line; **REPLACE** is the proposed text; **WHY** tags the principle/book.
@@ -107,7 +107,7 @@ Ranked by impact × how cheaply it closes a real gap. Edits 1–6 target the liv
 ---
 
 **EDIT 1 — Add a token value-accrual test to the "No shitty assets" gate.** *(P1/P4 — Alden; HYPE buyback)*
-`defi-portfolio-manager/SKILL.md`, in the "No shitty assets" section.
+`crypto-defi-portfolio-manager/SKILL.md`, in the "No shitty assets" section.
 
 - CURRENT: *"**Keep only:** T-bills, BTC, ETH, SOL (+ liquid staking), other genuine majors, overcollateralized loans against those, and audited real-yield protocols (>6 months live, >$20M TVL, yield you can name)."*
 - REPLACE (append a sentence): *"…yield you can name. **For any non-BTC *token* held directionally, also require a named, enforced value-accrual mechanism — a contractual fee→holder claim observable on-chain (e.g. Hyperliquid routes ~97% of protocol revenue to automated HYPE buybacks [crypto.news]). A token with no such mechanism trends to its marginal cost of operation under competition (Alden, *Broken Money*) and is satellite-only at most.**"*
@@ -173,7 +173,7 @@ The skill's Constraints list currently covers only *agent-side* custody.
 1. **`dip-tranches-strategy` mis-applied to crypto** would contradict P3/P12: equity tiers (−7/−12/−20) on an
    asset that routinely falls 60–80% empties the dry powder long before the real bottom. Not a flaw in the
    skill (it's explicitly an S&P-500 skill) — but a gap if anyone reaches for it on BTC. (See EDIT 10.)
-2. **No outright contradictions** in `defi-portfolio-manager` — its gaps are *omissions* (no value-accrual / BTC-hurdle / reflexivity / NVT), not wrong rules. Its existing rules align well with Taleb (barbell), Antonopoulos (the read-only stance is custody-adjacent), and Chan (live-data, "validate before trusting").
+2. **No outright contradictions** in `crypto-defi-portfolio-manager` — its gaps are *omissions* (no value-accrual / BTC-hurdle / reflexivity / NVT), not wrong rules. Its existing rules align well with Taleb (barbell), Antonopoulos (the read-only stance is custody-adjacent), and Chan (live-data, "validate before trusting").
 3. **Minor:** `risk-management`'s "test across 2008, 2020, 2022" lists *equity* crises; for crypto it should add 2018 (−84%), 2021 deleveraging, Nov-2022 FTX, and 2025's washout. An omission, not a contradiction.
 
 ---

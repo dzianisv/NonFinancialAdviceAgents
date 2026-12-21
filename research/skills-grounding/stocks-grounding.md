@@ -12,7 +12,7 @@ targets *as they exist on disk today* are:
 | `.agents/skills/strategy-discovery-backtest/SKILL.md` (backtest gate) | The gate lives inside `.agents/skills/analyse-fundamental/SKILL.md` ("The backtest gate") and `.agents/skills/agentic-fund-orchestration/SKILL.md` ("Pitfalls to design against"). There is **no standalone discovery-backtest skill** — see Gap G0. |
 | `.agents/skills/stock-daytrading/SKILL.md` | **Does not exist.** GOAL.md workstream B calls for it; only `backtests/daytrade/*.py` scripts exist. See Gap G0. |
 | `.agents/skills/hedge-fund-manager/SKILL.md` | Renamed → `.agents/skills/agentic-fund-orchestration/SKILL.md` (team orchestration) |
-| `.agents/skills/tradfi-portfolio-manager/SKILL.md` | **Removed.** No tradfi PM skill on disk; `.agents/skills/defi-portfolio-manager/SKILL.md` is the crypto analogue. See Gap G0. |
+| `.agents/skills/tradfi-portfolio-manager/SKILL.md` | **Removed.** No tradfi PM skill on disk; `.agents/skills/crypto-defi-portfolio-manager/SKILL.md` is the crypto analogue. See Gap G0. |
 | desk sub-skills | `.agents/skills/{regime-detection, trend-following, portfolio-construction, risk-management, rebalancing, tax-loss-harvesting, analyse-fundamental}` + `.agents/skills/dip-tranches-strategy` — all present. |
 
 GOAL.md (`<context-foundation>`) and AGENTS.md still reference `hedge-fund-manager` and
@@ -290,7 +290,7 @@ central the gap is to the AI-bubble-defense mission.
 10. **G0 — Fix the doc-vs-disk drift and build the two missing skills.** GOAL.md/AGENTS.md still cite
     `hedge-fund-manager`, `tradfi-portfolio-manager`, and a `stock-daytrading` skill that don't exist on disk;
     there is no standalone discovery-backtest skill. Reconcile the names and stand up the missing
-    `tradfi-portfolio-manager` (weekly PM loop, the tradfi analogue of `defi-portfolio-manager`) and
+    `tradfi-portfolio-manager` (weekly PM loop, the tradfi analogue of `crypto-defi-portfolio-manager`) and
     `stock-daytrading` skills the GOAL's success criteria require. *(Not a book principle, but the highest-
     impact correctness gap for the stated mission.)*
 

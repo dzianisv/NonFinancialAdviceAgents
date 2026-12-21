@@ -13,7 +13,7 @@ skill in [dzianisv/skills](https://github.com/dzianisv/skills/tree/main/skills/f
 not in this repo. Equity questions route to the stock specialists
 (Lynch, Weinstein, options, stocks-report, dip alert, credit regime).
 Crypto questions route to this repo's crypto desk (`crypto-advisor`,
-`crypto-onchain-data`, `analyse-onchain`, `defi-portfolio-manager`) —
+`crypto-onchain-data`, `analyse-onchain`, `crypto-defi-portfolio-manager`) —
 Lynch/Weinstein are stock-only frameworks and must not be applied to
 tokens, vaults, LSTs, or perps. This repo supplies proof. The owner's
 `AGENTS.md` carries the standing line that loads it first in every chat.
@@ -423,7 +423,7 @@ Six-phase dynamic workflow. **`research-manager`** (intake/triage desk head) rea
 
 ### Skills
 
-Skills live in `.agents/skills/`. Portable specialist skills also live in `skills/` (for example `skills/analyst-trader-joe/`). The governing crypto registry and decision checklist is `.agents/skills/analyst-crypto/`. A `.claude/skills` symlink already points at `.agents/skills/`, making every skill in that directory available to Claude Code when you open the repo:
+Skills live in `.agents/skills/`. Portable specialist skills also live in `skills/` (for example `skills/analyst-trader-joe/`). The governing crypto registry and decision checklist is `.agents/skills/crypto-analyst/`. A `.claude/skills` symlink already points at `.agents/skills/`, making every skill in that directory available to Claude Code when you open the repo:
 
 ```
 .claude/skills -> ../.agents/skills   # already present in the repo
@@ -438,6 +438,24 @@ To install skills onto another runtime (openclaw, hermes, Cursor):
 | **hermes** | `npx skills add dzianisv/financial-advisor-agents --agent hermes-agent --copy` |
 
 `--copy` ships the bundled Python scripts alongside each `SKILL.md` (needed for data-pulling skills). Without `--copy`, skills install but the `.py` helpers that pull live prices are absent.
+
+
+#### Crypto skills map
+
+Crypto questions route through `crypto-analyst`, which sends each job to the sibling that owns it. Shared data rules and fetchers live once in `crypto-defi-yield-data`.
+
+```mermaid
+graph TD
+    FA[financial-advisor] --> AC[crypto-analyst<br/>Hub: Cases A–E & decisions]
+
+    AC --> SENTRY[crypto-portfolio-sentry<br/>Daily watch, exposure & PnL audit]
+    AC --> MGR[crypto-defi-portfolio-manager<br/>Weekly caps & from→to tickets]
+    AC --> ALERT[crypto-alert-uptrend<br/>BTC cycle alerts]
+
+    AC --> CORE[crypto-defi-yield-data<br/>Shared Core: live net APY after fees,<br/>pool/vault discovery, Morpho/Fluid/HL/Merkl/T-bill,<br/>multi-chain position lister]
+    SENTRY --> CORE
+    MGR --> CORE
+```
 
 ### Workflows (Claude Code only)
 
@@ -750,7 +768,11 @@ fetches, normalizes, and dedupes the financial-news pipeline. Remaining standalo
 
 | Skill | Description |
 |---|---|
-| `defi-portfolio-manager` | DeFi portfolio management |
+| `crypto-defi-portfolio-manager` | DeFi portfolio management |
+| `crypto-analyst` | Crypto hub/router and decision checklists (Cases A-E) |
+| `crypto-portfolio-sentry` | Daily DeFi watch, deep protocol-exposure scan, realized-yield history audit |
+| `crypto-alert-uptrend` | BTC cycle alerts: KNIFE / INTEREST / CAPITULATION |
+| `crypto-defi-yield-data` | Shared core: live net APY after fees, T-bill, pool discovery, vault status, position lister |
 | `hedge-fund-manager` | Portfolio-level management and sizing |
 | `hedge-strategy-builder` | 3-stage strategy pipeline: generate 3 candidates → backtest (CAGR/Sharpe/DD/win rate) → risk-reward refinement |
 | `multi-lens-quorum` | Convene N lenses on a judgment call |

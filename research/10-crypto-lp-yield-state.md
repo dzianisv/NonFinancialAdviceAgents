@@ -24,7 +24,7 @@ queries at the bottom to refresh — DeFi rates move hourly.*
 | Morpho Reservoir USDC (ETH) | 6.08% | 6.21% | 0.07 | ✅ Most stable of all |
 | Aerodrome CL1 USDC-USDT (Base) | 20.6% | 24.5% | 0.55 | ⚠️ Real but wildly volatile; active mgmt |
 
-> ⚠️ **Rule (from defi-portfolio-manager skill):** Always cross-check today's APY against 30d
+> ⚠️ **Rule (from crypto-defi-portfolio-manager skill):** Always cross-check today's APY against 30d
 > mean before sizing. A spike today (Fluid USDT: 7.34% vs 4.73% mean) = utilization event,
 > not a new normal. DeFiLlama `/chart/{poolId}` gives 30d history.
 
@@ -224,7 +224,7 @@ curl -s https://api.morpho.org/graphql -X POST -H 'Content-Type: application/jso
   -d '{"query":"{ vaults(first:300,where:{chainId_in:[1]}){items{symbol state{netApy allocation{supplyAssetsUsd market{collateralAsset{symbol} lltv}}}}}}"}'
 ```
 
-Or just ask the installed **`analyst-crypto`** skill, protocol risk signals ("is Maple safe?") — it walks hack history
+Or just ask the installed **`crypto-analyst`** skill, protocol risk signals ("is Maple safe?") — it walks hack history
 → oracle → treasury → yield sustainability before you commit.
 
 ## Sources

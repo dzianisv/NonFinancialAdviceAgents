@@ -93,7 +93,7 @@ USER QUESTION
      │
      ├── "manage my crypto/DeFi book"
      │        → crypto-advisor (orchestrates analyse-onchain + analyse-macro + regime + dip + risk)
-     │        → defi-portfolio-manager (DeFi-native: yield + risk + protocol audit)
+     │        → crypto-defi-portfolio-manager (DeFi-native: yield + risk + protocol audit)
      │
      └── "find trending stocks / any convergence?"
               → stocks-trend-screener → signal-convergence-alert
@@ -491,7 +491,7 @@ portfolio-construction (target weights — bubble-aware all-weather)
 ### 12. DeFi portfolio manager (crypto-native, separate from tradfi)
 
 ```
-defi-portfolio-manager (PM — delegates to subagent team)
+crypto-defi-portfolio-manager (PM — delegates to subagent team)
 │
 ├── portfolio analyst ──── assess current book (tokens + positions)
 ├── yield researcher ───── find safer/better yield opportunities
@@ -500,8 +500,9 @@ defi-portfolio-manager (PM — delegates to subagent team)
 └── execution planner ──── read-only; investor signs
 │
 ├── uses: crypto-token-screener (6-point value-accrual + BTC hurdle)
-├── uses: analyst-crypto (protocol/DeFi risk signals, references/risk-assessment.md)
-└── uses: analyst-crypto (DeFi yield discovery, references/yield-strategies.md)
+├── uses: crypto-analyst (protocol/DeFi risk signals, references/risk-assessment.md)
+├── uses: crypto-defi-yield-data (DeFi yield discovery, references/yield-strategies.md; live net APY rule)
+└── uses: crypto-portfolio-sentry / crypto-alert-uptrend (daily watch & history audit; BTC cycle alerts)
 │
 → weekly cycle: assess → research → ticket → investor executes
 → NEVER holds shitty assets; reasons from crypto-native risk
@@ -660,7 +661,11 @@ robinhood-connector ───── Robinhood agentic MCP (notification → live
 | [crypto-token-screener](crypto-token-screener/SKILL.md) | 6-point value-accrual filter + BTC hurdle rate |
 | [crypto-liquidity-data](crypto-liquidity-data/SKILL.md) | Howell global liquidity, Fed BS, RRP, TGA, M2, DXY |
 | [crypto-onchain-data](crypto-onchain-data/SKILL.md) | MVRV-Z, NUPL, realized price, Puell, hashrate |
-| [defi-portfolio-manager](defi-portfolio-manager/SKILL.md) | DeFi book: yield + risk + protocol audit (crypto-native) |
+| [crypto-defi-portfolio-manager](crypto-defi-portfolio-manager/SKILL.md) | DeFi book: yield + risk + protocol audit (crypto-native) |
+| [crypto-analyst](crypto-analyst/SKILL.md) | Crypto hub/router + decision checklists |
+| [crypto-portfolio-sentry](crypto-portfolio-sentry/SKILL.md) | Daily watch, deep scan, history audit |
+| [crypto-alert-uptrend](crypto-alert-uptrend/SKILL.md) | BTC cycle alerts |
+| [crypto-defi-yield-data](crypto-defi-yield-data/SKILL.md) | Shared data core: net APY rule, fetchers, lister |
 
 ### Equity desk
 

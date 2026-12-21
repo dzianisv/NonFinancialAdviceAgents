@@ -11,15 +11,15 @@ Daily broken-story watch for DeFi yield positions. A position's story is the cla
 
 Privacy: this skill lives in a public repo. Never write wallet labels paired with deposit amounts, wallet addresses, personal names, portfolio totals, or sheet URLs into it. Addresses and labels come from the command line or the cron body at run time.
 
-Routing: `analyst-crypto` is the crypto hub that sends position, watch, scan and realized-PnL questions here. Weekly allocation and from→to tickets belong to `defi-portfolio-manager`. BTC cycle alerts belong to `alert-crypto-uptrend`.
+Routing: `crypto-analyst` is the crypto hub that sends position, watch, scan and realized-PnL questions here. Weekly allocation and from→to tickets belong to `crypto-defi-portfolio-manager`. BTC cycle alerts belong to `crypto-alert-uptrend`. Live net APYs, the T-bill yardstick and the multi-chain position lister live in `crypto-defi-yield-data`.
 
 ## Modes
 
 | Mode | Use when | Procedure |
 |---|---|---|
 | **Daily watch** | "watch my DeFi positions", "did this vault break" | Layer 1 `scripts/watch.py` + Maple check + Layer 2 news scan (below) |
-| **Position lister** | "list my DeFi positions", "what's in my wallets" | `scripts/positions.py` (below) and/or the DeBank/Zerion/TON/Solana pipeline in [references/position-lister.md](references/position-lister.md) with `scripts/lister/` |
-| **DeFi snapshot** | "refresh the DeFi snapshot", update the DeFi tab of the portfolio sheet | [references/position-lister.md](references/position-lister.md) |
+| **Position lister** | "list my DeFi positions", "what's in my wallets" | `scripts/positions.py` (below) and/or the DeBank/Zerion/TON/Solana pipeline in [../crypto-defi-yield-data/references/position-lister.md](../crypto-defi-yield-data/references/position-lister.md) with `../crypto-defi-yield-data/scripts/lister/` |
+| **DeFi snapshot** | "refresh the DeFi snapshot", update the DeFi tab of the portfolio sheet | [../crypto-defi-yield-data/references/position-lister.md](../crypto-defi-yield-data/references/position-lister.md) |
 | **Deep scan** | "what protocols have these wallets used", "can I exit this and how", "is this vault ERC-4626" | [references/deep-scan-protocol-exposure.md](references/deep-scan-protocol-exposure.md) |
 | **History audit** | "audit vault/LP history", "compute realized yield", "what yield did I get last year" | History audit output + realized/unrealized rules (below), [references/history-audit-pnl.md](references/history-audit-pnl.md) with `scripts/pnl/` |
 
@@ -139,7 +139,7 @@ POST https://api.hyperliquid.xyz/info
 3-month T-bill benchmark (yield vs cash): Treasury.gov daily yield curve CSV, `3 Mo` column. Do not use FRED `DGS3MO`.
 
 ```
-python3 ../analyst-crypto/scripts/tbill.py
+python3 ../crypto-defi-yield-data/scripts/tbill.py
 ```
 
 Always send an explicit `User-Agent` header to public RPCs and explorers: a 403 is a UA/filter issue until proven otherwise.
@@ -196,7 +196,7 @@ python3 scripts/positions.py --evm <addr> [--evm ...] \
 
 Addresses come from the command line only and are never hardcoded. `--label` is a short display name supplied at run time. A wallet missing from the run's wallet list is invisible to the lister — when a new wallet appears, the cron body must be updated too.
 
-For a DeBank-first EVM snapshot (DeBank owns completeness; per-venue APIs own valuation; Zerion is the cross-check), use [references/position-lister.md](references/position-lister.md) and `scripts/lister/defi_positions.py`.
+For a DeBank-first EVM snapshot (DeBank owns completeness; per-venue APIs own valuation; Zerion is the cross-check), use [../crypto-defi-yield-data/references/position-lister.md](../crypto-defi-yield-data/references/position-lister.md) and `../crypto-defi-yield-data/scripts/lister/defi_positions.py`.
 
 ### Total invested — one uniform rule
 
@@ -251,13 +251,9 @@ The obligation `depositedAmount` field is untrusted. Live shares come from the o
 
 Current rate only where a protocol exposes it keyless. Split headline APY into base rate + incentives. Compare annualized yield to the live 3-month T-bill from Treasury.gov. Rows whose rate came from DeFiLlama print with a `(DL discovery)` tag: discovery only, never the quoted yield. The Morpho APY cell prints n/d; quote Morpho net APY per the rule below.
 
-**Live net APY rule (vault yields).** Never quote a DeFiLlama pool APY (`yields.llama.fi`, `defillama.com/yields/pool/...`) alone as a vault's actual yield. DeFiLlama can report a gross, lagged, or market-level rate and does not show curator/performance fees. Before citing or recommending any vault or lending pool, pull the live **net APY after curator/performance fees** from the protocol's own API or app, matched by chain + contract address (not by symbol — several vaults can share one symbol):
+**Live net APY rule (vault yields):** canonical wording in `crypto-defi-yield-data` (`.agents/skills/crypto-defi-yield-data/SKILL.md`). Pull the live net APY after curator/performance fees from the protocol's own API or app, matched by chain + contract address; never quote a DeFiLlama pool APY alone, and never present Morpho REST `apy-averages` as live net APY. If the protocol net rate cannot be fetched, print `[UNAVAILABLE]` / `[VERIFY LIVE]`.
 
-- Morpho vaults: `netApy` (after the curator/performance fee) plus the fee. GraphQL (`POST https://api.morpho.org/graphql` → v1 `vaults { state { apy netApy fee } }`, v2 `vaultV2s { apy netApy performanceFee }`) serves `netApy` until it retires on **2027-01-31**. Morpho REST has no spot `netApy` field: `/v0/vaults-v1/{chainId}:{address}` gives the fee (`fee_wad`), `/v0/vaults-v2/{chainId}:{address}` gives `performance_fee_wad` / `management_fee_wad`, and REST `apy-averages` / `apy/history` are trailing/period averages — never present them as live net APY. After GraphQL retires, read the live net APY and fee from the Morpho app for that chain + vault address, or label a REST trailing average as a trailing average with its lookback; if neither is possible print `[UNAVAILABLE]`.
-- Fluid, Aave, Kamino, Maple, Euler, Beefy and others: the protocol's own app/API net supply rate after any vault/performance fee (e.g. Beefy `/apy/breakdown` shows `beefyPerformanceFee`).
-- DeFiLlama is fine for discovery, 30-day history, and TVL context — never as the quoted vault yield.
 
-In every yield comparison, show **curator/performance fee** and **live net APY** side by side, with source and fetch time. If DeFiLlama's figure differs from the protocol's net rate, flag the gap and use the protocol's net rate. If the protocol net rate cannot be fetched, print `[UNAVAILABLE]` / `[VERIFY LIVE]` — do not fall back to DeFiLlama.
 
 ### Risk column
 

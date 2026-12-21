@@ -101,7 +101,7 @@ Interim target: reallocate ~$113k idle stables → ~4.5% clean frontier = **$7,0
 
 **Analysis** — macro-panel (7 thinker lenses), multi-lens-quorum (buy/sell/hold verdict), superforecasting, analyse-fundamental, analyst-{systematic,derivatives}, research-{technical,onchain}
 
-**Portfolio** — portfolio-monitor, risk-management, hedge-fund-manager, tradfi-portfolio-manager, defi-portfolio-manager, forecast-ledger
+**Portfolio** — portfolio-monitor, risk-management, hedge-fund-manager, tradfi-portfolio-manager, crypto-defi-portfolio-manager, forecast-ledger
 
 **Workflow** — `hedge-fund-committee` (weekly parallel fan-out: news → price-ground → quorum → CIO brief → staged buy plan)
 

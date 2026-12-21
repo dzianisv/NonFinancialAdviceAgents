@@ -86,13 +86,9 @@ Current APR only where a protocol exposes it keyless; never invent a rate — un
 - Morpho vault APY: live `netApy` (after curator fee) + `fee` from Morpho GraphQL `api.morpho.org/graphql` (v1 `vaults { state { apy netApy fee } }`, v2 `vaultV2s { apy netApy performanceFee }`), matched by chain + contract address; n/d if unavailable.
 - Wallet USDC/USDT, perps, LP tokens, dust: n/d.
 
-**Live net APY rule (vault yields).** Never quote a DeFiLlama pool APY (`yields.llama.fi`, `defillama.com/yields/pool/...`) alone as a vault's actual yield. DeFiLlama can report a gross, lagged, or market-level rate and does not show curator/performance fees. Before citing or recommending any vault or lending pool, pull the live **net APY after curator/performance fees** from the protocol's own API or app, matched by chain + contract address (not by symbol — several vaults can share one symbol):
+**Live net APY rule (vault yields):** canonical wording in `crypto-defi-yield-data` (`.agents/skills/crypto-defi-yield-data/SKILL.md`). Pull the live net APY after curator/performance fees from the protocol's own API or app, matched by chain + contract address; never quote a DeFiLlama pool APY alone, and never present Morpho REST `apy-averages` as live net APY. If the protocol net rate cannot be fetched, print `[UNAVAILABLE]` / `[VERIFY LIVE]`.
 
-- Morpho vaults: quote `netApy` (after the curator/performance fee) and the fee. GraphQL (`POST https://api.morpho.org/graphql` → v1 `vaults { state { apy netApy fee } }`, v2 `vaultV2s { apy netApy performanceFee }`) serves `netApy` until it retires on 2027-01-31 (`apy` is gross). Morpho REST has no spot `netApy` field: `/v0/vaults-v1/{chainId}:{address}` gives the fee (`fee_wad`), `/v0/vaults-v2/{chainId}:{address}` gives `performance_fee_wad` / `management_fee_wad`, and REST `apy-averages` / `apy/history` are trailing/period averages — never present them as live net APY. After GraphQL retires, read live net APY and fee from the Morpho app for that chain + vault address, or label a REST trailing average as a trailing average with its lookback; otherwise print `[UNAVAILABLE]`.
-- Fluid, Aave, Kamino, Maple, Euler, Beefy and others: the protocol's own app/API net supply rate after any vault/performance fee (e.g. Beefy `/apy/breakdown` shows `beefyPerformanceFee`).
-- DeFiLlama is fine for discovery, 30-day history, and TVL context — never as the quoted vault yield.
 
-In every yield comparison, show **curator/performance fee** and **live net APY** side by side, with source and fetch time. If DeFiLlama's figure differs from the protocol's net rate, flag the gap and use the protocol's net rate. If the protocol net rate cannot be fetched, print `[UNAVAILABLE]` / `[VERIFY LIVE]` — do not fall back to DeFiLlama.
 
 ### Risk column — real risks only, no noise
 
