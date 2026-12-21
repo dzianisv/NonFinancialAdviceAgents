@@ -5,7 +5,7 @@ description: "Format every housing report for Den as one table — Address | Pri
 
 # Housing rental table (Den, 2026-12-18)
 
-Scope: rentals and places to live. For properties FOR SALE, use `housing-deal-evaluation` instead (hub: `analyst-housing`) — it has its own table format (Property | Type | Rooms | Ask | HOA + coverage | Makes sense at | Livable /10 | Investment /10 | Reasoning) and Den's purchase filters.
+Scope: rentals and places to live. For properties FOR SALE, use `housing-deal-evaluation` instead (hub: `analyst-housing`) — purchase chat reports use `Address | Listing price | 5% ROI price | Reasoning`, where 5% ROI price is max(Pure 12-month STR, 12-month LTR) and Reasoning shows both yields (Den, Dec 21, 2026), not this rental table.
 
 Den: "Show a final table, address, price, rooms, amenities" / "And link" / "This is how you have to post."
 

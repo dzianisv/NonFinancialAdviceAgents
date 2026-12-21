@@ -4,11 +4,10 @@ Evaluate one property for sale: is the price right, what does it earn, what shou
 
 ## 1. Intended use — before any math
 
-Confirm how Den will use the property: **live-in base**, **pure rental**, or **split**. Everything downstream depends on it.
+Default underwriting, in chat and in Notion, is always two full-year cases with **0 personal use**: **Pure 12-month STR** (rented every month) and **12-month LTR**. Do not show a Winter-Split column or split numbers unless Den explicitly asks for a personal-use scenario.
 
-- **Personal use over the §280A limit** (greater of 14 days or 10% of fair-rental days) makes the unit a home for that year: the STR material-participation loophole does not apply and the Year-1 cost-seg loss cannot shelter W-2 income. A winter of living there (~90 days) is disqualifying, period.
+- **Personal use, only when he asks.** Over the §280A limit (greater of 14 days or 10% of fair-rental days) the unit is a home for that year: the STR material-participation loophole does not apply and the Year-1 cost-seg loss cannot shelter W-2 income. A winter of living there (~90 days) is disqualifying, period. In that asked-for case, income counts only for months he is away — never multiply a peak month by 12. The default STR gross is the full year, not months-away.
 - **Live-in properties are judged against rent**, not yield: the rent Den would otherwise pay for an equivalent place (live same-complex rental listing) vs the cash carrying cost of owning (HOA + tax + insurance + maintenance). State the opportunity cost of the purchase cash separately — never blend it in.
-- **Income counts only for months he is away.** Annualize honestly; never multiply a peak month by 12.
 
 ## 2. Standing filters
 
@@ -44,18 +43,21 @@ Never judge price from asks, Zestimate, or price history alone.
 ## 6. Carrying cost, licenses, liens — computed and checked for every finalist
 
 - **Carrying cost (computed, never estimated as a lump):** annual HOA + property tax (actual bill) + insurance (HO-6/landlord quote or labeled estimate) + maintenance reserve + owner-paid utilities = **annual carrying cost**, stated per year and per month. One-time cash at closing stated separately: price + closing costs + new VHR permit fee + fire inspection + furniture when unfurnished = **total cash at closing**. Both figures appear in every report.
+- **Maintenance is structure-based.** Use ~1% of Assessor building value, or a flat annual reserve labeled as such. Never 1% of land + building. When land is a large share of value, do not apply 1% to the full purchase price either.
 - **Licenses and permits — check each, report status per item:** VHR permit (§5); fire life-safety inspection; **room-tax registration** — in Douglas County the 14% + $5/night room tax is NOT collected by Airbnb; the owner registers and files monthly with the county's administrator (HdL); Nevada state business license when the rental is operated as a business/LLC; HOA rental registration when the CC&Rs require one. Verify the current list on the county VHR page (registry in `analyst-housing`) — never from memory.
 - **Liens and title issues — check before any offer:** MLS special listing condition (standard / short sale / pre-foreclosure / estate); Assessor tax status (current or delinquent); County Recorder index search on the parcel and seller name (deeds, liens, judgments, lis pendens); HOA lien and special-assessment risk on older complexes (ask for the HOA resale/estoppel package at contract). A preliminary title report from the title company closes the check at contract stage — the public checks above are the screen, not the guarantee. Findings go in the report (§10), not in chat memory.
 
 ## 7. Income — itemized or it does not ship
 
-- **Gross = the size-segment median** (studio/1bd, 2bd…) from a named source with its data date (data file). Never the all-listing market average, never a top-quartile figure as typical. State ADR, occupancy, and the segment range next to the gross. When an exact-address estimate exists (AirROI calculator / Fairly for the specific property), pull it too — if it disagrees with the segment median by >15%, reconcile before quoting either.
-- **Every expense line named; gross − Σ lines = net.** Mandatory lines: HOA (verified), property tax (actual bill), VHR renewal at the **current** county fee schedule, utilities split by who pays (from verified HOA coverage), platform fee %, insurance, supplies/linen, repairs reserve. Cleaning fee and room tax (14% + $5/night) are guest-paid pass-throughs — show them as $0 lines so they read as considered, not forgotten. Unsourced lines are labeled "estimate" with their basis.
-- Recompute the arithmetic before presenting; state yield at the ask AND at the offer price.
-- **STR-dead pricing:** makes-sense price = NOI ÷ target yield (target = live SGOV + ~1–1.4 pts, in the data file). When the yield price and the comp price differ, state both — investment price and base price are two different purchases. Also run own-vs-rent: identical unit's rent vs all-in owning cost at ask.
+- **Underwrite both, every property:** Pure 12-month STR and 12-month LTR. No Winter-Split in either case.
+- **STR gross = the size-segment median** (studio/1bd, 2bd…) from a named source with its data date (data file), for a full year rented. Never the all-listing market average, never a top-quartile figure as typical. State ADR, occupancy, and the segment range next to the gross. When an exact-address estimate exists (AirROI calculator / Fairly for the specific property), pull it too — if it disagrees with the segment median by >15%, reconcile before quoting either. **AirROI medians include part-time listings.** Say so, and show a full-year cross-check beside the median: `ADR × occupancy × 365`, or a full-year benchmark (Fairly's 300+ day set). Do not let the part-time median be the only gross.
+- **LTR gross = 12-month market rent** from live same-complex or same-segment long-term listings (unfurnished or furnished, labeled), each with a primary-source link. Never the Rent Zestimate alone. Vacancy ~10%. LTR net = rent − vacancy − HOA − tax − insurance − structure-based maintenance − owner utilities.
+- **Every expense line named; gross − Σ lines = net,** separately for STR and for LTR. STR lines: HOA (verified), property tax (actual bill), VHR renewal at the **current** county fee schedule, utilities split by who pays (from verified HOA coverage), platform fee %, insurance, supplies/linen, repairs reserve (structure-based, §6). Cleaning fee and room tax (14% + $5/night) are guest-paid pass-throughs — show them as $0 lines so they read as considered, not forgotten. Unsourced lines are labeled "estimate" with their basis.
+- Recompute the arithmetic before presenting; state **both** net yields at the ask and at the offer price.
+- **5% ROI price** = `max(STR 5% price, LTR 5% price)`, each price = that case's NOI ÷ ~5% (live SGOV + ~1% illiquidity premium; the data-file target is SGOV + ~1–1.4 pts). Label which case sets it. `None` only when both NOI are ≤ 0. When the yield price and the comp price differ, they are two different purchases; the base price and own-vs-rent stay a brief Reasoning note, not extra columns (§10). Also run own-vs-rent: identical unit's rent vs all-in owning cost at ask.
 - Cost segregation does not rescue a dead STR: without STR the Year-1 loss is passive (deferred to sale or later passive income), it cannot shelter W-2 now.
 - **Offers inherit the table:** if a rebuild moves net >10%, every live offer and walk-away built on the old net is re-flagged to Den the same day with the new math.
-- **ROI comparison — mandatory for every finalist, three ways:** (1) net yield at the offer price vs the **live SGOV yield** (data file, same-day) side by side — a property yielding at or below SGOV pays savings-account money for landlord risk; (2) **Bought for cash:** ROI = net ÷ total cash in (price + closing + one-time fees); (3) **Bought with mortgage:** state the terms used (down %, rate, term — a live quote or a labeled assumption, never an unnamed number), ROI = (net − annual debt service) ÷ cash in (down payment + closing + fees). When the mortgage rate exceeds the net yield, leverage lowers ROI — say so plainly (negative leverage); Den's default is cash, the mortgage column exists to price the option, not to recommend it.
+- **ROI comparison — mandatory for every finalist, three ways, on both the STR net and the LTR net:** (1) net yield at the offer price vs the **live SGOV yield** (data file, same-day) side by side — a property yielding at or below SGOV pays savings-account money for landlord risk; (2) **Bought for cash:** ROI = net ÷ total cash in (price + closing + one-time fees); (3) **Bought with mortgage:** state the terms used (down %, rate, term — a live quote or a labeled assumption, never an unnamed number), ROI = (net − annual debt service) ÷ cash in (down payment + closing + fees). When the mortgage rate exceeds the net yield, leverage lowers ROI — say so plainly (negative leverage); Den's default is cash, the mortgage column exists to price the option, not to recommend it.
 
 ## 8. Cost segregation — pointer
 
@@ -73,26 +75,35 @@ Basis = price + capitalized closing costs − Assessor land for the exact APN. L
 
 ## 10. Reporting
 
-**Chat — one table, only properties that make sense:**
+**Chat — one 4-column table (Den, Dec 21, 2026).** The 9-column table (`Property | Type | Rooms | Ask | HOA | Makes sense at | Livable /10 | Investment /10 | Reasoning`) is retired. Do not add those columns back. Same contract as `analyst-housing`:
 
-| Property (address as a link to the listing) | Type | Rooms | Ask | HOA (amount + what it covers) | Makes sense at | Livable /10 | Investment /10 | Reasoning — why it fits or why not |
+| Address | Listing price | 5% ROI price | Reasoning |
 
-- Every property in every report goes in this table — including a single new listing in a watch delta. No prose-only property reports. Properties that fail get one line under the table naming why they are out.
-- Type spelled out: House / Townhome / Condo. Rooms = bd/ba + sqft. The catch lives in the Reasoning cell, never buried in text under the table.
-- **Two prices, always labeled (Dec 20, 2026 — the #9 confusion):** when a property is evaluated for Den's own use, the Makes-sense cell shows BOTH prices with their labels — "Investment $161–200k / Base $250k" — never one bare number. The bare phrase "makes sense" without its basis is banned in tables, chat, and memory files. A price Den himself named is recorded as "Den's target," never merged into or substituted for the computed price; when the two differ, both appear and the Reasoning cell says which job the recommendation follows.
-- **Never reverse-fit math to a number Den tosses out (Dec 20, 2026 — the $250k failure):** a round number in a chat message ("would be nice to get it for 250k") is a wish, not a priced decision — Den relies on this skill for pricing. Compute independently, report the computed price and the gap to his number plainly, and never construct a justification that lands on his figure or record a rationale he did not state. Attributing Muse's math to Den as his "target" is a falsified record.
-- **Gates first:** dead STR (when STR is the point) or no acceptable view caps the affected score at 4/10, gate named. HOA is not a gate — it is priced into Investment.
-- **Livable /10:** distance to lake, ski resort, grocery/daily needs (state the distances), view, natural light, size/layout for a full season, condition, winter access.
-- **Investment /10:** net yield at makes-sense price and at ask, STR legality, HOA drag, segment trend, cost-seg mechanics under the actual use pattern (§280A stated in the verdict).
-- **Achievability tag** on every offer price: Likely (cutting / long DOM / distress) / Anchor (fresh or anchored seller) / Distress-only (foreclosure, estate, divorce). State the DOM and cut history behind the tag.
-- Sort by the score matching Den's stated purpose. When nothing clears the gates above 4, say the field is empty — and score the rent-instead option when it beats the field.
+- **Address:** linked verbatim listing URL, e.g. `[331 Tramway #13](https://...)`. Copied from a tool result, never constructed or guessed.
+- **Listing price:** the current live ask, with its source link inline in the cell.
+- **5% ROI price:** `max(STR 5% price, LTR 5% price)` from the itemized nets in §7, labeled with the case that sets it — `~$675k (STR)` or `~$520k (LTR)`. `None` only when both NOI are ≤ 0. When Den asked for personal use, the base value is one brief labeled note in Reasoning ("base $X") — never a fifth column, never a Winter-Split column, and never a bare "makes sense". A price Den himself named is "Den's target" in Reasoning only, never merged into this cell; when the two differ, Reasoning says which job the recommendation follows. The bare phrase "makes sense" without its basis stays banned in tables, chat, and memory files.
+- **Reasoning:** both net yields at the ask, `STR X%` and `LTR Y%`, each with its primary-source rent or revenue link; rooms/sqft; the HOA/tax/permit catch; comp value or the achievability tag; and why it works or fails (view, light, layout, winter access, and distance belong here only when they decide the row). Inline-link every figure (evidence rule in `analyst-housing`). STR figures are Pure 12-month, not a winter split.
+
+Every candidate being reported goes in this table, including a single new listing in a watch delta. No prose-only property reports. The catch lives in Reasoning, not in text under the table. A hard out (Den's explicit rejection of that unit, unavailable, or a gate fail that removes it) is not a row — it goes on the line under the table. Nothing found is dropped silently.
+
+Under the table, exactly two lines, then stop:
+
+1. Rejected / out listings — one line naming each and why it is out.
+2. One-line recommendation — which row, how the ask sits against the 5% ROI price, and the decision still open. When nothing clears the gates, this line says the field is empty, and names the rent-instead option when it beats the field.
+
+Judgment that used to be its own columns still binds the row, inside Reasoning:
+
+- **Gates first.** Dead STR (when STR is the point) or no acceptable view is a gate fail. Name the gate in Reasoning when the listing stays in the table, or on the out line when it is removed — do not drop it. HOA is not a gate — price it into the 5% ROI price and name the drag. When §280A or the cost-seg result changes whether the yield is usable this year, say so in Reasoning.
+- **Achievability tag** on every offer price, inside Reasoning: Likely (cutting / long DOM / distress) / Anchor (fresh or anchored seller) / Distress-only (foreclosure, estate, divorce). State the DOM and cut history behind the tag.
+- **Never reverse-fit math to a number Den tosses out (Dec 20, 2026 — the $250k failure):** a round number in a chat message ("would be nice to get it for 250k") is a wish, not a priced decision. Compute the 5% ROI price independently, report the gap to his number in Reasoning, and never construct a justification that lands on his figure or record a rationale he did not state. Attributing this skill's math to Den as his "target" is a falsified record.
+- Rank rows by fit for the stated purpose (gates first, then the ask versus the 5% ROI price).
 - **Honesty check:** re-test every row against the standing filters before sending. A row that survives only via an exception or seller capitulation says so in its Reasoning cell. A shortlist Den has to correct is a failed report.
 
 **Notion report — one page per finalist** (first built: "331 Tramway #9", https://app.notion.com/p/331-Tramway-9-43cac25eb49f8015a733f8c8873a297d), dense, tables only:
 
-1. **Данные** — one short paragraph: revenue source, segment, period, ADR, occupancy; the seasonal split (winter $/%, summer $/%, shoulder $/mo) with the demand reason the data shows.
-2. **Доход и расходы** table — the itemized table from §7.
-3. **Доходность и сравнение** table — yield at ask, at our offer, at the 4% and 5% prices; the live SGOV yield next to them; and ROI in two columns — **Bought for cash** / **Bought with mortgage** (mortgage terms stated: down %, rate, term).
+1. **Данные** — one short paragraph for Pure 12-month STR: revenue source, segment, period, ADR, occupancy, and the full-year cross-check when the source is AirROI (part-time listings included). Seasonal pattern (winter $/%, summer $/%, shoulder $/mo) is context for that full year, not a Winter-Split. No personal-use split unless Den asked.
+2. **Доход и расходы** table — the itemized §7 lines for Pure 12-month STR and, labeled separately, for 12-month LTR. No Winter-Split column.
+3. **Доходность и сравнение** table — STR and LTR yield at ask, at our offer, and at each case's 5% price, with the chat price marked as the max; the live SGOV yield next to them; and, for each case, ROI in two columns — **Bought for cash** / **Bought with mortgage** (mortgage terms stated: down %, rate, term). No Winter-Split column.
 4. **Cost segregation** table at the offer price — land, building basis, Year-1 deduction, Year-1 saving, Years 2–5 saving (from `housing-cost-segregation`).
 5. **Проверки** — one line per check from §6, with status: annual carrying cost and total cash at closing; VHR permit; fire inspection; room-tax registration; business license; liens / tax status / recorder findings.
 6. **Вывод** — 2–3 sentences: the fair investor price and its formula, the ceiling after the one-time tax saving, why the ask/offer is or is not выгодно для инвестора, the §280A consequence under Den's use, offer status (to whom, when, reply or none).
