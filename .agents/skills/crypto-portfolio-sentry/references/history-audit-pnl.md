@@ -1,23 +1,7 @@
----
-name: defi-pnl
-description: >
-  Compute realized stablecoin/LP yield for a wallet via two-stage wallet-boundary pipeline.
-  Use when asked: "what yield did I get last year", "1Y realized PnL", "how much did my
-  stablecoins actually earn", "realized DeFi yield over a timespan", "PnL trace across
-  protocols", "how much did Beefy/Aero/Curve actually return". Recommend-only; investor
-  reviews and acts. Scope: stablecoin/LP positions only.
-compatibility: opencode
-metadata:
-  author: engineer
-  version: "2.0"
----
 
 # DeFi Realized PnL — Wallet-Boundary Method
 
-Computes realized stablecoin/LP yield via a two-stage wallet-boundary pipeline. Stage 1
-builds a flat transfer ledger; Stage 2 computes boundary PnL from that ledger.
-Rotation bug fix: intra-wallet stable rotations (vault A → stable → vault B) net to zero
-because they stay inside the wallet boundary and never cross external counterparties.
+Computes realized stablecoin/LP yield via a two-stage wallet-boundary pipeline. Stage 1 builds a flat transfer ledger; Stage 2 computes boundary PnL from that ledger. Rotation bug fix: intra-wallet stable rotations (vault A → stable → vault B) net to zero because they stay inside the wallet boundary and never cross external counterparties.
 
 ---
 
@@ -34,8 +18,7 @@ Outputs a flat JSON fact table (`rows[]`). Each row is one ERC-20 transfer:
 - `isStable` (true if token in built-in stables map), `symbol`, `tokenAddr`, `chain`
 - `counterpartyIsContract` (bool, resolved via RPC `eth_getCode` — Blockscout is 403 from headless boxes)
 
-Spam tokens appear in ledger with `usd` ≈ null/zero (SPAM_REGEX match). No filtering at
-this stage — the judgment layer in Stage 2 decides relevance.
+Spam tokens appear in ledger with `usd` ≈ null/zero (SPAM_REGEX match). No filtering at this stage — the judgment layer in Stage 2 decides relevance.
 
 ### Stage 2 — Compute boundary PnL
 
@@ -49,25 +32,18 @@ bun boundary_pnl.ts <ledger.json> --window 1y [--out <report.json>]
 bun boundary_pnl.ts --cluster <ledgerA.json> <ledgerB.json> ... [--window 1y] [--out file]
 ```
 
-Cluster mode treats all listed wallets as ONE entity. Inter-wallet transfers net to zero
-(symmetric pairs cancel in `computeClusterCapitalFlows`); only flows crossing the whole-cluster
-boundary count. Correct for a book where 5 wallets forward stablecoins between each other —
-per-wallet mode would show capital leaving one wallet as a fake loss. Use `--cluster` with all
-owned wallets for any connected book.
+Cluster mode treats all listed wallets as ONE entity. Inter-wallet transfers net to zero (symmetric pairs cancel in `computeClusterCapitalFlows`); only flows crossing the whole-cluster boundary count. Correct for a book where 5 wallets forward stablecoins between each other — per-wallet mode would show capital leaving one wallet as a fake loss. Use `--cluster` with all owned wallets for any connected book.
 
-Single-wallet mode is only correct for a wallet with zero inter-wallet or external-EOA outflow
-activity.
+Single-wallet mode is only correct for a wallet with zero inter-wallet or external-EOA outflow activity.
 
 Outputs per-protocol table + JSON. Two headline numbers are always reported:
 
-**(A) Total book stablecoin P&L** (`anchor` / `trailing_1y.pnl_1y_anchor`) — conserves
-(Δ≈$0 after Unattributed row); includes all yield, principal changes, and residuals.
+**(A) Total book stablecoin P&L** (`anchor` / `trailing_1y.pnl_1y_anchor`) — conserves (Δ≈$0 after Unattributed row); includes all yield, principal changes, and residuals.
 
 **(B) DeFi LP/stablecoin yield only** (`trailing_1y.pnl_1y`, apportioned) — excludes:
 - `Perps` row: on-chain perps/derivatives DEX P&L (ZkLighter)
 - `Bridge` row: cross-chain bridge legs (capital movements, not yield)
-- `Unidentified` row: inflows that cannot be positively tied to a stablecoin/LP yield source
-  (conservative lower bound; shown as flagged line, never counted on faith)
+- `Unidentified` row: inflows that cannot be positively tied to a stablecoin/LP yield source (conservative lower bound; shown as flagged line, never counted on faith)
 - Principal losses (depegs) booked in protocol row `lifePnL`, not netted into yield headline
 
 Other JSON fields:
@@ -93,16 +69,11 @@ where:
 
 Per-protocol: `lifePnL = proceedsOut + curVal − costIn`
 
-Per-protocol rows must sum to `anchorComputed`. Residual is exposed as explicit
-"Unattributed" row — never a silent bucket.
+Per-protocol rows must sum to `anchorComputed`. Residual is exposed as explicit "Unattributed" row — never a silent bucket.
 
 ### Why rotations net to zero
 
-A rotation (stable → vault A entry → vault A redemption → stable → vault B entry) records
-costIn for vault A and costIn for vault B, but also proceedsOut for vault A's redemption.
-Since the stable never crosses the wallet boundary to an external counterparty, it never
-appears in `capitalIn`/`capitalOut`. Attribution handles it correctly: the vault A
-proceedsOut cancels its costIn inside the boundary.
+A rotation (stable → vault A entry → vault A redemption → stable → vault B entry) records costIn for vault A and costIn for vault B, but also proceedsOut for vault A's redemption. Since the stable never crosses the wallet boundary to an external counterparty, it never appears in `capitalIn`/`capitalOut`. Attribution handles it correctly: the vault A proceedsOut cancels its costIn inside the boundary.
 
 ### Counterparty classification (`classifyCounterparty` — first-match wins)
 
@@ -114,9 +85,7 @@ proceedsOut cancels its costIn inside the boundary.
 6. `counterpartyIsContract === false` → `"external_eoa"` (CEX or personal EOA)
 7. default → `"internal"`
 
-Classification is data-driven from the ledger's `counterpartyIsContract` field. No CEX
-address is hardcoded — any EOA (personal wallet, exchange) that sends stables in falls into
-`external_eoa`, which flows into `cexIn` / `capitalIn`.
+Classification is data-driven from the ledger's `counterpartyIsContract` field. No CEX address is hardcoded — any EOA (personal wallet, exchange) that sends stables in falls into `external_eoa`, which flows into `cexIn` / `capitalIn`.
 
 ---
 
@@ -124,25 +93,20 @@ address is hardcoded — any EOA (personal wallet, exchange) that sends stables 
 
 Every `balanceOf` / valuation call retries with exponential backoff (3 attempts: 500ms/1s/2s).
 
-After computing idle stable value, the skill cross-checks live RPC total (`idle_rpc`) against
-ledger-derived estimate (`idle_flow`). If they diverge beyond `max($500, 3% of idle_flow)` after
-one retry pass, the skill **throws and exits non-zero** rather than emitting a wrong number:
+After computing idle stable value, the skill cross-checks live RPC total (`idle_rpc`) against ledger-derived estimate (`idle_flow`). If they diverge beyond `max($500, 3% of idle_flow)` after one retry pass, the skill **throws and exits non-zero** rather than emitting a wrong number:
 
 ```
 RPC current-value read failed: idle_rpc=$X vs idle_flow=$Y (diff $Z exceeds tolerance $T)
 — refusing to emit a PnL number
 ```
 
-Reliability guarantee: the skill prints a correct number or errors loudly — it never silently
-emits a fictional figure when RPC reads fail. (Implemented in `assertIdleRpcSanity`, called in
-`computeBoundaryPnL` and in cluster mode main().)
+Reliability guarantee: the skill prints a correct number or errors loudly — it never silently emits a fictional figure when RPC reads fail. (Implemented in `assertIdleRpcSanity`, called in `computeBoundaryPnL` and in cluster mode main().)
 
 ---
 
 ## Conservative Current-Value Rule
 
-This is load-bearing. Fabricating values for unidentified tokens inflates PnL with fictional
-numbers (e.g., a governance token priced via market API can "inflate Other by tens of millions").
+This is load-bearing. Fabricating values for unidentified tokens inflates PnL with fictional numbers (e.g., a governance token priced via market API can "inflate Other by tens of millions").
 
 | Asset type | Valuation method |
 |---|---|
@@ -162,8 +126,7 @@ LlamaFi historical price fallback is **intentionally removed** from `receiptValu
 return { value: 0, method: "unpriced" };
 ```
 
-Flagged tokens appear in the row's `flags` as `unvalued:2(TOKEN1,TOKEN2)`. These are real
-holdings excluded from PnL — not fabricated as zero yield. The output must say so explicitly.
+Flagged tokens appear in the row's `flags` as `unvalued:2(TOKEN1,TOKEN2)`. These are real holdings excluded from PnL — not fabricated as zero yield. The output must say so explicitly.
 
 ---
 
@@ -179,33 +142,30 @@ holdings excluded from PnL — not fabricated as zero yield. The output must say
 5. After residual: Σ lifePnL ≈ anchorComputed within $1
 ```
 
-Same check for 1Y: `delta_1y = Σ pnl1y_facebasis (excl. Directional) − pnl_1y_anchor`.
-Must be ≈$0 after residual row. The table total always equals the anchor — no hidden buckets.
+Same check for 1Y: `delta_1y = Σ pnl1y_facebasis (excl. Directional) − pnl_1y_anchor`. Must be ≈$0 after residual row. The table total always equals the anchor — no hidden buckets.
 
 ### 30-test eval harness — deterministic and offline
 
 ```bash
-bun test ./.agents/skills/defi-pnl/scripts/boundary_pnl.test.ts
+bun test ./.agents/skills/crypto-portfolio-sentry/scripts/pnl/boundary_pnl.test.ts
 ```
 
-All 30 tests run offline (injectable `balanceProvider` stub) and complete in < 1 second — no
-network. The stub makes async tests deterministic: they validate accounting logic given correct
-current-values; the runtime RPC guard (#2 above) protects the live-RPC integration path.
+All 30 tests run offline (injectable `balanceProvider` stub) and complete in < 1 second — no network. The stub makes async tests deterministic: they validate accounting logic given correct current-values; the runtime RPC guard (#2 above) protects the live-RPC integration path.
 
 Tests assert:
 
 | # | Group | What it checks |
 |---|---|---|
 | 1–7 | `classifyCounterparty` (7 tests) | owned→owned; CEX EOA (data-driven, `counterpartyIsContract=false`) →external_eoa; known bridge→bridge; unknown+isContract=true→internal; unknown+isContract=false→external_eoa; Blockscout name→bridge; default→internal |
-| 8 | idle USDC cross-check | ledger net USDC on Base ≈ $44,637 ± $5; matches `CURRENT_VALUES.idle_usdc_base` |
+| 8 | idle USDC cross-check | ledger net USDC on Base ≈ the fixture's expected idle value (± $5); matches `CURRENT_VALUES.idle_usdc_base` |
 | 9 | spam → $0 | all rows matching `SPAM_REGEX` sum to < $1 USD total |
-| 10–11 | bridge classification (2 tests) | all `KNOWN_BRIDGES` addresses → "bridge"; bridge stable outflows ≈ $30,305 ± $50 |
+| 10–11 | bridge classification (2 tests) | all `KNOWN_BRIDGES` addresses → "bridge"; bridge stable outflows ≈ the fixture's expected bridge total (± $50) |
 | 12 | lifetime conservation (offline stub) | `|delta_vs_anchor| < $250` |
-| 13 | 1Y conservation (offline stub) | `|delta_1y| < $250`; `|pnl_1y| < $30,000` |
+| 13 | 1Y conservation (offline stub) | `|delta_1y| < $250`; `|pnl_1y|` within the fixture's sanity bound |
 | 14–15 | `isStableRow` (2 tests) | EUSD (`isStable=false`) counts as stable via `STABLE_OVERRIDE_ADDRS`; genuine USDC counts as stable |
 | 16 | `detectProtocol` | MEUSD → Morpho |
 | 17–20 | `computeApportionFraction` (4 tests) | fully pre-window → 0; fully post-window → 1; 50/50 straddle → ≈0.5; `NOW` constant = 1782432000 |
-| 21 | apportionment bounds (offline stub) | per-protocol `pnl1y ≤ lifePnL + $1`; total 1Y apportioned in $9k–$13k band |
+| 21 | apportionment bounds (offline stub) | per-protocol `pnl1y ≤ lifePnL + $1`; total 1Y apportioned inside the fixture's expected band |
 | 22 | attribution reconciliation (offline stub) | `|Σ lifePnL − anchor| < $1`; `|Σ pnl1y_facebasis − 1Y anchor| < $1` |
 | 23–25 | cluster capital flows (3 tests) | inter-wallet transfer → capitalIn=0, capitalOut=0; external-EOA outflow counted as capital-out; external-EOA inflow counted as capital-in |
 | 26 | attribution reconciliation offline | Σ protocol rows === anchor ±$1 |
@@ -215,27 +175,17 @@ Tests assert:
 
 ## Honest Limitations
 
-- **Large "Unvalued" flags**: wallets with significant unvalued non-stable holdings cannot
-  produce a trustworthy full PnL without per-protocol RPC valuation. State explicitly per
-  wallet: "Unvalued holdings: N tokens (SYM1,SYM2…) excluded; true value unknown. Figure
-  is a lower bound on PnL."
-- **Trailing 1Y is a linear-accrual model**: `pnl_1y = lifePnL × fraction_of_hold_in_window`.
-  This is an estimate, not hard-measured. `pnl_1y_anchor` is the independent bound;
-  `pnl_1y_facebasis` is the upper bound (pre-window yield can leak in). Use `pnl_1y` as
-  headline with this caveat stated.
-- **Directional ETH excluded**: stETH/cbETH/wstETH appear in a "Directional" protocol row
-  with `curVal=$0`. Computing requires an ETH price feed + per-wallet RPC balance — omitted
-  to prevent cross-wallet value leakage. Report separately if needed.
+- **Large "Unvalued" flags**: wallets with significant unvalued non-stable holdings cannot produce a trustworthy full PnL without per-protocol RPC valuation. State explicitly per wallet: "Unvalued holdings: N tokens (SYM1,SYM2…) excluded; true value unknown. Figure is a lower bound on PnL."
+- **Trailing 1Y is a linear-accrual model**: `pnl_1y = lifePnL × fraction_of_hold_in_window`. This is an estimate, not hard-measured. `pnl_1y_anchor` is the independent bound; `pnl_1y_facebasis` is the upper bound (pre-window yield can leak in). Use `pnl_1y` as headline with this caveat stated.
+- **Directional ETH excluded**: stETH/cbETH/wstETH appear in a "Directional" protocol row with `curVal=$0`. Computing requires an ETH price feed + per-wallet RPC balance — omitted to prevent cross-wallet value leakage. Report separately if needed.
 - **Hyperliquid excluded** from stablecoin-yield scope.
-- **Bridges-out = par withdrawals**: bridge outflows are valued at ledger USD (face value for
-  stables). If cross-chain principal was lost after bridging, the loss is invisible here.
+- **Bridges-out = par withdrawals**: bridge outflows are valued at ledger USD (face value for stables). If cross-chain principal was lost after bridging, the loss is invisible here.
 
 ---
 
 ## Protocol Valuation Reference
 
-Use Stage 2 RPC for current value. Use this table as fallback/ground-truth for impaired
-vaults or when Stage 2 returns $0 for a provably-open position.
+Use Stage 2 RPC for current value. Use this table as fallback/ground-truth for impaired vaults or when Stage 2 returns $0 for a provably-open position.
 
 **Never call `api.debank.com`** — it is key-gated and forbidden.
 
@@ -248,8 +198,7 @@ vaults or when Stage 2 returns $0 for a provably-open position.
 | Arbitrum | `https://arb1.arbitrum.io/rpc` | Routescan, then RPC logs |
 | Optimism | `https://mainnet.optimism.io` | Routescan, then RPC logs |
 
-Blockscout (`*.blockscout.com`) returns 403 from headless boxes — do not use it.
-Rabby `api.rabby.io` is not a position source. Keyless Zerion returns 402.
+Blockscout (`*.blockscout.com`) returns 403 from headless boxes — do not use it. Rabby `api.rabby.io` is not a position source. Keyless Zerion returns 402.
 
 Block by timestamp: `https://coins.llama.fi/block/{chain}/{ts}`
 
@@ -287,6 +236,6 @@ Aerodrome: getReserves()              0x0902f1ac   earned(address)     0x008cc26
 - [ ] Yield/non-yield split reported: Perps, Bridge, Unidentified rows present and excluded from yield headline
 - [ ] Unidentified inflows excluded (conservative lower bound), not fabricated or counted on faith
 - [ ] Unvalued positions flagged in `flags`, not fabricated into PnL
-- [ ] Per-wallet trustworthiness statement in output: unvalued holdings named, or "all
-      positions valued — figure is trustworthy"
-- [ ] Eval green: `bun test ./.agents/skills/defi-pnl/scripts/boundary_pnl.test.ts` passes all 30 (deterministic, offline, < 1s)
+- [ ] Per-wallet trustworthiness statement in output: unvalued holdings named, or "all positions valued — figure is trustworthy"
+- [ ] Eval green: `bun test ./.agents/skills/crypto-portfolio-sentry/scripts/pnl/boundary_pnl.test.ts` passes all 30 (deterministic, offline, < 1s)
+

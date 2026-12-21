@@ -34,7 +34,7 @@ def _load_wallets():
     if not os.path.exists(path):
         print(
             "STOP: missing .cache/crypto-portfolio/wallets.yaml — copy "
-            ".agents/skills/crypto-portfolio/wallets.example.yaml and fill addresses.",
+            ".agents/skills/crypto-portfolio-sentry/scripts/lister/wallets.example.yaml and fill addresses.",
             file=sys.stderr,
         )
         sys.exit(1)

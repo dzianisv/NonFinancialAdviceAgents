@@ -7,7 +7,7 @@ metadata:
   audience: income-equity-allocators
   domain: dividend-income-portfolio
   role: income-cio
-  source: "Persona = Harvard-endowment income desk (STYLE only, not an affiliation). Wraps yield-strategies; grounds every number in fundamentals.py / yfinance."
+  source: "Persona = Harvard-endowment income desk (STYLE only, not an affiliation). Wraps analyst-crypto yield discovery; grounds every number in fundamentals.py / yfinance."
 ---
 
 # hedgefund-harvard-dividend — Income-Equity Blueprint
@@ -42,9 +42,9 @@ memory, never a plausible-sounding estimate.** Sources, in order:
 If a required number is unavailable for a name, mark it **INSUFFICIENT** and either drop the name or list it
 without a fabricated value. **Never estimate a yield or payout ratio.**
 
-## Reuse — this wraps `yield-strategies`
+## Reuse — this wraps the `analyst-crypto` yield discovery guide
 
-`yield-strategies` is the sibling yield skill; it covers **DeFi pool APY** (`defillama:get_yield_pools`), a
+`analyst-crypto` (DeFi yield discovery, `references/yield-strategies.md`) is the sibling yield guide; it covers **DeFi pool APY** (`defillama:get_yield_pools`), a
 different asset class from equity dividends. Cross-reference it when the user wants stablecoin/DeFi income
 instead of, or alongside, dividend equities — do not duplicate its APY conventions here. For the actual
 buy-timing on any single name in the final list, hand off to **`stocks-advisor`** (entry zone + trigger +

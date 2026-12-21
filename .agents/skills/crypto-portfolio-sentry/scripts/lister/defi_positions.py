@@ -28,14 +28,14 @@ import ton_positions
 import zerion_positions
 
 
-CACHE_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".cache", "crypto-portfolio"))
+CACHE_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", "..", ".cache", "crypto-portfolio"))
 
 
 def load_config():
     import yaml
     candidates = [
         os.path.join(CACHE_DIR, "wallets.yaml"),
-        os.path.join(HERE, "..", "wallets.example.yaml"),
+        os.path.join(HERE, "wallets.example.yaml"),
     ]
     for path in candidates:
         if os.path.exists(path):
@@ -46,7 +46,7 @@ def load_config():
                 if addr.startswith("<") or not addr:
                     raise SystemExit(
                         "STOP: wallets.yaml still has placeholders. Copy "
-                        ".agents/skills/crypto-portfolio/wallets.example.yaml to "
+                        ".agents/skills/crypto-portfolio-sentry/scripts/lister/wallets.example.yaml to "
                         ".cache/crypto-portfolio/wallets.yaml and fill real addresses."
                     )
             return cfg
@@ -72,7 +72,7 @@ def main():
             if chain == "solana":
                 # Zerion/Solscan don't surface Solend/Save deposits (cTokens sit in the
                 # protocol's pooled vault, not the wallet's own token account) -- see
-                # solend_positions.py docstring. Confirmed material ($16.6k) on SOL.L1
+                # solend_positions.py docstring. Confirmed material ($16.6k) on one Solana wallet
                 # via manual audit 2026-07-10; now read automatically every run.
                 rows += solend_positions.fetch_positions(label, address)
             if w.get("hyperliquid"):

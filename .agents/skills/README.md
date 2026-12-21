@@ -500,8 +500,8 @@ defi-portfolio-manager (PM — delegates to subagent team)
 └── execution planner ──── read-only; investor signs
 │
 ├── uses: crypto-token-screener (6-point value-accrual + BTC hurdle)
-├── uses: risk-assessment (protocol/DeFi risk evaluation)
-└── uses: yield-strategies (DeFi yield pool queries)
+├── uses: analyst-crypto (protocol/DeFi risk signals, references/risk-assessment.md)
+└── uses: analyst-crypto (DeFi yield discovery, references/yield-strategies.md)
 │
 → weekly cycle: assess → research → ticket → investor executes
 → NEVER holds shitty assets; reasons from crypto-native risk

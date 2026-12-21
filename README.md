@@ -423,7 +423,7 @@ Six-phase dynamic workflow. **`research-manager`** (intake/triage desk head) rea
 
 ### Skills
 
-Skills live in `.agents/skills/`. Portable specialist skills also live in `skills/` (for example `skills/analyst-crypto/` — the governing crypto registry and decision checklist, and `skills/analyst-trader-joe/`). A `.claude/skills` symlink already points at `.agents/skills/`, making every skill in that directory available to Claude Code when you open the repo:
+Skills live in `.agents/skills/`. Portable specialist skills also live in `skills/` (for example `skills/analyst-trader-joe/`). The governing crypto registry and decision checklist is `.agents/skills/analyst-crypto/`. A `.claude/skills` symlink already points at `.agents/skills/`, making every skill in that directory available to Claude Code when you open the repo:
 
 ```
 .claude/skills -> ../.agents/skills   # already present in the repo

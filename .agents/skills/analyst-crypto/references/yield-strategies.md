@@ -1,8 +1,3 @@
----
-name: yield-strategies
-description: Guide for querying DeFi yield and APY data using get_yield_pools. Covers pool filtering by token, chain, protocol, category, stablecoin-only mode, and capacity assessment. Explains APY conventions, lending vs borrowing rates, and sort options. Use when users ask about yields, APY, lending rates, borrowing costs, best pools, or DeFi yield strategies.
----
-
 # DeFi Yield Strategies
 
 ## APY Convention
@@ -15,7 +10,7 @@ Do NOT multiply by 100. This is the most common mistake when working with yield 
 
 **Live net APY rule (vault yields).** Never quote a DeFiLlama pool APY (`yields.llama.fi`, `defillama.com/yields/pool/...`) alone as a vault's actual yield. DeFiLlama can report a gross, lagged, or market-level rate and does not show curator/performance fees. Before citing or recommending any vault or lending pool, pull the live **net APY after curator/performance fees** from the protocol's own API or app, matched by chain + contract address (not by symbol — several vaults can share one symbol):
 
-- Morpho vaults: `POST https://api.morpho.org/graphql` → v1 `vaults { state { apy netApy fee } }`, v2 `vaultV2s { apy netApy performanceFee }`. `apy` is gross; `netApy` is after the curator/performance fee. Quote `netApy` and the fee. (GraphQL is deprecated, removal 2027-01-31; REST `/v0/vaults-v1|vaults-v2/{chainId}:{address}` gives the fee (`fee_wad` / `performance_fee_wad`), and REST `apy-averages` is a trailing average that is not the spot net rate — never present it as live net APY.)
+- Morpho vaults: quote `netApy` (after the curator/performance fee) and the fee. GraphQL (`POST https://api.morpho.org/graphql` → v1 `vaults { state { apy netApy fee } }`, v2 `vaultV2s { apy netApy performanceFee }`) serves `netApy` until it retires on 2027-01-31 (`apy` is gross). Morpho REST has no spot `netApy` field: `/v0/vaults-v1/{chainId}:{address}` gives the fee (`fee_wad`), `/v0/vaults-v2/{chainId}:{address}` gives `performance_fee_wad` / `management_fee_wad`, and REST `apy-averages` / `apy/history` are trailing/period averages — never present them as live net APY. After GraphQL retires, read live net APY and fee from the Morpho app for that chain + vault address, or label a REST trailing average as a trailing average with its lookback; otherwise print `[UNAVAILABLE]`.
 - Fluid, Aave, Kamino, Maple, Euler, Beefy and others: the protocol's own app/API net supply rate after any vault/performance fee (e.g. Beefy `/apy/breakdown` shows `beefyPerformanceFee`).
 - DeFiLlama is fine for discovery, 30-day history, and TVL context — never as the quoted vault yield.
 
@@ -77,22 +72,13 @@ When allocating capital, check pool TVL. Allocating more than 10% of a pool's TV
 
 ## Examples
 
-**Example 1:**
-User: "Best stablecoin lending yields"
-Tool call: `defillama:get_yield_pools(stablecoin_only: true, category: "Lending", sort_by: "apy desc")`
+**Example 1:** User: "Best stablecoin lending yields" Tool call: `defillama:get_yield_pools(stablecoin_only: true, category: "Lending", sort_by: "apy desc")`
 
-**Example 2:**
-User: "Top ETH yield pools with over $1M TVL"
-Tool call: `defillama:get_yield_pools(token: "coingecko:ethereum", min_tvl: 1000000, sort_by: "apy desc")`
+**Example 2:** User: "Top ETH yield pools with over $1M TVL" Tool call: `defillama:get_yield_pools(token: "coingecko:ethereum", min_tvl: 1000000, sort_by: "apy desc")`
 
-**Example 3:**
-User: "Cheapest borrowing rates for stablecoins on Arbitrum"
-Tool call: `defillama:get_yield_pools(stablecoin_only: true, chain: "arbitrum", category: "Lending", include_borrow: true, sort_by: "apy_base_borrow asc")`
+**Example 3:** User: "Cheapest borrowing rates for stablecoins on Arbitrum" Tool call: `defillama:get_yield_pools(stablecoin_only: true, chain: "arbitrum", category: "Lending", include_borrow: true, sort_by: "apy_base_borrow asc")`
 
-**Example 4:**
-User: "Where can I earn yield on USDC?"
-Tool call: `defillama:get_yield_pools(token: "coingecko:usd-coin", sort_by: "apy desc", min_tvl: 100000)`
+**Example 4:** User: "Where can I earn yield on USDC?" Tool call: `defillama:get_yield_pools(token: "coingecko:usd-coin", sort_by: "apy desc", min_tvl: 100000)`
 
-**Example 5:**
-User: "Aave yields on Ethereum"
-Tool call: `defillama:get_yield_pools(protocol: "aave", chain: "ethereum", sort_by: "apy desc")`
+**Example 5:** User: "Aave yields on Ethereum" Tool call: `defillama:get_yield_pools(protocol: "aave", chain: "ethereum", sort_by: "apy desc")`
+

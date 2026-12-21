@@ -3,7 +3,7 @@
  * Tests for yield_trace.ts — pure function unit tests (NO network calls).
  * All fixtures have KNOWN exact answers; arithmetic precision is validated.
  *
- *   bun test ./.agents/skills/defi-pnl/scripts/yield_trace.test.ts
+ *   bun test ./.agents/skills/crypto-portfolio-sentry/scripts/pnl/yield_trace.test.ts
  */
 import { expect, test, describe } from "bun:test";
 import {

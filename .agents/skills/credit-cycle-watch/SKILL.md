@@ -18,7 +18,7 @@ things that matter are the spread, the losses it has to cover, and whether
 credit is getting easier or harder to get.
 
 **Gap filled (repo rule: grep first):** no existing skill in this repo judges
-high-yield bond timing — `yield-strategies` covers DeFi pool yields only,
+high-yield bond timing — `analyst-crypto` covers DeFi pool yields only,
 `feed-fomc` covers Fed events only, `tradfi-portfolio-manager` owns the
 stock book. This skill is the only credit-cycle judge.
 

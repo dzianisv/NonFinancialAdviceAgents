@@ -55,7 +55,7 @@ MORPHO_GQL = "https://api.morpho.org/graphql"
 
 def fetch(url, method="GET", data=None, headers=None, timeout=30):
     req = urllib.request.Request(url, method=method)
-    req.add_header("User-Agent", "overview-crypto-portfolio/fetch_apys")
+    req.add_header("User-Agent", "defi-portfolio-manager/fetch_apys")
     if headers:
         for k, v in headers.items():
             req.add_header(k, v)

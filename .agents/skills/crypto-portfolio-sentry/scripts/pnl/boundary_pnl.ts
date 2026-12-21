@@ -1584,7 +1584,7 @@ export async function computeCluster(
  * protocol's (costIn, proceedsOut, curVal) equals the merged-cluster total — so
  * the cluster anchor and the single cluster-level "Unattributed / Idle" residual
  * are unchanged. The only structural difference is that a protocol held by two
- * wallets (e.g. Maple in L3 and B3) now produces one row per wallet.
+ * wallets (e.g. Maple in two wallets) now produces one row per wallet.
  *
  * Block lookups use the deterministic NOW constant (never wall-clock time).
  */
@@ -2114,7 +2114,7 @@ async function main() {
       if (!w) { console.error(`ledger ${p} has no wallet field`); process.exit(1); }
       if (!rowsByWallet.has(w)) { rowsByWallet.set(w, []); wallets.push(w); }
       rowsByWallet.get(w)!.push(...rows);
-      // Short label from ledger filename prefix (e.g. /tmp/B5_ledger.json → "B5").
+      // Short label from ledger filename prefix (e.g. /tmp/W2_ledger.json → "W2").
       const base = p.split("/").pop() ?? p;
       walletShort.set(w, base.split("_")[0] || w.slice(0, 6));
     }

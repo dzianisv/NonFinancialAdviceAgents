@@ -224,7 +224,7 @@ curl -s https://api.morpho.org/graphql -X POST -H 'Content-Type: application/jso
   -d '{"query":"{ vaults(first:300,where:{chainId_in:[1]}){items{symbol state{netApy allocation{supplyAssetsUsd market{collateralAsset{symbol} lltv}}}}}}"}'
 ```
 
-Or just ask the installed **`risk-assessment`** skill ("is Maple safe?") — it walks hack history
+Or just ask the installed **`analyst-crypto`** skill, protocol risk signals ("is Maple safe?") — it walks hack history
 → oracle → treasury → yield sustainability before you commit.
 
 ## Sources

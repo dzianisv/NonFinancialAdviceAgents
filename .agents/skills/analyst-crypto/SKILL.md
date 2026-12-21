@@ -1,6 +1,6 @@
 ---
 name: analyst-crypto
-description: "Governing crypto skills registry and decision checklist. Use when any crypto, token, DeFi, staking, LST, vault, LP, perp, wallet, or on-chain question is asked — buy, hold, exit, deposit, stake, leverage, consolidate, or which crypto skill to load. Routes to the real crypto/DeFi skills and runs the case checklists. Never apply stock-only frameworks (analyst-peter-lynch, analyst-weinstein, investor-peter-lynch) to crypto."
+description: "Governing crypto skills registry and decision checklist. Use when any crypto, token, DeFi, staking, LST, vault, LP, perp, wallet, or on-chain question is asked — buy, hold, exit, deposit, stake, leverage, consolidate, or which crypto skill to load. Routes to the real crypto/DeFi skills, including the sibling skills crypto-portfolio-sentry, defi-portfolio-manager and alert-crypto-uptrend, and runs the case checklists. Never apply stock-only frameworks (analyst-peter-lynch, analyst-weinstein, investor-peter-lynch) to crypto."
 compatibility: opencode
 ---
 
@@ -16,7 +16,7 @@ Gap filled: no existing skill is the crypto registry-plus-checklist. Specialists
 
 ## Hard boundary
 
-Never apply stock-only frameworks to crypto: `analyst-peter-lynch`, `analyst-weinstein`, `investor-peter-lynch`. Do not translate P/E, PEG, Lynch categories, Weinstein stages, earnings, dividends, or equity sell criteria onto a token, vault, LST, or perp.
+Never apply stock-only frameworks to crypto: `analyst-peter-lynch`, `analyst-weinstein`, `investor-peter-lynch`, `analyst-hedgefund`, `stocks-report`, `stocks-dip-alert`, `smart-money-signals`. Do not translate P/E, P/S, PEG, Lynch categories, Weinstein stages, earnings, dividends, or equity sell criteria onto a token, vault, LST, or perp.
 
 Judge crypto strictly on crypto-native evidence:
 
@@ -37,12 +37,20 @@ Load first for any crypto / DeFi / on-chain question, then route:
 |---|---|
 | Which crypto skill? | this registry |
 | Deploy / size / allocate the crypto book | `financial-advisor`, then the case checklist below |
-| Deposit into a vault, LP, or yield pool | Case A + `risk-assessment` / `yield-strategies` |
+| Deposit into a vault, LP, or yield pool | Case A (protocol risk signals, yield discovery, collateral tiers below) |
+| Find / compare yields, APY, lending or borrowing rates | Yield discovery (below) + Case A |
+| "Is X safe / how risky is X" | Case A + protocol risk signals (below) |
+| Find a better pool for a held position | Collateral tiers and upgrade rules (below) |
 | Stake or pick an LST | Case B |
 | Buy / hold / exit spot | Case C + on-chain / flow / liquidity seats |
 | Perp or leverage | Case D |
 | Wallets, dust, pool sprawl | Case E |
-| Daily watch of existing DeFi positions | `crypto-portfolio-sentry` |
+| Daily watch of existing DeFi positions | `crypto-portfolio-sentry` (daily watch mode) |
+| List positions / refresh the DeFi snapshot | `crypto-portfolio-sentry` (position lister mode) |
+| Full protocol history and exit terms | `crypto-portfolio-sentry` (deep scan mode) |
+| Realized yield / vault-LP history audit | `crypto-portfolio-sentry` (history audit mode) |
+| Weekly DeFi review, rebalance, from→to tickets | `defi-portfolio-manager` |
+| Review yielding positions vs a BTC rotation | `defi-portfolio-manager` (scan workflow) |
 | BTC cycle / knife / interest / capitulation | `alert-crypto-uptrend` |
 | Any "trade X" or new quantitative rule | `strategy-discovery-backtest` then `backtest` before sizing |
 
@@ -50,7 +58,7 @@ Load first for any crypto / DeFi / on-chain question, then route:
 
 Only real skills. If a name is not installed in this runtime, say so and use the nearest installed specialist — never invent a skill.
 
-Homes: `.agents/skills/<name>/` in this repo unless marked otherwise. A skill marked `external` is real and named here, but its canonical copy currently lives outside this repo's `.agents/skills/` tree — load the installed copy by skill name.
+Homes: `.agents/skills/<name>/` in this repo (`dzianisv/NonFinancialAdviceAgents`) unless marked otherwise. A skill marked `external` lives outside this repo — load the installed copy by skill name.
 
 ### Governing, proof, alerts
 
@@ -60,22 +68,19 @@ Homes: `.agents/skills/<name>/` in this repo unless marked otherwise. A skill ma
 | `strategy-discovery-backtest` | Any "trade X" or new rule. PASS required before an order. |
 | `backtest` | Backtest a quantitative crypto signal or skill before sizing. |
 | `mkt` | Turn a crypto price or indicator trigger into a scheduled alert with a stated WHY. |
-| `alert-crypto-uptrend` (external) | BTC cycle/state alerts: MVRV value bands, KNIFE / INTEREST / CAPITULATION, Coinbase premium, volume. |
+| `alert-crypto-uptrend` | BTC cycle/state alerts: MVRV value bands, KNIFE / INTEREST / CAPITULATION, Coinbase premium, volume. |
 | `skeptic` | Before presenting price levels, protocol mechanics, or macro claims. |
 | `regime-detection` | Risk-on / risk-off exposure dial that crypto-desk consumes. |
 
-### Portfolio, DeFi, wallets
+### Sibling crypto skills (canonical homes — refer, do not duplicate)
 
-| Skill | Use when |
-|---|---|
-| `crypto-portfolio-sentry` (external) | Daily broken-story monitoring of existing DeFi yield/LP positions (depegs, NAV drops, bad debt, hacks, withdrawal freezes) plus realized P&L. |
-| `protocol-exposure-scan` (external) | Slow, thorough map of every protocol a wallet set has touched, with live yield and exit terms. Research pass; sentry stays daily. |
-| `crypto-portfolio` | Read-only snapshot of DeFi positions across chains. |
-| `overview-crypto-portfolio` | Scan yielding DeFi positions and compare APY vs a BTC rotation. |
-| `defi-portfolio-manager` | Weekly DeFi book review: assess, research, from→to tickets. |
-| `defi-pnl` | Realized stablecoin/LP yield over a timespan. |
-| `yield-strategies` | Query live DeFi APY, pool filters, capacity. |
-| `risk-assessment` | Protocol/DeFi risk: hacks, oracles, treasury, TVL concentration, yield sustainability. |
+Each rule and workflow lives in exactly one skill. This hub routes to it and runs the decision checklist; it does not restate the sibling's procedures.
+
+| Skill | Canonical home for | Use when |
+|---|---|---|
+| `crypto-portfolio-sentry` | Daily broken-story watch (quantitative thresholds + news scan), position listing and DeFi snapshot, deep protocol-exposure scan (history, entry/exit terms, ERC-4626), realized-yield / history audits (realized vs unrealized split, per-leg attribution, incentives, loss + compensation) | "watch my DeFi positions", "did this vault break", "list my positions", "what protocols did these wallets touch", "can I exit", "what yield did I actually earn", "run over vault history" |
+| `defi-portfolio-manager` | Weekly DeFi book review, moderate-risk allocation bands and caps, stablecoin allowlist and reject list, wallet scan workflow (`scripts/fetch_apys.py`), from→to tickets | "manage my crypto/DeFi portfolio", "weekly review", "rebalance", "where to deploy USDC", "review my yielding positions" |
+| `alert-crypto-uptrend` | BTC cycle/state alerts: MVRV value bands, KNIFE / INTEREST / CAPITULATION, Coinbase premium, volume | "is BTC in a knife / interest / capitulation state", BTC cycle alert |
 
 ### Crypto-native analysis seats
 
@@ -114,7 +119,7 @@ Homes: `.agents/skills/<name>/` in this repo unless marked otherwise. A skill ma
 
 Deprecated: `crypto-news-store` → use `read-news`.
 
-Stock-only — never route a crypto question here: `analyst-peter-lynch`, `analyst-weinstein`, `investor-peter-lynch`, `analyst-hedgefund`, `stocks-report`, `stocks-dip-alert`.
+Stock-only — never route a crypto question here: `analyst-peter-lynch`, `analyst-weinstein`, `investor-peter-lynch`, `analyst-hedgefund`, `stocks-report`, `stocks-dip-alert`, `smart-money-signals`.
 
 ## Operating rules
 
@@ -122,9 +127,13 @@ Stock-only — never route a crypto question here: `analyst-peter-lynch`, `analy
 2. Route, then checklist. Do not skip the case checklist because a specialist already voted.
 3. `analyse-technical` may time an entry. It never decides a crypto buy, hold, or exit alone.
 4. Separate base yield from reward emissions. Take the real yield; refuse the premium.
-5. Compare every yield venue to the live 3-month US T-bill and to idle stablecoin at 0%.
+5. Compare every yield venue to the live 3-month US T-bill (`python3 scripts/tbill.py`) and to idle stablecoin at 0%.
 6. A score, vote, or APY with a missing risk input cannot clear a deploy gate.
 7. Before presenting price levels, protocol mechanics, or macro claims, run `skeptic`.
+8. Every external figure carries its primary-source link inline where it appears (sentence, bullet, table cell); computed numbers show formula/inputs; unverified estimates are labelled. A bottom Sources list alone does not satisfy this.
+9. DefiLlama lending TVL is available cash on some pools, not total deposits. Cross-check Save with `https://api.save.finance` and Kamino with `https://api.kamino.finance`.
+10. Morpho GraphQL (`api.morpho.org/graphql`) is deprecated (removal 2027-01-31) and the v1 lookup misses v2 vaults. Use Morpho REST for state and positions: v1 `/v0/vaults-v1/...`, v2 state `/v1/vaults-v2/{chain}:{address}/state`, user positions `/v0/vaults-v1/users/{addr}/positions` and `/v0/vaults-v2/users/{addr}/positions`.
+11. bitcoin-data.com / BGeometrics free-tier MVRV is delayed. If the printed date is more than 2 days old, warn STALE and prefer CoinMetrics `CapMVRVCur`.
 
 ## Case A — DeFi stablecoin LP / yield vault entry (pre-deposit audit)
 
@@ -134,12 +143,12 @@ Run every step before any deposit recommendation. Output the safety-score table.
 2. **What's inside (collateral and LLTV).** Percent breakdown of the actual underlying collateral backing borrows. Flag non-blue-chip, RWA/GPU credit, LP tokens, or looped collateral.
 3. **Flash-crash stress (−30% to −50%).** LTV gap to liquidation, underwater bad-debt socialization, utilization spike, withdrawal-freeze risk.
 4. **Admin, curator, smart-contract risk.** Immutable vs upgradeable; multisig vs single key; timelock length on adding markets, caps, and upgrades; audits; bug bounty; incident and bad-debt history; chain / sequencer / custodian risk.
-5. **Withdrawal liquidity.** Free cash available now vs position size and utilization %.
-6. **Yield vs risk-free yardstick.** Live APY and 30-day average vs live 3-month US T-bill yield, and vs idle USDC at 0%. Split base yield from reward emissions.
+5. **Withdrawal liquidity.** Free cash available now vs position size and utilization %. For Save/Solend, read total deposits (available + borrowed) from `api.save.finance`, not DefiLlama TVL alone.
+6. **Yield vs risk-free yardstick.** Live net APY and 30-day average vs live 3-month US T-bill yield from Treasury.gov, and vs idle USDC at 0%. Split base yield from reward emissions.
 
 **Live net APY rule (vault yields).** Never quote a DeFiLlama pool APY (`yields.llama.fi`, `defillama.com/yields/pool/...`) alone as a vault's actual yield. DeFiLlama can report a gross, lagged, or market-level rate and does not show curator/performance fees. Before citing or recommending any vault or lending pool, pull the live **net APY after curator/performance fees** from the protocol's own API or app, matched by chain + contract address (not by symbol — several vaults can share one symbol):
 
-- Morpho vaults: `POST https://api.morpho.org/graphql` → v1 `vaults { state { apy netApy fee } }`, v2 `vaultV2s { apy netApy performanceFee }`. `apy` is gross; `netApy` is after the curator/performance fee. Quote `netApy` and the fee. (GraphQL is deprecated, removal 2027-01-31; REST `/v0/vaults-v1|vaults-v2/{chainId}:{address}` gives the fee (`fee_wad` / `performance_fee_wad`), and REST `apy-averages` is a trailing average that is not the spot net rate — never present it as live net APY.)
+- Morpho vaults: quote `netApy` (after the curator/performance fee) and the fee. GraphQL (`POST https://api.morpho.org/graphql` → v1 `vaults { state { apy netApy fee } }`, v2 `vaultV2s { apy netApy performanceFee }`) serves `netApy` until it retires on 2027-01-31 (`apy` is gross). Morpho REST has no spot `netApy` field: `/v0/vaults-v1/{chainId}:{address}` gives the fee (`fee_wad`), `/v0/vaults-v2/{chainId}:{address}` gives `performance_fee_wad` / `management_fee_wad`, and REST `apy-averages` / `apy/history` are trailing/period averages — never present them as live net APY. After GraphQL retires, read live net APY and fee from the Morpho app for that chain + vault address, or label a REST trailing average as a trailing average with its lookback; otherwise print `[UNAVAILABLE]`.
 - Fluid, Aave, Kamino, Maple, Euler, Beefy and others: the protocol's own app/API net supply rate after any vault/performance fee (e.g. Beefy `/apy/breakdown` shows `beefyPerformanceFee`).
 - DeFiLlama is fine for discovery, 30-day history, and TVL context — never as the quoted vault yield.
 
@@ -168,17 +177,35 @@ Decision gate:
 
 Always print the 3-month T-bill as the `10.0 / 10` baseline and idle USDC beside the candidates. A pool that cannot beat idle USDC after risk fails even if the headline APY is high.
 
+T-bill source (keyless, verified live): Treasury.gov daily yield curve CSV
+
+```
+https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{YYYY}/all?type=daily_treasury_yield_curve&field_tdr_date_value={YYYY}&page&_format=csv
+```
+
+Use the `3 Mo` column. Do not use FRED `DGS3MO` CSV — that route 403s or times out. Run `python3 scripts/tbill.py`.
+
+### Protocol risk signals, yield discovery, collateral tiers
+
+Decision inputs for Cases A–E. Each lives in one reference file; open it when the case needs it rather than relying on memory:
+
+- [references/risk-assessment.md](references/risk-assessment.md) — "is X safe / how risky is X": entity resolution, hack history, oracle dependence, treasury health, TVL/revenue trend, yield sustainability, the risk-signal table and report format.
+- [references/yield-strategies.md](references/yield-strategies.md) — finding and filtering yield pools, lending and borrowing rates, APY convention, token-family matching, capacity checks. DeFiLlama results are discovery only; every candidate that reaches a recommendation goes through the live net APY rule in Case A.
+- [references/collateral-tiers-and-upgrades.md](references/collateral-tiers-and-upgrades.md) — collateral tiers C1–C4 and the like-for-like upgrade rules. Classify collateral before recommending any pool as an upgrade, and never silently move a position into a higher-risk tier. Quote upgrade candidates at protocol live net APY after fees, never at the DeFiLlama discovery rate.
+
 ## Case B — Staking / LST selection
 
 - Protocol TVL and DEX exit liquidity / slippage vs the protocol unstake delay (hours or days).
 - Validator decentralization vs single-entity custody, freeze/blacklist switch, or single-key admin. Any of those is a red flag.
 - Multisig plus timelock on upgrades; audit and incident history.
 - Net APY after protocol fee vs the extra LST smart-contract risk. Skip the LST if the spread is trivial.
+- Price the LST at its live redemption rate, never 1× the underlying.
 
 ## Case C — Spot crypto buy / hold / exit
 
 - Thesis is crypto-native only: supply/unlock calendar, MVRV / realized price / on-chain demand, ETF and exchange flows, macro liquidity regime.
 - Route evidence through `analyse-onchain`, `analyse-macro`, `analyse-narrative`, and `alert-crypto-uptrend` as the question requires. `analyse-technical` may mark structure and invalidation only.
+- If MVRV comes from bitcoin-data.com or BGeometrics, print the as-of date and warn when it is stale.
 - Exit discipline: do not sell an underwater spot coin just to sit in cash. Exit a broken story only when rotating into a stronger candidate, or as an explicit tax-loss swap with a wash-sale / re-entry plan.
 - A price drop is a research trigger, not an exit. Name what broke in the crypto-native thesis.
 
@@ -198,7 +225,7 @@ Target shape, per chain, unless a live constraint blocks it:
 - 1 staked pile per core coin
 - Retire dust where position value is below the gas to move it
 
-Use `crypto-portfolio` / `overview-crypto-portfolio` / `protocol-exposure-scan` to list what exists, then `crypto-portfolio-sentry` to watch what remains.
+Use `crypto-portfolio-sentry` (position lister and deep scan modes) to list what exists, then the same skill's daily watch to watch what remains. Wallet addresses come from the command line at run time, never from this skill.
 
 ## Output schema
 
@@ -231,3 +258,4 @@ Return, in this order:
 - Case A yields are protocol live net APY after curator/performance fees, with the fee shown; no DeFiLlama pool APY quoted alone as a vault yield.
 - No user name, wallet address, portfolio total, sheet URL, or personal dollar amount appears.
 - `skeptic` ran if the draft contains price levels, protocol mechanics, or macro claims.
+

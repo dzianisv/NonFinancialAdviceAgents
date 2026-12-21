@@ -48,7 +48,7 @@ QUESTION TYPE
      │        → crypto-advisor  (loads analyse-onchain internally — don't double-call)
      │
      └── any crypto / DeFi / staking / vault / perp question
-              → analyst-crypto  (`skills/analyst-crypto/` — registry + case checklists; never Lynch/Weinstein)
+              → analyst-crypto  (`.agents/skills/analyst-crypto/` — hub/router + case checklists; never Lynch/Weinstein)
 ```
 
 ---

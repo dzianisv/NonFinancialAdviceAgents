@@ -29,7 +29,7 @@ import {
 } from "./boundary_pnl.ts";
 import type { LedgerRow } from "./yield_trace.ts";
 
-const LEDGER_PATH = "/tmp/L3_ledger.json";
+const LEDGER_PATH = "/tmp/WA_ledger.json";
 const SCRIPTS_DIR = path.resolve(import.meta.dir);
 
 // ── Load ledger once ──────────────────────────────────────────────────────────
@@ -508,8 +508,8 @@ describe("assertIdleRpcSanity", () => {
 // This test pins per-LP lifetime AND 1Y-facebasis anchors == the --cluster anchors.
 
 const CLUSTER_LEDGERS = [
-  "/tmp/L1_ledger.json", "/tmp/L3_ledger.json", "/tmp/B1_ledger.json",
-  "/tmp/B3_ledger.json", "/tmp/B5_ledger.json",
+  "/tmp/W1_ledger.json", "/tmp/WA_ledger.json", "/tmp/W3_ledger.json",
+  "/tmp/W4_ledger.json", "/tmp/W2_ledger.json",
 ];
 
 function clusterLedgersAvailable(): boolean {
