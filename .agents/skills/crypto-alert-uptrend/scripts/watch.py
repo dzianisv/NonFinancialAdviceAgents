@@ -85,8 +85,8 @@ signal inside it hides everything that happens during the week (near-threshold e
 suppression; suppression was never user-approved and hourly
 information must not be hidden intraweek).
 The knife state governs buy language only, not information flow: an
-hourly alert inside a knife carries the context line "Нож по закрытию
-пятницы всё ещё активен, это информация, не подтверждение разворота"
+hourly alert inside a knife carries the context line "The Friday-close
+knife is still active, this is information, not a reversal confirmation"
 and never says buy. The live rule itself is unchanged (ALERT_STREAK 3,
 volume baseline 24h). The pending tier split (24h streak) and the 20h
 volume baseline are still NOT applied.
@@ -213,13 +213,13 @@ FUNDING_CROSS_MAX_AGE_H = 48  # never alert on a stale cross
 # bars stay readable on a phone (the on-request chart defaults to 60d).
 FUNDING_CHART_DAYS = 30
 FUNDING_CHART_PATH = os.path.expanduser(
-    "~/.cache/alert-crypto-uptrend/btc-funding-chart-30d.png")
+    "~/workspace/your_files/btc-funding-chart-30d.png")
 # Volume chart attached to buy-volume alerts (Dec 7, 2026). 72 completed
 # hours: three days of hourly bars stay readable on a phone and the
 # alert hour's 24h baseline window is visible.
 VOLUME_CHART_HOURS = 72
 VOLUME_CHART_PATH = os.path.expanduser(
-    "~/.cache/alert-crypto-uptrend/btc-volume-chart.png")
+    "~/workspace/your_files/btc-volume-chart.png")
 DEFAULT_STATE = os.path.expanduser("~/.cache/alert-crypto-uptrend/state.json")
 ALERT_STREAK = 3
 VOLUME_MULTIPLE = 2.0
@@ -264,10 +264,10 @@ STREAK_TABLE = {
 # Plain-word names for the four value-zone checks (used in the interest
 # alert copy — the user does not read charts or jargon).
 ZONE_NAMES = {
-    "mvrv": "цена ниже средней цены покупки всех держателей",
-    "puell": "доход майнеров меньше половины среднего за год",
-    "sip": "меньше 55% монет сейчас в прибыли",
-    "near_realized": "цена рядом со средней ценой покупки (не выше её больше чем на 10%)",
+    "mvrv": "price below the average purchase price of all holders",
+    "puell": "miner revenue below half its yearly average",
+    "sip": "under 55% of coins currently in profit",
+    "near_realized": "price near the average purchase price (no more than 10% above it)",
 }
 
 
@@ -444,12 +444,12 @@ def prob_line(streak):
     """One line stating P(uptrend) at the current premium streak."""
     pct, hits, n, row = prob_for_streak(streak)
     if pct is None:
-        return f"P(uptrend) при стрике {streak}ч: n/d (стрик ещё не начался)"
+        return f"P(uptrend) at streak {streak}h: n/d (streak hasn't started yet)"
     if row == streak:
-        return f"P(uptrend) при стрике {streak}ч: {pct}% (n={n}, ≥N)"
+        return f"P(uptrend) at streak {streak}h: {pct}% (n={n}, ≥N)"
     return (
-        f"P(uptrend) при стрике {streak}ч: {pct}% "
-        f"(ближайшая строка {row}ч, n={n}, ≥N)"
+        f"P(uptrend) at streak {streak}h: {pct}% "
+        f"(nearest row {row}h, n={n}, ≥N)"
     )
 
 
@@ -460,17 +460,17 @@ def table_text(streak):
         mark = streak
     else:
         _, _, _, mark = prob_for_streak(streak)
-    lines = ["Вероятность разворота вверх за 72ч (стрик ≥N, строгий критерий, проверенный пересчёт):"]
+    lines = ["Probability of an uptrend reversal within 72h (streak ≥N, strict criterion, verified recompute):"]
     cells = []
     for hours in sorted(STREAK_TABLE):
         v = STREAK_TABLE[hours]
-        cell = f"{hours}ч: " + (f"{v[0]}% (n={v[2]})" if v else "n/d")
+        cell = f"{hours}h: " + (f"{v[0]}% (n={v[2]})" if v else "n/d")
         if hours == mark:
-            cell += " <— сейчас"
+            cell += " <— now"
         cells.append(cell)
     for i in range(0, len(cells), 3):
         lines.append(" | ".join(cells[i:i + 3]))
-    lines.append("Кривая плоская: длина стрика вероятность не поднимает (~48%).")
+    lines.append("Curve is flat: streak length does not lift the probability (~48%).")
     return "\n".join(lines)
 
 
@@ -836,9 +836,9 @@ def check_volume(klines):
     open_ = float(last[1])
     fired = buy_vol > VOLUME_MULTIPLE * mean_buy and close > open_
     detail = (
-        f"покупки {buy_vol:,.0f} BTC против среднего {mean_buy:,.0f} BTC "
-        f"за 24ч ({buy_vol / mean_buy:.1f}x), час закрылся "
-        f"{'в плюс' if close > open_ else 'в минус'} "
+        f"buys {buy_vol:,.0f} BTC vs {mean_buy:,.0f} BTC 24h mean "
+        f"({buy_vol / mean_buy:.1f}x), hour closed "
+        f"{'up' if close > open_ else 'down'} "
         f"(${open_:,.0f} -> ${close:,.0f})"
     )
     return fired, detail
@@ -876,8 +876,8 @@ def another_low_rate(dd):
     on the early low having printed in days 1-7 and the fall
     surviving to day 8; see scripts/knife_conditions.py §8.)"""
     if dd is not None and dd < -0.45:
-        return "37,5% (3 из 8, глубина ниже −45%; 95% интервал Вилсона 14–69%)", True
-    return "47,1% (8 из 17; 95% интервал Вилсона 26–69%)", False
+        return "37.5% (3 of 8, depth below \u221245%; 95% Wilson interval 14\u201369%)", True
+    return "47.1% (8 of 17; 95% Wilson interval 26\u201369%)", False
 
 
 def intraweek_state(daily, today):
@@ -905,8 +905,8 @@ def intraweek_line(iw, knife_week_low=None):
     """(log_line, alert_context_ru) for the intraweek state."""
     vs = ""
     if knife_week_low:
-        vs = (f", цена {iw['price'] / knife_week_low - 1:+.1%} к минимуму "
-              f"недели ножа ${knife_week_low:,.0f}")
+        vs = (f", price {iw['price'] / knife_week_low - 1:+.1%} vs the knife "
+              f"week's low ${knife_week_low:,.0f}")
     log = (
         f"INTRAWEEK: week to {iw['week_fri']} loc {iw['week_loc']:.2f} "
         f"(low ${iw['low']:,.0f}, high ${iw['high']:,.0f}), today "
@@ -914,11 +914,11 @@ def intraweek_line(iw, knife_week_low=None):
         f"${iw['price']:,.0f}{vs} (intraweek loc untested as signal)"
     )
     ru = (
-        f"Текущая неделя пока: закрытие в диапазоне loc "
-        f"{iw['week_loc']:.2f} (минимум ${iw['low']:,.0f}, максимум "
-        f"${iw['high']:,.0f}), сегодня loc {iw['today_loc']:.2f}, цена "
-        f"${iw['price']:,.0f}{vs}. Внутринедельный loc как сигнал не "
-        "тестировался, это информация; состояние решает закрытие пятницы."
+        f"Week so far: close at range loc "
+        f"{iw['week_loc']:.2f} (low ${iw['low']:,.0f}, high "
+        f"${iw['high']:,.0f}), today loc {iw['today_loc']:.2f}, price "
+        f"${iw['price']:,.0f}{vs}. Intraweek loc is untested as a signal, "
+        "this is information; the Friday close decides the state."
     )
     return log, ru
 
@@ -927,18 +927,18 @@ def intraweek_line(iw, knife_week_low=None):
 def knife_alert_text(week, close, dd, loc):
     dd_txt = f"{dd:+.1%}" if dd is not None else "n/d"
     return (
-        f"ALERT: KNIFE — неделя до {week:%d %b %Y}, закрытие ${close:,.0f}, "
-        f"падение {dd_txt} от максимума за год, закрытие в нижней трети "
-        f"диапазона (loc {loc:.2f}).\n"
-        "Сейчас нож, не покупать одной суммой. Неделя закрылась в нижней "
-        "трети своего диапазона. По истории после такой недели новый "
-        "минимум в ближайшие 4 недели был в 87% случаев на Binance "
-        "(76 из 87) и 84% на Bitstamp (94 из 112). Если минимум уже "
-        "напечатался в первую неделю, ещё один ниже — примерно в "
-        "37–47% случаев, не 87%. "
-        "Цена через месяц при этом чаще выше — сигнал значит «жди нового "
-        "минимума», а не «будет падать дальше». Это про докупки на "
-        "падении, обычный план не трогаем."
+        f"ALERT: KNIFE — week to {week:%d %b %Y}, close ${close:,.0f}, "
+        f"down {dd_txt} from the yearly high, close in the bottom third "
+        f"of the range (loc {loc:.2f}).\n"
+        "Knife now, don't buy in one lump sum. The week closed in the "
+        "bottom third of its range. Historically after such a week a new "
+        "low within 4 weeks came in 87% of cases on Binance "
+        "(76 of 87) and 84% on Bitstamp (94 of 112). If the low already "
+        "printed in the first week, another one below is about "
+        "37-47% of cases, not 87%. "
+        "The price a month later is usually higher — the signal means "
+        "'wait for a new low', not 'it will keep falling'. This is about "
+        "dip buys, the regular plan is untouched."
     )
 
 
@@ -952,34 +952,35 @@ def daily_warning_text(day, close, loc, inside_knife=False, day_low=None,
     the first-in-cluster conditional (47.1%, 37.5% deep; r19
     addendum 2026-12-14)."""
     head = (
-        f"ALERT: DAILY WARNING — день {day:%d %b %Y}, закрытие "
-        f"${close:,.0f}, внизу диапазона (loc {loc:.2f}).\n"
+        f"ALERT: DAILY WARNING — day {day:%d %b %Y}, close "
+        f"${close:,.0f}, at the bottom of the range (loc {loc:.2f}).\n"
     )
     if inside_knife:
         if early_low is not None and early_low.get("printed"):
             return head + (
-                "День закрылся внизу своего диапазона внутри активного "
-                "ножа по закрытию пятницы. Нож уже подтверждён, это не "
-                "новый сигнал. Ещё один минимум ниже уже "
-                "напечатанного "
-                f"${early_low['low']:,.0f} — в "
-                f"{another_low_txt or '47,1% (8 из 17; 95% интервал Вилсона 26–69%)'} случаев, "
-                "не 87%. Вероятность условная: ранний "
-                "минимум уже напечатался в дни 1–7, падение дожило "
-                "до дня 8. Одной "
-                "суммой не покупать."
+                "The day closed at the bottom of its range inside an "
+                "active Friday-close knife. The knife is already "
+                "confirmed, this is not a new signal. Another low below "
+                "the already printed "
+                f"${early_low['low']:,.0f} — in "
+                f"{another_low_txt or '47.1% (8 of 17; 95% Wilson interval 26\u201369%)'} of cases, "
+                "not 87%. The probability is conditional: the early "
+                "low already printed on days 1-7, the fall survived "
+                "to day 8. Don't "
+                "buy in one lump sum."
             )
         return head + (
-            "День закрылся внизу своего диапазона внутри активного "
-            "ножа по закрытию пятницы. Нож уже подтверждён, это не "
-            "новый сигнал. Минимум недели ножа в первую неделю пока "
-            "не обновлён. Одной суммой не покупать."
+            "The day closed at the bottom of its range inside an "
+            "active Friday-close knife. The knife is already "
+            "confirmed, this is not a new signal. The knife week's low "
+            "hasn't been broken in the first week yet. Don't buy in "
+            "one lump sum."
         )
     return head + (
-        "Нож формируется. Биткоин падает, день закрылся внизу своего "
-        "диапазона. Это раннее предупреждение, а не подтверждение "
-        "ножа. Ждём пятницы: если неделя тоже закроется внизу — это "
-        "нож, не покупать одной суммой."
+        "The knife is forming. Bitcoin is falling, the day closed at "
+        "the bottom of its range. This is an early warning, not a knife "
+        "confirmation. Waiting for Friday: if the week also closes at "
+        "the bottom — that's a knife, don't buy in one lump sum."
     )
 
 
@@ -987,36 +988,36 @@ def interest_alert_text(week, close, loc, zone, prem_mean, prem_day):
     fired = [k for k, v in zone["comps"].items() if v is True]
     names = "; ".join(ZONE_NAMES[k] for k in fired)
     text = (
-        f"ALERT: INTEREST — неделя до {week:%d %b %Y}, закрытие "
-        f"${close:,.0f}, верхняя треть диапазона (loc {loc:.2f}).\n"
-        "Интерес вернулся, можно покупать. Неделя закрылась сильно "
-        "(верхняя треть диапазона), и биткоин дешёвый по "
-        f"{zone['zone_n']} проверкам из 4: {names}. "
-        "По истории в таких случаях цена не падала ниже минимума этой "
-        "недели в следующие 4 недели и заканчивала месяц выше: 72,7% "
-        "на Binance (8 из 11); на Bitstamp тот же исход O1 — 60,9% "
-        "(14 из 23); исходный подсчёт давал 76,5% (13 из 17). "
-        "60,9% здесь — это исход O1 интереса, а не вероятность ещё "
-        "одного минимума после ножа (та — 47,1%, 37,5% в глубокой "
-        "ячейке). Случаев мало, вход медианно "
-        "на 10,4% выше минимума — это проверка правила в деле, а не "
-        "доказанный сигнал."
+        f"ALERT: INTEREST — week to {week:%d %b %Y}, close "
+        f"${close:,.0f}, top third of the range (loc {loc:.2f}).\n"
+        "Interest is back, you can buy. The week closed strong "
+        "(top third of the range), and bitcoin is cheap on "
+        f"{zone['zone_n']} of 4 checks: {names}. "
+        "Historically in such cases the price did not fall below this "
+        "week's low over the next 4 weeks and ended the month higher: "
+        "72.7% on Binance (8 of 11); on Bitstamp the same O1 outcome — "
+        "60.9% (14 of 23); the original count gave 76.5% (13 of 17). "
+        "The 60.9% here is the O1 interest outcome, not the probability "
+        "of another low after a knife (that one is 47.1%, 37.5% in the "
+        "deep cell). Few cases, median entry "
+        "10.4% above the low — this is the rule being tested live, not "
+        "a proven signal."
     )
     if prem_mean is None:
-        text += "\nСпрос: данные о дневной премии недоступны."
+        text += "\nDemand: daily premium data unavailable."
     else:
-        more = "больше" if prem_mean > 0 else "меньше"
-        sign = "положительная" if prem_mean > 0 else "отрицательная"
+        more = "more" if prem_mean > 0 else "less"
+        sign = "positive" if prem_mean > 0 else "negative"
         text += (
-            f"\nСпрос: американские покупатели сегодня платят {more}, "
-            f"чем на Binance (дневная премия {sign}, {prem_mean:+.2f}% "
-            f"за {prem_day:%d %b})."
+            f"\nDemand: US buyers today pay {more} "
+            f"than on Binance (daily premium {sign}, {prem_mean:+.2f}% "
+            f"for {prem_day:%d %b})."
         )
     if zone["age_days"] is not None and zone["age_days"] > ZONE_STALE_DAYS:
         text += (
-            f"\nДанные зоны старые: последние данные от "
-            f"{zone['asof']:%d %b %Y} ({zone['age_days']} дней давности) — "
-            "перепроверь перед покупкой."
+            f"\nZone data is stale: latest data from "
+            f"{zone['asof']:%d %b %Y} ({zone['age_days']} days old) — "
+            "recheck before buying."
         )
     return text
 
@@ -1025,23 +1026,24 @@ def capitulation_alert_text(cap):
     cross_dt = datetime.datetime.fromtimestamp(
         cap["cross"]["time_ms"] / 1000, datetime.timezone.utc)
     return (
-        f"ALERT: CAPITULATION — фандинг BTC на Hyperliquid вышел в плюс "
-        f"{cross_dt:%d %b %H:%M} UTC после {cap['cross']['neg_hours']} часов "
-        f"в минусе (сейчас фандинг {cap['rate'] * 100:+.5f}%/час, премия "
-        f"перпа {cap['premium'] * 100:+.3f}%).\n"
-        "Капитуляция шортов — не сигнал покупать. Фандинг долго был "
-        "отрицательным: шорты платили лонгам, толпа стояла в шортах. "
-        "Теперь он перешёл в плюс. По истории Binance 2020–2026 после "
-        "такого перехода (3 и больше отрицательных периодов по 8 часов) "
-        "цена через месяц была выше в 72,5% случаев (79 из 109), "
-        "медиана +4,5%. Но в 97% случаев сначала был новый минимум, "
-        "типичная просадка по пути −4,3%. Это значит «дно близко, следи "
-        "за возвратом интереса», а не «покупай сейчас»: нож по-прежнему "
-        "главный, покупка — когда сработает «интерес вернулся». "
-        "Живой чек — почасовой вариант на Hyperliquid (24+ часа в "
-        "минусе): на его истории 19 случаев, цена выше через месяц в 73,7%, но выборка маленькая; правило тестировалось на "
-        "8-часовом фандинге "
-        "Binance, и с 2023 года эффект слабее."
+        f"ALERT: CAPITULATION — BTC funding on Hyperliquid turned positive "
+        f"{cross_dt:%d %b %H:%M} UTC after {cap['cross']['neg_hours']} hours "
+        f"negative (funding now {cap['rate'] * 100:+.5f}%/hr, perp "
+        f"premium {cap['premium'] * 100:+.3f}%).\n"
+        "Short capitulation — not a buy signal. Funding was negative "
+        "for a long time: shorts paid longs, the crowd was short. "
+        "Now it has flipped positive. Historically on Binance 2020-2026 "
+        "after such a flip (3+ negative 8-hour periods) "
+        "the price was higher a month later in 72.5% of cases (79 of 109), "
+        "median +4.5%. But in 97% of cases a new low came first, "
+        "typical drawdown on the way \u22124.3%. That means 'the bottom is "
+        "near, watch for interest returning', not 'buy now': the knife "
+        "still rules, buy when 'interest is back' fires. "
+        "Live check — the hourly Hyperliquid variant (24+ hours "
+        "negative): 19 cases in its history, price higher after a month "
+        "in 73.7%, but the sample is small; the rule was tested on "
+        "Binance 8-hour funding, "
+        "and since 2023 the effect is weaker."
     )
 
 
@@ -1064,24 +1066,28 @@ def main():
         state = load_state(args.state)
         status, chart_path = send_funding_chart(
             state,
-            "Тест: график фандинга будет прикрепляться к алертам "
-            "о фандинге")
+            "Test: the funding chart will attach to funding "
+            "alerts")
         print(status)
         if chart_path:
+            rel = os.path.relpath(
+                chart_path, os.path.expanduser("~/workspace"))
             print(f"CHART-ATTACH: ![BTC funding, {FUNDING_CHART_DAYS}d]"
-                  f"({chart_path})")
+                  f"(sandbox://workspace/{rel})")
         return 0 if status.startswith("CHART SENT") else 1
 
     if args.test_volume_chart:
         state = load_state(args.state)
         status, chart_path = send_volume_chart(
             state,
-            "Тест: график почасового объёма покупок будет "
-            "прикрепляться к алертам об объёме")
+            "Test: the hourly buying-volume chart will "
+            "attach to volume alerts")
         print(status)
         if chart_path:
+            rel = os.path.relpath(
+                chart_path, os.path.expanduser("~/workspace"))
             print(f"CHART-ATTACH: ![BTC volume, {VOLUME_CHART_HOURS}h]"
-                  f"({chart_path})")
+                  f"(sandbox://workspace/{rel})")
         return 0 if status.startswith("CHART SENT") else 1
 
     today_utc = datetime.datetime.now(datetime.timezone.utc).date()
@@ -1389,21 +1395,21 @@ def main():
     if episode_active and early is not None and early["printed"]:
         rate_txt, _ = another_low_rate(weekly[ep_start]["dd"])
         knife_context = (
-            "\nНож по закрытию пятницы активен, но предсказанный "
-            f"минимум уже напечатался {early['date']} "
-            f"(${early['low']:,.0f}). Ещё один минимум ниже по истории "
-            f"— {rate_txt}, не 87%. Это информация, не подтверждение "
-            "разворота."
+            "\nThe Friday-close knife is active, but the predicted "
+            f"low already printed {early['date']} "
+            f"(${early['low']:,.0f}). Another low below is historically "
+            f"{rate_txt}, not 87%. This is information, not a reversal "
+            "confirmation."
         )
     elif episode_active:
         knife_context = (
-            "\nНож по закрытию пятницы всё ещё активен, это информация, "
-            "не подтверждение разворота."
+            "\nThe Friday-close knife is still active, this is "
+            "information, not a reversal confirmation."
         )
     elif daily_run_active:
         knife_context = (
-            "\nНож формируется по дневным закрытиям, это информация, "
-            "не подтверждение разворота."
+            "\nThe knife is forming on daily closes, this is "
+            "information, not a reversal confirmation."
         )
     if iw_ru:
         knife_context += "\n" + iw_ru
@@ -1413,10 +1419,10 @@ def main():
         alerted_this_run = True
         vals = ", ".join(f"{p:+.3f}%" for p in state["last_premiums"])
         alert = (
-            f"ALERT: PREMIUM — Coinbase premium в плюсе {streak} часа подряд "
-            f"({vals}) — в США платят дороже, чем на Binance. "
+            f"ALERT: PREMIUM — Coinbase premium positive {streak} hours in a row "
+            f"({vals}) — the US pays more than Binance. "
             f"Coinbase ${cb:,.0f} vs Binance ${bn:,.0f} "
-            f"(премия {premium:+.3f}%)."
+            f"(premium {premium:+.3f}%)."
             f"{knife_context}\n"
             f"{prob_line(streak)}\n"
             f"{table_text(streak)}"
@@ -1447,12 +1453,12 @@ def main():
         state["volume_alerted"] = True
         alerted_this_run = True
         alert = (
-            f"ALERT: BUY VOLUME — большие объёмы покупок на Binance: {detail}."
+            f"ALERT: BUY VOLUME — big buying volume on Binance: {detail}."
             f"{knife_context}\n"
-            "По истории один такой час объёма давал строгий разворот за "
-            "72 часа в 42,7% случаев — это информация о потоке покупок, "
-            "не подтверждение разворота.\n"
-            f"Контекст — премия сейчас {premium:+.3f}%, стрик {streak}ч. "
+            "Historically, one such volume hour led to a strict reversal "
+            "within 72 hours in 42.7% of cases — this is buying-flow "
+            "information, not a reversal confirmation.\n"
+            f"Context — premium now {premium:+.3f}%, streak {streak}h. "
             f"{prob_line(streak)}\n"
             f"{table_text(streak)}"
         )
@@ -1463,17 +1469,19 @@ def main():
         # blocks it. Alert hour pinned by open time so an hour
         # boundary during generation cannot shift the highlight.
         caption = (
-            f"Объём покупок BTC: {detail}. График почасового объёма "
-            f"за {VOLUME_CHART_HOURS} часа (Binance taker-buy): "
-            "красный столбец — час алерта, пунктир — порог 2× "
-            "среднего за предыдущие 24 часа."
+            f"BTC buying volume: {detail}. Chart of hourly volume "
+            f"for {VOLUME_CHART_HOURS} hours (Binance taker-buy): "
+            "red bar is the alert hour, dashed line is the 2× "
+            "mean of the previous 24 hours."
         )
         status, chart_path = send_volume_chart(
             state, caption, alert_open_ms=klines[-2][0])
         print(status)
         if chart_path:
+            rel = os.path.relpath(
+                chart_path, os.path.expanduser("~/workspace"))
             print(f"CHART-ATTACH: ![BTC volume, {VOLUME_CHART_HOURS}h]"
-                  f"({chart_path})")
+                  f"(sandbox://workspace/{rel})")
     elif fired:
         print(f"VOLUME OK (still elevated, already alerted): {detail}.")
     else:
@@ -1518,18 +1526,20 @@ def main():
         # Funding chart follows the text alert on both channels (Dec 6,
         # 2026). Text first, always: chart failure never blocks it.
         caption = (
-            f"Капитуляция шортов: фандинг BTC вышел в плюс после "
-            f"{cap['cross']['neg_hours']}ч в минусе. График фандинга за "
-            f"{FUNDING_CHART_DAYS} дней (Hyperliquid, по часам): красное — "
-            "шорты платят, зелёное — лонги платят."
+            f"Short capitulation: BTC funding turned positive after "
+            f"{cap['cross']['neg_hours']}h negative. Funding chart for "
+            f"{FUNDING_CHART_DAYS} days (Hyperliquid, hourly): red — "
+            "shorts pay, green — longs pay."
         )
         status, chart_path = send_funding_chart(state, caption)
         print(status)
         if chart_path:
             # The hourly job includes this line in its chat report so
             # the image posts with the alert there too.
+            rel = os.path.relpath(
+                chart_path, os.path.expanduser("~/workspace"))
             print(f"CHART-ATTACH: ![BTC funding, {FUNDING_CHART_DAYS}d]"
-                  f"({chart_path})")
+                  f"(sandbox://workspace/{rel})")
 
     if not alerted_this_run:
         print(table_text(streak))
@@ -1537,7 +1547,7 @@ def main():
     if args.test_notify:
         print(notify(
             state,
-            f"Тест: мониторинг сильных рук работает. Премиум сейчас {premium:+.3f}% "
+            f"Test: the strong-hands monitor is working. Premium now {premium:+.3f}% "
             f"(Coinbase ${cb:,.0f} vs Binance ${bn:,.0f}).",
         ))
 

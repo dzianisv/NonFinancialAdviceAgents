@@ -29,7 +29,7 @@ import time
 import urllib.request
 
 BINANCE_KLINES = "https://data-api.binance.vision/api/v3/klines"
-DEFAULT_OUT = os.path.expanduser("~/.cache/alert-crypto-uptrend/btc-volume-chart.png")
+DEFAULT_OUT = os.path.expanduser("~/workspace/your_files/btc-volume-chart.png")
 MULTIPLE = 2.0  # same threshold as watch.py VOLUME_MULTIPLE
 BASELINE_HOURS = 24
 
@@ -105,20 +105,20 @@ def draw(display, alert, mean_buy, hours, out_path):
     ax.axhline(mean_buy, color="#555555", linewidth=1.0,
                linestyle=(0, (2, 3)))
     ax.text(times[0], threshold,
-            f"  порог 2× среднего за 24ч: {threshold:,.0f} BTC",
+            f"  2x 24h mean threshold: {threshold:,.0f} BTC",
             va="bottom", ha="left", fontsize=11, color="#d73027")
     ax.text(times[0], mean_buy,
-            f"  среднее за 24ч до алерта: {mean_buy:,.0f} BTC",
+            f"  24h mean before alert: {mean_buy:,.0f} BTC",
             va="bottom", ha="left", fontsize=11, color="#555555")
     ax.annotate(
-        f"час алерта {alert_dt:%d %b %H:%M} UTC\n"
-        f"{buy_vol:,.0f} BTC = {multiple:.2f}× среднего",
+        f"alert hour {alert_dt:%d %b %H:%M} UTC\n"
+        f"{buy_vol:,.0f} BTC = {multiple:.2f}x the mean",
         xy=(alert_dt, buy_vol), xytext=(-170, 28),
         textcoords="offset points", fontsize=12, color="#d73027",
         fontweight="bold",
         arrowprops={"arrowstyle": "->", "color": "#d73027"})
     ax.set_ylim(0, max(max(vols), threshold) * 1.18)
-    ax.set_ylabel("объём покупок taker-buy, BTC/час", fontsize=12)
+    ax.set_ylabel("taker-buy buying volume, BTC/hour", fontsize=12)
     ax.tick_params(labelsize=12)
     ax.xaxis.set_major_locator(mdates.HourLocator(interval=12))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b %H:%M"))
@@ -129,15 +129,15 @@ def draw(display, alert, mean_buy, hours, out_path):
 
     ax2 = ax.twinx()
     ax2.plot(times, closes, color="#1a9850", linewidth=1.8)
-    ax2.set_ylabel("цена закрытия, USDT", fontsize=12, color="#1a9850")
+    ax2.set_ylabel("close price, USDT", fontsize=12, color="#1a9850")
     ax2.tick_params(labelsize=12, colors="#1a9850")
     ax2.spines["top"].set_visible(False)
 
     ax.set_title(
-        f"BTC: почасовой объём покупок (Binance taker-buy), {hours}ч\n"
-        f"час алерта {alert_dt:%d %b %H:%M} UTC: {buy_vol:,.0f} BTC "
-        f"({multiple:.2f}× среднего за 24ч), "
-        f"цена {float(alert[1]):,.0f} → {float(alert[4]):,.0f}",
+        f"BTC: hourly buying volume (Binance taker-buy), {hours}h\n"
+        f"alert hour {alert_dt:%d %b %H:%M} UTC: {buy_vol:,.0f} BTC "
+        f"({multiple:.2f}x the 24h mean), "
+        f"price {float(alert[1]):,.0f} \u2192 {float(alert[4]):,.0f}",
         fontsize=14, fontweight="bold", loc="left")
     fig.tight_layout()
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
