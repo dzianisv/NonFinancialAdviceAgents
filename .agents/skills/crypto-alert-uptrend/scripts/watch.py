@@ -173,6 +173,7 @@ import argparse
 import datetime
 import json
 import os
+import shutil
 import statistics
 import subprocess
 import sys
@@ -275,6 +276,12 @@ def _open_json(req, timeout=30, attempts=3):
     # Retry with backoff: Hyperliquid/Binance intermittently truncate
     # responses (IncompleteRead, seen Dec 6-7, 2026) — a truncated read
     # must not silently skip the capitulation check.
+    # Dec 21, 2026: urllib truncates the ~30KB fundingHistory response
+    # on most runs from this VM (IncompleteRead) while curl reads the
+    # same endpoint fine, so after urllib exhausts it gets one curl
+    # shot before giving up. "Connection: close" (set by the callers)
+    # defeats the CLOSE-WAIT proxy sockets the Dec 21 sentry hang was
+    # stuck on — same hardening as crypto-portfolio-sentry positions.py.
     last = None
     for i in range(attempts):
         try:
@@ -284,11 +291,28 @@ def _open_json(req, timeout=30, attempts=3):
             last = e
             if i + 1 < attempts:
                 time.sleep(5 * (i + 1))  # HL rate-limits (429) bursts
+    if shutil.which("curl"):
+        try:
+            ua = req.get_header("User-agent") or "crypto-alert-uptrend/1.0"
+            cmd = ["curl", "-s", "-m", str(timeout), "-A", ua,
+                   "-H", "Connection: close"]
+            if req.data is not None:
+                cmd += ["-H", "Content-Type: application/json",
+                        "--data-binary", "@-"]
+            p = subprocess.run(cmd + [req.full_url], input=req.data,
+                               capture_output=True, timeout=timeout + 5)
+            if p.returncode == 0 and p.stdout:
+                return json.loads(p.stdout.decode("utf-8", "replace"))
+        except Exception as e:
+            last = e
     raise last
 
 
 def fetch_json(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": "crypto-alert-uptrend/1.0"})
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "crypto-alert-uptrend/1.0",
+        "Connection": "close",
+    })
     return _open_json(req, timeout=timeout)
 
 
@@ -299,6 +323,7 @@ def post_json(url, payload, timeout=30):
         headers={
             "Content-Type": "application/json",
             "User-Agent": "crypto-alert-uptrend/1.0",
+            "Connection": "close",
         },
     )
     return _open_json(req, timeout=timeout)
@@ -716,6 +741,11 @@ def daily_mean_premium(day):
 # first. Never a buy signal; the knife state governs.
 
 FUNDING_CACHE_MAX_AGE_H = 6
+# Staleness guard (Dec 21, 2026): a live-fetch failure with a cache
+# older than this makes the run exit 1 (see main), so a broken fetch
+# is reported within ~2h instead of succeeding silent until the 6h
+# cache expires. Capitulation is still evaluated from cache up to 6h.
+FUNDING_STALE_GUARD_H = 2
 
 
 def funding_cache_path(state_path):
@@ -1152,6 +1182,7 @@ def main():
     cap = None
     fire_capitulation = False
     funding_source = ""
+    funding_stale = False
     try:
         funding_rows, source, cache_age_h = fetch_funding_history(args.state)
         cap = check_capitulation(funding_rows)
@@ -1160,8 +1191,11 @@ def main():
             print(f"FUNDING CACHE: live fetch failed, using cache "
                   f"{cache_age_h:.1f}h old (limit "
                   f"{FUNDING_CACHE_MAX_AGE_H}h)")
+            if cache_age_h > FUNDING_STALE_GUARD_H:
+                funding_stale = True
     except Exception as e:
         print(f"FUNDING UNAVAILABLE: could not fetch funding history: {e}")
+        funding_stale = True
     if cap is not None:
         cross = cap["cross"]
         if cross is None:
@@ -1552,6 +1586,17 @@ def main():
         ))
 
     save_state(args.state, state)
+    if funding_stale:
+        # Staleness guard (Dec 21, 2026): the run must not succeed
+        # silent while the funding fetch is broken and the cache ages —
+        # the hourly job notes a non-zero exit, so the break is visible
+        # within ~2h instead of only when the 6h cache expires. Any
+        # alert that fired above was already sent before this return.
+        print(f"FUNDING STALE: live fetch failed and the cache is older "
+              f"than {FUNDING_STALE_GUARD_H}h (or funding is "
+              f"unavailable) — capitulation evaluated on old data or "
+              f"skipped; run exits 1")
+        return 1
     return 0
 
 
