@@ -2,7 +2,7 @@
 
 Evaluate whether a short term rental purchase earns a first year bonus depreciation deduction through cost segregation and how large that deduction can be.
 
-Entry point for property purchases is `housing-deal-evaluation` (hub: `analyst-housing`) — it owns Den's standing criteria (HOA stance — critical but not a gate, view, VHR-GIS check), the 5-column purchase table (`Address | Ask (STR% / LTR%) | STR @ 5% | LTR @ 5% | Reasoning`: the Ask cell is the linked live price plus net yields at that ask; STR @ 5% and LTR @ 5% are Pure 12-month STR and 12-month LTR fair prices only, `None` when that case's NOI ≤ 0), and the offer method. This skill is the tax method it calls.
+Entry point for property purchases is `housing-deal-evaluation` (hub: `analyst-housing`) — it owns Den's standing criteria (HOA stance — critical but not a gate, view, VHR-GIS check), the 5-column purchase table (`Address | Ask (STR% / LTR%) | STR @ 5% | LTR @ 5% | Reasoning`: the Ask cell is the linked live price plus net yields at that ask; STR @ 5% and LTR @ 5% are the Pure 12-month STR and 12-month LTR fair prices plus `(fair_price − ask) / ask` (e.g. `~$318k (−36%)`, `~$602k (+20%)`), `None` when that case's NOI ≤ 0, and never a yield), and the offer method. This skill is the tax method it calls.
 
 ## Check the eligibility gates first
 
