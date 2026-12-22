@@ -31,6 +31,19 @@ Method lives in the skills; **numbers live in `analyst-housing/data/<market>.md`
 
 Freshness limits: SGOV yield — same day. VHR counts, fee schedule, sold comps, segment medians — 30 days. A figure past its limit is re-fetched before it is quoted, and the data file is updated with the new as-of date.
 
+## Off-MLS and non-Zillow listing sources (Den, Dec 21, 2026)
+
+MLS portals and Zillow/Redfin are the baseline, not the whole market. When Den asks for a wider search, or the public set fails the 5% test, also check these channels. Each find keeps its verbatim link (or a plain source name when there is no stable URL) and goes into the same 5-column purchase table.
+
+| Channel | Where to look | What to watch |
+| --- | --- | --- |
+| FSBOs Zillow hides or misses | Craigslist real estate by owner (Tahoe/Reno: https://www.craigslist.org/search/area/reno?cat=rea&purveyor=owner) · Facebook Marketplace · https://fsbo.com · https://www.forsalebyowner.com · Zillow "Other listings" / For Sale By Owner filter | FSBO posts are often stale or thin on HOA/fees — verify status and dues before a row ships. Flag leased-land / mobile-home-park listings separately: park space rent is a carrying cost, and leased land is not fee-simple |
+| Brokerage pocket listings & Coming Soon | Compass Private Exclusives, Chase International, Sierra Sotheby's, Coldwell Banker Select | True office exclusives are not public — seeing them needs a local buyer's agent on the local MLS (NV Tahoe: NNRMLS) |
+| Expired & withdrawn MLS listings | 2025–2026 listings that sat unsold and were pulled by the seller; pulled through a local MLS agent | Top targets for 15%–25% below the last ask; confirm the unit is still unsold and still owned by the same seller (Recorder) |
+| Public-record distress | County foreclosure / trustee sales (Notice of Default, Notice of Trustee Sale; Douglas County Recorder) · county treasurer tax-delinquent / tax-auction lists · probate / estate filings · Auction.com, Foreclosure.com, RealtyTrac · long-term absentee owners via County Assessor / Recorder | Auction terms (cash only, no inspection, title/lien risk), sale dates, and redemption rules; liens and tax status per `housing-deal-evaluation` |
+
+**Skeptical underwriting rule:** off-market does not mean cheap — pocket listings often ask above market. Apply the exact same Pure 12-month STR + 12-month LTR underwriting, verify both master and sub-HOAs, verify fee-simple vs leased land, and target motivated sellers. No contact with sellers, agents, or auctioneers goes out without Den's go.
+
 ## Evidence rule — links or it did not happen (Den, Dec 20, 2026)
 
 Anti-hallucination rule, no exceptions: **every factual statement in a reply to Den carries a link to its source.** A price, an HOA figure, a tax amount, a rent, a revenue median, a permit count, a fee schedule — if it is stated, the page it came from is linked in the same message, as a full visible URL or a linked address/title. A number with no link is treated as invented and does not ship.
