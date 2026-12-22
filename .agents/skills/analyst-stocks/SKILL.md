@@ -1,6 +1,6 @@
 ---
 name: analyst-stocks
-description: "Governing stock skills registry and decision checklist (Cases A-E). Use first for any individual-stock or equity-market question: is the story broken on an underwater holding (sell or hold), a new buy or entry, the market regime right now, trimming a winner or sizing, tax-loss harvesting or syncing the stock book. Routes to triage.py, analyst-peter-lynch (lynch_metrics.py), analyst-weinstein, analyse-technical, stocks-dip-alert, analyst-trader-joe, regime-detection, risk-desk, tax-loss-harvesting and stocks-portfolio, and hands every buy or sell to financial-advisor's proof gate. Stocks only, never crypto."
+description: "Governing stock skills registry and decision checklist (Cases A-E). Use first for any individual-stock or equity-market question: is the story broken on an underwater holding (sell or hold), a new buy or entry, the market regime right now, trimming a winner or sizing, tax-loss harvesting or syncing the stock book. Routes to triage.py, analyst-peter-lynch (lynch_metrics.py), analyst-weinstein, analyse-technical, stocks-dip-alert, analyst-trader-joe, regime-detection, risk-desk, tax-loss-harvesting, stocks-portfolio, stocks-report (portfolio snapshot with technicals + guarded Lynch valuation) and alert-stocks-uptrend (uptrend / knife / 30-week reclaim / stage state), and hands every buy or sell to financial-advisor's proof gate. Stocks only, never crypto."
 compatibility: opencode
 ---
 
@@ -53,7 +53,8 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 | `risk-desk` → `scripts/risk-desk.ts` | Concentration, cluster, give-back and winner-rollover rules over the book. | **Sizing only** — its trend-break rule is a price rule |
 | `tax-loss-harvesting` | Loss harvest, partner ETF, wash-sale rules. | Its own decision with its own proof |
 | `stocks-portfolio` | Refresh / sync brokerage positions into the book. | Read-only data |
-| `stocks-report` **(skills)** | Weekly report / one-pager; Lynch forward-estimate scripts (`fetch_lynch_inputs.py`, `implied_lynch.py`). | Report format; same PEG guard |
+| `stocks-report` **(skills)** | Full holdings / watchlist snapshot in ONE consolidated table: per-ticker Weinstein stage (via `analyst-weinstein`), technicals, smart-money filings, and guarded Lynch valuation (`scripts/fetch_lynch_inputs.py` → `scripts/lynch_numbers.py`, with `lynch_guard.py`: forward-estimate Lynch PEG / fair price, dividend-adjusted fair for slow growers, PEG N/A for cyclicals / depressed EPS). Also the one-pager stock card. Use it in Case A / B / D to get every held name's live technicals and guarded Lynch numbers side by side before deep dives. | Report format; its TRIM / SELL rows are leads for Case A / D, never a verdict; same PEG guard |
+| `alert-stocks-uptrend` **(skills)** → `scripts/check_uptrend.py --tickers <T...> --state <run-local.json>` | Uptrend / stage / momentum state per ticker on the latest completed weekly close: KNIFE / KNIFE-BUY / SIGNAL (30-week MA reclaim outside a knife) / QUIET, simplified stage (`action=`), and the five-input Weinstein state (`vs_ma`, `slope10`, volume signature, Mansfield RS vs SPY, base weeks, market stage). Built for VOO / QQQ (+ VXUS / VTV / SCHD knife check); run on single stocks as a **descriptive** stage / momentum read only — its backtests are index-level. | Price / trend state: timing, entry veto and watch context. Never a sell reason (price never originates a sell); simplified `stage-2` is not a full Weinstein buy |
 
 ### Do NOT use for a broken-story sell
 
@@ -61,6 +62,7 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 |---|---|
 | `portfolio-monitor` | Regex over trigger levels written in a CSV; tests nothing about the business |
 | Raw Weinstein Stage 4 / 200-day break / drawdown bands | Price rules; would sell bottoms (H-043; triage classes them PRICE) |
+| `alert-stocks-uptrend` KNIFE / stage-4 state, `stocks-report` TRIM rows | Price / trend or report leads; open research, never the verdict |
 | `risk-desk` trend-break (R1) on a loser | A sizing alarm, not thesis evidence |
 | `stocks-advisor-fast`, `multi-lens-quorum`, `macro-panel`, `stock-chair`, `stock-research-desk` | Prose panels — LLM judgment without their own data; may feed questions, never the verdict |
 | `analyse-macro` | Crypto macro lens, not an equity regime read |
@@ -69,16 +71,20 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 ## Case A — Underwater holding / broken-story audit
 
 1. **Triage the book.** `python3 .agents/skills/stocks-advisor/scripts/fundamentals.py <T.json>` per name, then `python3 .agents/skills/stocks-advisor/scripts/triage.py <fundamentals-dir> --positions <positions.csv>`. Work REVIEW_NOW names first. A name with no THESIS finding and only PRICE findings is **WATCH + alert**, not a sell.
+1a. **Snapshot.** `stocks-report` over all held / underwater names: one table with live technicals (stage, trend) and guarded Lynch valuation per name. Use it to line the names up; its TRIM rows are leads.
+1b. **Uptrend / stage state.** `alert-stocks-uptrend` `check_uptrend.py --tickers <underwater tickers> --state <run-local state file>` (point `--state` at a scratch file so an analysis run never consumes the daily alert's state): KNIFE / reclaim / QUIET, simplified stage and five-input state per name. Context for timing and "what would change" only — a KNIFE or Stage 4 reading never decides a sell.
 2. **Numbers.** `python3 scripts/lynch_metrics.py T` in `analyst-peter-lynch`: category (re-classify — a stalled fast grower may now be a stalwart or turnaround), FY and multi-year EPS / revenue, inventories vs sales, net cash, debt type, FCF, dividend payout, insiders, buybacks. PEG N/A is expected for turnarounds and cyclicals; use the category's own test.
 3. **Filed evidence.** Read the latest 10-Q / 10-K / 8-K earnings release: the specific metric that broke the original thesis, dated, before and after. A consensus miss or guide headline is a lead, not evidence.
 4. **Seven-item sell gate** in `financial-advisor`: thesis, filed break, turnaround case, valuation vs history and what's priced in, book rule, backtest-or-UNTESTED (H-045), size and tax. Missing items → **RESEARCH NEEDED**, no exit ticket.
-5. **Rotation check.** If the story is broken, name the stronger candidate (passed Case B) the proceeds go to, and compare the two on the same metrics. No stronger candidate → **HOLD / WATCH**. Tax lots and wash-sale → Case E.
+5. **Rotation check.** If the story is broken, name the stronger candidate (passed Case B, including its `alert-stocks-uptrend` / `analyst-weinstein` stage — not Stage 4) the proceeds go to, and compare the two on the same metrics. No stronger candidate → **HOLD / WATCH**. Tax lots and wash-sale → Case E.
 6. Optional: `analyst-trader-joe` driver falsification ("what would make this selloff reverse?") as research questions only.
+7. **Year-end losses.** If the loss may be harvested, hand tax lots and wash-sale checks to Case E; a harvest is its own decision and never a broken-story call.
 
 ## Case B — New buy / entry
 
 1. `analyst-peter-lynch`: category, two-minute story, metrics, perfect-stock and avoid lists; PEG only where valid.
-2. Timing: `analyst-weinstein` `stage_check.py` (never buy Stage 4) and / or `analyse-technical` `ta.py` — timing only.
+2. Timing: `analyst-weinstein` `stage_check.py` (never buy Stage 4) and / or `analyse-technical` `ta.py` — timing only. Add `alert-stocks-uptrend` `check_uptrend.py` for the candidate's knife / 30-week reclaim / QUIET state and five-input momentum; a KNIFE state means the dip is still falling (entry veto / watch), a SIGNAL reclaim is a watch, not a buy.
+2a. `stocks-report` guarded Lynch numbers (`fetch_lynch_inputs.py` → `lynch_numbers.py`) as the forward-estimate valuation cross-check next to `lynch_metrics.py`; PEG N/A where the guard says so.
 3. Dip or tranche plan: `stocks-dip-alert` + `credit-regime-dip-deployment` (tested cells only; deep starter limits are banned, H-050).
 4. Theme leads: `analyst-trader-joe` for bottlenecks and watchlists (UNTESTED; never sizing).
 5. Hand the call to `financial-advisor`'s proof gate.
@@ -86,6 +92,7 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 ## Case C — Market regime
 
 1. `python3 .agents/skills/regime-detection/regime_monitor.py [--json]` — print every input with its date; breadth `[UNAVAILABLE]` is stated, not guessed.
+1a. `alert-stocks-uptrend` `check_uptrend.py --tickers VOO QQQ --state <run-local.json>` plus `--tickers VXUS VTV SCHD` for the knife check: index knife / knife-buy / reclaim state, `mkt_spy_stage` and breadth proxy, on the latest completed weekly close. Trend context next to the regime read; never a single-name sell.
 2. Credit context: H-004 credit widening is INCONCLUSIVE (era-conditional) — a moderate tilt for megacap dips only; the DXY gate failed (H-015).
 3. Optional colour: `analyst-trader-joe` liquidity tells, labelled UNTESTED. No market-timing sells of single names — regime sets exposure, not story verdicts.
 
@@ -96,7 +103,7 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 
 ## Case E — Tax-loss harvesting / portfolio sync
 
-1. `tax-loss-harvesting`: loss character, offsets, wash-sale window, partner security. Harvesting is its own decision — it never makes a broken-story call.
+1. `tax-loss-harvesting`: loss character, offsets, wash-sale window, partner security. Harvesting is its own decision — it never makes a broken-story call. Use the Case A snapshot (`stocks-report`) and `alert-stocks-uptrend` state to describe each replacement candidate, not to justify the sale.
 2. `stocks-portfolio`: refresh positions; holdings and cost basis stay in the private book, never in a public file.
 
 ## Operating rules
