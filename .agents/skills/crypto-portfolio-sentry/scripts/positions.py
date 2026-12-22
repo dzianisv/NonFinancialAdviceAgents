@@ -135,6 +135,8 @@ import argparse
 import base64
 import json
 import os
+import shutil
+import subprocess
 import sys
 import time
 import urllib.request
@@ -357,7 +359,17 @@ GAPS = [
 
 
 def get_json(url, data=None, timeout=20, retries=2):
+    # Retry budget (Dec 21, 2026 hardening, ported from the dzianisv/skills
+    # copy): urllib retries are single-attempt-per-call here; callers that
+    # loop (rpc) own the outer retries and must pass retries=0, or one bad
+    # proxy episode multiplies into a 15+ min hang (12 urlopen attempts x
+    # 20s per rpc call, x2 URLs in sol_rpc). "Connection: close" defeats
+    # the CLOSE-WAIT proxy sockets the Dec 21 hang was stuck on.
+    # curl fallback: urllib's IncompleteRead killed the Dec 21 HL
+    # spotMeta reads 4x in a row; curl reads the same endpoints fine
+    # from this VM, so it gets one shot after urllib exhausts.
     headers = dict(UA)
+    headers["Connection"] = "close"
     body = None
     if data is not None:
         body = json.dumps(data).encode()
@@ -371,6 +383,19 @@ def get_json(url, data=None, timeout=20, retries=2):
         except Exception as e:
             last = e
             time.sleep(2)
+    if shutil.which("curl"):
+        try:
+            cmd = ["curl", "-s", "-m", str(timeout), "-A", UA["User-Agent"],
+                   "-H", "Connection: close"]
+            if body is not None:
+                cmd += ["-H", "Content-Type: application/json",
+                        "--data-binary", "@-"]
+            p = subprocess.run(cmd + [url], input=body, capture_output=True,
+                               timeout=timeout + 5)
+            if p.returncode == 0 and p.stdout:
+                return json.loads(p.stdout.decode("utf-8", "replace"))
+        except Exception as e:
+            last = e
     raise last
 
 
@@ -379,13 +404,15 @@ def rpc(url, method, params, timeout=20):
     as HTTP 200 with an "error" body — get_json alone would return it
     and the ["result"] lookup would raise a bare KeyError)."""
     last = None
-    for attempt in range(4):
+    for attempt in range(3):
         try:
+            # retries=0: get_json's own retries would multiply with
+            # this loop (Dec 21: 12 urlopen attempts per call).
             d = get_json(url, {"jsonrpc": "2.0", "id": 1, "method": method,
-                               "params": params}, timeout=timeout)
+                               "params": params}, timeout=timeout, retries=0)
         except Exception as e:
             last = e
-            time.sleep(2 * (attempt + 1))
+            time.sleep(2)
             continue
         if "result" in d:
             return d["result"]
@@ -394,7 +421,7 @@ def rpc(url, method, params, timeout=20):
         if err.get("code") == -32602:
             raise Exception(f"RPC error {method}: {err}")
         last = Exception(f"RPC error {method}: {err}")
-        time.sleep(2 * (attempt + 1))
+        time.sleep(2)
     raise last
 
 
