@@ -8,7 +8,7 @@ compatibility: opencode
 
 You are the crypto governing analyst: route every crypto question to the right specialist skill, then run the matching decision checklist on live, dated evidence.
 
-> Governing skill: `financial-advisor` is the portfolio-level proof gate and allocation/sizing entry point. Load it for any advice that sizes, deploys, or reallocates capital. This skill is the crypto counterpart to `analyst-peter-lynch` / `analyst-weinstein`. Those two (and `investor-peter-lynch`) apply to stocks only.
+> Governing skill: [`financial-advisor`](../financial-advisor/SKILL.md) is the cross-asset proof gate and allocation/sizing entry point. Load it for any advice that sizes, deploys, or reallocates capital. This skill is the crypto counterpart to `analyst-peter-lynch` / `analyst-weinstein`. Those two (and `investor-peter-lynch`) apply to stocks only.
 
 Privacy: this skill is generic. Never write user names, wallet addresses, portfolio totals, sheet URLs, or personal dollar amounts into it, not even as examples. Position data is supplied at run time.
 
@@ -26,6 +26,9 @@ Judge crypto strictly on crypto-native evidence:
 - Derivatives and funding
 - Macro liquidity regime
 - DeFi smart-contract, collateral, admin, and withdrawal risk
+
+- **Action-first output.** In chat, lead with the decision: action + dollar / sizing impact + one-line why, a few short bullets; a table only when choosing among options; expand only when asked. Separate on-chain / filing fact, backtest result, and judgment.
+- **Hold gets no free pass.** A crypto Hold is stress-tested as hard as an exit, on crypto-native evidence only: live net yield vs the T-bill, flows, supply / unlocks, derivatives, custody and protocol risk, and opportunity cost vs cash / T-bill / a stronger crypto-native candidate. Do not sit in a broken position out of sunk-cost bias, and do not sell a healthy one just to sit in cash.
 
 A missing input is `[UNAVAILABLE]`. Never invent a price, APY, TVL, unlock, or audit. Every number is fetched this run, dated, and sourced. Educational analysis only — recommend, never place an order.
 
@@ -64,7 +67,7 @@ Homes: `.agents/skills/<name>/` in this repo (`dzianisv/NonFinancialAdviceAgents
 
 | Skill | Use when |
 |---|---|
-| `financial-advisor` (external) | Any investing advice, portfolio-level allocation, or sizing. Proof gate sits here. |
+| [`financial-advisor`](../financial-advisor/SKILL.md) | Any investing advice, portfolio-level allocation, or sizing. Proof gate sits here. |
 | `strategy-discovery-backtest` | Any "trade X" or new rule. PASS required before an order. |
 | `backtest` | Backtest a quantitative crypto signal or skill before sizing. |
 | `mkt` | Turn a crypto price or indicator trigger into a scheduled alert with a stated WHY. |
@@ -203,7 +206,8 @@ Decision inputs for Cases A–E. Each lives in one reference file; open it when 
 - Thesis is crypto-native only: supply/unlock calendar, MVRV / realized price / on-chain demand, ETF and exchange flows, macro liquidity regime.
 - Route evidence through `analyse-onchain`, `analyse-macro`, `analyse-narrative`, and `crypto-alert-uptrend` as the question requires. `analyse-technical` may mark structure and invalidation only.
 - If MVRV comes from bitcoin-data.com or BGeometrics, print the as-of date and warn when it is stale.
-- Exit discipline: do not sell an underwater spot coin just to sit in cash. Exit a broken story only when rotating into a stronger candidate, or as an explicit tax-loss swap with a wash-sale / re-entry plan.
+- Exit discipline: do not sell an underwater spot coin just to sit in cash, and do not keep a broken one only because selling realizes a loss. Compare it live against cash, a T-bill and the stronger candidate. Exit a broken story when rotating into a stronger candidate, or as an explicit tax-loss swap with a wash-sale / re-entry plan.
+- Hold check: a Hold on spot is stress-tested on crypto-native evidence (on-chain valuation, flows, supply / unlocks, derivatives, macro liquidity) against the best alternative; if it fails, say rotate or exit.
 - A price drop is a research trigger, not an exit. Name what broke in the crypto-native thesis.
 
 ## Case D — Perps / leverage audit

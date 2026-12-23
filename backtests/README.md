@@ -1,7 +1,7 @@
 # backtests/ — strategy registry
 
-> **Entrypoint: the `financial-advisor` skill** (dzianisv/skills,
-> `skills/financial-advisor/`, Dec 17 2026; the owner's `AGENTS.md`
+> **Entrypoint: the `financial-advisor` skill** ([`.agents/skills/financial-advisor/`](../.agents/skills/financial-advisor/SKILL.md),
+> Dec 17 2026; the owner's `AGENTS.md`
 > loads it first for any investing advice). It routes questions to
 > the specialist skills and here for proof. [hypotheses.md](hypotheses.md)
 > is the ledger; no advice from this repo without its proof gate —

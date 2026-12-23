@@ -9,8 +9,8 @@ The agent proposes; the human approves every order. Recommend-only, always.
 ## Start here: the `financial-advisor` skill is the entrypoint (Dec 17, 2026)
 
 Any investing question starts at the governing `financial-advisor`
-skill in [dzianisv/skills](https://github.com/dzianisv/skills/tree/main/skills/financial-advisor),
-not in this repo. Equity questions route to the stock specialists
+skill in this repo ([`.agents/skills/financial-advisor/`](.agents/skills/financial-advisor/SKILL.md)),
+which routes to the asset hubs below. Equity questions route to the stock specialists
 (Lynch, Weinstein, options, stocks-report, dip alert, credit regime).
 Crypto questions route to this repo's crypto desk (`crypto-advisor`,
 `crypto-onchain-data`, `analyse-onchain`, `crypto-defi-portfolio-manager`) —
@@ -446,11 +446,11 @@ Stock questions route through `analyst-stocks` (Cases A–E), which sends each j
 
 ```mermaid
 graph TD
-    FA[financial-advisor<br/>Proof gate + 7-item sell gate] --> AS[analyst-stocks<br/>Hub: Cases A–E]
+    FA[financial-advisor<br/>Proof gate + router] --> AS[analyst-stocks<br/>Hub: Cases A–E + 7-item sell gate]
 
     AS -->|A: underwater / broken story| TRI[stocks-advisor triage.py<br/>attention only, FY-basis growth]
     TRI --> LYN[analyst-peter-lynch<br/>lynch_metrics.py, PEG guard]
-    LYN --> GATE[financial-advisor sell gate<br/>+ rotation into a stronger name]
+    LYN --> GATE[analyst-stocks sell gate<br/>+ rotation into a stronger name]
     AS -->|B: new entry| LYN
     AS -->|B: timing| TECH[analyst-weinstein / analyse-technical<br/>timing only]
     AS -->|B: dips| DIP[stocks-dip-alert]

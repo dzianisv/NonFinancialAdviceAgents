@@ -6,14 +6,15 @@ compatibility: opencode
 
 # Stock Analyst (governing registry + decision checklist)
 
-Entry point for stock questions. It routes; it does not duplicate the specialists. `financial-advisor` (dzianisv/skills, `skills/financial-advisor/`) stays the governing proof gate: every buy, sell, trim or sizing call that comes out of a case below is handed to it, with a book citation or a backtest from `backtests/hypotheses.md`, and any sell goes through its seven-item sell gate. This skill decides which specialist runs and which checklist the case must pass.
+Entry point for stock questions. It routes; it does not duplicate the specialists. `financial-advisor` ([`../financial-advisor/SKILL.md`](../financial-advisor/SKILL.md)) stays the governing cross-asset proof gate: every buy, sell, trim or sizing call that comes out of a case below is handed to it, with a book citation or a backtest from `backtests/hypotheses.md`, and any sell goes through the seven-item sell / trim gate in this skill (below). This skill owns the stock-specific decision logic and decides which specialist runs and which checklist the case must pass.
 
 ## Hard boundary
 
 - **Stocks only.** Never apply these skills to crypto tokens, stablecoins or DeFi — route those to `analyst-crypto`. ETFs and index funds get no single-stock verdicts (route allocation questions to `financial-advisor` / `tradfi-portfolio-manager`).
 - **No skill proves a story is broken.** The filed story-break → sell rule tested **FAIL** on return (H-045: OOS 252d n=46, median +7.6pp but mean −10.7pp). A broken-story call is judgment, shown with filed evidence — never a script output.
 - **Price never originates a sell.** Drawdown, Stage 4, a 200-day break, RSI, a rating cut or a price target opens research; it never closes it. Weinstein's Stage 4 exit tested PASS at 21 days only and failed in-sample (H-043): stage is a description and timing aid, not a sell signal.
-- **Don't sell at a loss just to sit in cash.** A broken story at a loss is sold only to rotate into a named, stronger candidate that passed its own Case B check; otherwise hold and keep watching. Lynch rotates between companies, not into cash (*One Up on Wall Street*, Ch. 16). The loss itself is neither a reason to sell nor to hold.
+- **Don't sell at a loss just to sit in cash — and don't sit in dead money out of sunk-cost bias.** Separate panic-selling a healthy business on price from holding a broken one only because selling locks in a loss. Compare the holding live, today, against cash, the index and the best Case B candidate (would you buy it today with this money?). A broken story is sold to rotate into a named, stronger candidate that passed Case B; with no better home, compare it against the index rather than defaulting to Hold. Lynch rotates between companies, not into cash (*One Up on Wall Street*, Ch. 16). The loss itself is neither a reason to sell nor to hold.
+- **Hold gets no free pass.** Stress-test Hold as hard as Sell on every Case A / D verdict: fresh live numbers, cash flow vs dividend coverage, balance sheet, inventory vs sales, estimate trend, and opportunity cost vs the best Stage 2 candidate or the index. A Hold that survives only because selling realizes a loss is a sunk-cost hold, and the verdict says so.
 - A missing input is `MISSING(reason)`. Never invent a price, multiple, growth rate or filing. Every number is fetched this run, dated and sourced. Educational analysis only — recommend, never place an order.
 
 ## When to load this skill
@@ -35,7 +36,7 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 
 | Skill | Use when |
 |---|---|
-| `financial-advisor` **(skills)** | Any advice. Proof gate, hypothesis ledger, seven-item sell / trim gate. |
+| [`financial-advisor`](../financial-advisor/SKILL.md) | Any advice. Cross-asset proof gate and hypothesis ledger. The seven-item stock sell / trim gate lives in this skill. |
 | `backtest` | Testing a skill or signal; the ledger is `backtests/hypotheses.md`. |
 | `skeptic` | Before presenting price levels, filings claims or macro claims. |
 
@@ -66,7 +67,7 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 | `risk-desk` trend-break (R1) on a loser | A sizing alarm, not thesis evidence |
 | `stocks-advisor-fast`, `multi-lens-quorum`, `macro-panel`, `stock-chair`, `stock-research-desk` | Prose panels — LLM judgment without their own data; may feed questions, never the verdict |
 | `analyse-macro` | Crypto macro lens, not an equity regime read |
-| Analyst rating cuts, price targets, options walls | Leads to research (financial-advisor: triggers are not advice) |
+| Analyst rating cuts, price targets, options walls | Leads to research (sell / trim gate below: triggers are not advice) |
 
 ## Case A — Underwater holding / broken-story audit
 
@@ -75,8 +76,9 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 1b. **Uptrend / stage state.** `alert-stocks-uptrend` `check_uptrend.py --tickers <underwater tickers> --state <run-local state file>` (point `--state` at a scratch file so an analysis run never consumes the daily alert's state): KNIFE / reclaim / QUIET, simplified stage and five-input state per name. Context for timing and "what would change" only — a KNIFE or Stage 4 reading never decides a sell.
 2. **Numbers.** `python3 scripts/lynch_metrics.py T` in `analyst-peter-lynch`: category (re-classify — a stalled fast grower may now be a stalwart or turnaround), FY and multi-year EPS / revenue, inventories vs sales, net cash, debt type, FCF, dividend payout, insiders, buybacks. PEG N/A is expected for turnarounds and cyclicals; use the category's own test.
 3. **Filed evidence.** Read the latest 10-Q / 10-K / 8-K earnings release: the specific metric that broke the original thesis, dated, before and after. A consensus miss or guide headline is a lead, not evidence.
-4. **Seven-item sell gate** in `financial-advisor`: thesis, filed break, turnaround case, valuation vs history and what's priced in, book rule, backtest-or-UNTESTED (H-045), size and tax. Missing items → **RESEARCH NEEDED**, no exit ticket.
-5. **Rotation check.** If the story is broken, name the stronger candidate (passed Case B, including its `alert-stocks-uptrend` / `analyst-weinstein` stage — not Stage 4) the proceeds go to, and compare the two on the same metrics. No stronger candidate → **HOLD / WATCH**. Tax lots and wash-sale → Case E.
+4. **Seven-item sell / trim gate** (below): thesis, filed break, turnaround case, valuation vs history and what's priced in, book rule, backtest-or-UNTESTED (H-045), size and tax. Missing items → **RESEARCH NEEDED**, no exit ticket.
+5. **Rotation check.** If the story is broken, name the stronger candidate (passed Case B, including its `alert-stocks-uptrend` / `analyst-weinstein` stage — not Stage 4) the proceeds go to, and compare the two on the same metrics. No stronger candidate → compare against the index and cash live before settling on **HOLD / WATCH**; do not default to Hold on the loss alone. Tax lots and wash-sale → Case E.
+5a. **Hold stress test (whenever the draft says HOLD).** Re-price today; check cash flow vs dividend, balance sheet (cash, debt, maturities), inventory vs sales, estimate revisions, and opportunity cost vs the best Stage 2 name and the index. State the strongest case against holding. If Hold fails these, the verdict is SELL → ROTATE (or RESEARCH NEEDED if the sell file is incomplete), not Hold.
 6. Optional: `analyst-trader-joe` driver falsification ("what would make this selloff reverse?") as research questions only.
 7. **Year-end losses.** If the loss may be harvested, hand tax lots and wash-sale checks to Case E; a harvest is its own decision and never a broken-story call.
 
@@ -114,6 +116,42 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 4. Every external figure carries its primary-source link inline; computed numbers show inputs.
 5. Run `skeptic` before presenting price levels, filing claims or macro claims.
 
+## Sell / trim gate — research first, verdict second
+
+No sell or trim advice — especially selling at a loss — goes out without a dated research file, linked or attached, covering all seven items:
+
+1. **Original thesis.** Why the position exists, its Lynch category at purchase, and what had to stay true. If never written down, say so and rebuild it from the filings at purchase.
+2. **Filed evidence of the break, dated.** The metrics that break item 1, from 10-Q / 10-K / 8-K / earnings release, each dated, before and after. A consensus miss or guide headline is a lead, not evidence.
+3. **Turnaround case.** Strongest honest case for holding: Lynch category now, management's record, restructuring under way, balance sheet (cash flow, liquidity, debt maturities).
+4. **Valuation now vs history, and what's priced in.** Current multiples vs the company's own history and peers, at today's price.
+5. **Book rule.** Title, author, and the sell criterion for this category (Lynch, *One Up On Wall Street*), checked against the reference file and kept separate from the backtest.
+6. **Backtest, or an explicit "untested" label.** The story-break sell tested FAIL on return (H-045: tail insurance real, no return edge), so the sell is judgment. Execution tests (sell-rules `24cbcc33`: a decided exit sells now) govern *how*, not *whether*.
+7. **Position size and tax.** Size, holding period, gain/loss character, offsets, wash-sale constraint. The loss is neither a reason to sell nor to hold.
+
+**Both directions.** Apply the same file before a Hold on a stressed name: item 3 (turnaround) and item 4 (priced in) must be real, not assumed.
+
+**Triggers are not advice.** A guide headline, an earnings-miss headline, a price drop, or the owner thinking aloud about exits opens the research file; none supplies the verdict. Until all seven items are on file the verdict is **RESEARCH NEEDED**, with the missing items named — no exit ticket, limit, trim zone, watch-sell or "closest call".
+
+## "Convince me" — one self-contained case (deep dives and pushback only)
+
+Trigger: "convince me", "why buy", "why now", "you didn't convince me", or pushback on a standing recommendation. Not for every quick reply. Deliver ONE case in one place:
+
+1. **Price table, dated now.** Trigger price + date, recent low + date, current price, % off the trailing high, % above the low. Every multiple recomputed at the current price.
+2. **Why now — at most three reasons,** each labelled [book — title + author], [our test — exact cell, n, OOS], [filing fact — dated] or [judgment].
+3. **The strongest case against — at most three honest reasons,** naming what waiting buys (the specific print or filing and its date) and what it costs (test numbers only if that exact delay was tested, else "untested").
+4. **What changed since the plan was made,** dated. A flip with no new evidence is banned: pushback is not evidence.
+5. **One decision, and the one thing that changes it.**
+
+Standing rule: never repeat a ticket without re-pricing it in the same session.
+
+## `analyst-trader-joe` — use and bans
+
+UNTESTED (H-094…H-103): liquidity tells, bottleneck / margin mapping, driver falsification. **Use for** regime context before a big allocation, mapping a new theme, challenging a held thesis (flags become dated checks), and generating leads. **Never for** entry timing (H-004 credit widening is INCONCLUSIVE, era-conditional; H-015 DXY gate FAIL), sizing, sell decisions (it can open the sell file, never fill it), or advice on its own — a name it likes is watch-only until Lynch plus a tested trigger say otherwise. State disagreements; don't average them.
+
+## Output
+
+The schema below is the working record for a deep dive or a written report. In chat, lead with the decision: action + dollar impact + one-line why, a few short bullets; a table only when choosing among options; expand only when asked. Each number keeps its source link inline.
+
 ## Output schema
 
 1. **Case** — A | B | C | D | E
@@ -131,5 +169,6 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 
 - No crypto skill or token applied as a stock, and no stock lens applied to crypto.
 - No sell from price, stage, rating or options levels alone; any sell names its stronger replacement.
+- A Hold was stress-tested as hard as a Sell, on today's numbers, against the index and the best Stage 2 alternative.
 - Every number live, dated and sourced, or MISSING.
 - No owner name, account, sheet URL, share count or cost basis in a shared output.

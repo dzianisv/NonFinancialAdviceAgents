@@ -49,7 +49,7 @@ QUESTION TYPE
      │
      ├── any individual-stock question (broken story? buy? trim? tax?) or "how is the market?"
      │        → analyst-stocks  (`.agents/skills/analyst-stocks/` — hub/router + Cases A–E; never crypto)
-     │            ├── A: stocks-advisor triage.py → analyst-peter-lynch lynch_metrics.py → financial-advisor sell gate + rotation
+     │            ├── A: stocks-advisor triage.py → analyst-peter-lynch lynch_metrics.py → analyst-stocks sell gate + rotation
      │            ├── B: analyst-peter-lynch · analyst-weinstein / analyse-technical · stocks-dip-alert · analyst-trader-joe (UNTESTED)
      │            ├── C: regime-detection   D: risk-desk (TRIM SIZING only)   E: tax-loss-harvesting · stocks-portfolio
      │

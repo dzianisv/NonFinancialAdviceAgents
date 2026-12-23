@@ -6,7 +6,7 @@ compatibility: opencode
 
 # Analyst — Trader Joe (@hitraderjoe)
 
-> Governing skill: `financial-advisor` (dzianisv/skills, `skills/financial-advisor/`)
+> Governing skill: `financial-advisor` ([`../../.agents/skills/financial-advisor/SKILL.md`](../../.agents/skills/financial-advisor/SKILL.md))
 > is the entry point for any investing advice. Its proof gate governs this
 > skill's output — every suggestion carries a book citation (title + author)
 > or a backtest we ran (suite + head + OOS + n), checked against
