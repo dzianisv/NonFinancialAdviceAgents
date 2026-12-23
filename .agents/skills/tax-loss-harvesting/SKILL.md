@@ -41,7 +41,8 @@ You cannot claim a capital loss if you buy a **substantially identical** securit
 Key facts most users get wrong:
 - **The 30-day window is symmetric** — 30 days before AND 30 days after the sale. So 61 days total around the harvest date.
 - **The rule applies across all the user's accounts**, including their spouse's and their IRAs. Buying VOO in an IRA within 30 days of selling VOO at a loss in a taxable account triggers a wash sale.
-- **Reinvested dividends count as purchases**. If the user has automatic dividend reinvestment on, dividends paid within 30 days of a loss-sale can trigger partial wash sales on the reinvested portion.
+- **Only purchases/acquisitions trigger a wash sale — never a prior sale.** Under Section 1091, selling the same security earlier (e.g., trimming a lot two weeks ago) does **not** trigger a wash sale on a later loss sale. Only buying, DRIP reinvesting, exercising options, or acquiring shares inside the ±30-day window does.
+- **Reinvested dividends count as purchases — check both ex-date and payment date.** A distribution paid within 30 days of a loss sale triggers a partial wash sale if DRIP is active on payment date. Verify DRIP status separately in **every** broker holding that ticker before selling.
 - **Buying the partner ETF is not a wash sale** if the two ETFs are not substantially identical (see below).
 
 ## Partner ETF strategy
@@ -75,6 +76,11 @@ These are unambiguously not substantially identical to an S&P 500 fund.
 |---|---|---|
 | VTI | ITOT | SCHB |
 | ITOT | VTI | SCHB |
+
+### Sector / thematic ETF swaps (extra checks)
+Broad-market pairs (`VOO`/`IVV`, `VXUS`/`IXUS`) are easy to compare. For narrow sector or thematic ETFs:
+1. **Compare expense ratios** and translate the gap into annual dollars on the swap size (e.g., +0.02% on $30K ≈ $6/yr).
+2. **Pull top-holdings overlap % from issuer files** — different indexes can still share 50%+ of top weights (miners, trusts, single commodities). Flag heavy overlap for a CPA/tax preparer to evaluate wash-sale risk before executing.
 
 ## The TLH workflow
 

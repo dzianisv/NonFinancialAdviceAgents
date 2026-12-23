@@ -171,4 +171,6 @@ The schema below is the working record for a deep dive or a written report. In c
 - No sell from price, stage, rating or options levels alone; any sell names its stronger replacement.
 - A Hold was stress-tested as hard as a Sell, on today's numbers, against the index and the best Stage 2 alternative.
 - Every number live, dated and sourced, or MISSING.
+- Matched-period & same-filing audit: YoY inventory vs YoY sales (never sequential vs YoY), forward declared dividend checked against 8-K/IR alongside trailing cash paid, debt/margin spikes verified in the 10-Q note, and next earnings date + reaffirmed full-year guidance included.
+- Handoff spreadsheets audited before delivery: zero blank formula cells on active lot rows, `Limit` vs `Close` dollar amounts separated explicitly (no silent rounding gaps), and a primary source URL on every equity row.
 - No owner name, account, sheet URL, share count or cost basis in a shared output.
