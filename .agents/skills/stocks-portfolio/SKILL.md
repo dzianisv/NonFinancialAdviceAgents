@@ -183,6 +183,14 @@ otherwise unrecoverable.
 **When Carta itself is inconsistent** (e.g. Pango's Acquisition-vs-Canceled conflict),
 record it verbatim in Notes ("flagged, not resolved") — don't silently pick a side.
 
+## Formula and status-label audit (before presenting any spreadsheet output)
+
+- **Audit formula-driven status/label columns before repeating them as advice.** Read the formula (FORMULA render), not just the displayed text.
+- Flag labels driven by rules marked `INCONCLUSIVE` or `FAIL` in `backtests/hypotheses.md` (e.g., credit-regime overlays marked INCONCLUSIVE, unconditional stop-add drawdown bands marked FAIL).
+- Flag broken or blank anchor references (e.g., a formula referencing `$P$1` when that cell is empty) and header rows displaced by sorting.
+- For any `%` column, confirm and state what it measures: P&L vs cost basis, or drawdown off the 52-week high.
+- **Never parrot a spreadsheet status label** (`BUY ZONE`, `WAIT`, `HOLD`, etc.) as an investing verdict; a drawdown band alone says nothing about whether the business is sound.
+
 ## Known open items
 
 - **IBKR Type tags unconfirmed:** COIN, CRCL, TONX, GSY, GDX are still typed "Stock" but
