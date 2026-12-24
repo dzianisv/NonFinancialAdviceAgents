@@ -801,6 +801,7 @@ fetches, normalizes, and dedupes the financial-news pipeline. Remaining standalo
 | `rebalancing` | Rebalancing logic |
 | `risk-management` | Risk management and position sizing |
 | `tax-loss-harvesting` | Tax-loss harvesting |
+| `tax-check` | Tax document completeness, IRS Wage & Income Transcript reconciliation, and quarterly estimated-tax safe-harbor checks (works without broker/IRS logins) — see `.agents/skills/tax-check/README.md` |
 | `tradfi-portfolio-manager` | TradFi portfolio manager skill |
 | `trend-following` | Trend-following strategy |
 

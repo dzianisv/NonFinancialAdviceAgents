@@ -1,0 +1,189 @@
+---
+name: tax-check
+description: Personal US tax completeness and estimated-tax checks that work even when brokerage, equity-portal, payroll, and IRS logins are logged out or blocked by MFA. Use for (1) pre-filing tax document completeness audits (did every W-2, 1099, K-1, equity vest/exercise/tender, crypto sale reach the return?), (2) post-filing IRS Wage & Income Transcript reconciliation, and (3) quarterly estimated-tax safe-harbor / underpayment checks (Form 2210). Trigger when the user asks "did I miss a W-2/1099", "am I underpaying estimated tax", "quarterly tax check", "reconcile my IRS transcript", or when income is spread across employers, equity portals, brokers, crypto exchanges, secondary email inboxes, or paper mail. Also use when an RSU vest, option exercise, tender offer, or large sale happens and should be logged for tax season.
+license: MIT
+metadata:
+  domain: personal-finance
+  jurisdiction: us-federal
+---
+
+# Tax Check — document completeness, transcript reconciliation, quarterly safe harbor
+
+Catches the two failures that cost money: a **missed income form** (especially a non-cash
+equity W-2) found after filing, and **quarterly underpayment** that triggers a Form 2210
+penalty. Educational analysis only, not licensed tax advice; a CPA should review anything
+material or unusual.
+
+## Hard rules
+
+- **Never stall on a login wall.** Walk the evidence ladder below in order; a logged-out
+  site becomes a line on the human micro-checklist, never a failed run.
+- Put a **source next to every number**: mail thread, file path in the drop folder, sheet
+  cell, transcript page, or public URL. Unsourced numbers are labeled `ESTIMATE`.
+- **Never** print a full SSN/ITIN, street address, bank/brokerage account number, or
+  password. Last 4 digits at most.
+- **Never** submit, e-file, sign, or amend a return, and **never** initiate a payment.
+  Output what to file/pay; the human does it.
+- Keep all personal state (ledger, drop folder, transcripts) **outside this repo**.
+
+## Private state (outside the repo)
+
+| Item | Default location | Purpose |
+|---|---|---|
+| `tax-ledger.md` | `<PRIVATE_TAX_DIR>/tax-ledger.md` (local private folder, private Drive, or private notes page) | Roll-forward issuer list, taxable event log, YTD payments, per-form status |
+| Drop folder | `<PRIVATE_TAX_DIR>/Tax <TAX_YEAR>/` | PDFs/CSVs the user drops once a year |
+
+Template: [`references/tax-ledger-template.md`](references/tax-ledger-template.md).
+If the ledger is missing, build a draft from Tier 1–2 evidence, save it to the private
+location the user named (or propose one), and say it was newly created.
+
+Ledger contents:
+1. **Roll-forward issuer list** — every W-2 / 1099 / K-1 issuer from last year's return.
+   Each must be accounted for this year (`received`, or `n/a` with a reason such as
+   "account closed <date>"). A silent issuer never silently disappears.
+2. **Taxable event log** — recorded when events happen: RSU vest, NSO/ISO exercise, ESPP
+   purchase, tender offer, private-stock sale, real-estate sale, large crypto disposal,
+   foreign gift/inheritance over $100,000 (Form 3520 watch), state residency move,
+   new employer or broker.
+3. **YTD payments** — federal/state withholding per paystub, 1099 withholding, estimated
+   payments with date and confirmation number (last 4 only).
+4. **Status per form** — `expected` / `received` / `entered-in-return` /
+   `verified-on-transcript` / `n/a`.
+
+## 4-tier evidence ladder (strict order)
+
+**Tier 1 — always reachable, no browser login**
+- Connected mail search (all connected inboxes) for the tax year and the following
+  Jan–Apr: `W-2`, `W-2c`, `1099`, `1099-B`, `1099-DIV`, `1099-INT`, `1099-MISC`,
+  `1099-NEC`, `1099-DA`, `1099-K`, `K-1`, `RSU`, `NSO`, `ISO`, `ESPP`, `vest`,
+  `exercise`, `tender offer`, `equity`, `tax document`, `tax form available`,
+  `Form 3520`, `estimated payment`, `Direct Pay`, `EFTPS`.
+- Portfolio / equity spreadsheets and notes tracking vests, exercises, and realized sales.
+- Prior-year return PDF or summary (issuer list, total tax, AGI, withholding).
+- The private ledger.
+- Public block explorers for the user's wallet addresses (crypto disposals).
+
+**Tier 2 — drop folder / exported artifacts (do once, beats MFA all year)**
+Read every file in `<PRIVATE_TAX_DIR>/Tax <TAX_YEAR>/`: paystubs, **IRS Wage & Income
+Transcript PDF**, 1099 consolidated PDFs / CSV exports, equity-portal transaction history
+CSV (<EQUITY_PORTAL>), broker annual/monthly statements (<BROKER>), exchange trade
+history CSV, prior-year return.
+Why one annual drop wins: a login has to succeed every run and breaks on MFA, session
+expiry, and bot checks; a PDF dropped once is readable on every later run with no login.
+Ask the user for at most these drops, each with the exact download page:
+- Latest paystub (YTD federal withholding) — payroll portal.
+- Wage & Income Transcript — https://www.irs.gov/individuals/get-transcript
+- Equity transaction history — <EQUITY_PORTAL> documents/transactions export.
+- Broker 1099 / realized gain-loss — <BROKER> tax documents.
+
+**Tier 3 — optional already-open browser session**
+Only if a tab is already signed in to the needed site, read it. Never log in, never guess
+or retry passwords, never wait on MFA, never loop. Otherwise move on.
+
+**Tier 4 — one human micro-checklist (2 minutes)**
+For everything still unknown and gated by MFA, paper mail, or an unconnected inbox
+(IRS Get Transcript, paper-only issuers, secondary encrypted inboxes, non-connected
+brokers or payroll portals), output **one** checklist. Each line names the **exact issuer,
+exact form, exact URL or place, and why**:
+`- [ ] <ISSUER> — W-2 — <payroll portal URL or paper mail> — RSU vest on <date> creates W-2 wages; confirm it arrived by Feb 15`
+Ask only for the 1–2 numbers that change the answer.
+
+## Mode A — Tax document completeness audit
+
+### A1. Pre-file sweep (Feb 15, Mar 15, Apr 1)
+1. Read the ledger; list roll-forward issuers and logged events.
+2. Gather Tier 1 → Tier 2 → Tier 3 evidence; update statuses.
+3. Checks:
+   - Every roll-forward issuer is `received` or `n/a` with a reason.
+   - **Every RSU vest and NSO exercise is W-2 ordinary income**, even when $0 cash was
+     paid out (shares withheld for tax, or shares kept). Expect a W-2 (or W-2c) from that
+     employer for that year. ISO exercise is not regular W-2 income but can trigger AMT
+     (Form 6251) — flag it.
+   - Sales of equity-comp shares (tender offer, cashless sale, broker sale): assign the
+     **tax year by trade date**, not the settlement/payment date and not the earlier
+     vest date. Check the
+     **cost basis is stepped up** to the value already taxed as wages; broker 1099-B basis
+     for equity comp is often $0 or wrong, so an unadjusted basis means paying tax twice.
+   - Missing 1099-B / 1099-DIV / 1099-INT / 1099-DA / 1099-MISC / 1099-NEC / K-1 versus
+     accounts seen in mail, sheets, or on-chain activity.
+   - Foreign gifts/inheritances over $100,000 from individuals: Form 3520.
+   - State traps: residency move mid-year (part-year returns, income sourced to each
+     state), states that tax capital gains as ordinary income, states with no estimated
+     payment credit carried from withholding.
+4. Output: short list of missing/uncertain forms with source, then the Tier 4 checklist.
+
+### A2. Post-file transcript reconciliation (Jun 1; Wage & Income transcripts are usually complete by late May)
+Tell the user how to get the transcript (or read it from the drop folder):
+1. Go to https://www.irs.gov/individuals/get-transcript and sign in (ID.me).
+2. Choose **Wage & Income Transcript** for `<TAX_YEAR>`.
+3. Download the PDF and drop it in `<PRIVATE_TAX_DIR>/Tax <TAX_YEAR>/`.
+4. Tell the agent it is there.
+
+Then diff **every issuer and every box** on the transcript against the filed return:
+wages (W-2 box 1), federal withholding (box 2), 1099 amounts, and equity income reported
+through W-2. Report each mismatch with transcript page and return line.
+- Something on the transcript but not on the return → candidate **Form 1040-X**. The
+  refund window is generally 3 years from filing the original return or 2 years from
+  paying the tax, whichever is later. If tax was underpaid, amending sooner limits
+  interest.
+- Something on the return but not on the transcript → usually fine (transcript lags,
+  K-1s and some forms appear late or not at all); verify against the source form.
+- Non-cash equity: shares withheld for tax are **withholding**, not missing income.
+  Multiple employers in one year can withhold more Social Security than the annual wage
+  base; the excess is a credit on **Schedule 3** — check it was claimed.
+
+## Mode B — Quarterly estimated-tax safe-harbor check
+
+Runs 10 days before each IRS estimated-tax deadline: **Jan 5 → Jan 15, Apr 5 → Apr 15,
+Jun 5 → Jun 15, Sep 5 → Sep 15** (next business day if the deadline falls on a weekend
+or holiday).
+
+Definitions (verify current-year figures on https://www.irs.gov/publications/p505 and
+https://www.irs.gov/instructions/i2210):
+- `PriorYearTax` = prior-year Form 1040 **line 24** (total tax), after amendments.
+- `PriorYearPct` = **110%** if prior-year AGI > **$150,000** (>$75,000 if married filing
+  separately); **100%** if prior-year AGI ≤ those thresholds.
+- `RequiredAnnual` = min(`PriorYearPct` × `PriorYearTax`, 90% × projected current-year
+  total tax). Use the prior-year leg alone when the current-year projection is unknown.
+- Cumulative share due: Q1 (Apr 15) **25%**, Q2 (Jun 15) **50%**, Q3 (Sep 15) **75%**,
+  Q4 (Jan 15) **100%**.
+- `PaidToDate` = YTD federal withholding (W-2 + 1099) + estimated payments made for the
+  year. Withholding counts as paid evenly across the four periods unless the taxpayer
+  elects actual dates.
+- `Due` = max(0, cumulative share × `RequiredAnnual` − `PaidToDate`).
+
+Steps:
+1. Get `PriorYearTax` and prior-year AGI from the ledger or prior return (use amended
+   figures if amended).
+2. Get YTD withholding from the latest paystub (Tier 2 drop or Tier 1 mail) and estimated
+   payments from Direct Pay / EFTPS receipts in mail or the ledger.
+3. Add realized gains logged this year (tender offers, large sales, crypto disposals) to
+   judge whether the current year will exceed the prior year.
+4. Confidence label: `EXACT` when prior-year tax, YTD withholding, and payments are all
+   sourced; otherwise `ESTIMATE — missing <item>` and ask only for that item
+   (e.g. "Confirm latest paystub YTD federal tax withheld").
+5. Lumpy late-year income: mention **Form 2210 Schedule AI (annualized income installment
+   method)**, which can lower earlier required installments, and that raising W-2
+   withholding late in the year counts as paid evenly.
+6. Output: one line — `Pay $<Due> by <deadline> via IRS Direct Pay` or
+   `$0 — covered by safe harbor`, the confidence label, the inputs with sources, and the
+   link https://www.irs.gov/payments/direct-pay. Note state estimated tax separately if
+   the state requires it.
+
+## Routine behavior
+- **Quiet when clean:** scheduled runs send nothing when every expected form is accounted
+  for (Mode A) or `Due` = $0 with `EXACT` confidence (Mode B). Always send when something
+  is missing, a payment is due, or confidence is `ESTIMATE` on a number that could change
+  the result.
+- Write ledger status updates back every run.
+- Keep reports short: decision first, then the missing items or payment, then sources.
+
+## Output shape
+```
+<Mode> — <TAX_YEAR> — <date>
+Result: <all forms accounted for | N missing | Pay $X by <date> | $0 — covered by safe harbor>  [EXACT | ESTIMATE — missing <item>]
+Missing / action:
+- <issuer> — <form> — <why> — <source>
+Human checklist (only if needed):
+- [ ] <issuer> — <form> — <URL/place> — <why>
+```
