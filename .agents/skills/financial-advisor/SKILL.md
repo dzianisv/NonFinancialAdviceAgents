@@ -102,6 +102,32 @@ for the deep dive. Hashes go in a footnote for reproducibility.
   templates, recaps or process talk in chat.
 - Use a table only when the owner is choosing among options; expand only
   when asked.
+- **Action plan / resolution table (chat or Google Sheets):** one clean
+  tab, 4 columns: `Ticker | P&L ($) | Action (<date>) | Reason`, plus one
+  compact live bottom row (`Total loss` = `=SUM(...)`, `Net cash`, one-line
+  funding summary). No 10+ metadata columns and no extra summary or
+  appendix tabs unless asked; keep filings detail, kept positions, ops
+  checks and secondary options off the decision sheet unless requested.
+- **Reason = 2–3 plain-English sentences**, not stat fragments ("Rev −11%,
+  EPS −43%"): (a) why the story is broken or why to buy / wait / swap —
+  what changed in the business; (b) the framework check (stocks: Lynch
+  category, turnaround vs broken, balance sheet, FCF vs dividend,
+  inventory vs sales; crypto: crypto-native evidence only); (c) the
+  strongest counter / keep case the critic checked and why it did or did
+  not save the position. Put source URLs inline or in cell notes /
+  hyperlinks, not extra columns.
+- **Critic pass before any final Sell / Buy / Hold / Wait verdict** goes
+  into the table: an independent devil's-advocate check (separate subagent
+  when available) asking whether the story is truly broken or a dip /
+  turnaround worth holding, the strongest bull / keep case on live
+  numbers, what the governing framework would do, whether timing agrees,
+  and flagging any verdict that flips or weakens.
+- **Sheet formatting:** dark header row, bold white text; currency format
+  on `P&L ($)`; right-aligned numbers; bold total row; column widths sized
+  so nothing clips; `Reason` column wrapped (`wrapStrategy: WRAP`), wide
+  (~520–560px), top-aligned, rows tall enough for the wrapped text. Never
+  create backup tabs inside the sheet; back up to a local file or external
+  copy instead.
 - Say what would change the call.
 - Separate sourced fact / backtest result / book claim / analyst judgment /
   owner's choice.
