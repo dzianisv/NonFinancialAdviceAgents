@@ -1,0 +1,46 @@
+H-115 — breakout-spy
+Hypothesis (recorded before the run, 2026-12-26): the Instagram reel
+by @ea_forexlab (2026-12-22, https://www.instagram.com/reel/DhRmgncR_rD/,
+"6 Popular Algorithmic Trading Strategies", panel 5) claims entering
+when price breaks the prior range high. Operationalized on SPY:
+enter long when close > max close of prior n days; exit (OUR choice,
+Donchian-style — the reel draws only an "Exit" level) when close <
+min close of prior n//2 days; long/flat. Reel names no asset, no n,
+no exit rule; its footer says "Illustrative signals - Not
+backtested results."
+Split declared before running: IS <2022 (parameter selection), OOS
+>=2022 (headline). Trials N=3 (n in {20,55,100}; exit window tied to
+n by the declared m = n//2 rule). Benchmarks: buy-and-hold SPY +
+random control (permuted held vector, same OOS exposure, 5,000
+perms). Costs 5 bps per switch leg (+2x sensitivity). Verdict rule:
+house mechanical rule.
+
+RUN: ~/.venv-stocks/bin/python test.py
+  (input: prices.csv — Yahoo adjclose SPY 2005-01-03..2026-12-24,
+   5,530 rows, fetched 2026-12-26 via yfinance; signal from completed
+   close t, executed at close t+1 -> position earning day d is
+   sig[d-2]; entry/exit comparisons use closes strictly before t)
+AUDIT: ~/.venv-stocks/bin/python audit.py -> AUDIT PASS
+  (independent loop-based recomputation of all OOS headline cells:
+   total return, switches, exposure, episode n and median for all
+   three windows, plus buy-and-hold OOS — all matched results.json)
+
+OUTPUT (key cells; full JSON in results.json):
+selected n (IS CAGR max) = 100  (IS CAGR: n20 4.73, n55 4.38, n100 5.82)
+OOS 2022-01-01..2026-12-24:
+  n=100 strategy: total +30.06%, CAGR 5.43%, maxDD -15.31%,
+    vol 9.54%, exposure 60.5%, switches 13, episodes n=6
+    (median +5.84%, win 83.3%), alpha -0.54%/yr, beta 0.293,
+    Sharpe 0.18
+  buy-and-hold:  total +66.59%, CAGR 10.81%, maxDD -24.50%, Sharpe 0.44
+  random ctrl:   median total +0.98% (p10 -21.00, p90 +29.13),
+    P(random < strategy) = 0.9058
+  2x cost: strategy OOS total +29.21%
+  n=20 OOS: total +42.48%, P=0.9760, n=26, maxDD -9.78%,
+    alpha +1.39%/yr — best row, still below buy-and-hold
+  n=55 OOS: total +11.38%, P=0.7358, n=12 — below buy-and-hold
+VERDICT: FAIL — selected n loses to buy-and-hold OOS (+30.06% vs
++66.59%); all three windows lose to buy-and-hold OOS, so the failure
+is not a parameter-selection artifact; selected n also has only 6
+OOS episodes (< 20 floor). House rule: losing to buy-and-hold =
+FAIL as a return strategy regardless of the random-control P.
