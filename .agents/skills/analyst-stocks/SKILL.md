@@ -115,6 +115,7 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 3. Technicals may time an entry or an already-decided exit; they never decide whether to sell.
 4. Every external figure carries its primary-source link inline; computed numbers show inputs.
 5. Run `skeptic` before presenting price levels, filing claims or macro claims.
+6. **Context travels with the signal.** Every printed verdict, stage or dip line carries its governing context in the same output: a Weinstein stage or stage-2 entry prints SPY's stage first (a buy setup only when the market and the stock's group are also Stage 2 — `analyst-weinstein` Operating Rule 14); a dip tier (−20% / −30% / −40%) prints the H-105 news-stop state (ON / OFF, driver + next deciding filing date; tiers are void while ON); a SELL / TRIM or "story broken" line prints the seven-item gate status (complete, or RESEARCH NEEDED with the missing items named). A bare stage, tier or story-break line is a reporting defect, not a verdict.
 
 ## Sell / trim gate — research first, verdict second
 
@@ -172,7 +173,5 @@ The schema below is the working record for a deep dive or a written report. In c
 - A Hold was stress-tested as hard as a Sell, on today's numbers, against the index and the best Stage 2 alternative.
 - Every number live, dated and sourced, or MISSING.
 - Matched-period & same-filing audit: YoY inventory vs YoY sales (never sequential vs YoY), forward declared dividend checked against 8-K/IR alongside trailing cash paid, debt/margin spikes verified in the 10-Q note, and next earnings date + reaffirmed full-year guidance included.
-- Handoff spreadsheets audited before delivery: zero blank formula cells on active lot rows, `Limit` vs `Close` dollar amounts separated explicitly (no silent rounding gaps), and primary source URLs in cell notes or hyperlinks (or inline in chat), never extra columns on a 4-column action table.
-- **Critic pass before final verdicts in an action table.** Before writing any Sell / Buy / Hold / Wait row, run an independent devil's-advocate check (separate subagent when available, otherwise an explicit adversarial pass): is the story genuinely broken, or a cyclical dip / turnaround Lynch would hold or buy? What is the strongest bull / keep case on live filings and numbers? What would Lynch do given the category (slow grower, stalwart, fast grower, cyclical, turnaround, asset play)? Does the Weinstein stage agree or conflict with the fundamentals? Flag any verdict that flips or weakens under the stress test.
-- **Action tables follow `financial-advisor` "How advice is delivered":** one tab, `Ticker | P&L ($) | Action (<date>) | Reason`, one live total row; each `Reason` is 2–3 plain-English sentences covering what broke (or why buy / wait / swap), the Lynch check, and the strongest counter case — never clipped stat fragments.
+- Handoff spreadsheets audited before delivery: zero blank formula cells on active lot rows, `Limit` vs `Close` dollar amounts separated explicitly (no silent rounding gaps), and a primary source URL on every equity row.
 - No owner name, account, sheet URL, share count or cost basis in a shared output.
