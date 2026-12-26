@@ -1,0 +1,39 @@
+H-112 — mean-reversion-spy
+Hypothesis (recorded before the run, 2026-12-26): the Instagram reel by
+@ea_forexlab (2026-12-22, https://www.instagram.com/reel/DhRmgncR_rD/,
+"6 Popular Algorithmic Trading Strategies", panel 2) claims LONG at
+-2 sigma, SHORT at +2 sigma, exit at the mean, with z = (P-mu)/sigma
+over a rolling window. Operationalized on SPY: state machine at close t
+(flat->long z<-2, flat->short z>+2, exit z crossing 0), cash otherwise.
+Reel names no asset, no window; its footer says "Illustrative signals
+- Not backtested results."
+Split declared before running: IS <2022 (parameter selection), OOS >=2022
+(headline). Trials N=2 (w in {20,60}). Benchmarks: buy-and-hold SPY +
+random control (permuted held vector, same OOS long/short/flat mix,
+5,000 perms). Costs 5 bps per unit position change (+2x sensitivity).
+Verdict rule: house mechanical rule.
+
+RUN: ~/.venv-stocks/bin/python test.py
+  (input: prices.csv — Yahoo adjclose SPY 2005-01-03..2026-12-24,
+   5,530 rows, fetched 2026-12-26 via yfinance; signal from completed
+   close t, executed at close t+1 -> position earning day d is sig[d-2])
+AUDIT: ~/.venv-stocks/bin/python audit.py -> AUDIT PASS
+  (independent loop-based recomputation of all OOS headline cells:
+   total return, switches, exposure, episode n and median for both
+   windows, plus buy-and-hold OOS — all matched results.json exactly)
+
+OUTPUT (key cells; full JSON in results.json):
+selected w (IS CAGR max) = 20  (IS CAGR: w20 1.43, w60 -0.17)
+OOS 2022-01-01..2026-12-24:
+  w=20 strategy: total +12.47%, CAGR 2.39%, maxDD -14.91%, vol 13.79%,
+    exposure 50.8%, switches 87, episodes n=43 (median +0.46%, win 58.1%),
+    alpha -3.05%/yr, beta 0.301, Sharpe -0.05
+  buy-and-hold:  total +66.59%, CAGR 10.81%, maxDD -24.50%, Sharpe 0.44
+  random ctrl:   median total -43.12% (p10 -60.33, p90 -19.28),
+    P(random < strategy) = 0.9920
+  2x cost: strategy OOS total +7.68%
+  w=60 OOS: total +3.55%, P=0.9872, n=17 — also below buy-and-hold
+VERDICT: FAIL — selected w loses to buy-and-hold OOS (+12.47% vs
++66.59%); both windows lose to buy-and-hold OOS, so the failure is not
+a parameter-selection artifact. House rule: losing to buy-and-hold =
+FAIL as a return strategy regardless of the random-control P.
