@@ -1,0 +1,105 @@
+{
+ "claim": "Grid & martingale: buy levels every -2% below a ratcheting anchor, lot size doubling per step (L_i = L_0 * 2^i), sell all when price recovers to the anchor (reel @ea_forexlab 2026-12-22, panel 6; mechanics declared in test.py docstring)",
+ "asset": "SPY",
+ "cost_bps_per_leg": 5,
+ "trials_N": 1,
+ "grid_step_pct": 2.0,
+ "lot_multiplier": 2.0,
+ "first_lot_frac_of_equity": 0.01,
+ "data": {
+  "start": "2005-01-03",
+  "end": "2026-12-24",
+  "rows": 5530,
+  "source": "Yahoo adjclose via yfinance"
+ },
+ "windows": {
+  "full": {
+   "completed_cycles": 62,
+   "cycle_win_rate_pct": 100.0,
+   "realized_pnl": 6512183628.048295,
+   "open_cycle_pnl_mtm": 0.03992176055908203,
+   "total_profit": 6512183628.088217,
+   "final_equity_mtm": 6512183629.088217,
+   "peak_capital_deployed": 5497558138.842937,
+   "peak_capital_multiple": 5497558138.842937,
+   "peak_date": "2009-03-05",
+   "max_steps_any_cycle": 39,
+   "total_lots_bought": 205,
+   "min_equity_mtm": -137605276.64016438,
+   "max_dd_dollars_per_1": 2092981043.9305038,
+   "open_at_end": true,
+   "open_steps_at_end": 6,
+   "first_step_where_capital_exceeds_1x": 7,
+   "profit_per_unit_peak_capital": 1.1845593013517135,
+   "bh_profit_per_unit_capital": 8.1714
+  },
+  "IS_standalone": {
+   "completed_cycles": 47,
+   "cycle_win_rate_pct": 100.0,
+   "realized_pnl": 6512183601.033947,
+   "open_cycle_pnl_mtm": -1.239776611328125e-05,
+   "total_profit": 6512183601.033935,
+   "final_equity_mtm": 6512183602.033935,
+   "peak_capital_deployed": 5497558138.842937,
+   "peak_capital_multiple": 5497558138.842937,
+   "peak_date": "2009-03-05",
+   "max_steps_any_cycle": 39,
+   "total_lots_bought": 153,
+   "min_equity_mtm": -137605276.64016438,
+   "max_dd_dollars_per_1": 2092981043.9305038,
+   "open_at_end": false,
+   "open_steps_at_end": 0,
+   "first_step_where_capital_exceeds_1x": 7,
+   "profit_per_unit_peak_capital": 1.1845592964305682,
+   "bh_profit_per_unit_capital": 4.5054
+  },
+  "OOS_standalone": {
+   "completed_cycles": 15,
+   "cycle_win_rate_pct": 100.0,
+   "realized_pnl": 27.01434799659282,
+   "open_cycle_pnl_mtm": 0.03993999136965343,
+   "total_profit": 27.054287987962475,
+   "final_equity_mtm": 28.054287987962475,
+   "peak_capital_deployed": 81.91,
+   "peak_capital_multiple": 81.91,
+   "peak_date": "2022-09-29",
+   "max_steps_any_cycle": 13,
+   "total_lots_bought": 52,
+   "min_equity_mtm": -1.2933208477895874,
+   "max_dd_dollars_per_1": 10.319872978611812,
+   "open_at_end": true,
+   "open_steps_at_end": 6,
+   "first_step_where_capital_exceeds_1x": 7,
+   "profit_per_unit_peak_capital": 0.33029285786793405,
+   "bh_profit_per_unit_capital": 0.6563
+  }
+ },
+ "buy_and_hold": {
+  "full": {
+   "total_ret_pct": 817.14,
+   "cagr_pct": 10.61,
+   "maxdd_pct": -55.19
+  },
+  "IS": {
+   "total_ret_pct": 450.54,
+   "cagr_pct": 10.56,
+   "maxdd_pct": -55.19
+  },
+  "OOS": {
+   "total_ret_pct": 65.63,
+   "cagr_pct": 10.68,
+   "maxdd_pct": -24.5
+  }
+ },
+ "verdict": "FAIL",
+ "verdict_inputs": {
+  "peak_capital_multiple_full": 5497558138.842937,
+  "profit_per_unit_peak_capital_full": 1.1845593013517135,
+  "bh_profit_per_unit_capital_full": 8.1714,
+  "fail_reasons": [
+   "peak capital multiple 5497558138.842937x > 20x",
+   "profit per unit of peak capital below buy-and-hold per unit capital",
+   "capital demand unbounded in principle (levels and doubling lots have no stop)"
+  ]
+ }
+}
