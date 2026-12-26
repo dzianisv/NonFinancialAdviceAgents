@@ -1,0 +1,47 @@
+H-114 — pairs-ko-pep
+Hypothesis (recorded before the run, 2026-12-26): the Instagram reel
+by @ea_forexlab (2026-12-22, https://www.instagram.com/reel/DhRmgncR_rD/,
+"6 Popular Algorithmic Trading Strategies", panel 4) claims trading
+the spread s_t = ln P^A - beta*ln P^B on its z-score: long the spread
+at z < -2, short at z > +2, exit at the mean. Operationalized on
+KO vs PEP (classic liquid pair — our choice; the reel names no pair):
+beta from trailing 252d levels regression, refit monthly; z over
+trailing 60d; dollar-neutral +/-0.50 equity per leg. Reel footer:
+"Illustrative signals - Not backtested results."
+Split declared before running: IS <2022, OOS >=2022 (headline).
+Trials N=1 (one pair, one fixed spec; no IS selection). Benchmarks:
+buy-and-hold 50/50 KO+PEP (re-based at each period start) + random
+control (permuted held spread-sign vector, same OOS exposure, 5,000
+perms); SPY buy-and-hold as context / alpha-beta reference. Costs
+5 bps per leg per unit weight change + 2x sensitivity. Verdict rule:
+house mechanical rule (vs buy-and-hold 50/50).
+
+RUN: ~/.venv-stocks/bin/python test.py
+  (input: prices.csv — Yahoo adjclose KO/PEP/SPY 2005-01-03..
+   2026-12-24, 5,530 rows, fetched 2026-12-26 via yfinance; signal
+   from completed close t, executed at close t+1 -> weights earning
+   day d are tgt[d-2])
+AUDIT: ~/.venv-stocks/bin/python audit.py -> AUDIT PASS
+  (independent loop-based recomputation: monthly beta refits by
+   explicit OLS sums, day-by-day spread/z/state machine; strategy
+   OOS total return, trade days, cost units, exposure, episode n and
+   median, plus buy-and-hold 50/50 OOS — all matched results.json)
+
+OUTPUT (key cells; full JSON in results.json):
+OOS 2022-01-01..2026-12-24:
+  strategy: total -7.68%, CAGR -1.59%, maxDD -22.60%, vol 7.15%,
+    exposure 86.6%, trade days 18, cost units 18.0,
+    episodes n=9 (median -0.61%, mean -0.26%, win 33.3%),
+    alpha -5.33%/yr, beta vs SPY -0.004, Sharpe -0.75
+  buy-and-hold 50/50: total +39.99%, CAGR +7.00%, maxDD -17.32%
+  buy-and-hold SPY:   total +66.59%
+  random ctrl: median total -47.63% (p10 -56.63, p90 -36.17),
+    P(random < strategy) = 0.9998
+  2x cost: strategy OOS total -8.51%
+IS: strategy total -30.82% (episodes n=32, median -0.91%, win 28.1%),
+  buy-and-hold 50/50 +405.49%
+VERDICT: FAIL — strategy loses to buy-and-hold 50/50 OOS (-7.68% vs
++39.99%) and loses money outright in both eras; median episode is
+negative in both eras; OOS n=9 is below the 20-episode floor in any
+case. House rule: losing to buy-and-hold = FAIL as a return strategy
+regardless of the random-control P.
