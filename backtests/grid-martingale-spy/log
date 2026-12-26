@@ -1,0 +1,47 @@
+H-116 — grid-martingale-spy
+Hypothesis (recorded before the run, 2026-12-26): the Instagram reel
+by @ea_forexlab (2026-12-22, https://www.instagram.com/reel/DhRmgncR_rD/,
+"6 Popular Algorithmic Trading Strategies", panel 6) presents grid
+trading with martingale lot sizing (L_i = L_0 * 2^i) as a strategy.
+This is a sizing scheme, not a signal; graded per the pre-declared
+rule on capital demanded, mark-to-market drawdown, and profit per
+unit of peak capital vs buy-and-hold. Mechanics (OUR choices, the
+reel names no asset/parameters): SPY daily closes; E0 = $1; first
+lot L_0 = $0.01; anchor ratchets up while flat; buy levels at
+anchor * 0.98^i; one lot per newly crossed level at the day's close;
+sell all when close >= anchor; costs 5 bps per leg; unlimited credit
+line so the full demand is visible. Verdict rule (declared before
+the run): FAIL if peak capital multiple > 20x, OR profit per unit of
+peak capital < buy-and-hold per unit capital, OR capital demand is
+unbounded in principle. No random control (meaningless for a sizing
+scheme); no parameter selection (N=1).
+
+RUN: ~/.venv-stocks/bin/python test.py
+  (input: prices.csv — Yahoo adjclose SPY 2005-01-03..2026-12-24,
+   5,530 rows, fetched 2026-12-26 via yfinance)
+AUDIT: ~/.venv-stocks/bin/python audit.py -> AUDIT PASS
+  (independent array-based re-implementation; all 24 checks matched:
+   completed cycles, peak multiple, peak date, max steps, total lots,
+   final/min MTM equity, total profit, for full/IS/OOS windows;
+   first run flagged a 4-dp rounding mismatch in stored floats —
+   test.py fixed to store raw floats, audit then PASS)
+
+OUTPUT (key cells; full JSON in results.json):
+full 2005-2026: completed cycles 62, cycle win rate 100.0%,
+  max steps in one cycle 39, total lots 205,
+  peak capital deployed $5,497,558,138.84 per $1 (multiple
+  5,497,558,138.84x) on 2009-03-05,
+  min MTM equity -$137,605,276.64 per $1,
+  total profit (with infinite credit) +$6,512,183,628.09,
+  profit per unit peak capital 1.1846 vs buy-and-hold 8.1714,
+  first step where cumulative demand exceeds $1: step 7
+OOS standalone 2022-2026: cycles 15, max steps 13, peak multiple
+  81.91x (2022-09-29), min MTM equity -$1.29 per $1,
+  profit per unit peak capital 0.3303 vs buy-and-hold 0.6563
+buy-and-hold full: total +817.14%, CAGR 10.61%, maxDD -55.19%
+VERDICT: FAIL — all three declared legs fail: peak multiple
+5.5 billion x > 20x; profit per unit of peak capital 1.18 < 8.17
+buy-and-hold; capital demand unbounded in principle (levels and
+doubling lots have no stop). The 100% completed-cycle win rate is
+by construction (every buy below the anchor, exit at the anchor)
+and carries no information; all risk sits in the uncompleted cycle.
