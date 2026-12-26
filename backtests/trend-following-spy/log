@@ -1,0 +1,46 @@
+H-113 — trend-following-spy
+Hypothesis (recorded before the run, 2026-12-26): the Instagram reel by
+@ea_forexlab (2026-12-22, https://www.instagram.com/reel/DhRmgncR_rD/,
+"6 Popular Algorithmic Trading Strategies", panel 3) claims riding the
+trend via s_t = sign(EMA_fast - EMA_slow): long above, short below.
+Operationalized on SPY, primary = long/short exactly as drawn;
+secondary = long/flat reported for every pair, not part of selection.
+Reel names no asset, no EMA pair; its footer says "Illustrative
+signals - Not backtested results."
+Split declared before running: IS <2022 (parameter selection), OOS
+>=2022 (headline). Trials N=3 parameter sets {(10,50),(20,100),
+(50,200)}; selection by primary variant IS CAGR. Benchmarks:
+buy-and-hold SPY + random control (permuted held vector, same OOS
+exposure mix, 5,000 perms, per variant). Costs 5 bps per unit position
+change (flip = 2 units) + 2x sensitivity. Verdict rule: house
+mechanical rule, on the primary variant.
+
+RUN: ~/.venv-stocks/bin/python test.py
+  (input: prices.csv — Yahoo adjclose SPY 2005-01-03..2026-12-24,
+   5,530 rows, fetched 2026-12-26 via yfinance; signal from completed
+   close t, executed at close t+1 -> position earning day d is sig[d-2])
+AUDIT: ~/.venv-stocks/bin/python audit.py -> AUDIT PASS
+  (independent loop-based EMA recomputation of all OOS headline cells:
+   total return, switches, exposure, episode n and median for all
+   3 pairs x 2 variants, plus buy-and-hold OOS — all matched
+   results.json exactly)
+
+OUTPUT (key cells; full JSON in results.json):
+selected pair (primary IS CAGR max) = 10/50
+  (primary IS CAGR: 10/50 3.42, 20/100 1.75, 50/200 2.82)
+OOS 2022-01-01..2026-12-24, primary long/short:
+  10/50: total -13.72%, CAGR -2.92%, maxDD -33.58%, switches 54 units,
+    episodes n=27 (median -2.59%, win 33.3%), alpha -3.44%/yr,
+    beta -0.252, Sharpe -0.31; random median -28.67%, P=0.7160;
+    2x cost -16.02%
+  20/100: total -26.38%, P=0.4358, n=17 — below buy-and-hold
+  50/200: total +18.02%, P=0.7808, n=6 — below buy-and-hold
+  buy-and-hold: total +66.59%, CAGR 10.81%, maxDD -24.50%, Sharpe 0.44
+Secondary long/flat OOS totals: 10/50 +25.81%, 20/100 +15.71%,
+  50/200 +43.54% — better than long/short at every pair, still below
+  buy-and-hold at every pair.
+VERDICT: FAIL — selected pair (primary, as drawn) loses to
+buy-and-hold OOS (-13.72% vs +66.59%), and loses in every OOS year
+including 2022. All pairs lose to buy-and-hold in both variants, so
+the failure is not a parameter-selection artifact. House rule:
+losing to buy-and-hold = FAIL as a return strategy.
