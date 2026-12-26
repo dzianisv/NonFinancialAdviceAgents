@@ -1,0 +1,189 @@
+{
+ "claim": "Pairs trading: s=lnP_KO - beta*lnP_PEP, beta trailing 252d refit monthly, z over 60d; long spread z<-2, short z>+2, exit at z=0; dollar-neutral (reel @ea_forexlab 2026-12-22, panel 4; pair and windows are our choices)",
+ "assets": [
+  "KO",
+  "PEP"
+ ],
+ "cost_bps_per_leg": 5,
+ "trials_N": 1,
+ "data": {
+  "start": "2005-01-03",
+  "end": "2026-12-24",
+  "rows": 5530,
+  "source": "Yahoo adjclose via yfinance"
+ },
+ "strategy": {
+  "periods": {
+   "full": {
+    "total_ret_pct": -36.13,
+    "cagr_pct": -2.02,
+    "maxdd_pct": -51.24,
+    "vol_pct": 6.67,
+    "exposure_pct": 79.7,
+    "trade_days": 81,
+    "cost_units": 81.0,
+    "sharpe_rf_sched": -0.77
+   },
+   "IS": {
+    "total_ret_pct": -30.82,
+    "cagr_pct": -2.15,
+    "maxdd_pct": -40.77,
+    "vol_pct": 6.53,
+    "exposure_pct": 77.6,
+    "trade_days": 63,
+    "cost_units": 63.0,
+    "sharpe_rf_sched": -0.78
+   },
+   "OOS": {
+    "total_ret_pct": -7.68,
+    "cagr_pct": -1.59,
+    "maxdd_pct": -22.6,
+    "vol_pct": 7.15,
+    "exposure_pct": 86.6,
+    "trade_days": 18,
+    "cost_units": 18.0,
+    "sharpe_rf_sched": -0.75
+   }
+  },
+  "alpha_beta": {
+   "full": {
+    "alpha_pct_yr": -4.97,
+    "beta_vs_spy": -0.019
+   },
+   "IS": {
+    "alpha_pct_yr": -4.87,
+    "beta_vs_spy": -0.023
+   },
+   "OOS": {
+    "alpha_pct_yr": -5.33,
+    "beta_vs_spy": -0.004
+   }
+  },
+  "episodes": {
+   "full": {
+    "n": 41,
+    "median_ret_pct": -0.83,
+    "mean_ret_pct": -1.04,
+    "win_rate_pct": 29.3
+   },
+   "IS": {
+    "n": 32,
+    "median_ret_pct": -0.91,
+    "mean_ret_pct": -1.25,
+    "win_rate_pct": 28.1
+   },
+   "OOS": {
+    "n": 9,
+    "median_ret_pct": -0.61,
+    "mean_ret_pct": -0.26,
+    "win_rate_pct": 33.3
+   }
+  }
+ },
+ "buy_and_hold_5050": {
+  "full": {
+   "total_ret_pct": 595.22,
+   "cagr_pct": 9.23,
+   "maxdd_pct": -40.4,
+   "vol_pct": 16.76,
+   "exposure_pct": 100.0,
+   "trade_days": 0,
+   "cost_units": 0.0,
+   "sharpe_rf_sched": 0.41
+  },
+  "IS": {
+   "total_ret_pct": 405.49,
+   "cagr_pct": 10.01,
+   "maxdd_pct": -40.4,
+   "vol_pct": 16.86,
+   "exposure_pct": 100.0,
+   "trade_days": 0,
+   "cost_units": 0.0,
+   "sharpe_rf_sched": 0.47
+  },
+  "OOS": {
+   "total_ret_pct": 39.99,
+   "cagr_pct": 7.0,
+   "maxdd_pct": -17.32,
+   "vol_pct": 16.37,
+   "exposure_pct": 100.0,
+   "trade_days": 0,
+   "cost_units": 0.0,
+   "sharpe_rf_sched": 0.25
+  }
+ },
+ "buy_and_hold_spy": {
+  "full": {
+   "total_ret_pct": 817.14,
+   "cagr_pct": 10.61,
+   "maxdd_pct": -55.19,
+   "vol_pct": 18.92,
+   "exposure_pct": 100.0,
+   "trade_days": 0,
+   "cost_units": 0.0,
+   "sharpe_rf_sched": 0.45
+  },
+  "IS": {
+   "total_ret_pct": 450.54,
+   "cagr_pct": 10.56,
+   "maxdd_pct": -55.19,
+   "vol_pct": 19.29,
+   "exposure_pct": 100.0,
+   "trade_days": 0,
+   "cost_units": 0.0,
+   "sharpe_rf_sched": 0.46
+  },
+  "OOS": {
+   "total_ret_pct": 66.59,
+   "cagr_pct": 10.81,
+   "maxdd_pct": -24.5,
+   "vol_pct": 17.61,
+   "exposure_pct": 100.0,
+   "trade_days": 0,
+   "cost_units": 0.0,
+   "sharpe_rf_sched": 0.44
+  }
+ },
+ "random_control_OOS": {
+  "n_perm": 5000,
+  "median_total_ret_pct": -47.63,
+  "p10_total_ret_pct": -56.63,
+  "p90_total_ret_pct": -36.17,
+  "P_random_below_strategy": 0.9998
+ },
+ "oos_total_ret_2x_cost_pct": -8.51,
+ "oos_by_year": {
+  "2022": {
+   "strategy_total_ret_pct": -12.72,
+   "bh5050_total_ret_pct": 8.7,
+   "spy_total_ret_pct": -18.18
+  },
+  "2023": {
+   "strategy_total_ret_pct": 5.08,
+   "bh5050_total_ret_pct": -3.86,
+   "spy_total_ret_pct": 26.18
+  },
+  "2024": {
+   "strategy_total_ret_pct": -2.41,
+   "bh5050_total_ret_pct": 0.64,
+   "spy_total_ret_pct": 24.89
+  },
+  "2025": {
+   "strategy_total_ret_pct": -6.11,
+   "bh5050_total_ret_pct": 6.88,
+   "spy_total_ret_pct": 17.72
+  },
+  "2026": {
+   "strategy_total_ret_pct": 9.87,
+   "bh5050_total_ret_pct": 20.46,
+   "spy_total_ret_pct": 9.76
+  }
+ },
+ "verdict": "FAIL",
+ "verdict_inputs": {
+  "P_random_below_strategy_OOS": 0.9998,
+  "n_episodes_OOS": 9,
+  "beats_buy_and_hold_5050_OOS": false,
+  "beats_random_median_OOS": true
+ }
+}
