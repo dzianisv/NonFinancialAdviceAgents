@@ -1,0 +1,347 @@
+{
+ "claim": "Breakout: enter on close above max close of prior n days; exit (our choice) on close below min close of prior n//2 days (reel @ea_forexlab 2026-12-22, panel 5)",
+ "asset": "SPY",
+ "cost_bps_per_leg": 5,
+ "trials_N": 3,
+ "windows_n": [
+  20,
+  55,
+  100
+ ],
+ "exit_windows_m": [
+  10,
+  27,
+  50
+ ],
+ "data": {
+  "start": "2005-01-03",
+  "end": "2026-12-24",
+  "rows": 5530,
+  "source": "Yahoo adjclose via yfinance"
+ },
+ "periods": {},
+ "by_n": {
+  "20": {
+   "periods": {
+    "full": {
+     "total_ret_pct": 212.27,
+     "cagr_pct": 5.32,
+     "maxdd_pct": -24.73,
+     "vol_pct": 9.24,
+     "exposure_pct": 53.2,
+     "switches": 264,
+     "sharpe_rf_sched": 0.25
+    },
+    "IS": {
+     "total_ret_pct": 119.16,
+     "cagr_pct": 4.73,
+     "maxdd_pct": -24.73,
+     "vol_pct": 9.22,
+     "exposure_pct": 53.6,
+     "switches": 211,
+     "sharpe_rf_sched": 0.21
+    },
+    "OOS": {
+     "total_ret_pct": 42.48,
+     "cagr_pct": 7.38,
+     "maxdd_pct": -9.78,
+     "vol_pct": 9.29,
+     "exposure_pct": 51.9,
+     "switches": 53,
+     "sharpe_rf_sched": 0.38
+    }
+   },
+   "alpha_beta": {
+    "full": {
+     "alpha_pct_yr": 0.26,
+     "beta": 0.238
+    },
+    "IS": {
+     "alpha_pct_yr": -0.08,
+     "beta": 0.228
+    },
+    "OOS": {
+     "alpha_pct_yr": 1.39,
+     "beta": 0.278
+    }
+   },
+   "episodes": {
+    "full": {
+     "n": 132,
+     "median_ret_pct": 0.2,
+     "mean_ret_pct": 0.93,
+     "win_rate_pct": 53.0
+    },
+    "IS": {
+     "n": 106,
+     "median_ret_pct": 0.29,
+     "mean_ret_pct": 0.79,
+     "win_rate_pct": 54.7
+    },
+    "OOS": {
+     "n": 26,
+     "median_ret_pct": -0.59,
+     "mean_ret_pct": 1.53,
+     "win_rate_pct": 46.2
+    }
+   },
+   "random_control_OOS": {
+    "n_perm": 5000,
+    "median_total_ret_pct": -4.83,
+    "p10_total_ret_pct": -26.39,
+    "p90_total_ret_pct": 22.61,
+    "P_random_below_strategy": 0.976
+   },
+   "oos_total_ret_2x_cost_pct": 38.75,
+   "oos_by_year": {
+    "2022": {
+     "strategy_total_ret_pct": 0.35,
+     "bh_total_ret_pct": -18.18
+    },
+    "2023": {
+     "strategy_total_ret_pct": 13.95,
+     "bh_total_ret_pct": 26.18
+    },
+    "2024": {
+     "strategy_total_ret_pct": 7.42,
+     "bh_total_ret_pct": 24.89
+    },
+    "2025": {
+     "strategy_total_ret_pct": 9.81,
+     "bh_total_ret_pct": 17.72
+    },
+    "2026": {
+     "strategy_total_ret_pct": 5.64,
+     "bh_total_ret_pct": 9.76
+    }
+   }
+  },
+  "55": {
+   "periods": {
+    "full": {
+     "total_ret_pct": 130.6,
+     "cagr_pct": 3.88,
+     "maxdd_pct": -23.2,
+     "vol_pct": 9.49,
+     "exposure_pct": 57.6,
+     "switches": 110,
+     "sharpe_rf_sched": 0.1
+    },
+    "IS": {
+     "total_ret_pct": 107.03,
+     "cagr_pct": 4.38,
+     "maxdd_pct": -19.06,
+     "vol_pct": 9.57,
+     "exposure_pct": 57.9,
+     "switches": 85,
+     "sharpe_rf_sched": 0.17
+    },
+    "OOS": {
+     "total_ret_pct": 11.38,
+     "cagr_pct": 2.19,
+     "maxdd_pct": -22.63,
+     "vol_pct": 9.21,
+     "exposure_pct": 56.7,
+     "switches": 25,
+     "sharpe_rf_sched": -0.15
+    }
+   },
+   "alpha_beta": {
+    "full": {
+     "alpha_pct_yr": -1.21,
+     "beta": 0.251
+    },
+    "IS": {
+     "alpha_pct_yr": -0.53,
+     "beta": 0.246
+    },
+    "OOS": {
+     "alpha_pct_yr": -3.54,
+     "beta": 0.273
+    }
+   },
+   "episodes": {
+    "full": {
+     "n": 55,
+     "median_ret_pct": 0.74,
+     "mean_ret_pct": 1.69,
+     "win_rate_pct": 52.7
+    },
+    "IS": {
+     "n": 43,
+     "median_ret_pct": 0.74,
+     "mean_ret_pct": 1.71,
+     "win_rate_pct": 53.5
+    },
+    "OOS": {
+     "n": 12,
+     "median_ret_pct": 0.58,
+     "mean_ret_pct": 1.61,
+     "win_rate_pct": 50.0
+    }
+   },
+   "random_control_OOS": {
+    "n_perm": 5000,
+    "median_total_ret_pct": -1.57,
+    "p10_total_ret_pct": -23.15,
+    "p90_total_ret_pct": 25.55,
+    "P_random_below_strategy": 0.7358
+   },
+   "oos_total_ret_2x_cost_pct": 10.0,
+   "oos_by_year": {
+    "2022": {
+     "strategy_total_ret_pct": -17.46,
+     "bh_total_ret_pct": -18.18
+    },
+    "2023": {
+     "strategy_total_ret_pct": 7.91,
+     "bh_total_ret_pct": 26.18
+    },
+    "2024": {
+     "strategy_total_ret_pct": 13.15,
+     "bh_total_ret_pct": 24.89
+    },
+    "2025": {
+     "strategy_total_ret_pct": 6.57,
+     "bh_total_ret_pct": 17.72
+    },
+    "2026": {
+     "strategy_total_ret_pct": 3.7,
+     "bh_total_ret_pct": 9.76
+    }
+   }
+  },
+  "100": {
+   "periods": {
+    "full": {
+     "total_ret_pct": 239.98,
+     "cagr_pct": 5.73,
+     "maxdd_pct": -15.31,
+     "vol_pct": 9.69,
+     "exposure_pct": 60.9,
+     "switches": 58,
+     "sharpe_rf_sched": 0.28
+    },
+    "IS": {
+     "total_ret_pct": 161.41,
+     "cagr_pct": 5.82,
+     "maxdd_pct": -14.2,
+     "vol_pct": 9.74,
+     "exposure_pct": 61.1,
+     "switches": 45,
+     "sharpe_rf_sched": 0.31
+    },
+    "OOS": {
+     "total_ret_pct": 30.06,
+     "cagr_pct": 5.43,
+     "maxdd_pct": -15.31,
+     "vol_pct": 9.54,
+     "exposure_pct": 60.5,
+     "switches": 13,
+     "sharpe_rf_sched": 0.18
+    }
+   },
+   "alpha_beta": {
+    "full": {
+     "alpha_pct_yr": 0.48,
+     "beta": 0.262
+    },
+    "IS": {
+     "alpha_pct_yr": 0.78,
+     "beta": 0.254
+    },
+    "OOS": {
+     "alpha_pct_yr": -0.54,
+     "beta": 0.293
+    }
+   },
+   "episodes": {
+    "full": {
+     "n": 29,
+     "median_ret_pct": 2.85,
+     "mean_ret_pct": 4.74,
+     "win_rate_pct": 55.2
+    },
+    "IS": {
+     "n": 23,
+     "median_ret_pct": -0.42,
+     "mean_ret_pct": 4.41,
+     "win_rate_pct": 47.8
+    },
+    "OOS": {
+     "n": 6,
+     "median_ret_pct": 5.84,
+     "mean_ret_pct": 6.03,
+     "win_rate_pct": 83.3
+    }
+   },
+   "random_control_OOS": {
+    "n_perm": 5000,
+    "median_total_ret_pct": 0.98,
+    "p10_total_ret_pct": -21.0,
+    "p90_total_ret_pct": 29.13,
+    "P_random_below_strategy": 0.9058
+   },
+   "oos_total_ret_2x_cost_pct": 29.21,
+   "oos_by_year": {
+    "2022": {
+     "strategy_total_ret_pct": -7.83,
+     "bh_total_ret_pct": -18.18
+    },
+    "2023": {
+     "strategy_total_ret_pct": 8.38,
+     "bh_total_ret_pct": 26.18
+    },
+    "2024": {
+     "strategy_total_ret_pct": 14.29,
+     "bh_total_ret_pct": 24.89
+    },
+    "2025": {
+     "strategy_total_ret_pct": 5.89,
+     "bh_total_ret_pct": 17.72
+    },
+    "2026": {
+     "strategy_total_ret_pct": 7.58,
+     "bh_total_ret_pct": 9.76
+    }
+   }
+  }
+ },
+ "buy_and_hold": {
+  "full": {
+   "total_ret_pct": 817.14,
+   "cagr_pct": 10.61,
+   "maxdd_pct": -55.19,
+   "vol_pct": 18.92,
+   "exposure_pct": 100.0,
+   "switches": 0,
+   "sharpe_rf_sched": 0.45
+  },
+  "IS": {
+   "total_ret_pct": 450.54,
+   "cagr_pct": 10.56,
+   "maxdd_pct": -55.19,
+   "vol_pct": 19.29,
+   "exposure_pct": 100.0,
+   "switches": 0,
+   "sharpe_rf_sched": 0.46
+  },
+  "OOS": {
+   "total_ret_pct": 66.59,
+   "cagr_pct": 10.81,
+   "maxdd_pct": -24.5,
+   "vol_pct": 17.61,
+   "exposure_pct": 100.0,
+   "switches": 0,
+   "sharpe_rf_sched": 0.44
+  }
+ },
+ "selected_n": 100,
+ "verdict": "FAIL",
+ "verdict_inputs": {
+  "P_random_below_strategy_OOS": 0.9058,
+  "n_episodes_OOS": 6,
+  "beats_buy_and_hold_OOS": false,
+  "beats_random_median_OOS": true
+ }
+}
