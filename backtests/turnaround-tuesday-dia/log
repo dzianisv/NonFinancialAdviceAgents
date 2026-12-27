@@ -1,0 +1,42 @@
+H-118 — turnaround-tuesday-dia
+Hypothesis (recorded before the run, 2026-12-26): the Instagram reel
+by @italian_founder (Giacomo Ghinelli, 2026-12-16,
+https://www.instagram.com/reel/DhArJgdox8I/) prints "Turnaround
+Tuesday" on US30 — Monday from 09:30 track the high/low of the first
+six hourly bars; buy Tuesday at 09:30; stop on the other side; no
+target — and claims win rate 68%, PF 1.19, profitable 9 of 11 years
+(his backtest 2016-2026, tick data, real broker costs). The reel
+prints NO exit rule and NO Monday-direction condition. Test: the
+fragment as operationalized in the task spec (primary: buy every
+Tuesday at the open, stop = Monday's daily low, exit at Tuesday's
+close; secondary: classic down-Monday condition) vs buy-and-hold and
+a matched random-day control, plus claim reproduction on his window.
+Trials N=2 (primary + secondary). Costs 5 bps/leg (+2x sensitivity).
+Split declared before running: IS <2022, OOS >=2022 (headline).
+Benchmarks: buy-and-hold DIA + random control (same machinery on
+random non-Tuesday days, matched trade count, 5,000 draws).
+Verdict rule: house mechanical rule, judged on the primary.
+
+RUN: ~/.venv-stocks/bin/python test.py
+  (input: prices.csv — Yahoo adj OHLC DIA + SPY close
+   2005-01-03..2026-12-24, 5,530 rows, fetched 2026-12-26 via yfinance)
+AUDIT: ~/.venv-stocks/bin/python audit.py -> AUDIT PASS (11/11 cells)
+
+OUTPUT (key cells; full JSON in results.json):
+Primary OOS: total -23.11%, CAGR -5.15%, maxDD -25.33%, n=259 trades
+  (median -0.10%, win 31.7%, PF 0.62, stopped 50.6%),
+  alpha -9.57%/yr, beta 0.048
+  buy-and-hold DIA OOS: +51.36% (CAGR 8.69)
+  random ctrl: median total -20.35% (p10 -28.45, p90 -10.96),
+    P(random < strategy) = 0.3432
+  2x costs: OOS total -40.66%
+Secondary (down-Monday) OOS: total -15.29%, n=111, win 27.0%,
+  PF 0.47, P = 0.1202
+Claim reproduction, his window 2016-01-04..2026-09-26 (primary,
+  n=556): win rate 29.5% (claimed 68), PF 0.50 (claimed 1.19),
+  profitable years 0 of 11 (claimed 9 of 11) — negative every year.
+VERDICT: FAIL — both mechanical legs fail on the primary
+  (P = 0.3432 <= 0.50; -23.11% < buy-and-hold +51.36%).
+  Caveat carried in the readme: the reel omits the exit rule; the
+  falsified object is the printed fragment under the declared
+  operationalization, not his untruncated tick system.
