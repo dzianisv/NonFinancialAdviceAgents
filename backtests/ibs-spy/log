@@ -1,0 +1,43 @@
+H-117 — ibs-spy
+Hypothesis (recorded before the run, 2026-12-26): the Instagram reel by
+@italian_founder (Giacomo Ghinelli, 2026-12-16,
+https://www.instagram.com/reel/DhArJgdox8I/) prints a complete rule —
+Internal Bar Strength on the S&P 500: at 15:55 NY, IBS = position of
+price in today's range; IBS < 0.20 -> buy; sell at a later 15:55 check
+above 0.5; no stop, no target — and claims win rate 62%, PF 1.40,
+profitable 10 of 11 years (his backtest 2016-2026, tick data, real
+broker costs). Test: does the rule as printed beat buy-and-hold and a
+random same-exposure control OOS, and do his claimed stats reproduce
+on his window?
+Operationalization (declared before the run): SPY daily bars; close
+stands in for the 15:55 check; execution at the signal day's close
+(next-close sensitivity reported); costs 5 bps/leg. Trials N=1 (rule
+fully specified, zero parameters selected).
+Split declared before running: IS <2022, OOS >=2022 (headline).
+Benchmarks: buy-and-hold SPY + random control (permuted held vector,
+same OOS exposure, 5,000 perms). Verdict rule: house mechanical rule.
+
+RUN: ~/.venv-stocks/bin/python test.py
+  (input: prices.csv — Yahoo adj OHLC SPY 2005-01-03..2026-12-24,
+   5,530 rows, fetched 2026-12-26 via yfinance)
+AUDIT: ~/.venv-stocks/bin/python audit.py -> AUDIT PASS (9/9 cells)
+
+OUTPUT (key cells; full JSON in results.json):
+Claim reproduction, his window 2016-01-04..2026-09-26 (n=360 trades):
+  win rate 62.5% (claimed 62), PF 1.49 (claimed 1.40),
+  profitable years 9 of 11 (claimed 10 of 11; misses: 2018 -14.23%,
+  2026 -0.09%)
+OOS 2022-01-01..2026-12-24:
+  strategy: total +28.05%, CAGR 5.10%, maxDD -11.89%, exposure 25.2%,
+    switches 339, trades n=170 (median +0.29%, win 62.4%, PF 1.36),
+    alpha -1.06%/yr, beta 0.325, Sharpe 0.15
+  buy-and-hold: total +66.59%, CAGR 10.81%, maxDD -24.50%, Sharpe 0.44
+  random ctrl: median total -9.98% (p10 -27.68, p90 +11.91),
+    P(random < strategy) = 0.9818
+  2x costs: OOS total +8.08%; next-close execution: +25.27%
+Full: strategy +399.98% (CAGR 7.60, alpha +1.58, beta 0.358) vs
+  buy-and-hold +817.14% (CAGR 10.61)
+VERDICT: FAIL — P and n pass and the random control is beaten, but the
+strategy loses to buy-and-hold OOS, which the house rule scores as
+failing as a return strategy. Drawdown roughly halved (-11.89 vs
+-24.50) at 25.2% exposure: insurance, priced at ~5.7 pp/yr of CAGR.
