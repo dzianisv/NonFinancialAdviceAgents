@@ -1,0 +1,234 @@
+{
+ "hypothesis": "H-118",
+ "claim": "Turnaround Tuesday, US30: buy Tuesday 09:30, stop = other side of Monday range (reel @italian_founder 2026-12-16)",
+ "claimed_stats": {
+  "win_rate_pct": 68,
+  "profit_factor": 1.19,
+  "profitable_years": "9 of 11",
+  "window": "2016-2026 tick, real costs"
+ },
+ "asset": "DIA",
+ "cost_bps_per_leg": 5,
+ "trials_N": 2,
+ "trials_note": "primary (as printed) + secondary down-Monday variant",
+ "data": {
+  "start": "2005-01-03",
+  "end": "2026-12-24",
+  "rows": 5530,
+  "source": "Yahoo adj OHLC via yfinance"
+ },
+ "variants": {
+  "primary": {
+   "periods": {
+    "full": {
+     "total_ret_pct": -70.49,
+     "cagr_pct": -5.4,
+     "maxdd_pct": -70.57,
+     "sharpe_rf_sched": -1.69
+    },
+    "IS": {
+     "total_ret_pct": -61.62,
+     "cagr_pct": -5.48,
+     "maxdd_pct": -62.15,
+     "sharpe_rf_sched": -1.6
+    },
+    "OOS": {
+     "total_ret_pct": -23.11,
+     "cagr_pct": -5.15,
+     "maxdd_pct": -25.33,
+     "sharpe_rf_sched": -2.09
+    }
+   },
+   "trades": {
+    "full": {
+     "n": 1135,
+     "median_ret_pct": -0.1,
+     "win_rate_pct": 31.5,
+     "profit_factor": 0.61,
+     "total_ret_pct": -70.49,
+     "stopped_pct": 47.8
+    },
+    "IS": {
+     "n": 876,
+     "median_ret_pct": -0.1,
+     "win_rate_pct": 31.5,
+     "profit_factor": 0.61,
+     "total_ret_pct": -61.62,
+     "stopped_pct": 46.9
+    },
+    "OOS": {
+     "n": 259,
+     "median_ret_pct": -0.1,
+     "win_rate_pct": 31.7,
+     "profit_factor": 0.62,
+     "total_ret_pct": -23.11,
+     "stopped_pct": 50.6
+    }
+   },
+   "alpha_beta": {
+    "full": {
+     "alpha_pct_yr": -9.33,
+     "beta": 0.068
+    },
+    "IS": {
+     "alpha_pct_yr": -9.26,
+     "beta": 0.073
+    },
+    "OOS": {
+     "alpha_pct_yr": -9.57,
+     "beta": 0.048
+    }
+   },
+   "random_control_OOS": {
+    "n_perm": 5000,
+    "n_trades_matched": 259,
+    "median_total_ret_pct": -20.35,
+    "p10_total_ret_pct": -28.45,
+    "p90_total_ret_pct": -10.96,
+    "P_random_below_strategy": 0.3432
+   },
+   "oos_total_ret_2x_cost_pct": -40.66,
+   "oos_by_year": {
+    "2022": {
+     "strategy_total_ret_pct": -7.04,
+     "bh_total_ret_pct": -7.02
+    },
+    "2023": {
+     "strategy_total_ret_pct": -4.18,
+     "bh_total_ret_pct": 16.02
+    },
+    "2024": {
+     "strategy_total_ret_pct": -3.7,
+     "bh_total_ret_pct": 14.82
+    },
+    "2025": {
+     "strategy_total_ret_pct": -3.84,
+     "bh_total_ret_pct": 14.71
+    },
+    "2026": {
+     "strategy_total_ret_pct": -6.78,
+     "bh_total_ret_pct": 6.52
+    }
+   },
+   "claim_reproduction": {
+    "window": "2016-01-04..2026-09-26",
+    "n_trades": 556,
+    "win_rate_pct": 29.5,
+    "profit_factor": 0.5,
+    "profitable_years": "0 of 11",
+    "by_year_ret_pct": {
+     "2016": -4.58,
+     "2017": -3.88,
+     "2018": -8.38,
+     "2019": -4.29,
+     "2020": -22.34,
+     "2021": -8.59,
+     "2022": -7.04,
+     "2023": -4.18,
+     "2024": -3.7,
+     "2025": -3.84,
+     "2026": -4.97
+    },
+    "note": "DIA daily bars; Monday daily low stands in for the first-six-hours low (wider stop than his); exit at Tuesday close is our choice - the reel prints none"
+   }
+  },
+  "down_monday": {
+   "periods": {
+    "full": {
+     "total_ret_pct": -33.71,
+     "cagr_pct": -1.85,
+     "maxdd_pct": -37.9,
+     "sharpe_rf_sched": -1.24
+    },
+    "IS": {
+     "total_ret_pct": -21.74,
+     "cagr_pct": -1.43,
+     "maxdd_pct": -27.33,
+     "sharpe_rf_sched": -1.02
+    },
+    "OOS": {
+     "total_ret_pct": -15.29,
+     "cagr_pct": -3.28,
+     "maxdd_pct": -15.78,
+     "sharpe_rf_sched": -2.37
+    }
+   },
+   "trades": {
+    "full": {
+     "n": 522,
+     "median_ret_pct": -0.1,
+     "win_rate_pct": 28.9,
+     "profit_factor": 0.72,
+     "total_ret_pct": -33.71,
+     "stopped_pct": 57.5
+    },
+    "IS": {
+     "n": 411,
+     "median_ret_pct": -0.1,
+     "win_rate_pct": 29.4,
+     "profit_factor": 0.79,
+     "total_ret_pct": -21.74,
+     "stopped_pct": 55.7
+    },
+    "OOS": {
+     "n": 111,
+     "median_ret_pct": -0.1,
+     "win_rate_pct": 27.0,
+     "profit_factor": 0.47,
+     "total_ret_pct": -15.29,
+     "stopped_pct": 64.0
+    }
+   },
+   "alpha_beta": {
+    "full": {
+     "alpha_pct_yr": -5.49,
+     "beta": 0.045
+    },
+    "IS": {
+     "alpha_pct_yr": -4.9,
+     "beta": 0.05
+    },
+    "OOS": {
+     "alpha_pct_yr": -7.48,
+     "beta": 0.024
+    }
+   },
+   "random_control_OOS": {
+    "n_perm": 5000,
+    "n_trades_matched": 111,
+    "median_total_ret_pct": -9.38,
+    "p10_total_ret_pct": -15.85,
+    "p90_total_ret_pct": -1.69,
+    "P_random_below_strategy": 0.1202
+   }
+  }
+ },
+ "buy_and_hold": {
+  "full": {
+   "total_ret_pct": 660.47,
+   "cagr_pct": 9.67,
+   "maxdd_pct": -51.87,
+   "sharpe_rf_sched": 0.42
+  },
+  "IS": {
+   "total_ret_pct": 402.44,
+   "cagr_pct": 9.97,
+   "maxdd_pct": -51.87,
+   "sharpe_rf_sched": 0.43
+  },
+  "OOS": {
+   "total_ret_pct": 51.36,
+   "cagr_pct": 8.69,
+   "maxdd_pct": -20.76,
+   "sharpe_rf_sched": 0.36
+  }
+ },
+ "verdict": "FAIL",
+ "verdict_inputs": {
+  "variant_judged": "primary",
+  "P_random_below_strategy_OOS": 0.3432,
+  "n_trades_OOS": 259,
+  "beats_buy_and_hold_OOS": false,
+  "beats_random_median_OOS": false
+ }
+}
