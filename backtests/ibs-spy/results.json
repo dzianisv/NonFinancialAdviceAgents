@@ -1,0 +1,181 @@
+{
+ "hypothesis": "H-117",
+ "claim": "Internal Bar Strength, S&P 500: IBS<0.20 buy, IBS>0.50 sell (reel @italian_founder 2026-12-16)",
+ "claimed_stats": {
+  "win_rate_pct": 62,
+  "profit_factor": 1.4,
+  "profitable_years": "10 of 11",
+  "window": "2016-2026 tick, real costs"
+ },
+ "asset": "SPY",
+ "cost_bps_per_leg": 5,
+ "trials_N": 1,
+ "data": {
+  "start": "2005-01-03",
+  "end": "2026-12-24",
+  "rows": 5530,
+  "source": "Yahoo adj OHLC via yfinance"
+ },
+ "periods": {
+  "full": {
+   "total_ret_pct": 399.98,
+   "cagr_pct": 7.6,
+   "maxdd_pct": -18.85,
+   "vol_pct": 11.33,
+   "exposure_pct": 23.9,
+   "switches": 1516,
+   "sharpe_rf_sched": 0.41
+  },
+  "IS": {
+   "total_ret_pct": 290.45,
+   "cagr_pct": 8.35,
+   "maxdd_pct": -18.85,
+   "vol_pct": 11.67,
+   "exposure_pct": 23.5,
+   "switches": 1177,
+   "sharpe_rf_sched": 0.48
+  },
+  "OOS": {
+   "total_ret_pct": 28.05,
+   "cagr_pct": 5.1,
+   "maxdd_pct": -11.89,
+   "vol_pct": 10.06,
+   "exposure_pct": 25.2,
+   "switches": 339,
+   "sharpe_rf_sched": 0.15
+  }
+ },
+ "alpha_beta": {
+  "full": {
+   "alpha_pct_yr": 1.58,
+   "beta": 0.358
+  },
+  "IS": {
+   "alpha_pct_yr": 2.35,
+   "beta": 0.366
+  },
+  "OOS": {
+   "alpha_pct_yr": -1.06,
+   "beta": 0.325
+  }
+ },
+ "trades": {
+  "full": {
+   "n": 758,
+   "median_ret_pct": 0.26,
+   "win_rate_pct": 64.1,
+   "profit_factor": 1.56
+  },
+  "IS": {
+   "n": 588,
+   "median_ret_pct": 0.24,
+   "win_rate_pct": 64.6,
+   "profit_factor": 1.62
+  },
+  "OOS": {
+   "n": 170,
+   "median_ret_pct": 0.29,
+   "win_rate_pct": 62.4,
+   "profit_factor": 1.36
+  }
+ },
+ "buy_and_hold": {
+  "full": {
+   "total_ret_pct": 817.14,
+   "cagr_pct": 10.61,
+   "maxdd_pct": -55.19,
+   "vol_pct": 18.92,
+   "exposure_pct": 100.0,
+   "switches": 0,
+   "sharpe_rf_sched": 0.45
+  },
+  "IS": {
+   "total_ret_pct": 450.54,
+   "cagr_pct": 10.56,
+   "maxdd_pct": -55.19,
+   "vol_pct": 19.29,
+   "exposure_pct": 100.0,
+   "switches": 0,
+   "sharpe_rf_sched": 0.46
+  },
+  "OOS": {
+   "total_ret_pct": 66.59,
+   "cagr_pct": 10.81,
+   "maxdd_pct": -24.5,
+   "vol_pct": 17.61,
+   "exposure_pct": 100.0,
+   "switches": 0,
+   "sharpe_rf_sched": 0.44
+  }
+ },
+ "random_control_OOS": {
+  "n_perm": 5000,
+  "median_total_ret_pct": -9.98,
+  "p10_total_ret_pct": -27.68,
+  "p90_total_ret_pct": 11.91,
+  "P_random_below_strategy": 0.9818
+ },
+ "oos_total_ret_2x_cost_pct": 8.08,
+ "next_close_execution": {
+  "OOS": {
+   "total_ret_pct": 25.27,
+   "cagr_pct": 4.64,
+   "maxdd_pct": -11.49,
+   "vol_pct": 9.74,
+   "exposure_pct": 25.3,
+   "switches": 339,
+   "sharpe_rf_sched": 0.1
+  },
+  "note": "robustness row only - nothing selected on it"
+ },
+ "oos_by_year": {
+  "2022": {
+   "strategy_total_ret_pct": 9.16,
+   "bh_total_ret_pct": -18.18
+  },
+  "2023": {
+   "strategy_total_ret_pct": 6.31,
+   "bh_total_ret_pct": 26.18
+  },
+  "2024": {
+   "strategy_total_ret_pct": 11.7,
+   "bh_total_ret_pct": 24.89
+  },
+  "2025": {
+   "strategy_total_ret_pct": 2.28,
+   "bh_total_ret_pct": 17.72
+  },
+  "2026": {
+   "strategy_total_ret_pct": -3.41,
+   "bh_total_ret_pct": 9.76
+  }
+ },
+ "claim_reproduction": {
+  "window": "2016-01-04..2026-09-26",
+  "n_trades": 360,
+  "win_rate_pct": 62.5,
+  "profit_factor": 1.49,
+  "profitable_years": "9 of 11",
+  "by_year_ret_pct": {
+   "2016": 5.33,
+   "2017": 4.32,
+   "2018": -14.23,
+   "2019": 2.05,
+   "2020": 45.21,
+   "2021": 6.2,
+   "2022": 9.16,
+   "2023": 6.31,
+   "2024": 11.7,
+   "2025": 2.28,
+   "2026": -0.09
+  },
+  "note": "SPY daily bars, close stands in for the 15:55 check, 5 bps/leg house costs (his: real broker costs on tick data)"
+ },
+ "verdict": "FAIL",
+ "verdict_inputs": {
+  "P_random_below_strategy_OOS": 0.9818,
+  "n_trades_OOS": 170,
+  "beats_buy_and_hold_OOS": false,
+  "beats_random_median_OOS": true
+ }
+}
