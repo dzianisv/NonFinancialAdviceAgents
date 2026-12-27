@@ -1,0 +1,41 @@
+H-119 — daily-range-breakout-dia
+Hypothesis (recorded before the run, 2026-12-26): the Instagram reel
+by @italian_founder (Giacomo Ghinelli, 2026-12-16,
+https://www.instagram.com/reel/DhArJgdox8I/) prints "Daily Range
+Breakout" on US30 — 09:00-09:30 record the high/low of the first
+half-hour; buy stop at the high, sell stop at the low, first fill
+cancels the other; exit at 21:00 — and claims win rate 61%, PF 1.52,
+profitable 9 of 11 years (his backtest 2016-2026, tick data, real
+broker costs).
+DATA CAP DECLARED BEFORE THE RUN: the rule needs intraday data; free
+yfinance DIA 1h bars cover only ~730 days (this run
+2024-01-30..2026-12-24), entirely inside the OOS era — no IS exists,
+the IS/OOS split cannot be run, hourly bars approximate the
+09:00-09:30 range with the first hourly bar (09:30-10:30 ET) and
+cannot resolve intrabar stop order. Verdict capped at INCONCLUSIVE-
+by-data before any number was seen. Claim reproduction on
+2016-2026: NOT REPRODUCIBLE (no free intraday data for 2016-2023).
+Operationalization: DIA 1h bars; OR = first session bar; stops from
+the second bar; both-trigger bars resolved toward the trigger closer
+to the open (18 such days); exit at last session bar close; costs
+5 bps/leg. Trials N=1.
+Benchmarks: buy-and-hold DIA same window + random control (random
+bar, random direction, exit at close; 5,000 draws).
+
+RUN: ~/.venv-stocks/bin/python test.py
+  (input: prices.csv — Yahoo 1h DIA 2024-01-30..2026-12-24,
+   5,049 session bars / 726 session days, fetched 2026-12-26)
+AUDIT: ~/.venv-stocks/bin/python audit.py -> AUDIT PASS (6/6 cells)
+
+OUTPUT (full JSON in results.json):
+  strategy (hourly approximation): total -37.46%, CAGR -14.95%,
+    maxDD -42.51%, n=694 trades (95.6% of days), median trade -0.08%,
+    win rate 39.9%, PF 0.70, alpha vs SPY -19.87%/yr, beta 0.005
+  buy-and-hold DIA same window: total +37.44%, maxDD -15.95%
+  random ctrl: median total -51.61% (p10 -58.58, p90 -43.49),
+    P(random < strategy) = 0.9838 (weak evidence — the control
+    itself bleeds two cost legs a day)
+VERDICT: INCONCLUSIVE — capped by data before the run (no IS,
+  hourly != tick, range definition approximated). The negative
+  numbers grade the approximation, not his tick strategy; his
+  claimed stats are NOT REPRODUCIBLE with available free data.
