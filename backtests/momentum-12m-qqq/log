@@ -1,0 +1,43 @@
+H-120 — momentum-12m-qqq
+Hypothesis (recorded before the run, 2026-12-26): the Instagram reel
+by @italian_founder (Giacomo Ghinelli, 2026-12-16,
+https://www.instagram.com/reel/DhArJgdox8I/) prints a complete rule —
+12-month momentum on the Nasdaq 100: first of the month, hold only if
+last month closed above the close 12 months earlier; no stop, no
+target — and claims win rate 61%, PF 1.64, profitable 8 of 11 years
+(his backtest 2016-2026, tick data, real broker costs). Test: does
+the rule beat buy-and-hold and a random matched-exposure control OOS,
+and do his claimed stats reproduce on his window?
+Operationalization (declared before the run): QQQ month-end closes;
+hold month m iff close(m-1) > close(m-13); 5 bps per switch charged
+in the first month of the new position; cash 0%. Trials N=1 (rule
+fully specified).
+Split declared before running: IS <2022, OOS >=2022 (headline).
+Benchmarks: buy-and-hold QQQ + random control (permuted OOS held
+months, same exposure, costs recomputed, 5,000 draws) + SPY for
+alpha/beta. Verdict rule: house mechanical rule.
+
+RUN: ~/.venv-stocks/bin/python test.py
+  (input: prices.csv — Yahoo adjclose QQQ + SPY 2004-01-02..2026-12-24,
+   5,782 rows, fetched 2026-12-26 via yfinance)
+AUDIT: ~/.venv-stocks/bin/python audit.py -> AUDIT PASS (5/5 cells)
+
+OUTPUT (key cells; full JSON in results.json):
+Claim reproduction, held months 2016-01..2026-09 (114 holding
+  months): win rate 65.8% (claimed 61), PF 2.27 (claimed 1.64),
+  profitable years 8 of 11 (claimed 8 of 11 — exact match)
+OOS 2022-01..2026-12:
+  strategy: total +69.84%, CAGR 11.38%, maxDD -13.65%, exposure
+    80.0% (48/60 months), episodes n=1, switches 3, holding-month
+    win rate 60.4%, PF 1.76, alpha +1.75%/yr, beta 0.883
+  buy-and-hold: total +76.40%, CAGR 12.24%, maxDD -26.11%
+  random ctrl: median total +56.17% (p10 +22.65, p90 +98.91),
+    P(random < strategy) = 0.6752
+  2x costs: OOS total +69.67% (costs immaterial — 17 switches/22y)
+Full: strategy +1,460.04% (CAGR 13.41, maxDD -21.91, alpha +4.24,
+  beta 0.709) vs buy-and-hold +2,045.03% (CAGR 15.07, maxDD -49.74)
+VERDICT: FAIL — loses to buy-and-hold OOS (+69.84 < +76.40) under
+  the house mechanical rule. Drawdown roughly halved (-13.65 vs
+  -26.11) at ~0.9 pp/yr CAGR cost; P = 0.6752 and OOS episodes n=1
+  cap the evidence at INCONCLUSIVE-grade even for the insurance
+  reading.
