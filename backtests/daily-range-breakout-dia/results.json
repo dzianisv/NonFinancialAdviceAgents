@@ -1,0 +1,49 @@
+{
+ "hypothesis": "H-119",
+ "claim": "Daily Range Breakout, US30: OR 09:00-09:30, stop entries both sides, exit 21:00 (reel @italian_founder 2026-12-16)",
+ "claimed_stats": {
+  "win_rate_pct": 61,
+  "profit_factor": 1.52,
+  "profitable_years": "9 of 11",
+  "window": "2016-2026 tick, real costs"
+ },
+ "claim_reproduction": "NOT REPRODUCIBLE - no free intraday data for 2016-2023; his window cannot be rebuilt",
+ "asset": "DIA 1h bars (approximation - see readme data limits)",
+ "cost_bps_per_leg": 5,
+ "trials_N": 1,
+ "data": {
+  "start": "2024-01-30",
+  "end": "2026-12-24",
+  "session_days": 726,
+  "bars": 5049,
+  "source": "Yahoo 1h via yfinance (max ~730d)"
+ },
+ "strategy": {
+  "n_trades": 694,
+  "days_traded_pct": 95.6,
+  "ambiguous_both_trigger_days": 18,
+  "total_ret_pct": -37.46,
+  "cagr_pct": -14.95,
+  "maxdd_pct": -42.51,
+  "median_trade_ret_pct": -0.08,
+  "win_rate_pct": 39.9,
+  "profit_factor": 0.7
+ },
+ "buy_and_hold_DIA_same_window": {
+  "total_ret_pct": 37.44,
+  "maxdd_pct": -15.95
+ },
+ "random_control": {
+  "n_perm": 5000,
+  "median_total_ret_pct": -51.61,
+  "p10_total_ret_pct": -58.58,
+  "p90_total_ret_pct": -43.49,
+  "P_random_below_strategy": 0.9838
+ },
+ "alpha_beta_vs_SPY": {
+  "alpha_pct_yr": -19.87,
+  "beta": 0.005
+ },
+ "verdict": "INCONCLUSIVE",
+ "verdict_reason": "Capped by data before the run: window 2024-01-30..2026-12-24 lies entirely inside the OOS era (no IS exists), hourly bars approximate the 30-minute opening range and cannot resolve intrabar stop order. Mechanical numbers reported, no PASS/FAIL forced."
+}
