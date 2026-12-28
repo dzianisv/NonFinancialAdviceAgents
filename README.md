@@ -802,6 +802,7 @@ fetches, normalizes, and dedupes the financial-news pipeline. Remaining standalo
 | `risk-management` | Risk management and position sizing |
 | `tax-loss-harvesting` | Tax-loss harvesting |
 | `tax-check` | Tax document completeness, IRS Wage & Income Transcript reconciliation, and quarterly estimated-tax safe-harbor checks (works without broker/IRS logins) — see `.agents/skills/tax-check/README.md` |
+| `tax-audit` | Pre-delivery gates for any tax verdict or drafted 1040/1040-X: full account-completeness and ownership inventory, line-by-line PDF audit (Form 8606 line 7 vs line 8 backdoor-Roth check), Form 2210 safe-harbor precision, no invented UI paths |
 | `tradfi-portfolio-manager` | TradFi portfolio manager skill |
 | `trend-following` | Trend-following strategy |
 
