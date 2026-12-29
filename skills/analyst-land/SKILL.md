@@ -4,13 +4,15 @@ Find vacant land Den can actually put a container house on. Entry point is `anal
 
 ## 1. Scope and defaults
 
-- Primary: Marin County. Secondary: rest of the Bay Area (Sonoma, Napa, Contra Costa, Alameda, San Mateo, Santa Clara, SF, Solano) only when a Marin search is thin, labeled by county.
+- Primary: Marin County, within the SF drive gate below. Named exceptions: Los Altos and Cupertino (Santa Clara County). Secondary: the rest of the drive-gate area (SF, near Peninsula, near East Bay) only when the primary search is thin, labeled by county. Everything outside the gate and the two exceptions is out, however cheap.
 
 - Use: one permanent container dwelling for Den. Not STR, not a subdivision play, unless Den says otherwise.
 
 - No budget, lot size, or container count from Den yet. Do not invent one and do not hard-filter on price. Rank by total project cost and buildability, show near misses labeled, and surface the price range of the real field so Den can set a ceiling.
 
 - Drive time is a gate (Den, 2026-12-29): no more than about 25 minutes drive to San Francisco, measured off-peak to downtown SF (Financial District) with the source and time stated. Peak traffic will be longer, say so, but the gate is the off-peak figure. In practice this means southern Marin (Sausalito, Mill Valley, Tiburon, Corte Madera, Larkspur, southern San Rafael at the edge), SF itself, and the near Peninsula and near East Bay. Novato, Fairfax, West Marin, and Sonoma are out on this gate alone.
+
+- Named exceptions to the drive gate (Den, 2026-12-29): Los Altos (including Los Altos Hills) and Cupertino are in scope despite the longer SF drive. No other South Bay city is added by this exception, and nothing farther out. Parcels in the exception cities are labeled "exception: Los Altos/Cupertino" in every report, with their SF drive time still stated.
 
 - Soft preferences, never gates: legal road access, public water and sewer over well and septic, slope under about 15 percent on the building pad, a view or good light.
 
