@@ -17,7 +17,7 @@ This file is a source of data, scripts and questions, not a rulebook to obey lin
 
 **Before the words "story broken" or "sell" appear, answer these in writing. If any answer is missing, the call is "not proven", not "sell".**
 
-1. **Whose story?** Ask or look up why the owner holds it. If no reason is on record, say so. Do not write a thesis for them and then declare it broken.
+1. **Whose story?** Read the owner's recorded reason first, such as the "Why bought?" column of their holdings sheet. Do not ask them for it. If nothing is recorded, say so and judge the business on its own. Never write a thesis for them and then declare it broken. Every question in this list is the analyst's to research, not the owner's to answer.
 2. **Which category?** One of the six, from the company's own numbers.
 3. **Did that category's own sell event happen?** Quote the filing and its date.
    - Slow grower: dividend cut, or not covered by earnings and cash.
