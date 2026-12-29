@@ -72,6 +72,15 @@ Full display/color rules: `stocks-report` skill, "Credit spread — how
 wide, in %". Widening is economy-red and entry-green — two meanings;
 never color the regime word green alone.
 
+**Reporting rule — no bare buy/deploy print.** Every printed deployment
+verdict, tranche ticket, plan summary or dip-credit line carries on the
+same print: (1) the credit-regime line above (HY OAS level, 21-trading-day
+change, WIDENING/NARROWING) — the one-pager header-dedupe does not exempt
+a standalone ticket or alert; and (2) for lump/index-cash deployment, the
+Weinstein state — index vs its 30-week MA and whether that MA is rising
+(the T-bills-until-above-a-rising-MA route, Scope boundary). A print
+missing either context is a reporting defect, not a deployment signal.
+
 ## Deployment tables
 
 ### Widening → hybrid 50/25/25 (deploy fast, fear = forced sellers)

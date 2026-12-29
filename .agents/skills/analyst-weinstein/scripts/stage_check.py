@@ -8,7 +8,7 @@ Usage:
 
 Data: yfinance daily, split/dividend adjusted. Weekly bars are Friday
 closes (W-FRI resample). Canonical invocation:
-    /home/hatch/workspace/.stocks-venv/bin/python /home/hatch/workspace/repos/skills/skills/analyst-weinstein/scripts/stage_check.py NVDA GOOG
+    /home/hatch/workspace/.stocks-venv/bin/python .agents/skills/analyst-weinstein/scripts/stage_check.py NVDA GOOG
 
 Market layer: the index (default SPY) is always checked first — Weinstein
 reads the forest before the trees.

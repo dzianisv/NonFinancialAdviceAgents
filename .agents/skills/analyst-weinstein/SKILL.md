@@ -2,7 +2,7 @@
 
 > Governing skill: [`financial-advisor`](https://github.com/dzianisv/NonFinancialAdviceAgents/tree/main/.agents/skills/financial-advisor/SKILL.md) is the entry point for any investing advice. Its proof gate governs this skill's output — every suggestion carries a book citation (title + author) or a backtest we ran (suite + head + OOS + n), checked against `backtests/hypotheses.md`; FAIL rows are banned advice, UNTESTED is watch-only.
 
-This repo copy IS the canonical skill (dzianisv/skills, `skills/analyst-weinstein/`). It is self-contained: the framework and all stage criteria live in `references/weinstein-framework.md`, the computation in `scripts/stage_check.py`. The slim copy in the workspace custom-skills folder points here and must never contradict this one.
+This repo copy IS the canonical skill (dzianisv/NonFinancialAdviceAgents, `.agents/skills/analyst-weinstein/`). It is self-contained: the framework and all stage criteria live in `references/weinstein-framework.md`, the computation in `scripts/stage_check.py`. The slim copy in the workspace custom-skills folder points here and must never contradict this one.
 
 ## When to use it
 
@@ -34,7 +34,7 @@ This layer judges **TIMING only — it never overrides a fundamentals verdict, i
 ## Computation
 
 ```bash
-/home/hatch/workspace/.stocks-venv/bin/python /home/hatch/workspace/repos/skills/skills/analyst-weinstein/scripts/stage_check.py NVDA GOOG
+/home/hatch/workspace/.stocks-venv/bin/python .agents/skills/analyst-weinstein/scripts/stage_check.py NVDA GOOG
 ```
 
 Prints, per ticker plus the index (SPY) first: last weekly close, 30-week MA, price vs MA %, MA slope over 10 weeks, up/down-week volume averages (12w), RS vs the index (26-week change + position vs its 52-week average), overhead resistance (distance from the 52-week high), and the mechanical stage call per the framework's operational definitions. Definitions are fixed in the framework file so every run — script or hand call — is identical.
@@ -70,6 +70,7 @@ When the user asks why something fell — or a stage call shows a sharp drop —
 11. **Chart labels sit on the levels, never in a legend.** `btc_cost_basis_chart.py` has no legend: each line is labeled directly on the chart, in its own color, with a white backing so the price line doesn't strike through the text. Placement: STH left, above its line; realized left, above its line; LTH left, below its line; 30-week MA right, below its line (STH and the MA sit ~$800 apart, so they go on opposite edges); current price next to its dot, "BTC, дневные закрытия" under it. Every number on the chart is sourced: price and the 30-week MA are computed live from Yahoo Finance closes; the three cost-basis levels are dated Glassnode snapshots (see the script's docstring for the per-value source) and must be refreshed before running.
 12. **Drops and dips get diagnosed, not just labeled.** Run the "Diagnosing a drop or dip" checklist (Fear & Greed first) before answering why something fell; separate the day's trigger from the multi-week trend.
 13. **Strong hands are read on-chain, never off price indicators.** MACD, RSI and the volume profile cannot detect strong-hand buying — they are price-derived. The checklist (LTH supply delta, exchange flows, 1,000+ BTC wallets, Coinbase premium, CME COT) and the sustained-premium rule live in `references/weinstein-framework.md` ("Strong hands"). The hourly monitor lives in the crypto-alert-uptrend skill (`scripts/watch.py`) — premium > 0 on 3 consecutive hourly samples is the alert, and a Binance taker-buy volume spike (> 2× the 24h mean with an up close) is the volume alert; a single positive tick is noise. The script sends the Telegram alert itself.
+14. **Market context leads every stage report.** Every stage report, alert or stage-change list produced under this skill opens with the market index (SPY) stage. A stage-2 entry reported while the market is not itself in stage 2 is labeled "not a Weinstein buy setup — market layer fails"; a stage-2 entry is presented as a buy setup only when the market and the stock's group are also stage 2. A bare stage-2 entry with no market context reads as a buy signal and is a reporting defect. (2026-12-26: the stage watch reported VTV and XLE entering stage 2 while SPY sat in late stage 3 transitioning to 4 — under the workflow's own layer rule that is not a buy setup, and the report never said so.)
 
 ## Local run notes (merged Dec 16, 2026 reconciliation)
 

@@ -442,7 +442,7 @@ To install skills onto another runtime (openclaw, hermes, Cursor):
 
 #### Stock skills map
 
-Stock questions route through `analyst-stocks` (Cases A–E), which sends each job to the specialist that owns it and hands every buy / sell back to `financial-advisor`'s proof gate. Lynch work lives in one canonical skill, `analyst-peter-lynch` (dzianisv/skills, with `scripts/lynch_metrics.py`).
+Stock questions route through `analyst-stocks` (Cases A–E), which sends each job to the specialist that owns it and hands every buy / sell back to `financial-advisor`'s proof gate. Lynch work lives in one canonical skill, `analyst-peter-lynch` (this repo, `.agents/skills/analyst-peter-lynch/`, with `scripts/lynch_metrics.py`).
 
 ```mermaid
 graph TD
