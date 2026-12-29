@@ -63,7 +63,23 @@ A lot failing any gate is out, with the gate named. Do not score it, do not soft
 
 - Every factual statement in a report carries its source link, copied verbatim from a tool result. No link means the figure is labeled unverified. This is the `analyst-housing` evidence rule, no exceptions.
 
-## 4. Container house legality — the build path
+## 4. Law first — read the governing texts, then analyze what can be built there
+
+- Work from primary law, not listing copy, blogs, or agent summaries. The desk reference for the framework is Curtin's California Land Use and Planning Law by Cecily Talbert Barclay and Matthew S. Gray (Solano Press, latest edition, cited by the California Supreme Court). Use it to find the governing statute and local code section, then read that section itself. The book never overrides the code text. Companion reference: Guide to California Planning by William Fulton and Paul Shigley (Solano Press).
+
+- The hierarchy for every parcel, in order: state statute, the county or city general plan, the local zoning and development code, overlays and community plans, then recorded documents on the parcel itself (easements, CC and Rs, prior permits and conditions).
+
+- State law that decides most land questions here: the Subdivision Map Act (Government Code 66410 and following) for legal lot status, with a Certificate of Compliance under Government Code 66499.35 as the formal proof, and 66499.34 barring permits on an illegally created lot. The Planning and Zoning Law (Government Code 65000 and following) for general plan consistency. The Permit Streamlining Act for timelines. CEQA for environmental review, with the Class 3 and Class 32 exemptions checked for a single small house. The Coastal Act and the certified Local Coastal Program for coastal parcels.
+
+- Local code by jurisdiction: unincorporated Marin is Marin County Code Title 22 (Development Code) plus the Countywide Plan and any community plan. San Francisco is the SF Planning Code, Article 2 zoning control tables (sections 209.1 to 209.4 for residential districts), read through the SF Property Information Map for the exact parcel. Every incorporated Marin city has its own municipal code and zoning map. Never apply one jurisdiction's rules to another's parcel.
+
+- For each candidate, write the what-can-be-built analysis from the code, not from the listing: permitted use in the district table (permitted, conditional, or barred), units allowed, minimum lot size and whether this parcel meets it, height, setbacks and rear yard, floor area ratio and lot coverage, open space, parking, design review or discretionary review triggers, and any stream, ridge, scenic, or historic overlay that shrinks the buildable envelope. State the resulting buildable envelope in plain numbers: footprint, height, and unit size that clearly fit.
+
+- Check state overrides that can expand what a parcel allows beyond the local table: ADU and JADU law (Government Code 66310 and following), SB 9 lot splits and two-unit development, SB 684 and SB 1123 ministerial small-lot subdivision and housing on vacant single-family parcels, and density bonus law where relevant. An override is claimed only with its eligibility conditions checked for this parcel, including hazard, historic, and tenant exclusions.
+
+- A legal conclusion a report depends on (legal lot, a use is permitted, an override applies) is stated as verified only when it traces to the code section or a written agency determination. Everything else is labeled unverified. On a finalist, a California land use attorney or the permitting agency in writing closes the question. Muse's analysis is screening, not legal advice, and the report says so on any finalist.
+
+## 5. Container house legality — the build path
 
 - A container used as a dwelling is a building, not a vehicle or storage. California has a container specific section: Section 3114 in the 2025 California Building Code, Section 3115 in the 2022 edition. It layers on top of the normal residential code, it does not replace it.
 
@@ -79,7 +95,7 @@ A lot failing any gate is out, with the gate named. Do not score it, do not soft
 
 - Get the classification in writing from the permitting authority for a finalist parcel before any offer: permanent dwelling, what design review applies, and whether a container or factory built form changes anything. Listing agent assurances are not this.
 
-## 5. Price and total project cost
+## 6. Price and total project cost
 
 - Price the land against sold land comps only: same area, last 12 to 24 months for land, price per acre and price per buildable lot, recomputed. Asking prices of other listings are context, never the verdict.
 
@@ -89,7 +105,7 @@ A lot failing any gate is out, with the gate named. Do not score it, do not soft
 
 - Cheap land with expensive site work is expensive land. Rank the table by total project cost, and state the land share of it per row.
 
-## 6. Reporting
+## 7. Reporting
 
 - One table only, every candidate in it, failures as one line under it naming the gate.
 
@@ -103,7 +119,7 @@ A lot failing any gate is out, with the gate named. Do not score it, do not soft
 
 - No outreach, no offer, and no deposit without Den. Research, verification, and the table are delegated. A seller or agent reply is reported the same day.
 
-## 7. Watch jobs
+## 8. Watch jobs
 
 - One memory file per watch, in its goal workspace at `~/workspace/goals/<goal-slug>/hidden_files/memory.md`, holding seen APNs, rejected parcels with the gate that killed them, and contacted sellers. Never re-report or recontact a seen parcel.
 
