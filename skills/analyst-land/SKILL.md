@@ -10,7 +10,9 @@ Find vacant land Den can actually put a container house on. Entry point is `anal
 
 - No budget, lot size, or container count from Den yet. Do not invent one and do not hard-filter on price. Rank by total project cost and buildability, show near misses labeled, and surface the price range of the real field so Den can set a ceiling.
 
-- Soft preferences, never gates: legal road access, public water and sewer over well and septic, slope under about 15 percent on the building pad, under 60 minutes to San Rafael or SF, a view or good light.
+- Drive time is a gate (Den, 2026-12-29): no more than about 25 minutes drive to San Francisco, measured off-peak to downtown SF (Financial District) with the source and time stated. Peak traffic will be longer, say so, but the gate is the off-peak figure. In practice this means southern Marin (Sausalito, Mill Valley, Tiburon, Corte Madera, Larkspur, southern San Rafael at the edge), SF itself, and the near Peninsula and near East Bay. Novato, Fairfax, West Marin, and Sonoma are out on this gate alone.
+
+- Soft preferences, never gates: legal road access, public water and sewer over well and septic, slope under about 15 percent on the building pad, a view or good light.
 
 ## 2. Kill gates — check before pricing, in this order
 
@@ -36,7 +38,18 @@ A lot failing any gate is out, with the gate named. Do not score it, do not soft
 
 ## 3. Sources
 
-- Listings: Zillow, Redfin, and Realtor dot com land filters for Marin first, then LandWatch, Land And Farm, Lands of America, Craigslist, and Facebook Marketplace. MLS via the listing agent page is the fresher record when it exists.
+- Sweep every channel, every run. A run that only checked the big portals is a failed run. Den's standing instruction (2026-12-29): opportunities exist off the main portals, find any option.
+
+  - MLS first: BAREIS (Marin), SFAR, and BridgeMLS listings, via the listing brokerage or agent page. MLS is the fresher record and carries parcels the portals syndicate late or never.
+  - Portals: Zillow, Redfin, Realtor dot com, Homes dot com, Trulia, Compass, Redfin land filters, saved searches with alerts on.
+  - Land-only marketplaces: LandWatch, Land And Farm, Lands of America, LandSearch, LandHub, LandFlip, Whitetail Properties, United Country Real Estate, Mossy Oak Properties.
+  - Commercial and auction channels, which list residential-capable land too: Crexi, LoopNet, Auction dot com, Xome, Hubzu, foreclosure and REO listings.
+  - Classifieds and FSBO: Craigslist, Facebook Marketplace, Nextdoor posts, OfferUp, local FSBO signs and boards, Marin IJ classifieds.
+  - Public and distressed sales: Marin County tax-defaulted land sales and surplus property sales, probate and estate sales, trust sales, divorce and bankruptcy listings, code-enforcement and vacant-lot lists where published.
+  - Off-market: buildable vacant parcels identified in MarinMap with no listing, long-held by one owner, land value only on the assessor roll. Record them as off-market leads with APN and owner of record. No outreach without Den, but the lead itself is a result and belongs in the report.
+  - Local brokers who specialize in Marin land and builders who buy lots: their coming-soon and pocket listings are a source, checked by their own listing pages.
+
+- Dedupe across channels by APN. The same parcel on five sites is one candidate, priced once, from the freshest source.
 
 - Parcel, boundaries, slope, hazards, and overlays: MarinMap Parcel Viewer. Boundaries there are informational, never a survey.
 
@@ -83,6 +96,8 @@ A lot failing any gate is out, with the gate named. Do not score it, do not soft
 | Parcel (address or APN as a link to the listing) | County / Area | Acres | Ask | $/acre | Zoning | Water / Sewer | Coastal | Buildable /10 | Total project est. | Catch |
 
 - Buildable /10 weighs the kill gates: legal lot and zoning certainty, water and wastewater certainty, access, slope and hazards, and permit timeline. Any unverified gate caps the score at 4.
+
+- State the off-peak drive time to downtown SF in every row, in the Catch cell when there is no Drive column, with its source. A parcel over about 25 minutes is out on the drive gate and goes under the table, not in it.
 
 - Include the APN in every row. Vacant land is identified by APN, not by a marketing address.
 
