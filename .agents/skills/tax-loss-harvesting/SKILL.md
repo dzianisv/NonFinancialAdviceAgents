@@ -1,6 +1,6 @@
 ---
 name: tax-loss-harvesting
-description: Practical playbook for tax-loss harvesting (TLH) with US broad-market index ETFs — selling positions at a loss to offset capital gains and up to $3,000/year of ordinary income, while staying invested via a "partner" ETF that tracks the same market without triggering wash sale rules. Use this whenever the user mentions tax-loss harvesting, TLH, wash sales, harvesting losses, swapping VOO for IVV or SPLG, offsetting capital gains, carrying forward losses, the $3K ordinary income deduction, or asks what to do with a position that's underwater in a taxable account. Trigger even when the user only describes the situation ("my VOO is down 18% and I have gains elsewhere this year, can I do something?") without using the term TLH. Always note this is general tax information, not personalized tax advice — a CPA should review before execution at meaningful dollar amounts.
+description: Practical playbook for tax-loss harvesting (TLH) in US taxable accounts — selling stocks, ETFs or crypto at a loss to offset capital gains and up to $3,000/year of ordinary income, while managing wash-sale risk. Covers lot selection, IRA and cross-account wash sales, replacement choices (different index provider, single-stock sell-and-rebuy, crypto), this year's tax cut versus the lasting gain, underpayment-penalty targets, and state rules. Use this whenever the user mentions tax-loss harvesting, TLH, wash sales, harvesting losses, offsetting capital gains, carrying forward losses, the $3K deduction, or asks what to do with an underwater taxable position. Trigger even when the user only describes the situation ("my fund is down and I have gains this year, can I do something?"). General tax information, not personalized tax advice.
 license: MIT
 compatibility: opencode
 metadata:
@@ -9,196 +9,103 @@ metadata:
   jurisdiction: us-federal
 ---
 
-# Tax-Loss Harvesting (TLH) for Broad-Market Index ETFs
+# Tax-Loss Harvesting (TLH)
 
-A practical playbook for harvesting capital losses on US broad-market index ETF positions (VOO, IVV, SPLG/SPYM, VTI, SPY, etc.) without losing market exposure, while staying compliant with the IRS wash sale rule.
+Selling a taxable position at a loss to realize that loss for tax purposes, usually while staying invested. General tax information, not personalized advice; suggest a CPA review before filing when the amounts are meaningful.
 
-## Mandatory framing
+TLH only works in **taxable** accounts. Losses inside IRAs, 401(k)s and HSAs are not deductible.
 
-Always remind the user of the following:
+## 1. What a harvested loss is worth
 
-- This is **general tax information**, not personalized tax advice. The user should consult a CPA before executing TLH at meaningful dollar amounts (>$10K of harvested loss).
-- TLH only matters in **taxable brokerage accounts**. Inside IRAs, 401(k)s, HSAs, and other tax-advantaged accounts, losses are not harvestable and gains are not currently taxable.
-- The "substantially identical" question for ETF-to-ETF swaps of the same index is the **consensus interpretation among tax practitioners but has never been explicitly ruled on by the IRS**. Conservative CPAs may recommend swapping to a different index.
-- TLH is a tax-deferral strategy, not a tax-elimination strategy. The harvested loss reduces your cost basis in the new position, so future gains will be larger.
+**How losses are used** ([IRC 1211(b)](https://www.law.cornell.edu/uscode/text/26/1211), [IRC 1212(b)](https://www.law.cornell.edu/uscode/text/26/1212), [Pub 550](https://www.irs.gov/publications/p550)):
+1. Short-term losses first net against short-term gains; long-term losses first net against long-term gains. A net loss of one type then offsets a net gain of the other.
+2. Net loss beyond gains deducts up to **$3,000** of ordinary income a year ($1,500 married filing separately). This is a deduction, not $3,000 of tax saved.
+3. The rest carries forward indefinitely and keeps its short- or long-term character.
 
-## What TLH is and why it works
+**Rates that set the value:**
+- Short-term gains and ordinary income: the ordinary rate.
+- Long-term gains and qualified dividends: 0%, 15% or 20%. The 0% band for 2026 ends at $49,450 taxable income for single filers ($98,900 joint); for 2027, $51,050 ($102,100 joint) ([Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), [IRB 2026-48](https://www.irs.gov/pub/irs-irbs/irb26-48.pdf)). Check the year's revenue procedure before quoting a threshold.
+- **3.8% net investment income tax** on top, when modified AGI is over $200,000 single / $250,000 joint ([IRC 1411](https://www.law.cornell.edu/uscode/text/26/1411)). A loss that offsets gains can save this too.
+- State tax (section 8).
 
-TLH means selling a security at a loss to realize a capital loss for tax purposes. Realized losses can:
+**This year's cut vs the lasting gain.** Report both:
+- *This year's cut*: the tax reduction on this year's return.
+- *Lasting gain*: usually smaller. The replacement starts with a lower cost basis, so the saved tax comes back when it is sold. What remains is the rate difference (for example, a loss that offset short-term gains or ordinary income now, repaid later at long-term rates), the time value of the deferral, and any loss that is never repaid (replacement held until death and stepped up, given to charity, or proceeds kept in cash or spent). If the replacement is sold within a year at a gain, that gain is short-term.
 
-1. **Offset realized capital gains** dollar-for-dollar (short-term gains first, then long-term).
-2. **Offset up to $3,000/year of ordinary income** if losses exceed gains.
-3. **Carry forward indefinitely** into future tax years if not fully used.
+A loss harvested in a low-income year, or against gains that would be taxed at 0%, is worth little.
 
-For a high earner in a 37% federal + state bracket, harvesting a $50K loss against a $50K short-term gain can be worth ~$20K in real tax savings. The dollar value scales with the loss size and the user's marginal rate.
+## 2. The wash sale rule
 
-The catch: the user usually wants to *stay invested* in the same market. Selling VOO at a loss and sitting in cash means missing the rebound. The solution is to swap into a "partner" ETF — one that tracks essentially the same exposure but isn't legally "substantially identical."
+A loss on **stock or securities** is disallowed if, within 30 days before or after the sale, the taxpayer buys, or contracts or options to buy, **substantially identical** stock or securities ([IRC 1091(a)](https://www.law.cornell.edu/uscode/text/26/1091)). The window is 61 days ([Treas. Reg. 1.1091-1(a)](https://www.law.cornell.edu/cfr/text/26/1.1091-1)). Rebuying is safe starting on day 31.
 
-## The wash sale rule (IRS Section 1091)
+- **Taxable-account replacement:** the disallowed loss is added to the replacement's basis, so it is deferred ([1091(d)](https://www.law.cornell.edu/uscode/text/26/1091)).
+- **IRA or Roth IRA replacement:** the loss is disallowed and the IRA's basis is **not** increased, so it is **lost permanently** ([Rev. Rul. 2008-5](https://www.irs.gov/pub/irs-drop/rr-08-05.pdf); [Pub 550](https://www.irs.gov/publications/p550)). The ruling covers IRAs only; treat 401(k) and HSA purchases as a risk, not as settled.
+- **The broker may not report it.** Form 1099-B shows a wash sale only when the replacement has the same CUSIP and was bought in the same account. A loss is still nondeductible if unreported; enter code W and the disallowed amount on [Form 8949](https://www.irs.gov/instructions/i8949) yourself ([Pub 550](https://www.irs.gov/publications/p550)).
+- **Counts as a purchase:** dividend reinvestment, recurring and automatic buys, employer-plan purchases, option exercises, and a spouse's or controlled corporation's purchase ([Pub 550](https://www.irs.gov/publications/p550)). Only acquisitions trigger it; an earlier sale does not.
+- **Partial wash sales:** replacement shares are matched to sold shares in the order acquired; losses are applied in the order sold, or oldest-acquired first if same-day order is unknown ([Reg. 1.1091-1(b)–(c)](https://www.law.cornell.edu/cfr/text/26/1.1091-1)).
+- **Recent lots:** shares of the same security bought in the prior 30 days and still held can wash the loss on older lots sold. Selling those recent lots in the same harvest removes them as replacements, as long as nothing substantially identical is bought in the 30 days after. Include recent lots that show a small gain if that keeps the order simple.
 
-You cannot claim a capital loss if you buy a **substantially identical** security within the **30 days before or after** the sale. The disallowed loss gets added to the cost basis of the replacement shares (so it's not permanently lost — just deferred).
+## 3. Choosing what to sell and which lots
 
-Key facts most users get wrong:
-- **The 30-day window is symmetric** — 30 days before AND 30 days after the sale. So 61 days total around the harvest date.
-- **The rule applies across all the user's accounts**, including their spouse's and their IRAs. Buying VOO in an IRA within 30 days of selling VOO at a loss in a taxable account triggers a wash sale.
-- **Only purchases/acquisitions trigger a wash sale — never a prior sale.** Under Section 1091, selling the same security earlier (e.g., trimming a lot two weeks ago) does **not** trigger a wash sale on a later loss sale. Only buying, DRIP reinvesting, exercising options, or acquiring shares inside the ±30-day window does.
-- **Reinvested dividends count as purchases — check both ex-date and payment date.** A distribution paid within 30 days of a loss sale triggers a partial wash sale if DRIP is active on payment date. Verify DRIP status separately in **every** broker holding that ticker before selling.
-- **Buying the partner ETF is not a wash sale** if the two ETFs are not substantially identical (see below).
+- **Lot selection.** Without identification, the earliest lot is treated as sold ([Treas. Reg. 1.1012-1(c)](https://www.law.cornell.edu/cfr/text/26/1.1012-1); [Pub 550](https://www.irs.gov/publications/p550)), and brokers default to their own method, often FIFO. Pick the specific lots with the largest loss per share (highest cost) in the broker's lot-selection tool **before** the sale; identification must be made by settlement. Selling all shares makes lot choice irrelevant.
+- **Least dollars sold.** Rank candidates by loss per $1 of sale proceeds. Harvest the highest first, as long as the position is one the owner would otherwise sell or can replace closely. Show, for each plan, dollars sold, loss realized, and shares left.
+- **Size to a target.** Compute the loss that offsets this year's gains plus $3,000, and any smaller loss that meets an underpayment-penalty target (section 7). Don't harvest far beyond what is useful unless carryforward has clear value.
+- **Story first.** A tax sale of a stock the owner wants to keep is fine if it is rebought or replaced; don't turn a tax decision into a sell call on the business.
 
-## Partner ETF strategy
+## 4. Replacements
 
-The standard approach: hold one S&P 500 ETF as your primary position, and use a different S&P 500 ETF from another issuer as your TLH partner.
+**Funds.** "Substantially identical" depends on all facts and circumstances ([Pub 550](https://www.irs.gov/publications/p550)). The IRS has **not ruled** on whether two ETFs or funds tracking the same index are substantially identical, including pairs from different issuers (for example two S&P 500 funds). Don't present same-index swaps as safe or as consensus. **Prefer a fund from a different index provider that tracks a different index** with similar exposure (for example S&P 500 to a total-market index, or one international index family to another). Compare expense ratio, holdings overlap, and tracking difference.
 
-### Recommended pairs for the S&P 500
-| Primary | Partner option A | Partner option B |
-|---|---|---|
-| VOO (Vanguard) | IVV (iShares/BlackRock) | SPLG/SPYM (State Street) |
-| IVV (iShares) | VOO (Vanguard) | SPLG/SPYM (State Street) |
-| SPLG/SPYM (State Street) | VOO (Vanguard) | IVV (iShares) |
+**Single stocks.** Shares of different companies are ordinarily not substantially identical ([Pub 550](https://www.irs.gov/publications/p550)). Two choices:
+- Swap into a similar company or a sector fund, and stay invested.
+- **Sell and rebuy the same stock on day 31.** Before recommending it, check the calendar for the 31 days: earnings, ex-dividend dates, investor days, index changes, court or regulatory dates, and known product or management events. Estimate the typical move over that span and compare it with the tax saved. Being out of the market is the cost.
 
-All three track the S&P 500 with expense ratios of 0.02-0.03% and have essentially identical performance.
+**Crypto.** Digital assets are property, not currency ([Pub 550](https://www.irs.gov/publications/p550)), and §1091 covers only "stock or securities" ([statute](https://www.law.cornell.edu/uscode/text/26/1091)), so the wash sale rule does not currently apply to directly held crypto. Pending bills would change this; check their status each time:
+- [H.R. 10357](https://www.congress.gov/bill/119th-congress/house-bill/10357), Digital Asset Tax Certainty Act: would apply wash sale rules to traded digital assets for dispositions after Sept 14, 2026. As of Dec 29, 2026, ordered reported by House Ways and Means on Sept 16, 2026; not passed by the House.
+- [S. 5616](https://www.congress.gov/bill/119th-congress/senate-bill/5616), ADAPT Act: Senate companion that also includes wash sale rules. As of Dec 29, 2026, referred to Senate Finance on Sept 30, 2026.
+- The 119th Congress ends Jan 3, 2027; unpassed bills expire then and would need reintroduction.
 
-### Why these are (probably) not "substantially identical"
-- Different issuers, different fund structures, different share lots.
-- The tax community's consensus view: same-index ETFs from different issuers are not substantially identical.
-- **Caveat:** the IRS has never explicitly ruled on this. A very conservative CPA might recommend a different-index partner.
+Shares of a crypto ETF or trust are generally treated as securities, so assume §1091 applies to a loss on the fund itself. Whether a coin and a fund holding that coin are substantially identical has not been ruled on.
 
-### More conservative alternative: different index
-If the user (or their CPA) wants extra safety, swap to a fund tracking a different but highly correlated index:
-- **VTI** (Vanguard Total Stock Market) — tracks CRSP US Total Market Index. ~85% overlap with S&P 500 but adds mid/small-caps.
-- **SCHB** (Schwab US Broad Market) — similar total-market exposure.
-- **ITOT** (iShares Core S&P Total US Stock Market) — total market index.
+**Stand-in cost.** For each candidate stand-in, compare the round-trip cost (spread or trading fee in and out, plus expense ratio for the holding period), custody, and how closely it tracks the sold position. Direct crypto trading fees can be many times a fund's spread for a one-month hold. Include the tracking gap as a risk, not just a cost.
 
-These are unambiguously not substantially identical to an S&P 500 fund.
+## 5. Before selling: cross-account checks
 
-### Total US market primary positions
-| Primary | Partner option A | Partner option B |
-|---|---|---|
-| VTI | ITOT | SCHB |
-| ITOT | VTI | SCHB |
+Pull the data from the brokerages; don't ask the user for what the accounts show.
 
-### Sector / thematic ETF swaps (extra checks)
-Broad-market pairs (`VOO`/`IVV`, `VXUS`/`IXUS`) are easy to compare. For narrow sector or thematic ETFs:
-1. **Compare expense ratios** and translate the gap into annual dollars on the swap size (e.g., +0.02% on $30K ≈ $6/yr).
-2. **Pull top-holdings overlap % from issuer files** — different indexes can still share 50%+ of top weights (miners, trusts, single commodities). Flag heavy overlap for a CPA/tax preparer to evaluate wash-sale risk before executing.
+1. List every account that could buy the same security: all taxable brokerages, IRAs, Roth IRAs, 401(k) and employer plans, HSAs, robo-advisors, DRIPs, and a spouse's accounts.
+2. Find purchases of the same or substantially identical security in the 30 days before, and anything scheduled in the 30 days after.
+3. **Cancel open sell orders** (limit or stop) on the position, which could fill at an unwanted price or sell lots you meant to keep. **Pause recurring buys** and **turn off dividend reinvestment** for the security in every account, including retirement accounts.
+4. Note ex-dividend dates in the window: a reinvested dividend is a purchase.
+5. **Qualified-dividend holding period:** shares must be held more than 60 days in the 121-day period around the ex-dividend date for the dividend to be qualified ([Pub 550](https://www.irs.gov/publications/p550)). Selling recently bought shares can turn their dividends into ordinary income; usually small, but count it.
 
-## The TLH workflow
+## 6. Workflow
 
-When the user has an unrealized loss they want to harvest:
+1. Confirm taxable account and pull lots, prices, open orders, recurring buys and DRIP settings.
+2. Set the target loss (gains + $3,000, or the penalty target).
+3. Choose positions and lots (section 3), run the cross-account checks (section 5), and choose replacements (section 4).
+4. Sell, selecting lots explicitly; buy the replacement the same day if staying invested.
+5. Buy nothing substantially identical in any account for 30 days after the sale. Record the earliest rebuy date.
+6. At filing, reconcile 1099-B with the cross-account wash sales the broker could not see, and adjust Form 8949.
+7. Report: dollars sold, loss (short/long), this year's tax cut, lasting gain, penalty effect, and the dates to avoid buying.
 
-1. **Check the loss is worth harvesting.** Rule of thumb: at least 1-2% of position value as a loss, or $500-$1,000 minimum (depending on portfolio size). Trading costs and effort make tiny harvests not worthwhile.
+## 7. Underpayment-penalty targets
 
-2. **Check the 30-day window in both directions.** Has the user (or their spouse, or their IRA, or automatic dividend reinvestment) bought the same ETF in the last 30 days? If yes, harvesting now creates a partial wash sale on those shares. Either wait, or accept that portion of the loss won't be currently deductible.
+The penalty applies when payments fall short of the required annual payment: the lesser of 90% of this year's tax or 100% of last year's (110% if last year's AGI was over $150,000) ([IRC 6654(d)](https://www.law.cornell.edu/uscode/text/26/6654)). No penalty if the balance due after withholding is under $1,000 ([6654(e)](https://www.law.cornell.edu/uscode/text/26/6654)).
 
-3. **Turn off dividend reinvestment** on the position being sold. This prevents accidental wash sales from upcoming distributions.
+- Each of the four installments (due Apr 15, Jun 15, Sep 15, Jan 15) is 25% of the required annual payment ([6654(c)–(d)](https://www.law.cornell.edu/uscode/text/26/6654)).
+- Withholding is treated as paid evenly across the four installments unless the taxpayer shows when it was withheld ([6654(g)](https://www.law.cornell.edu/uscode/text/26/6654)). A late estimated payment counts only from the date paid, so a January payment fixes only the last installment.
+- A loss realized by Dec 31 lowers the whole year's tax, which lowers every installment. So compute two targets: the **annual** shortfall, and the shortfall **per quarter**. A December loss can clear earlier quarters that a January payment cannot.
+- Withholding counts toward the penalty even if paid late in the year, because of the even-payment rule.
 
-4. **Sell the position with a loss** (specific-lot identification preferred — see below).
+## 8. State tax
 
-5. **Same day, buy the partner ETF** in equivalent dollar amount. Don't wait — you don't want to be out of the market during a recovery.
+States differ; check the state revenue department for the year and state of residence.
+- **Washington** has no income tax but taxes long-term capital gains above a standard deduction ($290,000 for 2026) ([WA DOR](https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax/do-you-owe-capital-gains-tax)). Short-term losses cannot offset the long-term gains it taxes ([WA DOR FAQ](https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax/frequently-asked-questions-about-washingtons-capital-gains-tax)).
+- **New Jersey** allows no carryback or carryover of losses, and a net loss in a category is not entered ([NJ-1040 instructions](https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf)).
+- **Massachusetts** lets capital losses offset gains and up to $2,000 of interest and dividends, not other income ([Mass.gov](https://www.mass.gov/info-details/differences-between-ma-and-federal-tax-law-for-personal-income)).
+- States with no income or capital gains tax give no state benefit, and the lower replacement basis costs nothing there later.
 
-6. **Wait 31+ days** before making any further buys of the original ETF in any account.
+## 9. Data
 
-7. **After 31 days, optionally swap back** to the original. This second swap is itself a small taxable event (gain or loss on the partner ETF holding period), so often not worth doing if the partner is an acceptable long-term holding.
-
-8. **Track the harvested loss** for tax filing (your broker reports this on Form 1099-B in January, but verify).
-
-## Specific-lot identification (critical)
-
-If the user has accumulated the position over time, different share lots have different cost bases. To maximize harvested loss:
-
-- Use **"Specific Lot ID"** or **"Highest In, First Out (HIFO)"** as the cost basis method.
-- This sells the lots with the highest cost basis first, maximizing the realized loss.
-- The default is usually **FIFO (First In, First Out)**, which is rarely optimal for TLH.
-- Most brokers (Fidelity, Schwab, Vanguard, IBKR) let you change this per-account or per-trade. Set it before the sale, not after.
-
-## How much harvested loss can the user use?
-
-In a given tax year (current US tax law as of 2025-2026):
-
-1. **Losses offset gains first**, in this order:
-   - Short-term losses offset short-term gains.
-   - Long-term losses offset long-term gains.
-   - Excess of one type can offset the other.
-2. **Up to $3,000 of net losses** offset ordinary income ($1,500 if married filing separately).
-3. **Any remaining loss carries forward** to future years indefinitely with the same rules.
-
-Practical implication: harvesting a $100K loss in one year when you have no gains saves you $3K of ordinary income that year (tax value: $3K × marginal rate) + $97K of carryforward usable against future gains. Still valuable, just not all at once.
-
-## TLH in dip-tranche strategies
-
-TLH pairs naturally with the dip-tranches buying strategy. When a market drawdown triggers Tier 2 or Tier 3 buys, the user likely also has older lots showing losses. Concretely:
-
-- **On Tier 2+ triggers (-12% or worse):** check existing taxable positions for harvestable losses. Sell the underwater lots, buy the partner ETF. Then continue with the planned tier-buy in the partner ETF (or in the original, if outside the 30-day window of any prior buy — easier to just buy the partner).
-- **Track which ETF is "current primary"** after a swap. After a TLH swap, the partner is now the primary, and the old primary becomes the available partner for the next harvest.
-
-This is one of the few "free lunches" in retail investing — the same drawdown that triggers buying-the-dip can also generate meaningful tax savings.
-
-## Common pitfalls
-
-1. **The 401(k) wash sale trap.** If the user has S&P 500 exposure in their 401(k) (most target-date funds and most company default funds do), buying the same fund there within 30 days of a taxable-account loss-sale triggers a wash sale. Many 401(k) holdings are automatic (payroll contributions) and easy to forget.
-
-2. **Spouse account wash sales.** A spouse buying the same ETF within 30 days also counts. This often surprises couples filing jointly.
-
-3. **Robo-advisor TLH coordination.** Wealthfront, Betterment, and similar do automated TLH. If the user holds the same ETFs in a robo account and a self-managed account, the robo's auto-buys can trigger wash sales on the manual harvests. Resolution: use different ETFs across the two accounts.
-
-4. **Holding partner ETF too short.** If the user swaps back from the partner to the original within 30 days at a gain, that's fine but realizes a short-term gain. Better: hold the partner for at least the 30-day window, ideally just keep holding it.
-
-5. **Harvesting when bracket is unusually low.** TLH is most valuable in high-income years. If the user is in a low bracket this year (sabbatical, gap year, early retirement before SS), harvesting losses is less valuable than realizing gains at the 0% long-term capital gains rate (available below ~$47K single / ~$94K MFJ in 2025).
-
-## State tax considerations
-
-Most states with income tax conform to federal treatment of capital losses, but some have quirks:
-- **California, New Jersey:** Capital losses can offset income similarly to federal.
-- **States with no income tax (TX, FL, WA, etc.):** No state-level TLH benefit.
-- **Some states have different $3K limits** or carryforward rules.
-
-The user's CPA should check state rules. Federal benefit is the bulk of the value either way.
-
-## Live data and automation
-
-For implementing TLH detection in code, see **`references/data-sources.md`** in this skill. Key points:
-
-- **TLH needs lot-level cost basis data, not just market prices.** This means the broker's API or CSV export — not public price feeds like yfinance.
-- **Broker APIs with cost basis access:** Alpaca (free, US equities only), Interactive Brokers (TWS/Web API, comprehensive), Schwab (developer API post-TD migration). Fidelity and Vanguard have no retail API — use CSV export.
-- **Public price data (yfinance, Alpha Vantage, Twelve Data, Polygon)** is only useful for the *current price* leg of the unrealized P/L computation. The user must supply or import the cost basis separately.
-- **Wash-sale detection across accounts** is the hardest part — no single API sees taxable + IRA + spouse + 401(k) together. Most realistic solution: a simple spreadsheet log of all ETF buys across all accounts, scanned for matches within the 30-day window before any harvest.
-- **Automation rule:** flag opportunities, don't auto-execute. The decision involves tax-year context, bracket forecasting, and wash-sale checks that benefit from human review.
-
-Load `references/data-sources.md` when the user asks about: building a TLH scanner, broker APIs, cost basis tracking, wash-sale detection automation, or production implementation.
-
-## How to apply this skill
-
-When a user has a TLH scenario, walk through:
-
-1. **Confirm it's a taxable account.** (If retirement account, stop here and explain why TLH doesn't apply.)
-
-2. **Identify the position(s) and unrealized loss size.** Ask the user for current price, cost basis, and share count if not provided.
-
-3. **Check the 30-day window.** Ask about recent buys of the same ETF in any of the user's accounts (taxable, IRA, 401(k), spouse).
-
-4. **Recommend the partner ETF.** Use the table above.
-
-5. **Walk through the mechanics:** turn off DRIP, set specific-lot ID to HIFO, place the sell, place the partner buy same-day, wait 31+ days before further buys.
-
-6. **Estimate the tax value of the harvested loss** based on the user's marginal rate and current-year gains, if they share that info. Otherwise, explain the framework (offset gains first, then $3K/year vs ordinary, then carryforward).
-
-7. **Remind the user about CPA review and the framing caveats** at the end.
-
-## Quick worked example
-
-User scenario: $300K in VOO with $50K unrealized loss. No recent buys of VOO anywhere. Has $30K of short-term realized gains elsewhere this year. Marginal rate ~32% federal + 5% state.
-
-Steps:
-1. Set cost basis method to specific-lot / HIFO on the VOO position.
-2. Turn off VOO dividend reinvestment.
-3. Sell the underwater VOO lots realizing $50K loss.
-4. Same day, buy $250K of IVV (the remaining $250K of basis).
-5. Wait 31 days before any further VOO purchases anywhere.
-
-Tax impact:
-- $30K of short-term gains fully offset by $30K of short-term loss (assuming the VOO lots are short-term; if long-term, this still works with slightly different ordering).
-- $3K of remaining loss offsets ordinary income this year (~$1,110 federal savings + ~$150 state).
-- $17K of loss carries forward to next year.
-- Total current-year tax savings: roughly $30K × 32% (federal STCG rate matches ordinary) + $3K × 32% + state portion ≈ $11,500-12,000.
-
-The user is fully invested in S&P 500 exposure the whole time, has just changed tickers from VOO to IVV.
+TLH needs lot-level cost basis and purchase dates from the broker (API, export or statement), plus live prices. No single source sees every account, so build one list of purchases across all accounts and scan the ±30-day window before any harvest. Flag opportunities; never place trades without the owner's explicit go.
