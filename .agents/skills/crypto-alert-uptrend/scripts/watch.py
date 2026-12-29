@@ -294,7 +294,13 @@ def _open_json(req, timeout=30, attempts=3):
     if shutil.which("curl"):
         try:
             ua = req.get_header("User-agent") or "crypto-alert-uptrend/1.0"
-            cmd = ["curl", "-s", "-m", str(timeout), "-A", ua,
+            # -f: fail on HTTP errors. Dec 28, 2026: Hyperliquid
+            # intermittently answers 429 with a literal `null` body;
+            # without -f curl exits 0, json.loads("null") returns
+            # None, and callers crash on None instead of falling
+            # back to the cache. With -f the 429 raises here and the
+            # urllib exception is re-raised below.
+            cmd = ["curl", "-s", "-f", "-m", str(timeout), "-A", ua,
                    "-H", "Connection: close"]
             if req.data is not None:
                 cmd += ["-H", "Content-Type: application/json",
@@ -795,6 +801,14 @@ def fetch_funding_history(state_path=None):
         rows = post_json(HL_INFO, {
             "type": "fundingHistory", "coin": "BTC", "startTime": start_ms,
         }, timeout=30)
+        # Defense in depth (Dec 28, 2026): a `null` body parses to
+        # None and used to crash the comprehension below, outside
+        # this try — so the cache fallback never engaged. A non-list
+        # is a fetch failure like any other.
+        if not isinstance(rows, list):
+            raise RuntimeError(
+                f"fundingHistory returned {type(rows).__name__}, "
+                "expected a list of rows")
     except Exception as e:
         if state_path is not None:
             cached, age_h = load_funding_cache(state_path)
