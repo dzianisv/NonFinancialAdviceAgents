@@ -9,7 +9,7 @@ Entry point for all of Den's housing work: buying, renting, and the tax math beh
 | A property for sale: is the price good, what is it worth, what to offer, seller/agent outreach, a Notion report on a finalist | `housing-deal-evaluation` |
 | Cost segregation, bonus depreciation, Year-1 deduction size, §280A personal-use trap, material participation, whether the tax saving is usable this year | `housing-cost-segregation` |
 | Rentals, house sits, monthly stays — finding, comparing, or reporting places to live (not buy) | `housing-rental-table` |
-| Vacant land in Marin / Bay Area for a container house — search, buildability kill gates, land comps, total project cost | `land-container-marin` |
+| Vacant land in Marin / Bay Area for a container house — search, buildability kill gates, land comps, total project cost | `analyst-land` |
 | A purchase where the tax saving is part of the verdict | `housing-deal-evaluation` first for price/yield, then `housing-cost-segregation` for the deduction — never quote a tax saving the cost-seg skill has not produced |
 | A watch/daily search job | The job's own memory file + the skill for its kind (deal-evaluation for purchases, rental-table for rentals) |
 
