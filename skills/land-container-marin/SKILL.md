@@ -1,0 +1,109 @@
+# Land Search — Marin / Bay Area Container House
+
+Find vacant land Den can actually put a container house on. Entry point is `analyst-housing` (evidence rule and validation checklist apply in full). Price method borrows from `housing-deal-evaluation` (sold comps only). A cheap lot that cannot legally hold a dwelling is not a candidate, it is a trap.
+
+## 1. Scope and defaults
+
+- Primary: Marin County. Secondary: rest of the Bay Area (Sonoma, Napa, Contra Costa, Alameda, San Mateo, Santa Clara, SF, Solano) only when a Marin search is thin, labeled by county.
+
+- Use: one permanent container dwelling for Den. Not STR, not a subdivision play, unless Den says otherwise.
+
+- No budget, lot size, or container count from Den yet. Do not invent one and do not hard-filter on price. Rank by total project cost and buildability, show near misses labeled, and surface the price range of the real field so Den can set a ceiling.
+
+- Soft preferences, never gates: legal road access, public water and sewer over well and septic, slope under about 15 percent on the building pad, under 60 minutes to San Rafael or SF, a view or good light.
+
+## 2. Kill gates — check before pricing, in this order
+
+A lot failing any gate is out, with the gate named. Do not score it, do not soften it.
+
+- Jurisdiction: identify the permitting authority first. Incorporated city (San Rafael, Novato, Mill Valley, Fairfax, San Anselmo, etc.) means that city issues the permit. Unincorporated means Marin County Community Development Agency. A mailing address does not decide this. Check it in MarinMap.
+
+- Zoning allows a single family dwelling: read the zoning district and Countywide Plan designation in the county Zoning Lookup (vacant parcels are searchable by APN only). Agricultural, open space, timber, or planned districts that bar or condition a new dwelling are out unless the listing or county confirms a legal homesite.
+
+- Legal lot: the parcel is a legal lot of record, not an illegal split or a tax parcel fragment. No certificate of compliance or lot line history shown means unverified, flagged, and no offer until checked.
+
+- Coastal Zone: a parcel in the Coastal Zone needs a Coastal Development Permit under the Local Coastal Program, and some need Coastal Commission appeal exposure priced in as time. Coastal is not an automatic out, but never report a coastal lot without naming this cost and timeline.
+
+- Access: recorded road frontage or a recorded access easement to a public road. Landlocked or easement claimed in listing text only is out.
+
+- Water: public water (Marin Municipal Water District or North Marin Water District) connection available, or a proven well with a yield report. No water source shown means unverified and no verdict above 4 out of 10.
+
+- Wastewater: public sewer connection, or a septic system is permittable, meaning a passed percolation test and enough suitable area. No perc and no sewer means out for a dwelling.
+
+- Hazards and site: outside FEMA floodway, buildable pad exists outside steep slope and landslide areas, and fire severity and Wildland Urban Interface requirements are survivable. Very High Fire Hazard Severity Zone is not an automatic out, but state the Chapter 7A construction and defensible space cost it adds.
+
+- Title and encumbrances: no conservation easement, Williamson Act contract, open space easement, or CC and R that bars a new dwelling or a container or manufactured style build. Check the recorder index and ask for the preliminary title report on any finalist.
+
+## 3. Sources
+
+- Listings: Zillow, Redfin, and Realtor dot com land filters for Marin first, then LandWatch, Land And Farm, Lands of America, Craigslist, and Facebook Marketplace. MLS via the listing agent page is the fresher record when it exists.
+
+- Parcel, boundaries, slope, hazards, and overlays: MarinMap Parcel Viewer. Boundaries there are informational, never a survey.
+
+- Zoning and Countywide Plan designation: Marin County Zoning and Property Information Lookup at https://apps.marincounty.gov/GeneralPlanLookup — vacant parcels by APN only, including leading zeros.
+
+- Development rules, fact sheets, and standards summaries for unincorporated Marin: Marin County Planning Division development resources at https://www.marincounty.gov/departments/cda/planning/planning-permits/dev-resources — the Development Code, the Local Coastal Program, and the Countywide Plan are the governing texts there.
+
+- Assessor value, land versus improvement split, tax status, and sale history: Marin County Assessor records search by APN.
+
+- Flood: FEMA Flood Map Service Center for the exact parcel. Fire severity: CAL FIRE Fire Hazard Severity Zone viewer.
+
+- Every factual statement in a report carries its source link, copied verbatim from a tool result. No link means the figure is labeled unverified. This is the `analyst-housing` evidence rule, no exceptions.
+
+## 4. Container house legality — the build path
+
+- A container used as a dwelling is a building, not a vehicle or storage. California has a container specific section: Section 3114 in the 2025 California Building Code, Section 3115 in the 2022 edition. It layers on top of the normal residential code, it does not replace it.
+
+- Two legal paths. Site built conversion: local building department reviews plans under that section, with inspections and a certificate of occupancy. Factory built: a unit built or converted off site as factory built housing is approved by California HCD instead, and the local agency still handles foundation, utilities, zoning, and site permits. Price both paths for a finalist.
+
+- Plans need a California licensed architect or engineer. Every cut for a door, window, or joined container is a structural change and needs engineering for the site seismic, wind, and slope loads, plus a permanent foundation with positive anchoring.
+
+- Container sourcing is a code item: keep the ISO 6346 data plate and its verification report, use standard dry cargo containers only, and never a container that carried hazardous material or has lead paint.
+
+- Title 24 energy compliance, solar readiness or solar, egress, ceiling height, and insulation apply in full. A high cube container is the default recommendation because a standard container leaves too little interior height after insulation and flooring.
+
+- Temporary placement is not a loophole. A container placed for storage or a short stay follows temporary rules, often about 90 days in Marin cities, and does not create a right to live in it.
+
+- Get the classification in writing from the permitting authority for a finalist parcel before any offer: permanent dwelling, what design review applies, and whether a container or factory built form changes anything. Listing agent assurances are not this.
+
+## 5. Price and total project cost
+
+- Price the land against sold land comps only: same area, last 12 to 24 months for land, price per acre and price per buildable lot, recomputed. Asking prices of other listings are context, never the verdict.
+
+- Verdict bands match `housing-deal-evaluation`: good is more than 5 percent below the sold comp model, fair is within 5 percent, overpriced is more than 5 percent above. Small land samples are common, so state n and the range.
+
+- Total project cost is the number Den decides on, never the land price alone. Itemize it: land, closing, survey, geotechnical and perc tests, design and engineering, permit and school and utility connection fees, site work and driveway, foundation, water and septic or sewer work, container purchase and conversion or factory built unit, delivery and crane set, and utility runs. Unsourced lines are labeled estimate with their basis.
+
+- Cheap land with expensive site work is expensive land. Rank the table by total project cost, and state the land share of it per row.
+
+## 6. Reporting
+
+- One table only, every candidate in it, failures as one line under it naming the gate.
+
+| Parcel (address or APN as a link to the listing) | County / Area | Acres | Ask | $/acre | Zoning | Water / Sewer | Coastal | Buildable /10 | Total project est. | Catch |
+
+- Buildable /10 weighs the kill gates: legal lot and zoning certainty, water and wastewater certainty, access, slope and hazards, and permit timeline. Any unverified gate caps the score at 4.
+
+- Include the APN in every row. Vacant land is identified by APN, not by a marketing address.
+
+- No outreach, no offer, and no deposit without Den. Research, verification, and the table are delegated. A seller or agent reply is reported the same day.
+
+## 7. Watch jobs
+
+- One memory file per watch, in its goal workspace at `~/workspace/goals/<goal-slug>/hidden_files/memory.md`, holding seen APNs, rejected parcels with the gate that killed them, and contacted sellers. Never re-report or recontact a seen parcel.
+
+- Read the memory file first, search second, update the memory file last.
+
+- Report only deltas: a new parcel passing the gates, a price cut of 10 percent or more on a watched parcel, or a seller reply. Nothing new means silence.
+
+## Available connectors
+
+- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## Websites
+
+- [Marin County Zoning Lookup](https://apps.marincounty.gov/GeneralPlanLookup) for zoning and Countywide Plan designation by address or APN. Vacant parcels need the APN.
+
+- [Marin County Planning development resources](https://www.marincounty.gov/departments/cda/planning/planning-permits/dev-resources) for the Development Code, Local Coastal Program, and standards summaries that govern unincorporated Marin.
