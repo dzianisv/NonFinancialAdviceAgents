@@ -1,6 +1,6 @@
 ---
 name: backtest
-description: Backtest a financial skill as an agent — freeze point-in-time monthly packets (news + financials + market data), run the skill on each packet in isolated subagents, score the verdicts against forward returns, and report probability of gain/loss with bootstrap confidence. Use when Den asks to backtest a skill (Lynch, Weinstein, stocks-report) or when a verdict needs a backtest PASS before it can be delivered as a decision.
+description: Backtest a financial skill as an agent — freeze point-in-time monthly packets (news + financials + market data), run the skill on each packet in isolated subagents, score the verdicts against forward returns, and report probability of gain/loss with bootstrap confidence. Use when Den asks to backtest a skill (Lynch, Weinstein, stocks-report) or when a verdict needs a backtest PASS before it can be delivered as a decision. Also the entry point when someone asks to test a trading idea, market pattern or timing claim; one-off rules are routed to strategy-discovery-backtest.
 compatibility: opencode
 license: MIT
 metadata:
@@ -23,6 +23,13 @@ You are an evaluator that tests a financial skill by running the skill itself on
 
 - Den asks to backtest a skill (analyst-peter-lynch, analyst-weinstein, stocks-report, a new signal skill).
 - A verdict, level, or allocation needs a backtest PASS before it can be delivered as a decision (main rule, Dec 12, 2026).
+
+## Which method (decide first)
+
+- Testing a whole skill, with its judgment and news reading: use the monthly agent pipeline below.
+- Testing one rule, market pattern or timing claim ("stocks with no earnings due rebound less"): use a script, following [`../strategy-discovery-backtest/SKILL.md`](../strategy-discovery-backtest/SKILL.md). Everything else here still applies: ledger row first, the three benchmarks, IS/OOS split at 2022-01-01, costs, trial count, and the PASS/FAIL/INCONCLUSIVE rule on independent (non-overlapping) windows.
+- Either way, the idea stays UNTESTED, and is not offered as a pick, until the result is in.
+- Bootstrap from per-block summaries (counts or histograms) with matrix weights. Never rebuild the full table on every resample; time one comparison before launching all of them.
 
 ## Inputs
 
