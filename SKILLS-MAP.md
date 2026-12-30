@@ -17,7 +17,6 @@ QUESTION TYPE
      │
      ├── "should I buy/sell X?" (known ticker)
      │        → research-market-workflow  (crypto OR equity path auto-detected)
-     │          crypto: crypto-advisor / analyse-onchain — never Lynch or Weinstein
      │
      ├── "what should I buy this week?" (open universe)
      │        → hedge-fund-committee-workflow  (weekly, no ticker needed)
@@ -44,20 +43,8 @@ QUESTION TYPE
      │        → strategy-discovery-backtest FIRST (THE GATE — PASS required)
      │          → crypto-daytrading or stock-daytrading (only on PASS + human approval)
      │
-     ├── "manage my crypto book"
-     │        → crypto-advisor  (loads analyse-onchain internally — don't double-call)
-     │
-     ├── any individual-stock question (broken story? buy? trim? tax?) or "how is the market?"
-     │        → analyst-stocks  (`.agents/skills/analyst-stocks/` — hub/router + Cases A–E; never crypto)
-     │            ├── A: stocks-advisor triage.py → analyst-peter-lynch lynch_metrics.py → analyst-stocks sell gate + rotation
-     │            ├── B: analyst-peter-lynch · analyst-weinstein / analyse-technical · stocks-dip-alert · analyst-trader-joe (UNTESTED)
-     │            ├── C: regime-detection   D: risk-desk (TRIM SIZING only)   E: tax-loss-harvesting · stocks-portfolio
-     │            └── Existing holding, filings only: stocks-hold-or-sell → analyst-peter-lynch + investor-warren-buffett
-     │
-     └── any crypto / DeFi / staking / vault / perp question
-              → analyst-crypto  (`.agents/skills/analyst-crypto/` — hub/router + case checklists; never Lynch/Weinstein)
-                  ├── crypto-portfolio-sentry · crypto-defi-portfolio-manager · crypto-alert-uptrend
-                  └── crypto-defi-yield-data (shared core: live net APY after fees, fetchers, lister)
+     └── "manage my crypto book"
+              → crypto-advisor  (loads analyse-onchain internally — don't double-call)
 ```
 
 ---
@@ -93,7 +80,7 @@ QUESTION TYPE
 | tradfi-portfolio-manager | weekly note | REVIEW→ASSESS→RESEARCH→DECIDE→ORDER |
 | hedge-fund-manager | "run the fund" | PM/CIO that delegates all of the above |
 | crypto-advisor | "manage crypto book" | includes analyse-onchain internally |
-| crypto-defi-portfolio-manager | "manage DeFi positions" | separate from tradfi book |
+| defi-portfolio-manager | "manage DeFi positions" | separate from tradfi book |
 
 ### Always-first gate (invariant — never bypass)
 

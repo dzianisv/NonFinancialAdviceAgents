@@ -9,29 +9,29 @@ Each is self-contained with YAML frontmatter (`name`, `description`, `license`, 
 
 ## Quick Install (any AI agent)
 
-One command installs the full skill set from `dzianisv/NonFinancialAdviceAgents`:
+One command installs the full skill set from `dzianisv/backtest`:
 
 ```bash
 # Claude Code
-npx -y skills add dzianisv/NonFinancialAdviceAgents --agent claude-code
+npx -y skills add dzianisv/backtest --agent claude-code
 
 # opencode
-npx -y skills add dzianisv/NonFinancialAdviceAgents --agent opencode
+npx -y skills add dzianisv/backtest --agent opencode
 
 # hermes-agent
-npx -y skills add dzianisv/NonFinancialAdviceAgents --agent hermes-agent
+npx -y skills add dzianisv/backtest --agent hermes-agent
 
 # openclaw  (with script files — required for watch.py / ledger.py)
-npx --yes skills add dzianisv/NonFinancialAdviceAgents \
+npx --yes skills add dzianisv/backtest \
   --agent openclaw --yes --copy --dangerously-accept-openclaw-risks
 ```
 
 Or install individual skills by adding `--skill <name>`:
 ```bash
-npx -y skills add dzianisv/NonFinancialAdviceAgents --skill analyse-smartmoney-13f --agent claude-code
-npx -y skills add dzianisv/NonFinancialAdviceAgents --skill analyse-smartmoney-13d --agent claude-code
-npx -y skills add dzianisv/NonFinancialAdviceAgents --skill analyse-smartmoney-ptr --agent opencode
-npx -y skills add dzianisv/NonFinancialAdviceAgents --skill analyse-smartmoney-form4 --agent claude-code
+npx -y skills add dzianisv/backtest --skill analyse-smartmoney-13f --agent claude-code
+npx -y skills add dzianisv/backtest --skill analyse-smartmoney-13d --agent claude-code
+npx -y skills add dzianisv/backtest --skill analyse-smartmoney-ptr --agent opencode
+npx -y skills add dzianisv/backtest --skill analyse-smartmoney-form4 --agent claude-code
 ```
 
 > The `skills` npm package (v1.5+) supports all agents above. If `npx` isn't available, install once:
@@ -41,10 +41,10 @@ npx -y skills add dzianisv/NonFinancialAdviceAgents --skill analyse-smartmoney-f
 
 ```bash
 # Install individual skills by raw URL
-hermes skills install https://raw.githubusercontent.com/dzianisv/NonFinancialAdviceAgents/main/.agents/skills/analyse-smartmoney-13f/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/NonFinancialAdviceAgents/main/.agents/skills/analyse-smartmoney-ptr/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/NonFinancialAdviceAgents/main/.agents/skills/stocks-trend-screener/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/NonFinancialAdviceAgents/main/.agents/skills/hedge-fund-manager/SKILL.md
+hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/analyse-smartmoney-13f/SKILL.md
+hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/analyse-smartmoney-ptr/SKILL.md
+hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/stocks-trend-screener/SKILL.md
+hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/hedge-fund-manager/SKILL.md
 ```
 
 ### Setup prompt (all agents)
@@ -93,7 +93,7 @@ USER QUESTION
      │
      ├── "manage my crypto/DeFi book"
      │        → crypto-advisor (orchestrates analyse-onchain + analyse-macro + regime + dip + risk)
-     │        → crypto-defi-portfolio-manager (DeFi-native: yield + risk + protocol audit)
+     │        → defi-portfolio-manager (DeFi-native: yield + risk + protocol audit)
      │
      └── "find trending stocks / any convergence?"
               → stocks-trend-screener → signal-convergence-alert
@@ -202,7 +202,7 @@ USER QUESTION + PORTFOLIO + DATE
 
 ### 3. crypto-advisor (the crypto desk orchestrator)
 
-Routes any crypto buy/sell/allocation question through the right sub-skills. Orchestrates the analyse-* seats (onchain/macro/sentiment/defi/smartmoney) internally — do NOT run those seats separately in parallel (redundant). Do NOT route crypto through stock-only Lynch or Weinstein frameworks.
+Routes any crypto buy/sell/allocation question through the right sub-skills. Orchestrates the analyse-* seats (onchain/macro/sentiment/defi/smartmoney) internally — do NOT run those seats separately in parallel (redundant).
 
 ```
 USER → crypto-advisor (classifier + invariant enforcer)
@@ -491,7 +491,7 @@ portfolio-construction (target weights — bubble-aware all-weather)
 ### 12. DeFi portfolio manager (crypto-native, separate from tradfi)
 
 ```
-crypto-defi-portfolio-manager (PM — delegates to subagent team)
+defi-portfolio-manager (PM — delegates to subagent team)
 │
 ├── portfolio analyst ──── assess current book (tokens + positions)
 ├── yield researcher ───── find safer/better yield opportunities
@@ -500,9 +500,8 @@ crypto-defi-portfolio-manager (PM — delegates to subagent team)
 └── execution planner ──── read-only; investor signs
 │
 ├── uses: crypto-token-screener (6-point value-accrual + BTC hurdle)
-├── uses: analyst-crypto (protocol/DeFi risk signals, references/risk-assessment.md)
-├── uses: crypto-defi-yield-data (DeFi yield discovery, references/yield-strategies.md; live net APY rule)
-└── uses: crypto-portfolio-sentry / crypto-alert-uptrend (daily watch & history audit; BTC cycle alerts)
+├── uses: risk-assessment (protocol/DeFi risk evaluation)
+└── uses: yield-strategies (DeFi yield pool queries)
 │
 → weekly cycle: assess → research → ticket → investor executes
 → NEVER holds shitty assets; reasons from crypto-native risk
@@ -529,7 +528,6 @@ THINKER-PERSONA LENSES (worldview-based):
 ├── research-michael-pettis  S-I=CA / "trade wars are class wars" / China
 ├── research-russell-napier  financial repression / credit guarantees / structural inflation
 ├── investor-warren-buffett  circle of competence / moat / margin of safety / Buffett Indicator
-├── stocks-hold-or-sell      Lynch story + Buffett moat → hold / sell
 ├── investor-benjamin-graham  Mr. Market / net-nets / Graham number / 7 criteria
 └── research-morgan-housel  behavioral guardrail (non-voting) — "enough" / room for error
 
@@ -639,7 +637,6 @@ robinhood-connector ───── Robinhood agentic MCP (notification → live
 | [research-michael-pettis](research-michael-pettis/SKILL.md) | Trade / capital-flows / China |
 | [research-russell-napier](research-russell-napier/SKILL.md) | Financial repression / structural-inflation |
 | [investor-warren-buffett](investor-warren-buffett/SKILL.md) | Bubble-discipline / quality-value / cash-as-option |
-| [stocks-hold-or-sell](stocks-hold-or-sell/SKILL.md) | Existing holding: Lynch story + Buffett moat → HOLD / SELL / WAIT FOR REPORT |
 | [investor-benjamin-graham](investor-benjamin-graham/SKILL.md) | Rules-based value origin — margin of safety, Mr. Market |
 | [research-morgan-housel](research-morgan-housel/SKILL.md) | Behavioral-finance / investor-psychology guardrail |
 
@@ -663,12 +660,7 @@ robinhood-connector ───── Robinhood agentic MCP (notification → live
 | [crypto-token-screener](crypto-token-screener/SKILL.md) | 6-point value-accrual filter + BTC hurdle rate |
 | [crypto-liquidity-data](crypto-liquidity-data/SKILL.md) | Howell global liquidity, Fed BS, RRP, TGA, M2, DXY |
 | [crypto-onchain-data](crypto-onchain-data/SKILL.md) | MVRV-Z, NUPL, realized price, Puell, hashrate |
-| [crypto-defi-portfolio-manager](crypto-defi-portfolio-manager/SKILL.md) | DeFi book: yield + risk + protocol audit (crypto-native) |
-| [analyst-stocks](analyst-stocks/SKILL.md) | Stock hub/router + decision checklists (Cases A–E) |
-| [analyst-crypto](analyst-crypto/SKILL.md) | Crypto hub/router + decision checklists |
-| [crypto-portfolio-sentry](crypto-portfolio-sentry/SKILL.md) | Daily watch, deep scan, history audit |
-| [crypto-alert-uptrend](crypto-alert-uptrend/SKILL.md) | BTC cycle alerts |
-| [crypto-defi-yield-data](crypto-defi-yield-data/SKILL.md) | Shared data core: net APY rule, fetchers, lister |
+| [defi-portfolio-manager](defi-portfolio-manager/SKILL.md) | DeFi book: yield + risk + protocol audit (crypto-native) |
 
 ### Equity desk
 

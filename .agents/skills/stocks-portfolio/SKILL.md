@@ -7,7 +7,7 @@ description: >
   brokerage positions", "update the stock book", "sync Carta into the sheet", or to
   fix a broken price/ticker/table on any brokerage or Equity tab. Read-only data
   retrieval from brokers and Carta: NEVER sign, accept, exercise, or transact — quantity
-  and cert data only. Crypto/DeFi wallets are OUT OF SCOPE (that's the `crypto-portfolio-sentry`
+  and cert data only. Crypto/DeFi wallets are OUT OF SCOPE (that's the `crypto-portfolio`
   skill) — COIN (Coinbase Global) is a STOCK, never crypto, even though the name suggests
   otherwise.
 license: MIT
@@ -22,15 +22,13 @@ metadata:
 
 # stocks-portfolio — refresh the stock + private-equity book
 
-> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
-
 Read-only refresh of the owner's tradfi book in the "Porfolio" Google Sheet: brokerage
 positions (quantity only — prices are always live `GOOGLEFINANCE` formulas) and private
 equity from Carta (options/RSUs/shares valued from each certificate's own detail page,
 never its summary-page rollup).
 
 **Scope boundary:** this skill owns stocks + PE. Crypto/DeFi wallets are the
-`crypto-portfolio-sentry` skill's job — don't let a "Crypto" typed row on any brokerage tab go
+`crypto-portfolio` skill's job — don't let a "Crypto" typed row on any brokerage tab go
 unchallenged (COIN is Coinbase the *company*, a NASDAQ stock; MSTR is a stock that holds
 BTC on its balance sheet, still a stock). Grep every tab's Type column for "Crypto" before
 trusting a stock-side total.
@@ -64,13 +62,14 @@ trusting a stock-side total.
 
 | Tab | sheetId | Contents |
 |---|---|---|
-| Brokerages (ex-"Sumary") | `1914937017` | Unmigrated brokers (Schwab, Vanguard, Treasurydirect, Wealthfront, public.com, Shareworks, Robinhood, Webull) + the "Portfolio" named Table (A1:H156) + Vault (Father/Anton) rows |
+| Robinhood | `130227350` | Robinhood positions — **two accounts, one tab** (see "Robinhood — two accounts, one tab" below). Same column schema as Brokerages. |
+| Brokerages (ex-"Sumary") | `1914937017` | Unmigrated brokers (Schwab, Vanguard, Treasurydirect, Wealthfront, public.com, Shareworks, Webull) + the "Portfolio" named Table (A1:H156) + Vault (Father/Anton) rows |
 | IBKR | `663909619` | IBKR positions, same column schema |
 | Chase | `2054525237` | Chase brokerage account `ai=1221630014` |
 | Fidelity | `2067628127` | 5 accounts: Brokerage, Trad IRA, Roth, HSA, Cash-Mgmt TOD |
 | Banks | `777000111` | Bank cash rows (Технобанк/Revolut/Paysera/CapitalOne/МТБанк) + Vault (Father/Anton) |
 | Equity | `1787009395` | Private equity from Carta — Company/Security/Type/Shares/Vested/Strike/FMV/Value/Tax est/Notes |
-| DeFi | `97679918` | Owned by `crypto-portfolio-sentry` skill, not this one — don't write here |
+| DeFi | `97679918` | Owned by `crypto-portfolio` skill, not this one — don't write here |
 | Totals | `1920653426` | Asset-class Weight/Position/Value/Monthly-Yield breakdown |
 
 Column schema shared by Brokerages/IBKR/Chase/Fidelity: `Position, Quantity, Type, Cost
@@ -79,7 +78,38 @@ Basis, Price (=GOOGLEFINANCE), Value, PnL, FMV`.
 **Grand net worth = `Totals!C11`** = SUM of Brokerages + `DeFi!I1` + IBKR + Fidelity +
 Chase + Banks + `Equity!L1` (plain ranges, not structured refs). Stable cells that Totals
 depends on and that row-edits must never move or break: `Equity!L1` (PE total value,
-`Equity!K1` label "PE TOTAL:"), `DeFi!I1` (owned by crypto-portfolio-sentry).
+`Equity!K1` label "PE TOTAL:"), `DeFi!I1` (owned by crypto-portfolio).
+
+## Robinhood — two accounts, one tab
+
+Robinhood has **two accounts, both in the single `Robinhood` tab** (`sheetId 130227350`):
+1. **Individual** — the main taxable Robinhood account.
+2. **MCP / Agentic** — the dedicated Robinhood Trading MCP account, used for trades the
+   owner approves for Muse to place. Only this account can receive Muse-placed orders;
+   the Individual account is read-only for Muse.
+
+Owner decision (2026-12-10, supersedes the earlier aggregate rule): **split rows per
+account, inside the one `Robinhood` tab**. Do **NOT** create a separate MCP tab, and do
+**NOT** aggregate one ticker into a single row when it sits in both accounts.
+
+Rules that follow from this:
+- **One row per (ticker, account).** A ticker held in both accounts gets two rows in
+  the `Robinhood` tab — e.g. `VTV` (Individual) and `VTV` (MCP) — following the Fidelity
+  tab precedent, where a ticker repeats across accounts. Totals still sum correctly
+  (`SUMIF` by Type).
+- **Account goes in the Reasoning column (H).** Every Robinhood row must note its
+  account there: `Robinhood Individual` or `Robinhood MCP`. Never rely on row order
+  alone. The Position column stays the plain ticker so `=GOOGLEFINANCE(ticker)` works.
+- **Quantity and cost basis are per-account, never the sum.** A trade in MCP updates
+  only the MCP row; a trade in Individual updates only the Individual row. An MCP-only
+  quantity (which can be a fractional slice) must never be written as the total, and
+  the summed total must never be written into one account's row.
+- **Refresh both accounts.** A Robinhood refresh must read the positions list of
+  **both** accounts (Individual + MCP) before any write. A screenshot or positions list
+  labelled MCP is one account's view, not the book. If only one account is visible, do
+  not write: report the missing account as a gap and stop.
+- **Cash is also per-account.** Do not treat one account's cash as total Robinhood cash;
+  keep a Cash row per account, or note which accounts the Cash row covers.
 
 ## gws / Sheets API gotchas (each one caused a real failure this session)
 
@@ -184,14 +214,6 @@ otherwise unrecoverable.
 
 **When Carta itself is inconsistent** (e.g. Pango's Acquisition-vs-Canceled conflict),
 record it verbatim in Notes ("flagged, not resolved") — don't silently pick a side.
-
-## Formula and status-label audit (before presenting any spreadsheet output)
-
-- **Audit formula-driven status/label columns before repeating them as advice.** Read the formula (FORMULA render), not just the displayed text.
-- Flag labels driven by rules marked `INCONCLUSIVE` or `FAIL` in `backtests/hypotheses.md` (e.g., credit-regime overlays marked INCONCLUSIVE, unconditional stop-add drawdown bands marked FAIL).
-- Flag broken or blank anchor references (e.g., a formula referencing `$P$1` when that cell is empty) and header rows displaced by sorting.
-- For any `%` column, confirm and state what it measures: P&L vs cost basis, or drawdown off the 52-week high.
-- **Never parrot a spreadsheet status label** (`BUY ZONE`, `WAIT`, `HOLD`, etc.) as an investing verdict; a drawdown band alone says nothing about whether the business is sound.
 
 ## Known open items
 

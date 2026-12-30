@@ -12,8 +12,6 @@ metadata:
 
 # Stocks Portfolio Manager
 
-> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
-
 Analyze individual stocks **one at a time** → run a 6-seat analyst panel per stock → output a concrete
 **entry plan** (zone + trigger + stop) and a BUY / WATCH / SKIP decision. The stock list is user-supplied
 or **discovered live** from the market themes currently driving institutional flows. Hardcode nothing — no
@@ -404,7 +402,7 @@ independently, and each returns **exactly one** finding with status `FIRED | CLE
 | `TREND_BREAK_50D` | PRICE | below the 50d | **no** |
 | `DRAWDOWN` | PRICE | drawdown from 52w high past the band thresholds | **no** |
 | `MOMENTUM_STATE` | PRICE | RSI washed out or extended | **no** |
-| `THESIS_DETERIORATION` | **THESIS** | declining EPS / shrinking revenue on a fiscal-year basis (FY YoY or 3y CAGR from `fundamentals.py`; 1-quarter YoY only as a labelled fallback, with an M&A divergence note when it disagrees by >25pp) / negative op margin / negative FCF yield | **YES — routes to the fundamentals seat to adjudicate** |
+| `THESIS_DETERIORATION` | **THESIS** | declining EPS / shrinking revenue / margin compression | **YES — routes to the fundamentals seat to adjudicate** |
 | `VALUATION_STRETCH` | PRICE | multiple/FCF-yield stretched | **no** (this is the removed rule 3) |
 | `SHORT_INTEREST` | DATA | short % of float elevated | no — routes to smart-money |
 | `EVENT_SOON` | DATA | earnings inside the window | no |

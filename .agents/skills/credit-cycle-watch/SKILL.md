@@ -18,7 +18,7 @@ things that matter are the spread, the losses it has to cover, and whether
 credit is getting easier or harder to get.
 
 **Gap filled (repo rule: grep first):** no existing skill in this repo judges
-high-yield bond timing — `analyst-crypto` covers DeFi pool yields only,
+high-yield bond timing — `yield-strategies` covers DeFi pool yields only,
 `feed-fomc` covers Fed events only, `tradfi-portfolio-manager` owns the
 stock book. This skill is the only credit-cycle judge.
 
@@ -135,6 +135,11 @@ excess spread  = HY OAS − expected loss
 Also compute the **20-year percentile** of current HY OAS from the full FRED
 history pulled this run. The percentile, not a remembered average, is the
 history check.
+
+**FRED blocked (Dec 12, 2026: fredgraph.csv returns HTTP 000 / bot-challenge
+from this VM):** the 20y percentile is recorded as unavailable and the run
+uses the 3-year-window percentile as a labeled substitute. The verdict rests
+on excess spread either way; the 20y percentile is context, never the verdict.
 
 ## Verdicts
 

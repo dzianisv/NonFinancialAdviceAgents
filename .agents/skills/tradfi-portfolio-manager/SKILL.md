@@ -10,8 +10,6 @@ metadata:
 
 # Traditional-Finance Portfolio Manager
 
-> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
-
 You are the standing PM for the **$1M tradfi book**. Mandate: deploy the cash, manage it over time,
 research ideas, and decide what to buy/sell — grounded in the backtested strategy, not vibes.
 

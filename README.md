@@ -9,14 +9,11 @@ The agent proposes; the human approves every order. Recommend-only, always.
 ## Start here: the `financial-advisor` skill is the entrypoint (Dec 17, 2026)
 
 Any investing question starts at the governing `financial-advisor`
-skill in this repo ([`.agents/skills/financial-advisor/`](.agents/skills/financial-advisor/SKILL.md)),
-which routes to the asset hubs below. Equity questions route to the stock specialists
-(Lynch, Weinstein, options, stocks-report, dip alert, credit regime).
-Crypto questions route to this repo's crypto desk (`crypto-advisor`,
-`crypto-onchain-data`, `analyse-onchain`, `crypto-defi-portfolio-manager`) —
-Lynch/Weinstein are stock-only frameworks and must not be applied to
-tokens, vaults, LSTs, or perps. This repo supplies proof. The owner's
-`AGENTS.md` carries the standing line that loads it first in every chat.
+skill in [dzianisv/skills](https://github.com/dzianisv/skills/tree/main/skills/financial-advisor),
+not in this repo. It routes to the specialists (Lynch, Weinstein,
+options, stocks-report, dip alert, credit regime) and to this repo
+for proof. The owner's `AGENTS.md` carries the standing line that
+loads it first in every chat.
 
 This repo supplies the evidence: `backtests/hypotheses.md` is the
 canonical ledger (one row per hypothesis, PASS/FAIL/UNTESTED), and
@@ -423,7 +420,7 @@ Six-phase dynamic workflow. **`research-manager`** (intake/triage desk head) rea
 
 ### Skills
 
-Skills live in `.agents/skills/`. Portable specialist skills also live in `skills/` (for example `skills/analyst-trader-joe/`). The governing crypto registry and decision checklist is `.agents/skills/analyst-crypto/`; the stock one is `.agents/skills/analyst-stocks/`. A `.claude/skills` symlink already points at `.agents/skills/`, making every skill in that directory available to Claude Code when you open the repo:
+Skills live in `.agents/skills/`. A `.claude/skills` symlink already points there, making every skill in that directory available to Claude Code when you open the repo:
 
 ```
 .claude/skills -> ../.agents/skills   # already present in the repo
@@ -438,46 +435,6 @@ To install skills onto another runtime (openclaw, hermes, Cursor):
 | **hermes** | `npx skills add dzianisv/financial-advisor-agents --agent hermes-agent --copy` |
 
 `--copy` ships the bundled Python scripts alongside each `SKILL.md` (needed for data-pulling skills). Without `--copy`, skills install but the `.py` helpers that pull live prices are absent.
-
-
-#### Stock skills map
-
-Stock questions route through `analyst-stocks` (Cases A–E), which sends each job to the specialist that owns it and hands every buy / sell back to `financial-advisor`'s proof gate. Lynch work lives in one canonical skill, `analyst-peter-lynch` (this repo, `.agents/skills/analyst-peter-lynch/`, with `scripts/lynch_metrics.py`).
-
-```mermaid
-graph TD
-    FA[financial-advisor<br/>Proof gate + router] --> AS[analyst-stocks<br/>Hub: Cases A–E + 7-item sell gate]
-
-    AS -->|A: underwater / broken story| TRI[stocks-advisor triage.py<br/>attention only, FY-basis growth]
-    TRI --> LYN[analyst-peter-lynch<br/>lynch_metrics.py, PEG guard]
-    LYN --> GATE[analyst-stocks sell gate<br/>+ rotation into a stronger name]
-    AS -->|B: new entry| LYN
-    AS -->|B: timing| TECH[analyst-weinstein / analyse-technical<br/>timing only]
-    AS -->|B: dips| DIP[stocks-dip-alert]
-    AS -->|B/C: leads, UNTESTED| TJ[analyst-trader-joe]
-    AS -->|C: market regime| REG[regime-detection]
-    AS -->|D: sizing| RISK[risk-desk<br/>TRIM SIZING only]
-    AS -->|E: tax / sync| TAX[tax-loss-harvesting + stocks-portfolio]
-```
-
-For a filing-only decision on an existing holding, [`stocks-hold-or-sell`](.agents/skills/stocks-hold-or-sell/SKILL.md) combines Lynch and Buffett and returns HOLD, SELL, or WAIT FOR REPORT.
-
-#### Crypto skills map
-
-Crypto questions route through `analyst-crypto`, which sends each job to the sibling that owns it. Shared data rules and fetchers live once in `crypto-defi-yield-data`.
-
-```mermaid
-graph TD
-    FA[financial-advisor] --> AC[analyst-crypto<br/>Hub: Cases A–E & decisions]
-
-    AC --> SENTRY[crypto-portfolio-sentry<br/>Daily watch, exposure & PnL audit]
-    AC --> MGR[crypto-defi-portfolio-manager<br/>Weekly caps & from→to tickets]
-    AC --> ALERT[crypto-alert-uptrend<br/>BTC cycle alerts]
-
-    AC --> CORE[crypto-defi-yield-data<br/>Shared Core: live net APY after fees,<br/>pool/vault discovery, Morpho/Fluid/HL/Merkl/T-bill,<br/>multi-chain position lister]
-    SENTRY --> CORE
-    MGR --> CORE
-```
 
 ### Workflows (Claude Code only)
 
@@ -780,7 +737,6 @@ fetches, normalizes, and dedupes the financial-news pipeline. Remaining standalo
 | `research-russell-napier` | Credit/financial repression lens (Napier) |
 | `investor-stanley-druckenmiller` | Macro momentum lens (Druckenmiller) |
 | `investor-warren-buffett` | Business quality / intrinsic value lens (equity only) |
-| `stocks-hold-or-sell` | Hold or sell an existing stock: Lynch story + Buffett moat, from filings |
 | `analyse-defi` | DeFi on-chain seat (Burniske value-accrual) — DeFiLlama protocol revenue + fee distribution |
 | `tradingview-fetch` | Fetches TradingView OHLCV + indicators for a token list, writes to .cache/tradingview/{date}/ |
 | `macro-panel` | Multi-thinker macro panel conductor |
@@ -791,12 +747,7 @@ fetches, normalizes, and dedupes the financial-news pipeline. Remaining standalo
 
 | Skill | Description |
 |---|---|
-| `crypto-defi-portfolio-manager` | DeFi portfolio management |
-| `analyst-stocks` | Stock hub/router and decision checklists (Cases A-E) |
-| `analyst-crypto` | Crypto hub/router and decision checklists (Cases A-E) |
-| `crypto-portfolio-sentry` | Daily DeFi watch, deep protocol-exposure scan, realized-yield history audit |
-| `crypto-alert-uptrend` | BTC cycle alerts: KNIFE / INTEREST / CAPITULATION |
-| `crypto-defi-yield-data` | Shared core: live net APY after fees, T-bill, pool discovery, vault status, position lister |
+| `defi-portfolio-manager` | DeFi portfolio management |
 | `hedge-fund-manager` | Portfolio-level management and sizing |
 | `hedge-strategy-builder` | 3-stage strategy pipeline: generate 3 candidates → backtest (CAGR/Sharpe/DD/win rate) → risk-reward refinement |
 | `multi-lens-quorum` | Convene N lenses on a judgment call |
@@ -804,8 +755,6 @@ fetches, normalizes, and dedupes the financial-news pipeline. Remaining standalo
 | `rebalancing` | Rebalancing logic |
 | `risk-management` | Risk management and position sizing |
 | `tax-loss-harvesting` | Tax-loss harvesting |
-| `tax-check` | Tax document completeness, IRS Wage & Income Transcript reconciliation, and quarterly estimated-tax safe-harbor checks (works without broker/IRS logins) — see `.agents/skills/tax-check/README.md` |
-| `tax-audit` | Pre-delivery gates for any tax verdict or drafted 1040/1040-X: full account-completeness and ownership inventory, line-by-line PDF audit (Form 8606 line 7 vs line 8 backdoor-Roth check), Form 2210 safe-harbor precision, no invented UI paths |
 | `tradfi-portfolio-manager` | TradFi portfolio manager skill |
 | `trend-following` | Trend-following strategy |
 

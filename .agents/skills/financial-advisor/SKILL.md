@@ -5,8 +5,6 @@ description: Governing entry point for ANY investing question or advice — buy,
 
 # Financial Advisor — umbrella proof gate and router
 
-> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
-
 This skill is the entry point for any investing advice. It holds the
 cross-asset proof gate and routes to the asset hub; it does not duplicate
 the specialists. Asset-specific checklists live in the hubs:
@@ -18,7 +16,7 @@ the specialists. Asset-specific checklists live in the hubs:
 | Real estate, housing, rentals | [`analyst-housing`](../../../skills/analyst-housing/SKILL.md) |
 | Testing a claim / running a backtest | [`backtest`](../backtest/SKILL.md); ledger [`backtests/hypotheses.md`](../../../backtests/hypotheses.md) |
 
-Stock specialists live in this repo (dzianisv/NonFinancialAdviceAgents, `.agents/skills/`): [`analyst-peter-lynch`](../analyst-peter-lynch/SKILL.md) (business quality, category, sell criteria), [`analyst-weinstein`](../analyst-weinstein/SKILL.md) (stage / timing), [`whale-options-flow`](../whale-options-flow/SKILL.md) (options, descriptive only), [`stocks-report`](../stocks-report/SKILL.md), [`stocks-dip-alert`](../stocks-dip-alert/SKILL.md), [`credit-regime-dip-deployment`](../credit-regime-dip-deployment/SKILL.md), [`smart-money-signals`](../smart-money-signals/SKILL.md), [`analyst-hedgefund`](../analyst-hedgefund/SKILL.md).
+Stock specialists live in dzianisv/skills: [`analyst-peter-lynch`](https://github.com/dzianisv/skills/tree/main/skills/analyst-peter-lynch) (business quality, category, sell criteria), [`analyst-weinstein`](https://github.com/dzianisv/skills/tree/main/skills/analyst-weinstein) (stage / timing), [`whale-options-flow`](https://github.com/dzianisv/skills/tree/main/skills/whale-options-flow) (options, descriptive only), [`stocks-report`](https://github.com/dzianisv/skills/tree/main/skills/stocks-report), [`stocks-dip-alert`](https://github.com/dzianisv/skills/tree/main/skills/stocks-dip-alert), [`credit-regime-dip-deployment`](https://github.com/dzianisv/skills/tree/main/skills/credit-regime-dip-deployment), [`smart-money-signals`](https://github.com/dzianisv/skills/tree/main/skills/smart-money-signals), [`analyst-hedgefund`](https://github.com/dzianisv/skills/tree/main/skills/analyst-hedgefund).
 
 Privacy: this skill lives in a PUBLIC repo. Never put the owner's name, net
 worth, portfolio totals, holding amounts, share counts, cost basis, account

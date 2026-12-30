@@ -30,7 +30,7 @@ Entry point for stock questions. It routes; it does not duplicate the specialist
 
 ## Stock skills registry
 
-Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFinancialAdviceAgents) or marked **(portable)** = this repo's `skills/<name>/`. If a name is not installed in the runtime, say so and use the nearest installed specialist — never invent a skill.
+Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFinancialAdviceAgents) unless marked **(skills)** = dzianisv/skills `skills/<name>/`, or **(portable)** = this repo's `skills/<name>/`. If a name is not installed in the runtime, say so and use the nearest installed specialist — never invent a skill.
 
 ### Governing, proof
 
@@ -45,19 +45,17 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 | Skill | What it actually does | Limits |
 |---|---|---|
 | `stocks-advisor` → `scripts/fundamentals.py` + `scripts/triage.py` | Screens every holding; ranks **attention** (REVIEW_NOW / REVIEW / NO_ACTION) and emits no verdict. Only `THESIS_DETERIORATION` (falling FY / 3y EPS or revenue, negative op margin or FCF) can open a sell question; price checks never can. Growth is fiscal-year first; a 1-quarter jump is a labelled fallback with an M&A note. | yfinance, point-in-time unsafe; attention only |
-| `analyst-peter-lynch` → `scripts/lynch_metrics.py` | Six categories, two-minute story, every Ch. 13 number with source + date; PEG / fair value **N/A** for cyclicals, turnarounds and depressed EPS; manual items (segments, P/E history, pension, hidden assets) named. | Heuristic category; manual filing checks remain |
-| `analyst-weinstein` → `scripts/stage_check.py` | Stage 1–4, 30-week MA, relative strength. Timing and entry veto only. | Stage-4 exit not a tested sell (H-043) |
+| `analyst-peter-lynch` **(skills)** → `scripts/lynch_metrics.py` | Six categories, two-minute story, every Ch. 13 number with source + date; PEG / fair value **N/A** for cyclicals, turnarounds and depressed EPS; manual items (segments, P/E history, pension, hidden assets) named. | Heuristic category; manual filing checks remain |
+| `analyst-weinstein` **(skills)** → `scripts/stage_check.py` | Stage 1–4, 30-week MA, relative strength. Timing and entry veto only. | Stage-4 exit not a tested sell (H-043) |
 | `analyse-technical` → `scripts/ta.py` | Trend / structure / momentum entry read with an invalidation level. | Lens, weak evidence base; never decides a sell |
-| [`read-news`](../read-news/SKILL.md) → "Analyst articles" (formerly `analyst-seekingalpha`, now a stub) | FT, WSJ and Seeking Alpha articles for given tickers in one `--assets` command; read each article (full text or marked preview), one-line argument per author, filing check, weight by TipRanks track record, ONE weighted BUY / HOLD / SELL verdict naming who tipped it. | Supporting evidence only — never flips a filing-based verdict; free SA accounts lock most articles |
-| [`analyst-morningstar`](../analyst-morningstar/SKILL.md) | Morningstar view for a stock or ETF: Economic Moat, star rating, Fair Value Estimate, Price/Fair Value, Uncertainty, valuation verdict (Undervalued / Fairly valued / Overvalued), OUTDATED flag; ETF Medalist rating. Access ladder: public morningstar.com pages, brokerage research portals, public Morningstar articles. | Supporting evidence only — never decides a sell; free routes are public Morningstar articles, Yahoo report headlines and company-report headlines; quote-page numbers are unreliable; Quant-only stocks = "no analyst rating" |
-| `stocks-dip-alert` + `credit-regime-dip-deployment` | Dip triggers and tranche plans from the tested dip suites. | Entry only |
+| `stocks-dip-alert` **(skills)** + `credit-regime-dip-deployment` **(skills)** | Dip triggers and tranche plans from the tested dip suites. | Entry only |
 | `analyst-trader-joe` **(portable)** | Liquidity-regime tells, bottleneck / picks-and-shovels theme mapping, retail research template, selloff-driver falsification. | **UNTESTED** (H-094…H-103): questions and watchlists only — never timing, sizing or sells |
 | `regime-detection` → `regime_monitor.py` | SPY vs 200-day, VIX term structure, HYG/LQD credit proxy, 10y-3m curve → RISK_ON / NEUTRAL / RISK_OFF and an exposure dial. | Breadth often UNAVAILABLE; persistence rule 3–5 sessions |
 | `risk-desk` → `scripts/risk-desk.ts` | Concentration, cluster, give-back and winner-rollover rules over the book. | **Sizing only** — its trend-break rule is a price rule |
 | `tax-loss-harvesting` | Loss harvest, partner ETF, wash-sale rules. | Its own decision with its own proof |
 | `stocks-portfolio` | Refresh / sync brokerage positions into the book. | Read-only data |
-| `stocks-report` | Full holdings / watchlist snapshot in ONE consolidated table: per-ticker Weinstein stage (via `analyst-weinstein`), technicals, smart-money filings, and guarded Lynch valuation (`scripts/fetch_lynch_inputs.py` → `scripts/lynch_numbers.py`, with `lynch_guard.py`: forward-estimate Lynch PEG / fair price, dividend-adjusted fair for slow growers, PEG N/A for cyclicals / depressed EPS). Also the one-pager stock card. Use it in Case A / B / D to get every held name's live technicals and guarded Lynch numbers side by side before deep dives. | Report format; its TRIM / SELL rows are leads for Case A / D, never a verdict; same PEG guard |
-| `alert-stocks-uptrend` → `scripts/check_uptrend.py --tickers <T...> --state <run-local.json>` | Uptrend / stage / momentum state per ticker on the latest completed weekly close: KNIFE / KNIFE-BUY / SIGNAL (30-week MA reclaim outside a knife) / QUIET, simplified stage (`action=`), and the five-input Weinstein state (`vs_ma`, `slope10`, volume signature, Mansfield RS vs SPY, base weeks, market stage). Built for VOO / QQQ (+ VXUS / VTV / SCHD knife check); run on single stocks as a **descriptive** stage / momentum read only — its backtests are index-level. | Price / trend state: timing, entry veto and watch context. Never a sell reason (price never originates a sell); simplified `stage-2` is not a full Weinstein buy |
+| `stocks-report` **(skills)** | Full holdings / watchlist snapshot in ONE consolidated table: per-ticker Weinstein stage (via `analyst-weinstein`), technicals, smart-money filings, and guarded Lynch valuation (`scripts/fetch_lynch_inputs.py` → `scripts/lynch_numbers.py`, with `lynch_guard.py`: forward-estimate Lynch PEG / fair price, dividend-adjusted fair for slow growers, PEG N/A for cyclicals / depressed EPS). Also the one-pager stock card. Use it in Case A / B / D to get every held name's live technicals and guarded Lynch numbers side by side before deep dives. | Report format; its TRIM / SELL rows are leads for Case A / D, never a verdict; same PEG guard |
+| `alert-stocks-uptrend` **(skills)** → `scripts/check_uptrend.py --tickers <T...> --state <run-local.json>` | Uptrend / stage / momentum state per ticker on the latest completed weekly close: KNIFE / KNIFE-BUY / SIGNAL (30-week MA reclaim outside a knife) / QUIET, simplified stage (`action=`), and the five-input Weinstein state (`vs_ma`, `slope10`, volume signature, Mansfield RS vs SPY, base weeks, market stage). Built for VOO / QQQ (+ VXUS / VTV / SCHD knife check); run on single stocks as a **descriptive** stage / momentum read only — its backtests are index-level. | Price / trend state: timing, entry veto and watch context. Never a sell reason (price never originates a sell); simplified `stage-2` is not a full Weinstein buy |
 
 ### Do NOT use for a broken-story sell
 
@@ -73,8 +71,6 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 
 ## Case A — Underwater holding / broken-story audit
 
-**Mandatory:** when analyzing several tickers, or any ticker's filings, articles or transcripts, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker): one worker per ticker, and the main agent only merges the short results.
-
 1. **Triage the book.** `python3 .agents/skills/stocks-advisor/scripts/fundamentals.py <T.json>` per name, then `python3 .agents/skills/stocks-advisor/scripts/triage.py <fundamentals-dir> --positions <positions.csv>`. Work REVIEW_NOW names first. A name with no THESIS finding and only PRICE findings is **WATCH + alert**, not a sell.
 1a. **Snapshot.** `stocks-report` over all held / underwater names: one table with live technicals (stage, trend) and guarded Lynch valuation per name. Use it to line the names up; its TRIM rows are leads.
 1b. **Uptrend / stage state.** `alert-stocks-uptrend` `check_uptrend.py --tickers <underwater tickers> --state <run-local state file>` (point `--state` at a scratch file so an analysis run never consumes the daily alert's state): KNIFE / reclaim / QUIET, simplified stage and five-input state per name. Context for timing and "what would change" only — a KNIFE or Stage 4 reading never decides a sell.
@@ -83,13 +79,10 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 4. **Seven-item sell / trim gate** (below): thesis, filed break, turnaround case, valuation vs history and what's priced in, book rule, backtest-or-UNTESTED (H-045), size and tax. Missing items → **RESEARCH NEEDED**, no exit ticket.
 5. **Rotation check.** If the story is broken, name the stronger candidate (passed Case B, including its `alert-stocks-uptrend` / `analyst-weinstein` stage — not Stage 4) the proceeds go to, and compare the two on the same metrics. No stronger candidate → compare against the index and cash live before settling on **HOLD / WATCH**; do not default to Hold on the loss alone. Tax lots and wash-sale → Case E.
 5a. **Hold stress test (whenever the draft says HOLD).** Re-price today; check cash flow vs dividend, balance sheet (cash, debt, maturities), inventory vs sales, estimate revisions, and opportunity cost vs the best Stage 2 name and the index. State the strongest case against holding. If Hold fails these, the verdict is SELL → ROTATE (or RESEARCH NEEDED if the sell file is incomplete), not Hold.
-5b. **Analyst recap.** `read-news` "Analyst articles" (FT/WSJ/Seeking Alpha) per name: one weighted SA verdict (BUY / HOLD / SELL, or TOO THIN) first, then what tipped it; a recap that disagrees with the filings is a question to answer, not a verdict. Also `analyst-morningstar` per name: moat, star rating, fair value and valuation verdict, with OUTDATED / locked flags; a Morningstar view that disagrees with the filings is listed as a disagreement, not averaged, and never decides the sell.
 6. Optional: `analyst-trader-joe` driver falsification ("what would make this selloff reverse?") as research questions only.
 7. **Year-end losses.** If the loss may be harvested, hand tax lots and wash-sale checks to Case E; a harvest is its own decision and never a broken-story call.
 
 ## Case B — New buy / entry
-
-For several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). Put any extra checks from this case into each worker's brief.
 
 1. `analyst-peter-lynch`: category, two-minute story, metrics, perfect-stock and avoid lists; PEG only where valid.
 2. Timing: `analyst-weinstein` `stage_check.py` (never buy Stage 4) and / or `analyse-technical` `ta.py` — timing only. Add `alert-stocks-uptrend` `check_uptrend.py` for the candidate's knife / 30-week reclaim / QUIET state and five-input momentum; a KNIFE state means the dip is still falling (entry veto / watch), a SIGNAL reclaim is a watch, not a buy.
@@ -107,16 +100,12 @@ For several tickers, follow [Execution: one isolated worker per ticker](../stock
 
 ## Case D — Trimming winners / sizing / concentration
 
-For several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). Put any extra checks from this case into each worker's brief.
-
 1. `bun .agents/skills/risk-desk/scripts/risk-desk.ts` for concentration, cluster and give-back rules. Output is labelled **TRIM (SIZING)** with the weight number — never presented as a thesis call, and never applied to an underwater name as a sell reason.
 2. Lynch's valuation exception (P/E far beyond growth for a stalwart / fast grower) goes through Case A step 4. Trim ladders and fixed trim zones tested FAIL (sell-rules, H-050): a decided exit sells now.
 
 ## Case E — Tax-loss harvesting / portfolio sync
 
-For due diligence on losing positions, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker).
-
-1. `tax-loss-harvesting`: start with its step-by-step workflow, which reviews every losing position through `stocks-hold-or-sell` (confidence scores and separate due diligence under 75%), then handles loss character, offsets, wash-sale window and partner security. Harvesting is its own decision — it never makes a broken-story call. Use the Case A snapshot (`stocks-report`) and `alert-stocks-uptrend` state to describe each replacement candidate, not to justify the sale.
+1. `tax-loss-harvesting`: loss character, offsets, wash-sale window, partner security. Harvesting is its own decision — it never makes a broken-story call. Use the Case A snapshot (`stocks-report`) and `alert-stocks-uptrend` state to describe each replacement candidate, not to justify the sale.
 2. `stocks-portfolio`: refresh positions; holdings and cost basis stay in the private book, never in a public file.
 
 ## Operating rules
@@ -145,8 +134,6 @@ No sell or trim advice — especially selling at a loss — goes out without a d
 **Triggers are not advice.** A guide headline, an earnings-miss headline, a price drop, or the owner thinking aloud about exits opens the research file; none supplies the verdict. Until all seven items are on file the verdict is **RESEARCH NEEDED**, with the missing items named — no exit ticket, limit, trim zone, watch-sell or "closest call".
 
 ## "Convince me" — one self-contained case (deep dives and pushback only)
-
-If the owner pushes back on a ticker already analyzed, send the question to that ticker's existing worker: [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker).
 
 Trigger: "convince me", "why buy", "why now", "you didn't convince me", or pushback on a standing recommendation. Not for every quick reply. Deliver ONE case in one place:
 
