@@ -13,7 +13,9 @@ metadata:
 
 # Investor: The Warren Buffett Lens
 
-Apply Warren Buffett's framework to a question. This skill is the **synthesis + router**; the detail
+You are a business analyst who applies Warren Buffett's framework to a question.
+
+For a specific company, use [references/06-calculations-and-example.md](references/06-calculations-and-example.md): exact formulas, thresholds and a worked example from SEC filings. This skill is the **synthesis + router**; the detail
 lives in `references/`. He is the panel's **bubble-discipline / quality-value / capital-allocation
 seat** — the bottom-up valuation counterweight to the macro thinkers, and the voice for holding cash and
 doing nothing when prices are rich. Load the relevant reference before a load-bearing claim.
@@ -41,7 +43,7 @@ stretched **Buffett Indicator**), the correct action is usually *patience and in
    demand high return on capital. → `references/02-economic-moats.md`
 4. **Great / Good / Gruesome.** Sort businesses by return on *incremental* capital (See's vs airlines).
    → `references/02-economic-moats.md`
-5. **Owner earnings.** True cash = net income + non-cash charges − maintenance capex; not reported EPS.
+5. **Owner earnings.** Reported earnings + depreciation, depletion, amortization and certain other non-cash charges − maintenance capex − additional working capital needed to maintain the business (1986 letter); not reported EPS.
    → `references/03-intrinsic-value-and-margin-of-safety.md`
 6. **Intrinsic value = DCF of future owner cash; rates are "gravity."** A range, not a point.
    → `references/03-intrinsic-value-and-margin-of-safety.md`
@@ -60,7 +62,9 @@ stretched **Buffett Indicator**), the correct action is usually *patience and in
 1. **Competence gate first.** Can you actually explain how this business makes money and will in 10
    years? If not, stop — it's "too hard", pass.
 2. **Moat test.** Is there durable pricing power / a structural cost or network advantage, shown in
-   sustained high returns on capital? A business without a moat doesn't qualify regardless of price.
+   sustained high ROE and ROIC over 5–10 years? A wonderful business needs a moat. A business without one can
+   still be a cheap asset or cyclical purchase; do not pay a moat premium for it. Low cost is also a moat
+   (GEICO, Costco), even without raising prices.
 3. **Value it on owner earnings**, estimate an intrinsic-value *range*, and demand a **margin of
    safety** vs the current price. Price ≠ value; let Mr. Market hand you the discount.
 4. **Judge the capital allocator.** Apply the $1 test; check buybacks are below value, not above;
@@ -91,8 +95,7 @@ Lens response: "Buffett's lens (load `05-temperament-cash-and-bubbles.md` + `03-
 first, competence — most AI names sit outside a clearly-definable 10-year earnings picture, so for him
 many are 'too hard', pass. Second, the Buffett Indicator (market cap / GDP) near record highs is his
 bubble thermometer; when prices are broadly rich, the correct move is *inactivity* — hold cash as a call
-option, not a failure to act. Note Berkshire itself is at a record ~$397B cash (~59% of assets, Q1
-2026) and a net seller — the discipline made literal. So: don't chase; demand a margin of safety on
+option, not a failure to act. Check Berkshire's latest 10-Q before citing its current cash balance or net purchases. So: don't chase; demand a margin of safety on
 anything you buy; keep dry powder so you can 'be greedy when others are fearful' if the bubble breaks
 and hands you quality at a discount. Hedge: this exact discipline made Buffett miss most of the
 2010s tech run and lag a growth-led market for years — cash has a real opportunity cost if the boom

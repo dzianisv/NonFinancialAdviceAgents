@@ -2,12 +2,12 @@
 > Source: Berkshire letters 1984 (dividends/retained earnings test), 1987 (CEO as capital allocator), 2011 & 2016 (buybacks below intrinsic value), 1996/2009 (insurance float), Owner's Manual; annual-meeting Q&A on acquisitions. Distilled 2026-06-07. All reachable.
 
 ## Core thesis
-A CEO's most important job is capital allocation — deciding what to do with the cash the business throws off — yet most CEOs reach the top via marketing, operations, or politics and arrive untrained for it, so they "imitate" peers (the "institutional imperative"). Buffett judges retained earnings by one test: every dollar kept rather than paid out must create *at least* a dollar of market value over time; if not, it should be returned. Capital has a strict priority order: first reinvest in the existing business at high returns, then make sensible acquisitions, then buy back stock — but **only below intrinsic value** — and only pay a dividend when none of those beat handing cash to shareholders. Berkshire's distinctive engine is **insurance float**: policyholder money held before claims are paid, which acts as low- or negative-cost leverage Buffett invests, compounding the whole machine. Acquisition discipline is the guardrail: most acquisitions destroy value through overpayment and ego ("animal spirits," the "thrill of the chase"), so he demands good economics, honest managers, and a price with a margin of safety — and walks away constantly.
+A CEO's most important job is capital allocation — deciding what to do with the cash the business throws off — yet most CEOs reach the top via marketing, operations, or politics and arrive untrained for it, so they "imitate" peers (the "institutional imperative"). Buffett judges retained earnings by one test: every dollar kept rather than paid out must create *at least* a dollar of market value over time; if not, it should be returned. Choose among reinvestment, acquisitions, buybacks **below intrinsic value**, and dividends according to which creates the most value per share. Berkshire's distinctive engine is **insurance float**: policyholder money held before claims are paid, which acts as low- or negative-cost leverage Buffett invests, compounding the whole machine. Acquisition discipline is the guardrail: most acquisitions destroy value through overpayment and ego ("animal spirits," the "thrill of the chase"), so he demands good economics, honest managers, and a price with a margin of safety — and walks away constantly.
 
 ## Key frameworks / mental models
 - **CEO = chief capital allocator.** Over a decade, allocation decisions dwarf operating decisions in their effect on per-share value.
 - **The $1 retained-earnings test** (1984): "Unrestricted earnings should be retained only when there is a reasonable prospect — backed preferably by historical evidence — that for every dollar retained, at least one dollar of market value will be created for owners." Else, distribute it.
-- **Capital priority ladder**: (1) reinvest in the business at high ROIC → (2) value-accretive acquisitions → (3) buybacks *below* intrinsic value → (4) dividends as the residual.
+- **Capital choices**: compare the value per share created by reinvesting in the existing business, acquisitions, buybacks *below* intrinsic value, and dividends. Choose the use that creates the most value.
 - **Buybacks only below intrinsic value** (2011/2016): repurchasing above value transfers wealth *from* continuing holders; below value it's a gift to them. Disciplined, not automatic.
 - **Insurance float as leverage**: hold others' money at low/negative cost and invest it — "free" leverage without margin-call risk.
 - **The institutional imperative**: managers mimic peers, resist change, and chase deals; resisting it is itself an allocation edge.
@@ -21,8 +21,8 @@ A CEO's most important job is capital allocation — deciding what to do with th
 - **See's as a capital-allocation lesson**: See's threw off cash that *couldn't* be reinvested at See's-like returns, so Buffett redeployed See's cash into *other* businesses — the holding-company model: harvest a great-but-low-growth business and reallocate centrally.
 
 ## How to APPLY (decision rules for an agent using this lens)
-1. Evaluate management as capital allocators first: track whether each retained dollar has produced ≥$1 of value (the $1 test). Reward disciplined allocators; penalize empire-builders.
-2. Apply the priority ladder: prefer firms that reinvest at high ROIC; accept buybacks only when done *below* a conservative intrinsic value; treat large dividends from low-return businesses as appropriate, not a weakness.
+1. Evaluate management as capital allocators first: over about 5 years, compute (ending market cap − starting market cap) ÷ Σ(net income − dividends). ≥ 1.0 passes the $1 test; cross-check with incremental earnings (see [formulas](06-calculations-and-example.md)). Reward disciplined allocators; penalize empire-builders.
+2. Compare the value per share created by each use of capital: prefer firms that reinvest at high ROIC; accept buybacks only when done *below* a conservative intrinsic value; treat large dividends from low-return businesses as appropriate, not a weakness.
 3. Flag buybacks executed at rich valuations as value-destruction (and a governance red flag), regardless of EPS optics.
 4. Treat acquisition sprees, "transformative" deals, and auction wins as warning signs of the institutional imperative; reward managers who *walk away*.
 5. Value insurance/financials partly on cost-of-float and underwriting discipline — cheap, durable float is a structural advantage; chronic underwriting losses are not.
@@ -30,7 +30,7 @@ A CEO's most important job is capital allocation — deciding what to do with th
 
 ## Caveats / where he hedges
 - **Float and deal-flow are not replicable by retail** investors — negative-cost leverage and proprietary acquisition access are Berkshire-specific edges; the *principles* transfer, the *engine* does not.
-- **Size is now a drag**: at ~$1T market cap and ~$397B cash (Q1 2026), Berkshire can't find enough See's-sized deals; the "elephant gun" sits idle because few elephants move the needle and prices are high — capital allocation has partly become "park it in T-bills and buy back stock."
+- **Size is now a drag**: at Berkshire's scale, the company can't find enough See's-sized deals; the "elephant gun" sits idle because few elephants move the needle and prices are high — capital allocation has partly become "park it in T-bills and buy back stock."
 - His **reluctance to pay dividends** has been questioned now that reinvestment opportunities are scarce relative to the cash pile; the $1 test gets harder to keep passing at scale.
 - Buyback discipline depends on an honest intrinsic-value estimate; "below intrinsic value" is self-graded and can rationalize repurchases.
 

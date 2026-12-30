@@ -6,7 +6,7 @@ Intrinsic value is "the discounted value of the cash that can be taken out of a 
 
 ## Key frameworks / mental models
 - **Intrinsic value = DCF of all future cash to owners.** A range, not a point. "The only logical way to evaluate the relative attractiveness of investments."
-- **Owner earnings** (1986): reported earnings + depreciation/amortization/non-cash charges − the average maintenance capex required to preserve competitive position and unit volume. This is the true cash, vs. reported EPS which flatters capital-heavy firms.
+- **Owner earnings** ([1986 letter](https://www.berkshirehathaway.com/letters/1986.html)): reported earnings + depreciation, depletion, amortization and certain other non-cash charges − average annual capex required to maintain competitive position and unit volume − any additional working capital required for that purpose. Maintenance capex is an estimate. See [worked calculations](06-calculations-and-example.md).
 - **Margin of safety** (Graham): buy at a large discount to value so errors and bad luck don't cost you. "The function of the margin of safety is, in essence, that of rendering unnecessary an accurate estimate of the future."
 - **Mr. Market** (Graham, ch. 8): a moody partner quoting buy/sell prices daily; useful only when his price is foolish. "Mr. Market is there to serve you, not to guide you."
 - **Price is what you pay; value is what you get.**
@@ -21,7 +21,7 @@ Intrinsic value is "the discounted value of the cash that can be taken out of a 
 - **Mr. Market in action**: 1987 crash, 1973–74, 2008–09 — he treated each plunge as Mr. Market offering value below intrinsic worth.
 
 ## How to APPLY (decision rules for an agent using this lens)
-1. Estimate intrinsic value as a *range* via DCF of **owner earnings** (EPS + non-cash charges − true maintenance capex), discounted at the long-bond yield. Never use reported EPS uncritically.
+1. Estimate intrinsic value as a *range* via DCF of **owner earnings** (reported earnings + depreciation, depletion, amortization and certain other non-cash charges − maintenance capex − additional maintenance working capital), discounted at the long-bond yield. Never use reported EPS uncritically.
 2. Require a margin of safety: buy only meaningfully below the low end of your value range (the bigger the uncertainty, the bigger the required discount). If no margin, do nothing.
 3. Treat the quoted price as Mr. Market's offer, not a verdict. Act only when his price is absurd relative to your independent value; otherwise ignore the ticker.
 4. Build value bottom-up from the business; explicitly refuse to anchor it on macro forecasts (rate calls, recession timing, GDP).

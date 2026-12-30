@@ -23,6 +23,8 @@ python3 scripts/lynch_metrics.py TICKER [TICKER ...] [--json] [--days 90]
 # env SEC_USER_AGENT="YourApp/1.0 (you@example.com)"  — SEC EDGAR asks for a contact UA
 ```
 
+For financial figures, put a link to the SEC filing next to every number; market-data feeds supply prices. Mark any financial figure not confirmed against a filing **UNVERIFIED**.
+
 Every figure carries its source and as-of date; anything the feeds lack prints `MISSING(reason)` — never fill a plausible figure. Growth is labelled honestly: `*_growth_fy_yoy_pct` is fiscal year over fiscal year (not TTM), `*_cagr_pct` is the multi-year FY CAGR with its span printed. A one-quarter year-over-year jump (often an acquisition or divestiture) is never a growth rate.
 
 For the forward-estimate view (Yahoo +1y forward EPS, PEG range from the analyst EPS spread, market-implied growth) and the "what does selling at $X imply" check, use `../stocks-report/scripts/fetch_lynch_inputs.py --ticker T` and `../stocks-report/scripts/implied_lynch.py --ticker T --price X`. Paste the full script output; never hand-compute fwd P/E, PEG or a fair price. Print P/E twice where both exist — GAAP and non-GAAP — because one-off gains, amortisation and stock pay can move them far apart.
@@ -42,7 +44,12 @@ Use the name's own 5–10 year EPS and revenue pattern, size, dividend record, c
 
 **A "broken" growth story is often a re-classification, not an automatic sale** (*One Up*, Ch. 7): a fast grower that stalls may now be a stalwart or a turnaround, each with its own sell test. Work the new category's checklist before any verdict.
 
-**A hold that rests only on the dividend not yet being cut says so plainly (Dec 19, 2026, Den on GIS: "looks like story is broken and continue to be broken?").** When the story is broken and still breaking — revenue falling, earnings falling, net income negative on an impairment — the verdict names it as broken, even when the book's sell trigger has not fired yet. The hold rests on one thing only, the dividend not yet cut, and the dividend itself is the thing at risk — the tells are a yield high partly because the price fell, and a payout taking most of forward earnings. The name joins the exit list the moment the dividend is cut. Never soften a broken story into a plain hold.
+**Name a broken story plainly.** When the filings show that the business story has deteriorated —
+for example, falling revenue and earnings alongside the loss of the company's main earnings driver — and
+the category's recovery or turnaround test fails, call it broken even if the dividend has not yet been
+cut. One weak quarter, an impairment, a price drop, a headline or a high P/E does not by itself make a
+story broken: check persistence and the offsetting facts first. If a hold rests only on an uncut
+dividend that cash flow no longer covers, say so.
 
 ## Step 3 — The two-minute story
 
@@ -56,7 +63,7 @@ In plain words (`references/03-story-and-two-minute-drill.md`): the category; wh
 | P/E — trailing and forward, vs growth | `pe_trailing`, `pe_forward`, `peg` | Auto |
 | P/E vs the company's own historical range; vs industry | `pe_vs_own_history` | **Manual** — 10-K / data vendor history; industry peers by hand |
 | Cash position — net cash per share; price ex net cash | `net_cash_per_share`, `price_ex_net_cash` | Auto |
-| Debt factor — debt/equity (~25/75 normal) and debt type (bank vs funded) | `debt_to_equity`, `debt_type` | Auto (maturities: **manual** — 10-K debt note) |
+| Debt factor — debt ÷ (debt + equity): normal ≈ 25% debt / 75% equity, i.e. debt/equity ≈ 0.33; also check debt type (bank vs funded) | `debt_to_equity`, `debt_type` | Auto (maturities: **manual** — 10-K debt note) |
 | Dividends — yield, payout ratio, uninterrupted raises | `dividend_yield_pct`, `dividend_payout_ratio_pct`, `dividend_consecutive_increase_years` | Auto |
 | Book value — often fiction; hidden assets often understated | `price_to_book`, `hidden_assets` | P/B auto; hidden assets **manual** |
 | Cash flow — FCF, FCF yield, price / cash flow per share (10x standard, 5x exciting) | `fcf`, `fcf_yield_pct`, `cash_flow_per_share`, `price_to_cash_flow_per_share` | Auto |
@@ -82,6 +89,8 @@ In plain words (`references/03-story-and-two-minute-drill.md`): the category; wh
 
 **Stocks I'd avoid** (*One Up*, Ch. 9; `references/05-red-flags.md`): the hottest stock in the hottest industry; the "next" IBM/McDonald's/anything; diworsification; whisper stocks (great story, no earnings — wait for proof); the middleman with one big customer; the company with an exciting name in an unexciting business. Mark each **hit / not hit / unknown**.
 
+Formulas, exact thresholds and a worked example with real SEC figures: [references/07-calculations-and-example.md](references/07-calculations-and-example.md).
+
 ## Step 5 — Verdict, and the sell discipline
 
 - **Verdict: Buy / Hold / Sell research — with the ONE number that would flip it** and the date of the next check (next earnings date from the script).
@@ -96,7 +105,7 @@ In plain words (`references/03-story-and-two-minute-drill.md`): the category; wh
 - [ ] `lynch_metrics.py` ran this session; output pasted; every number dated and sourced; MISSING items named.
 - [ ] One category, from the name's own numbers, with the reason; re-classified if the story changed.
 - [ ] PEG / fair price shown only where the guard allows; otherwise the N/A line and the category's own valuation.
-- [ ] Chart colours mean something and are labelled: on an earnings chart the bars are green only when the figure is up vs a year ago, red when down, and the chart states what the colours mean — a decorative default colour is never used. The series is net income in dollars, never EPS per share — the series rule lives in stocks-report. (Dec 19, 2026, Den on the NKE chart: "I asked to show earnings, not the EPS", "if the earnings dropped why you show it green?")
+- [ ] Chart colours mean something and are labelled: on an earnings chart the bars are green only when the figure is up vs a year ago, red when down, and the chart states what the colours mean — a decorative default colour is never used. The series is net income in dollars, never EPS per share — the series rule lives in stocks-report.
 - [ ] Two-minute story with the earnings driver and the 2–3 next-quarter check numbers.
 - [ ] Every Chapter 13 number covered (auto or "manual: <filing>"); perfect-stock and avoid lists scored.
 - [ ] Any sell: the category's story break with filed evidence, the turnaround case, the stronger replacement named — then `analyst-stocks`' sell gate. No price-only, chart-only, rating-only or options-level reason.
@@ -114,5 +123,6 @@ In plain words (`references/03-story-and-two-minute-drill.md`): the category; wh
 | `references/04-metrics-and-thresholds.md` | Every metric, the book's rule, how the script computes it |
 | `references/05-red-flags.md` | Stocks I'd avoid |
 | `references/06-buy-sell-and-portfolio.md` | When to buy/sell, rotation, portfolio size, cash |
+| `references/07-calculations-and-example.md` | Formulas, thresholds and a worked example from filings |
 | `references/article-index.md` | Chapter pointers and data sources |
 | `references/portfolio-sources.md` | Where holdings come from (public copy is generic; the private copy holds the operator's locations) |

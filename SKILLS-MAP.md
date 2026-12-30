@@ -52,6 +52,7 @@ QUESTION TYPE
      │            ├── A: stocks-advisor triage.py → analyst-peter-lynch lynch_metrics.py → analyst-stocks sell gate + rotation
      │            ├── B: analyst-peter-lynch · analyst-weinstein / analyse-technical · stocks-dip-alert · analyst-trader-joe (UNTESTED)
      │            ├── C: regime-detection   D: risk-desk (TRIM SIZING only)   E: tax-loss-harvesting · stocks-portfolio
+     │            └── Existing holding, filings only: stocks-hold-or-sell → analyst-peter-lynch + investor-warren-buffett
      │
      └── any crypto / DeFi / staking / vault / perp question
               → analyst-crypto  (`.agents/skills/analyst-crypto/` — hub/router + case checklists; never Lynch/Weinstein)

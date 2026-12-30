@@ -64,3 +64,11 @@ Index page: https://www.berkshirehathaway.com/letters/letters.html — 200 OK. L
 - **404 (truly dead): 1** — `berkshirehathaway.com/ownersmanual.pdf` (use `owners.html` instead).
 - **403/400 (bot-block or paywall, content live in browser): 7** — Fortune 1977 & 1999, Fortune archive, NYT 2008, CNBC 2008 reprint, Columbia 1984 PDF, CNBC meeting archive. Working mirrors provided for each (hubspot PDF, Tilson PDFs).
 - **200 (verified live): all Berkshire letters used, owners.html, 2024 annual report, Tilson/hubspot mirrors, current-status sources.**
+
+## Primary letters for calculations
+
+- [1979](https://www.berkshirehathaway.com/letters/1979.html) — operating earnings relative to equity.
+- [1984](https://www.berkshirehathaway.com/letters/1984.html) — retained earnings must create at least $1 of market value per $1 retained.
+- [1986](https://www.berkshirehathaway.com/letters/1986.html) — owner earnings.
+- [1987](https://www.berkshirehathaway.com/letters/1987.html) — returns on equity and leverage.
+- [2007](https://www.berkshirehathaway.com/letters/2007ltr.pdf) — moats; great, good and gruesome businesses.

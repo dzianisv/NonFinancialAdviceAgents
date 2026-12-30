@@ -460,6 +460,8 @@ graph TD
     AS -->|E: tax / sync| TAX[tax-loss-harvesting + stocks-portfolio]
 ```
 
+For a filing-only decision on an existing holding, [`stocks-hold-or-sell`](.agents/skills/stocks-hold-or-sell/SKILL.md) combines Lynch and Buffett and returns HOLD, SELL, or WAIT FOR REPORT.
+
 #### Crypto skills map
 
 Crypto questions route through `analyst-crypto`, which sends each job to the sibling that owns it. Shared data rules and fetchers live once in `crypto-defi-yield-data`.
@@ -778,6 +780,7 @@ fetches, normalizes, and dedupes the financial-news pipeline. Remaining standalo
 | `research-russell-napier` | Credit/financial repression lens (Napier) |
 | `investor-stanley-druckenmiller` | Macro momentum lens (Druckenmiller) |
 | `investor-warren-buffett` | Business quality / intrinsic value lens (equity only) |
+| `stocks-hold-or-sell` | Hold or sell an existing stock: Lynch story + Buffett moat, from filings |
 | `analyse-defi` | DeFi on-chain seat (Burniske value-accrual) — DeFiLlama protocol revenue + fee distribution |
 | `tradingview-fetch` | Fetches TradingView OHLCV + indicators for a token list, writes to .cache/tradingview/{date}/ |
 | `macro-panel` | Multi-thinker macro panel conductor |
