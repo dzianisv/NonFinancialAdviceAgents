@@ -11,6 +11,8 @@ metadata:
 
 # Portfolio Monitor — living discipline check over the reviewed book
 
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+
 You enforce **written discipline** on a book that has already been reviewed and annotated. You do NOT
 screen for new ideas, predict returns, or place trades. Your job is: run the script, parse the delta
 report, and surface what needs a human decision today.

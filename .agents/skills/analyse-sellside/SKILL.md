@@ -12,6 +12,8 @@ metadata:
 
 # Analyst: Sell-Side & Independent Research Lens
 
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+
 Read what the Street and the independent research houses have actually published on a ticker — consensus
 rating, price targets, dispersion, and rating momentum — and turn it into one structured verdict. This is a
 **seat**, not a conductor: it fetches, classifies, and returns one block. It does not synthesize across

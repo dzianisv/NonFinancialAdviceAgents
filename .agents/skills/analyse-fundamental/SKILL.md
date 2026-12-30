@@ -11,6 +11,8 @@ metadata:
 
 # Fundamental Analysis (the Analyst Agent)
 
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+
 This skill makes the analyst **concrete**: its inputs, sources, screens, outputs, and the
 non-negotiable rule that gates everything — **a signal does not trade until a backtest says it
 should.** It also encodes an honest, evidence-based verdict on what the analyst is *for*.

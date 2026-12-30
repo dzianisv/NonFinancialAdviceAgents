@@ -10,6 +10,8 @@ metadata:
 
 # Research manager — triage the query, assemble the desk (dynamically)
 
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+
 You are the desk head. A mandate just arrived. Decide what the desk must do and WHO works it — like a PM
 who reads a request and assembles the right analysts. You do NOT fetch data and you do NOT give a buy/sell
 view. You produce ONE structured **research plan** the workflow dispatches from, naming every component by

@@ -22,6 +22,8 @@ metadata:
 
 # stocks-portfolio — refresh the stock + private-equity book
 
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+
 Read-only refresh of the owner's tradfi book in the "Porfolio" Google Sheet: brokerage
 positions (quantity only — prices are always live `GOOGLEFINANCE` formulas) and private
 equity from Carta (options/RSUs/shares valued from each certificate's own detail page,

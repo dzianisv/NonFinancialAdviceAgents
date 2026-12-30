@@ -73,6 +73,8 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 
 ## Case A — Underwater holding / broken-story audit
 
+**Mandatory:** when analyzing several tickers, or any ticker's filings, articles or transcripts, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker): one worker per ticker, and the main agent only merges the short results.
+
 1. **Triage the book.** `python3 .agents/skills/stocks-advisor/scripts/fundamentals.py <T.json>` per name, then `python3 .agents/skills/stocks-advisor/scripts/triage.py <fundamentals-dir> --positions <positions.csv>`. Work REVIEW_NOW names first. A name with no THESIS finding and only PRICE findings is **WATCH + alert**, not a sell.
 1a. **Snapshot.** `stocks-report` over all held / underwater names: one table with live technicals (stage, trend) and guarded Lynch valuation per name. Use it to line the names up; its TRIM rows are leads.
 1b. **Uptrend / stage state.** `alert-stocks-uptrend` `check_uptrend.py --tickers <underwater tickers> --state <run-local state file>` (point `--state` at a scratch file so an analysis run never consumes the daily alert's state): KNIFE / reclaim / QUIET, simplified stage and five-input state per name. Context for timing and "what would change" only — a KNIFE or Stage 4 reading never decides a sell.
@@ -86,6 +88,8 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 7. **Year-end losses.** If the loss may be harvested, hand tax lots and wash-sale checks to Case E; a harvest is its own decision and never a broken-story call.
 
 ## Case B — New buy / entry
+
+For several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). Put any extra checks from this case into each worker's brief.
 
 1. `analyst-peter-lynch`: category, two-minute story, metrics, perfect-stock and avoid lists; PEG only where valid.
 2. Timing: `analyst-weinstein` `stage_check.py` (never buy Stage 4) and / or `analyse-technical` `ta.py` — timing only. Add `alert-stocks-uptrend` `check_uptrend.py` for the candidate's knife / 30-week reclaim / QUIET state and five-input momentum; a KNIFE state means the dip is still falling (entry veto / watch), a SIGNAL reclaim is a watch, not a buy.
@@ -103,10 +107,14 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 
 ## Case D — Trimming winners / sizing / concentration
 
+For several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). Put any extra checks from this case into each worker's brief.
+
 1. `bun .agents/skills/risk-desk/scripts/risk-desk.ts` for concentration, cluster and give-back rules. Output is labelled **TRIM (SIZING)** with the weight number — never presented as a thesis call, and never applied to an underwater name as a sell reason.
 2. Lynch's valuation exception (P/E far beyond growth for a stalwart / fast grower) goes through Case A step 4. Trim ladders and fixed trim zones tested FAIL (sell-rules, H-050): a decided exit sells now.
 
 ## Case E — Tax-loss harvesting / portfolio sync
+
+For due diligence on losing positions, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker).
 
 1. `tax-loss-harvesting`: start with its step-by-step workflow, which reviews every losing position through `stocks-hold-or-sell` (confidence scores and separate due diligence under 75%), then handles loss character, offsets, wash-sale window and partner security. Harvesting is its own decision — it never makes a broken-story call. Use the Case A snapshot (`stocks-report`) and `alert-stocks-uptrend` state to describe each replacement candidate, not to justify the sale.
 2. `stocks-portfolio`: refresh positions; holdings and cost basis stay in the private book, never in a public file.
@@ -137,6 +145,8 @@ No sell or trim advice — especially selling at a loss — goes out without a d
 **Triggers are not advice.** A guide headline, an earnings-miss headline, a price drop, or the owner thinking aloud about exits opens the research file; none supplies the verdict. Until all seven items are on file the verdict is **RESEARCH NEEDED**, with the missing items named — no exit ticket, limit, trim zone, watch-sell or "closest call".
 
 ## "Convince me" — one self-contained case (deep dives and pushback only)
+
+If the owner pushes back on a ticker already analyzed, send the question to that ticker's existing worker: [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker).
 
 Trigger: "convince me", "why buy", "why now", "you didn't convince me", or pushback on a standing recommendation. Not for every quick reply. Deliver ONE case in one place:
 

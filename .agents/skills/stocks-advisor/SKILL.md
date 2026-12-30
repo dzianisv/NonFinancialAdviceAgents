@@ -12,6 +12,8 @@ metadata:
 
 # Stocks Portfolio Manager
 
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+
 Analyze individual stocks **one at a time** → run a 6-seat analyst panel per stock → output a concrete
 **entry plan** (zone + trigger + stop) and a BUY / WATCH / SKIP decision. The stock list is user-supplied
 or **discovered live** from the market themes currently driving institutional flows. Hardcode nothing — no

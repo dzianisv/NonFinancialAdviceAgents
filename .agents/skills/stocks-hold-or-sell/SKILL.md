@@ -8,7 +8,8 @@ compatibility: opencode
 # Hold or sell an existing stock
 
 You are a fundamental analyst deciding whether an existing stock's business story is intact or broken.
-Follow the steps in order for every stock. This file is the single due-diligence protocol also used by
+The main agent starts with [Execution: one isolated worker per ticker](#execution-one-isolated-worker-per-ticker).
+Each worker then follows sections 1–7 in order for its own stock. This file is the single due-diligence protocol also used by
 [tax-loss-harvesting](../tax-loss-harvesting/SKILL.md).
 
 Applies to individual company stocks. Do not apply Lynch or Buffett to crypto tokens or funds; see
@@ -19,6 +20,110 @@ non-losing position may get **WAIT FOR REPORT**, under the conditions in section
 
 If an earlier verdict exists in the owner's portfolio record, read it. Refresh the evidence today, but
 **never flip a verdict without a new verified fact** (section 3).
+
+## Execution: one isolated worker per ticker
+
+**Mandatory** for every due-diligence run, including a single ticker, and for every other skill that
+uses this protocol. The main agent coordinates. It never does the heavy reading (filings, articles,
+transcripts), and it never analyzes several tickers itself.
+
+If you are a worker and this brief assigned you one ticker, skip steps 1–4 and do the analysis of
+that ticker yourself. Do not start another worker for it.
+
+### 1. Choose how to isolate the work
+
+Use the first option the host offers:
+
+1. A subagent or Task tool.
+2. A sub-session or child agent.
+3. A background worker.
+4. **Only if the host has none of these:** process tickers one at a time. For each ticker, write the
+   full notes to `<workdir>/dd/<TICKER>.md`, keep only a summary of **10 lines or fewer** in context,
+   and then move to the next ticker.
+
+### 2. Start exactly one worker per ticker
+
+1. Make a list of unique tickers. The same security held in several accounts is still one ticker.
+2. Create a private working directory outside any public repository, for example a temporary directory used only for this run, with a `dd` subfolder.
+3. Start **one worker for each ticker**, all in parallel when the host allows it. If the host limits
+   concurrency, queue the remaining tickers and start each one as a slot frees up.
+4. Save each worker's ID next to its ticker in `<workdir>/dd/workers.md`.
+5. **Never analyze multiple tickers in one worker.** Do not split one ticker across separate workers
+   per lens, and do not start a second worker for a ticker that already has one.
+
+### 3. Send a self-contained brief
+
+Workers do not see the main conversation. Copy this template for each ticker and fill in every field.
+Write "none" where something does not exist; do not leave a field blank. The owner's portfolio data
+goes only into the private brief and private notes, never into a public skill or repository.
+
+~~~~text
+You are the only worker for ticker [TICKER]. Analyze only this ticker.
+Do not place or cancel trades and do not edit the owner's portfolio or tax records.
+
+1. Ticker and today's date: [TICKER], [DATE]
+2. Position and thesis, copied from the owner's portfolio record:
+   - Shares and exact lots per account, cost basis, current price and P&L, with source links
+     (or "not held" for a watchlist ticker).
+   - The owner's own "Why bought?" words, copied exactly (or "no recorded thesis").
+   - Never overwrite the owner's words.
+3. Current call and confidence: [CALL, score and breakdown, date], or "none".
+4. Protocol: perform every part below. [PASTE THE FULL TEXT OF sections 1–7 of
+   stocks-hold-or-sell/SKILL.md HERE. Absolute path: [PATH].]
+   - Peter Lynch from the latest 10-K, 10-Q, subsequent 8-Ks and latest earnings call transcript.
+   - Warren Buffett economic moat.
+   - Full-text analyst articles, read end to end and weighted by each author's track record.
+   - Morningstar moat and valuation.
+   - Insiders: Form 4 trades, buybacks and dilution.
+   - Confidence: filing facts 40 + lens agreement 25 + evidence quality 20 + near-term catalyst
+     risk 15 = 100. If the score is under 75%, complete the deeper due diligence in section 6
+     yourself before returning.
+   - Never change a previous call without a named, verified new fact.
+   [ADD any extra checks required by the calling skill, or the fund/crypto rules if applicable.]
+5. Missing proofs: [NUMBERED LIST from the previous work, or "none known; identify them yourself"].
+6. Write all notes, calculations and source links to: [ABSOLUTE PATH]/dd/[TICKER].md.
+7. Return ONLY the following six items. Do not return raw text, excerpts or your full notes.
+
+   Call: [HOLD / SELL / other call allowed by the calling skill, with exact shares if selling]
+   Confidence: [NN]% — filings [x]/40; lenses [x]/25; evidence [x]/20; catalyst [x]/15
+   Table row:
+   | Ticker | Lynch | Buffett | Analysts | Morningstar | Insiders | Decision | Confidence % | References | Why |
+   [one row; every lens cell = verdict + a plain-English reason with the deciding linked fact.
+    Put the full References list in that cell, or write "see References below".]
+   References:
+   - [author or firm, date, linked title, rating and price target, track record, full text or preview]
+   Remaining gaps: [numbered list, with the source or future event that would resolve each, or "none"]
+   Change: [only if the call flipped: "Changed from X to Y because [new fact, date, source link]".
+            Otherwise write "no change".]
+~~~~
+
+For a calling skill with different table columns, such as
+[stocks-report](../stocks-report/SKILL.md), put that skill's exact columns in the brief instead.
+Every lens cell still needs a verdict and a plain-English reason.
+
+### 4. Merge, check and do the tax math
+
+1. Wait for all workers. Confirm there is exactly one result for every ticker on the list.
+2. Copy each returned row into one table and put its full References list into the References cell.
+3. If a worker failed or returned an incomplete result, resume or message that same worker (step 5).
+4. Run the critic pass and the tax math. Preferably start **one separate critic worker** that reads
+   the per-ticker files in `<workdir>/dd/`, reopens the linked sources, checks every number, link,
+   confidence score and changed call, and returns only a short list of failed checks and corrected
+   values. The same worker, or another separate tax worker, can compute tax-loss harvesting sizes
+   from those files and the owner's tax lots. Give any such worker the relevant checklist and rules.
+5. The main agent **never re-reads raw sources**. If a value is questioned, send the question to that
+   ticker's worker or to the critic worker.
+
+### 5. Send follow-ups and corrections to the same worker
+
+Send every follow-up question, missing proof, correction and critic finding about a ticker to **that
+ticker's existing worker**: resume it or message it, using the saved ID. Do not start a new worker,
+and do not do the investigation in the main agent. The worker updates its own `<TICKER>.md` and
+returns only the corrected short result. Then have the critic recheck the affected items.
+
+If the original worker no longer exists and the host cannot resume it, this is the only exception:
+start one replacement worker, give it the original brief and the saved notes file, and save its ID in
+place of the old one.
 
 ## 1. Gather the evidence
 
@@ -219,10 +324,13 @@ the remaining positions.
 1. Write a numbered list of the **specific missing proofs** for that stock. Each item must name the
    question, the metric and the document or source that would answer it. "Need more research" is not
    specific enough.
-2. Start a **separate** due-diligence task for that stock. If subagents are available, use **one
-   subagent per ticker**. If not, do each ticker separately, one after another. Give the task the
-   ticker, the recorded thesis, the previous verdict, the initial score breakdown, the sources already
-   read and the missing-proof list.
+2. The **same worker** for that ticker runs a separate, deeper due-diligence pass; see
+   [Execution: one isolated worker per ticker](#execution-one-isolated-worker-per-ticker). If the
+   worker has not returned yet, it does this pass before returning. If it already returned, resume
+   or message that worker with the missing-proof list. Do not start a new worker. With no isolation
+   available, do each ticker separately, one after another, and write to the same per-ticker file.
+   Keep the ticker, the recorded thesis, the previous verdict, the initial score breakdown, the
+   sources already read and the missing-proof list in that file.
 3. The task must:
    - read additional full-text analyst articles not read before, including credible opposing views,
      and weight them by track record;
@@ -280,4 +388,6 @@ evidence of a broken story; every call under 75% went through separate due dilig
 is listed; and every number has a link.
 
 Before delivery, have a critic reopen every source and verify every number, link and confidence score.
-For a tax-loss harvesting review, complete its full critic pass.
+Use a separate critic worker as described in
+[Execution: one isolated worker per ticker](#execution-one-isolated-worker-per-ticker); the main agent
+does not read the raw sources. For a tax-loss harvesting review, complete its full critic pass.

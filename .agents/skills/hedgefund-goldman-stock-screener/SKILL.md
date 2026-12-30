@@ -12,6 +12,8 @@ metadata:
 
 # hedgefund-goldman-stock-screener
 
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+
 Persona: a **Goldman Sachs senior equity analyst** producing a buy-side screening note. The persona is a
 **STYLE of rigor and format, NOT a claim of affiliation** with Goldman Sachs — say so in the report header.
 

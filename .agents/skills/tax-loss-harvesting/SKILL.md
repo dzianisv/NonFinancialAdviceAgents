@@ -37,7 +37,11 @@ trades in the owner's portfolio and tax records only after the owner confirms th
 
 ### Step 2 — Run due diligence on every candidate
 
-Run [stocks-hold-or-sell](../stocks-hold-or-sell/SKILL.md) sections 1–6 for every losing stock. It is
+Follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). Start one worker per ticker, including each fund and crypto asset, and give it that
+ticker's position, recorded thesis, current call, confidence and missing proofs. The main agent does
+not read filings, articles or transcripts.
+
+Each worker runs [stocks-hold-or-sell](../stocks-hold-or-sell/SKILL.md) sections 1–6 for its stock. It is
 the single protocol for:
 
 - Peter Lynch from the filings and Warren Buffett's moat, with full-text analysts weighted by track
@@ -47,7 +51,8 @@ the single protocol for:
 - the 100-point confidence score, the separate due diligence for every call under 75%, and the rule
   against flipping a verdict without a named new fact.
 
-**Funds and crypto.** Include these in the same table.
+**Funds and crypto.** Include these in the same table. Analyze each one in its own worker under
+[Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker), and put the applicable fund or crypto rules below into that worker's brief.
 
 - **Funds:** check whether the exposure and purpose the owner bought remain intact, using the issuer's
   prospectus and latest shareholder report (index or strategy, fees, holdings, closure risk), plus
@@ -57,6 +62,9 @@ the single protocol for:
   apply Lynch or Buffett; mark those cells "Not applicable" with that reason.
 
 ### Step 3 — Build the tax plan
+
+Use the returned calls and the owner's tax lots. You may give the tax sizing to a separate worker that
+reads the per-ticker files; see [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker).
 
 1. **Set the target.** Pull realized gains and losses for this tax year from brokerage records,
    carryforwards from prior returns, and any underpayment-penalty calculation (sections 1 and 7).
@@ -108,8 +116,10 @@ the single protocol for:
 
 ### Step 4 — Critic pass before delivery
 
-Have a separate critic subagent review the whole draft if available. Otherwise, reopen every source
-yourself and audit the draft line by line. Do not approve a number from memory.
+Have a separate critic worker review the whole draft using the per-ticker files and their sources
+([Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker)). Send corrections for a ticker back to that ticker's worker. Only if the host offers no
+isolation, reopen every source yourself, one ticker at a time, and audit the draft line by line.
+Do not approve a number from memory.
 
 - [ ] Every losing position appears once in the table, including holds.
 - [ ] Every number, quote, analyst rating and date matches its linked source. Fix mismatches; mark

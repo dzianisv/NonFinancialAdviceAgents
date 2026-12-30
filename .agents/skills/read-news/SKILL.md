@@ -11,6 +11,8 @@ metadata:
 
 # Read News (fetch → dedup → store → query — events, not articles, and never twice)
 
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+
 The single news pipeline the [[narrative-news]] and [[analyse-narrative]] gather seats read. It
 **fetches** every wired feed, **normalizes** each article into the common record, **collapses
 multi-outlet coverage of the same event into ONE event** carrying a `source_count` (crowdedness), and
