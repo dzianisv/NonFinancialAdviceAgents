@@ -22,6 +22,10 @@ high-yield bond timing — `analyst-crypto` covers DeFi pool yields only,
 `feed-fomc` covers Fed events only, `tradfi-portfolio-manager` owns the
 stock book. This skill is the only credit-cycle judge.
 
+## Main rule — no statement without proof (Dec 12, 2026, Den)
+
+Every statement carries its source and date. Every verdict carries a backtest with historical data AND a reference to the book it comes from (Ilmanen, Marks, Altman, Thau — named in the test below). A verdict with no backtest is watch-only, never delivered as a decision.
+
 ## The books — sources of truth
 
 ### Antti Ilmanen, *Expected Returns* (2011) — PRIMARY foundation
