@@ -30,6 +30,7 @@ import { fetchGoogleFinance } from "./googlefinance";
 import { fetchMorningstar } from "./morningstar";
 import { fetchYahooNews } from "./yahoo";
 import { fetchGoogleNews, PUBLISHER_DOMAINS } from "./googlenews";
+import { fetchSeekingAlpha, shortCompanyName } from "./seekingalpha";
 
 export const CRYPTO_SOURCES = Object.keys(CRYPTO_FEED_URLS);
 
@@ -40,7 +41,13 @@ export const CRYPTO_SOURCES = Object.keys(CRYPTO_FEED_URLS);
 export const NEWS_FEEDS: string[] = ["ft", "wsj", "bofainstitute", ...CRYPTO_SOURCES];
 
 // Known per-asset market sources
-const MARKET_SOURCES = new Set(["tradingview", "coinmarketcap", "googlefinance", "morningstar", "yahoo"]);
+const MARKET_SOURCES = new Set(["tradingview", "coinmarketcap", "googlefinance", "morningstar", "yahoo", "seekingalpha"]);
+
+// Per-asset Google News discovery restricted to FT / WSJ, so a ticker query reaches FT and WSJ
+// articles older than the short section RSS windows. Links are Google redirect links
+// (discovery-only), tagged ft-discovery / wsj-discovery.
+const PRESS_DISCOVERY_SOURCES = new Set(["ftnews", "wsjnews"]);
+const PRESS_DISCOVERY_DOMAIN: Record<string, string> = { ftnews: "ft.com", wsjnews: "wsj.com" };
 
 // Free-text discovery sources — query/topic driven, never a ticker firehose (see fetchAllNews).
 const QUERY_SOURCES = new Set(["googlenews"]);
@@ -91,7 +98,9 @@ export async function fetchAllNews(opts?: {
   // Separate market sources, query (discovery) sources, and standard firehose feeds
   const marketSourcesRequested = requested.filter(s => MARKET_SOURCES.has(s));
   const querySourcesRequested = requested.filter(s => QUERY_SOURCES.has(s));
-  const standardRequested = requested.filter(s => !MARKET_SOURCES.has(s) && !QUERY_SOURCES.has(s));
+  const pressSourcesRequested = requested.filter(s => PRESS_DISCOVERY_SOURCES.has(s));
+  const standardRequested = requested.filter(s => !MARKET_SOURCES.has(s) && !QUERY_SOURCES.has(s) && !PRESS_DISCOVERY_SOURCES.has(s));
+  const companyNames: Record<string, string> = {};
 
   for (const name of standardRequested) {
     if (name === "ft") {
@@ -140,6 +149,12 @@ export async function fetchAllNews(opts?: {
           const { articles, errors } = await fetchMorningstar(upper);
           records.push(...articles);
           for (const e of errors) unavailable.push(`morningstar:${e}`);
+        } else if (sourceName === "seekingalpha") {
+          const { articles, errors, companyName } = await fetchSeekingAlpha(upper);
+          records.push(...articles);
+          const short = shortCompanyName(companyName);
+          if (short) companyNames[upper] = short;
+          for (const e of errors) unavailable.push(e.startsWith("seekingalpha") ? e : "seekingalpha:" + e);
         } else if (sourceName === "yahoo") {
           const { articles, errors } = await fetchYahooNews([upper]);
           records.push(...articles);
@@ -185,6 +200,73 @@ export async function fetchAllNews(opts?: {
       }
     }
     await sleep(300);
+  }
+
+  // Per-asset FT/WSJ discovery via Google News site: search (explicit assets only).
+  for (const sourceName of pressSourcesRequested) {
+    if (!opts?.assets || !opts.assets.length) {
+      unavailable.push(sourceName + ": [UNAVAILABLE - no --asset/--assets provided]");
+      continue;
+    }
+    for (const asset of opts.assets) {
+      const upper = asset.toUpperCase();
+      const term = companyNames[upper] ?? upper;
+      try {
+        let { articles, errors } = await fetchGoogleNews('"' + term + '"', {
+          publishers: [PRESS_DISCOVERY_DOMAIN[sourceName]],
+          days: opts?.days ?? 7,
+        });
+        for (let attempt = 0; attempt < 2 && errors.some((e) => e.includes("429")); attempt++) {
+          await sleep(4000 * (attempt + 1));
+          ({ articles, errors } = await fetchGoogleNews('"' + term + '"', {
+            publishers: [PRESS_DISCOVERY_DOMAIN[sourceName]],
+            days: opts?.days ?? 7,
+          }));
+        }
+        // Google News site: search is loose (many hits never mention the company), so keep only
+        // items whose headline names the ticker or the company.
+        const tick = upper.replace(/-USD$/, "");
+        const kept = articles.filter((a) => {
+          const t = a.title;
+          const tickHit = tick.length >= 2 && new RegExp("(^|[^A-Za-z0-9])" + tick.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&") + "([^A-Za-z0-9]|$)").test(t);
+          const nameHit = term !== upper && t.toLowerCase().includes(term.toLowerCase());
+          const quotePage = /\) (Financials|Historical Prices|Financial Statements)\b|\bInc\.?( Cl [AB])? - WSJ$/i.test(t.trim())
+            || / - WSJ$/i.test(t.trim()) && /\((NYSE|Nasdaq)?\)/.test(t) === false && / Cl [AB] - WSJ$/i.test(t.trim());
+          return (tickHit || nameHit) && !quotePage;
+        });
+        articles.length = 0;
+        articles.push(...kept);
+        for (const a of articles) {
+          a.assets = [upper];
+          a.tags = [...a.tags, sourceName === "ftnews" ? "ft-discovery" : "wsj-discovery"];
+        }
+        records.push(...articles);
+        for (const e of errors) unavailable.push(sourceName + ":" + e);
+      } catch (e) {
+        unavailable.push(sourceName + ":" + (e instanceof Error ? e.message : String(e)));
+      }
+      await sleep(300);
+    }
+  }
+
+  // Tag FT / WSJ firehose items that name a requested ticker or its company, so by-asset
+  // queries return them. Matching is on title + teaser only.
+  if (opts?.assets && opts.assets.length) {
+    for (const r of records) {
+      if (r.source !== "ft" && r.source !== "wsj") continue;
+      const text = r.title + " " + (r.summary ?? "");
+      for (const asset of opts.assets) {
+        const upper = asset.toUpperCase();
+        const tick = upper.replace(/-USD$/, "");
+        const esc = (x: string) => x.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&");
+        const tickRe = new RegExp("(^|[^A-Za-z0-9])" + esc(tick) + "([^A-Za-z0-9]|$)");
+        const name = companyNames[upper];
+        const nameHit = name ? new RegExp("\\b" + esc(name) + "\\b", "i").test(text) : false;
+        if ((tick.length >= 2 && tickRe.test(text)) || nameHit) {
+          if (!r.assets.includes(upper)) r.assets = [...r.assets, upper];
+        }
+      }
+    }
   }
 
   return { records, unavailable };

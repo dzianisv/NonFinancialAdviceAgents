@@ -12,7 +12,7 @@
  *                  given (an explicit --source always wins).
  */
 
-import { connect, ingest, query, newSince, queryByAsset } from "./news_store";
+import { connect, ingest, query, newSince, queryByAsset, articlesByAsset } from "./news_store";
 import { fetchAllNews, NEWS_FEEDS, CRYPTO_SOURCES } from "./feeds/index";
 import type { Article } from "./types";
 
@@ -35,6 +35,7 @@ interface ReadNewsResult {
   unavailable: string[];
   events: unknown[];
   by_asset?: Record<string, unknown[]>;
+  articles_by_asset?: Record<string, unknown[]>;
   note?: string;
 }
 
@@ -76,7 +77,15 @@ const CRYPTO_ONLY_SOURCES = new Set(CRYPTO_SOURCES.filter((s) => s !== "bloomber
 // The 5 keyless per-asset sources fetched whenever --asset/--assets is used (see README.md/SKILL.md,
 // which document Yahoo Finance as one of the 5). Exported so tests can assert on it directly without
 // making network calls via runReadNews/fetchAllNews.
-export const DEFAULT_ASSET_SOURCES = ["tradingview", "coinmarketcap", "googlefinance", "morningstar", "yahoo"];
+export const DEFAULT_ASSET_SOURCES = ["tradingview", "coinmarketcap", "googlefinance", "morningstar", "yahoo", "seekingalpha"];
+
+// Added to an --asset/--assets run (unless --source is explicit) so one command gathers FT, WSJ
+// and Seeking Alpha for the requested tickers: FT/WSJ section RSS (tagged by ticker/company
+// mention) plus per-ticker Google News discovery restricted to ft.com / wsj.com.
+export const ASSET_PRESS_SOURCES = ["ft", "wsj", "ftnews", "wsjnews"];
+
+// Sources listed article-by-article in articles_by_asset.
+export const ARTICLE_LIST_SOURCES = ["ft", "wsj", "seekingalpha", "googlenews"];
 
 export async function runReadNews(opts: ReadNewsOpts = {}): Promise<ReadNewsResult> {
   const dbPath = opts.db ?? process.env.CRYPTO_NEWS_DB ?? ".cache/read-news/news.db";
@@ -109,9 +118,13 @@ export async function runReadNews(opts: ReadNewsOpts = {}): Promise<ReadNewsResu
     // crypto-only RSS firehose (decrypt/coindesk/cointelegraph/theblock/bitcoinmagazine/coinbase)
     // for an equities-only asset query. This is a deliberate, documented, OPT-IN behavior change —
     // by default (no --equities-only), the exact prior inclusive behavior is preserved unchanged.
-    const effectiveFirehose = (opts.equitiesOnly && !sources)
+    let effectiveFirehose = (opts.equitiesOnly && !sources)
       ? baseFirehose.filter((s) => !CRYPTO_ONLY_SOURCES.has(s))
       : baseFirehose;
+    if (!sources) {
+      effectiveFirehose = [...effectiveFirehose, ...ASSET_PRESS_SOURCES.filter((s) => !effectiveFirehose.includes(s))];
+      assetSources = [...assetSources.filter((s) => s !== "seekingalpha"), "seekingalpha"];
+    }
     fetchSources = [...effectiveFirehose, ...assetSources];
   }
 
@@ -174,6 +187,15 @@ export async function runReadNews(opts: ReadNewsOpts = {}): Promise<ReadNewsResu
     events,
   };
   if (byAsset) result.by_asset = byAsset;
+  if (assetList.length > 0) {
+    const db2 = connect(dbPath);
+    const arts: Record<string, unknown[]> = {};
+    for (const a of assetList) {
+      arts[a] = articlesByAsset(db2, a, { days, sources: ARTICLE_LIST_SOURCES, limit: Math.max(k, 200) });
+    }
+    db2.close();
+    result.articles_by_asset = arts;
+  }
   if (queryStr && assetList.length === 0 && events.length === 0) {
     result.note = "INSUFFICIENT_DATA — no article cleared the relevance floor for this query"
       + (sources?.length ? ` within source(s) ${sources.join(",")}` : "") + "; do not guess.";

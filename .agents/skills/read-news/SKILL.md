@@ -1,6 +1,6 @@
 ---
 name: read-news
-description: The ONE front door for the financial-news pipeline — fetch + normalize + dedup + store + query, in a single Bun/TypeScript stack. Pulls every wired RSS feed (CoinDesk, Decrypt, CoinTelegraph, The Block, Bitcoin Magazine, Coinbase, FT, WSJ, Bloomberg) via `read_news.ts`, collapses multi-outlet coverage of the same story into ONE event (SQLite + FTS5 BM25 + near-dup Jaccard clustering), keeps cross-run state so the panel never re-reads news it already saw, and answers ranked hybrid queries. Use when gathering the crypto/macro news feed, when narrative-news / analyse-narrative needs deduped events, when an advisor needs FT/WSJ headlines on demand, or when asked to "get the news", "what's new since last run", "dedup crypto news", "cluster multi-outlet coverage", "query the news store", "FT headlines", "WSJ markets news", or "what is the news saying about X". Keyless, no API key, no embedding model required. NEVER fabricates a headline or body.
+description: The ONE front door for the financial-news pipeline — fetch + normalize + dedup + store + query, in a single Bun/TypeScript stack. Pulls every wired RSS feed (CoinDesk, Decrypt, CoinTelegraph, The Block, Bitcoin Magazine, Coinbase, FT, WSJ, Bloomberg) via `read_news.ts`, collapses multi-outlet coverage of the same story into ONE event (SQLite + FTS5 BM25 + near-dup Jaccard clustering), keeps cross-run state so the panel never re-reads news it already saw, and answers ranked hybrid queries. Use when gathering the crypto/macro news feed, when narrative-news / analyse-narrative needs deduped events, when an advisor needs FT/WSJ headlines on demand, when Seeking Alpha analyst articles for given tickers are needed (FT + WSJ + Seeking Alpha in one `--assets` command, then the "Analyst articles" weighted verdict), or when asked to "get the news", "what's new since last run", "dedup crypto news", "cluster multi-outlet coverage", "query the news store", "FT headlines", "WSJ markets news", or "what is the news saying about X". Keyless, no API key, no embedding model required. NEVER fabricates a headline or body.
 license: MIT
 compatibility: opencode
 metadata:
@@ -132,7 +132,7 @@ cross-run state, and the `[UNAVAILABLE]` honesty contract actually hold.
 | **Keyless per-asset** (5 sources, ticker-scoped) | TradingView, CoinMarketCap (crypto-only), Google Finance, Morningstar, **Yahoo Finance (new)** | Opt-in via `--asset`/`--assets` + `--source`; one fetch per source per requested ticker |
 | **Keyless discovery-only** (1 source, query/topic-scoped) | **Google News (new)** | Targeted `site:` search restricted to Bloomberg/Reuters/Business Insider/CNBC/IBD; requires `--query` or an explicit `--asset`/`--assets` symbol as the search topic — refuses (`[UNAVAILABLE]`, no network call) rather than silently fanning out an unscoped firehose search over default tickers |
 | **Entitlement-gated / not integrated** | **JPMorgan and BofA Global Research** (sell-side/analyst research) | `[UNAVAILABLE - license required]`. No endpoint, no scraping, no paywall bypass, no unofficial reseller, no placeholder vendor claim exists or will be added until a licensed official feed is explicitly configured. This is a **permanent documented limitation**, not a TODO. **Not the same product** as the public Bank of America Institute feed above — see note below. |
-| **Separate skill** | Seeking Alpha | Not read here; use `analyst-seekingalpha` (needs a signed-in browser). |
+| **Keyless per-asset analyst/news** | **Seeking Alpha** (`seekingalpha`), **FT/WSJ ticker discovery** (`ftnews`, `wsjnews`) | Seeking Alpha per-ticker RSS `https://seekingalpha.com/api/sa/combined/<TICKER>.xml`; FT/WSJ headlines via Google News `site:` search. Fetched automatically on `--asset`/`--assets`. See "Analyst articles" below. |
 
 Google News is fundamentally a free-text SEARCH endpoint, not a firehose — there is no "fetch everything"
 mode, so it is kept out of the per-asset `MARKET_SOURCES` loop and out of `NEWS_FEEDS`. Calling
@@ -271,3 +271,65 @@ bun .agents/skills/read-news/scripts/read_news.ts --assets AAPL,MSFT,NVDA --equi
 # Query the store directly by asset after ingestion
 bun .agents/skills/read-news/scripts/news_store.ts by-asset --asset AAVE
 ```
+
+## Analyst articles: FT, WSJ and Seeking Alpha for given tickers (Dec 30, 2026)
+
+This replaces the separate Seeking Alpha skill. One command gathers FT, WSJ and Seeking Alpha items for
+the requested tickers, and the method below turns the analyst articles into ONE weighted verdict per ticker.
+
+```bash
+bun .agents/skills/read-news/scripts/read_news.ts \
+  --db .cache/read-news/news.db --assets NKE,AAL,COIN --equities-only --days 90 --k 50
+# → adds articles_by_asset: { NKE: [ {source, kind, author, published_at, title, url, summary}, ... ], ... }
+```
+
+What an `--assets` run adds (unless `--source` is given explicitly):
+
+| Source | How | What you get |
+|---|---|---|
+| `seekingalpha` | per-ticker RSS `https://seekingalpha.com/api/sa/combined/<TICKER>.xml` (keyless) | ~30 newest items: contributor analysis (`kind: sa-analysis`, direct article URL), SA news (`kind: sa-news`, permalink `https://seekingalpha.com/news/<id>`), transcripts (`sa-transcript`); `author` from the feed. No article text: summary is `[UNAVAILABLE - ...]`. Crypto uses `-USD` (`BTC-USD`). |
+| `ft`, `wsj` | section RSS, items tagged to a ticker when title/teaser names the ticker or the company name (company name comes from the Seeking Alpha feed) | direct FT/WSJ URLs + teaser; short window only |
+| `ftnews`, `wsjnews` | Google News search `"<company>" site:ft.com` / `site:wsj.com` over `--days`, kept only if the headline names the ticker or company; quote pages dropped | older FT/WSJ headlines (`kind: ft-discovery` / `wsj-discovery`). Links are Google redirect links: discovery pointers, not citations. Open the headline on ft.com / wsj.com (signed-in browser if paywalled) to cite it. |
+
+Other keyless Seeking Alpha feeds: `https://seekingalpha.com/feed.xml` (all articles) and
+`https://seekingalpha.com/market_currents.xml` (breaking news). `/symbol/<T>/analysis` and
+`/api/sa/symbol/<T>/analysis.xml` return 403 to plain fetches.
+
+### Reading the articles
+
+1. **Seeking Alpha.** Free accounts lock most articles after the summary bullets ("Unlock this article with Premium"). Plain fetches usually get 403. In a signed-in browser, open each analysis article from the list, newest first, and read the free ones in full; skip locked ones and never bypass a paywall or click Subscribe/trial. If Google sign-in asks for a passkey, password, 2FA or phone approval, stop and ask the user. Mark each article **full**, **preview** (summary/excerpts only) or **unreadable**. Saved copies named `<TICKER>-<id>.txt` count; a file starting `PAYWALLED: preview only` is a preview.
+2. **FT / WSJ.** Read the article body when access allows (signed-in browser); otherwise use the teaser and say so.
+3. Pick the newest analysis articles about the ticker from the last 90 days, up to about 6. Skip podcasts, "Wall Street Breakfast", transcripts, presentations and pieces mainly about other tickers, unless they make a specific argument about this ticker (say so).
+4. SA news items are facts, not opinions: no stance, no weight. Keep earnings/guidance/dividend, management changes, M&A/buybacks/raises, regulation/lawsuits, insider or major-holder trades.
+
+### Analyst articles method (read, understand, weight)
+
+1. **Read each article.** Never decide from titles, rating counts or headline lists.
+2. **One-line argument per author:** the author's rating (or inferred stance, marked "(inferred)"), and why they hold it.
+3. **Judge the evidence:** does the argument rest on current filings or current business numbers? Mark **stale** (written before the latest earnings or on superseded data) or **thin** (mainly price action, sentiment or a price target). Check the key number of the highest-weighted articles against the latest filing on SEC EDGAR (or the protocol's official data for crypto): confirmed, wrong, outdated or not checked, with a link.
+4. **Weight by author track record.** Open the live TipRanks blogger profile `https://www.tipranks.com/experts/bloggers/<name>` (lowercase, hyphens) and record success rate, tracked ratings, average return and rank.
+   - **3 strong:** ≥ 20 tracked ratings, average return ≥ +5%, and success rate ≥ 58% (or top-1,000 rank with success ≥ 55%).
+   - **1.5 moderate:** any other known record with ≥ 20 tracked ratings.
+   - **1 small sample:** fewer than 20 tracked ratings and not weak.
+   - **1 unknown:** no reliable record. Write "unknown rating, weight 1".
+   - **0.5 weak:** success rate < 50% with average return < +2%, or negative average return.
+   - Stale or thin articles get half weight; halve again if a key number is wrong. A preview is not automatically thin. Count each author once, by their latest article with a stance. Followers are context only. Never invent a rating.
+5. **Output ONE weighted verdict per ticker**, decided from the highest-weighted, best-supported arguments:
+   - **BUY** / **SELL**: the best-supported, highest-weighted arguments favor buying / selling.
+   - **HOLD**: the highest-weighted authors say hold, or credible arguments of similar weight cancel out.
+   - Fewer than 3 rated articles: **TOO THIN, not counted (N articles)**.
+   - Name **who tipped it**: the authors whose arguments decided the verdict, with their track record and links.
+6. **Score formula, cross-check only:** Strong Buy +2, Buy +1, Hold 0, Sell −1, Strong Sell −2. Score = Σ(weight × stance) ÷ (2 × Σ weight), −1 to +1; ≥ +0.30 leans BUY, ≤ −0.30 leans SELL. It never decides the verdict; if the written verdict differs, say why in one clause.
+7. If every article read was a preview, or most authors are unknown, say confidence is lower.
+
+Output per ticker (lead with the verdict, never with bull/bear lists):
+
+```
+News & analysts verdict: BUY / HOLD / SELL (N SA articles; FT/WSJ: <n> items)
+Tipped by: <author> (<track record>) — <one-line argument> [link]; offset by <author> — <argument> [link]
+FT/WSJ facts: <1–3 dated headlines with links, or "nothing material">
+Readability: <full count; previews and unreadable listed>
+Cross-check score: <value> (optional)
+```
+
+Analyst articles are supporting evidence only. They never turn HOLD into SELL or SELL into HOLD without filing evidence. When the verdict disagrees with the final decision, list the disagreement and the filing fact that settles it.

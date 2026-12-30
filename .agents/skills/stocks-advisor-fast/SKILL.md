@@ -109,7 +109,7 @@ https://my.morningstar.com/my/feeds/rssintro.aspx
 https://www.tipranks.com/stocks/${ticker}/stock-news
 
 ## SeekingAlpha
-Follow the `analyst-seekingalpha` skill (signed-in browser, news + analysis, author-weighted score).
+Follow [`read-news`](../read-news/SKILL.md), section "Analyst articles" (FT, WSJ and Seeking Alpha in one `--assets` command; signed-in browser for free full articles; weighted by author track record).
 Read in a signed-in browser session ("Sign in with Google" using a Google account already logged in to the browser; never pay or start a trial). Plain fetches get 403.
 https://seekingalpha.com/symbol/${ticker}
 https://seekingalpha.com/stock-ideas

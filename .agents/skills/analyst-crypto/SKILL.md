@@ -262,4 +262,4 @@ Return, in this order:
 
 ## Seeking Alpha
 
-For Seeking Alpha news and analyst sentiment on a crypto asset (e.g. `BTC-USD`) or a crypto-linked stock, run `analyst-seekingalpha`. Use it as sentiment and news input only, never as on-chain or valuation evidence.
+For Seeking Alpha news and analyst sentiment on a crypto asset (e.g. `BTC-USD`) or a crypto-linked stock, use [`read-news`](../read-news/SKILL.md), section "Analyst articles" (`--assets BTC-USD`; crypto-native evidence still decides). Use it as sentiment and news input only, never as on-chain or valuation evidence.

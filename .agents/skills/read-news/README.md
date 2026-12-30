@@ -229,3 +229,9 @@ and `by_asset` is omitted.
 | `scripts/feeds/*.test.ts` | Per-fetcher unit tests |
 | `scripts/news_store.test.ts` | Storage unit tests incl. golden-parity ingest counts |
 | `scripts/read_news.test.ts` | CLI integration test, incl. `parseCliArgsFromTokens` regression tests |
+
+| `scripts/feeds/seekingalpha.ts` | Seeking Alpha per-asset fetcher (`fetchSeekingAlpha`, `parseSeekingAlphaRss`, `shortCompanyName`); keyless per-ticker RSS |
+
+## Analyst articles (Dec 30, 2026)
+
+`--asset`/`--assets` runs also fetch `seekingalpha` and the FT/WSJ ticker discovery sources `ftnews`/`wsjnews`, and add `articles_by_asset` (article-level list with `kind` and `author`). `news_store.articlesByAsset` backs that list; a duplicate article reached through a second ticker's feed gets the extra asset tag instead of being dropped. The reading and weighting method lives in SKILL.md, "Analyst articles".

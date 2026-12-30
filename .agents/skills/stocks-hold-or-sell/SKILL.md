@@ -60,7 +60,7 @@ buy back on a rebound. Do not sell merely to harvest a tax loss. Never place a t
 
 ## 4. Seeking Alpha recap
 
-Run the `analyst-seekingalpha` skill for each ticker and include its short report. It is supporting evidence only and cannot turn HOLD into SELL or SELL into HOLD without filing evidence.
+Run [`read-news`](../read-news/SKILL.md) for each ticker (`--assets`, section "Analyst articles": FT, WSJ and Seeking Alpha) and include its one weighted verdict and who tipped it. It is supporting evidence only and cannot turn HOLD into SELL or SELL into HOLD without filing evidence.
 
 ## 5. Output
 

@@ -326,7 +326,28 @@ export function ingest(db: Database, records: Row[]): IngestResult {
     const exists = db.prepare(
       "SELECT 1 FROM articles WHERE content_hash=? OR (canonical_url<>'' AND canonical_url=?) LIMIT 1",
     ).get(chash, curl);
-    if (exists) { dup++; continue; }
+    if (exists) {
+      dup++;
+      // Same article reached through another ticker's per-asset feed (e.g. one Seeking Alpha
+      // article tagged for two requested symbols): keep the row, but attach the new asset tags
+      // so by-asset queries for the second ticker still find it.
+      const extra = normalizeAssets(rec.assets);
+      if (extra.length) {
+        const row = db.prepare(
+          "SELECT id, assets FROM articles WHERE content_hash=? OR (canonical_url<>'' AND canonical_url=?) LIMIT 1",
+        ).get(chash, curl) as { id: number; assets: string } | null;
+        if (row) {
+          const have = normalizeAssets(JSON.parse(row.assets || "[]"));
+          const add = extra.filter((a) => !have.includes(a));
+          if (add.length) {
+            db.prepare("UPDATE articles SET assets=? WHERE id=?").run(JSON.stringify([...have, ...add]), row.id);
+            const ins = db.prepare("INSERT INTO article_assets(article_id, asset) VALUES (?,?)");
+            for (const a of add) ins.run(row.id, a);
+          }
+        }
+      }
+      continue;
+    }
 
     const norm = normalizeText(`${title} ${summary}`);
     const sh = simhash(norm);
@@ -543,6 +564,61 @@ export function queryByAsset(
   }
 
   return rows.map(eventDict);
+}
+
+// ── Articles by asset (article-level, not clustered) ─────────────────────────
+
+export interface AssetArticle {
+  source: string;
+  url: string;
+  title: string;
+  summary: string;
+  published_at: string | null;
+  tags: string[];
+  kind?: string;
+  author?: string;
+}
+
+/**
+ * Article-level listing for one asset: every stored article tagged with it, newest first,
+ * optionally restricted to sources. Unlike queryByAsset this does not collapse near-duplicates,
+ * so an analyst-article reading list keeps every article and its author.
+ */
+export function articlesByAsset(
+  db: Database,
+  asset: string,
+  opts: { days?: number; sources?: string[]; limit?: number } = {},
+): AssetArticle[] {
+  const norm = asset.trim().toUpperCase();
+  const params: unknown[] = [norm];
+  let where = "";
+  if (opts.days) {
+    where += " AND a.published_at >= ?";
+    params.push(new Date(Date.now() - opts.days * 86_400_000).toISOString());
+  }
+  if (opts.sources && opts.sources.length) {
+    where += ` AND a.source IN (${opts.sources.map(() => "?").join(",")})`;
+    params.push(...opts.sources);
+  }
+  params.push(opts.limit ?? 200);
+  const rows = db.prepare(
+    `SELECT a.source, a.url, a.title, a.summary, a.published_at, a.tags FROM articles a
+     JOIN article_assets aa ON aa.article_id = a.id
+     WHERE aa.asset = ?` + where + `
+     ORDER BY a.published_at DESC LIMIT ?`,
+  ).all(...params) as Array<{ source: string; url: string; title: string; summary: string; published_at: string | null; tags: string }>;
+  return rows.map((r) => {
+    const tags = JSON.parse(r.tags ?? "[]") as string[];
+    const out: AssetArticle = {
+      source: r.source, url: r.url, title: r.title, summary: r.summary,
+      published_at: r.published_at, tags,
+    };
+    const kind = tags.find((t) => /^(sa-|ft-|wsj-)/.test(t));
+    if (kind) out.kind = kind;
+    const author = tags.find((t) => t.startsWith("author:"));
+    if (author) out.author = author.slice("author:".length);
+    return out;
+  });
 }
 
 // ── New since ────────────────────────────────────────────────────────────────
