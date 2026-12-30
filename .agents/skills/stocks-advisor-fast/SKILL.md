@@ -109,6 +109,7 @@ https://my.morningstar.com/my/feeds/rssintro.aspx
 https://www.tipranks.com/stocks/${ticker}/stock-news
 
 ## SeekingAlpha
+Read in a signed-in browser session ("Sign in with Google" using a Google account already logged in to the browser; never pay or start a trial). Plain fetches get 403.
 https://seekingalpha.com/symbol/${ticker}
 https://seekingalpha.com/stock-ideas
 https://seekingalpha.com/editors-picks
