@@ -1,6 +1,6 @@
 ---
 name: analyst-seekingalpha
-description: Due diligence on Seeking Alpha for any ticker or asset (stock, ETF, crypto). Collect the latest analyst articles and news, read each one critically, weigh authors by their track record, and consolidate everything into a short report with a weighted bull/bear score. Use whenever a Seeking Alpha recap, analyst sentiment, a news check or SA ratings are needed. Supporting evidence only; it never decides a buy or sell alone. Keep this skill updated whenever access, URLs or page layout change.
+description: Due diligence on Seeking Alpha for any ticker or asset (stock, ETF, crypto). Collect the latest analyst articles and news, read each one critically, weigh authors by their track record, and consolidate everything into a short report that leads with one weighted BUY / HOLD / SELL verdict. Use whenever a Seeking Alpha recap, analyst sentiment, a news check or SA ratings are needed. Supporting evidence only; it never decides a buy or sell alone. Keep this skill updated whenever access, URLs or page layout change.
 ---
 
 # Seeking Alpha due diligence
@@ -20,7 +20,7 @@ Follow the steps in order and do not skip any. Every number and claim in the rep
 ## Step 2: collect the analyst articles
 1. Open `https://seekingalpha.com/symbol/<TICKER>/analysis`.
 2. Take the newest articles about this ticker from the last 90 days: at least 5, at most 10. Skip podcasts, "Wall Street Breakfast" and articles mainly about other tickers.
-3. If fewer than 3 qualify, write "coverage too thin" and set the score to n/a in Step 5. Still list what you found.
+3. If fewer than 3 rated articles qualify, write `SA verdict: TOO THIN, not counted (N articles)` and set the score to n/a in Step 5. Still list what you found below that line.
 4. For each article, record one row:
    - date
    - title
@@ -65,23 +65,36 @@ For the 2 most bullish and the 2 most bearish articles, open them and read the s
 2. **Adjustments.** Multiply the weight by 0.5 if the article is "stale", by 0.5 if it is "thin", and by 0.5 if its key number came back "wrong".
 3. **Stance value.** Strong Buy +2, Buy +1, Hold 0, Sell −1, Strong Sell −2. "Unclear" is left out.
 4. **Score** = Σ(weight × stance value) ÷ (2 × Σ weight). It runs from −1, all Strong Sell, to +1, all Strong Buy. Show the arithmetic.
-5. **Label.** ≥ +0.3 Bullish. ≤ −0.3 Bearish. Anything between is Mixed.
+5. **Verdict.** Round the score to two decimals. N = number of rated articles included in the score ("unclear" articles do not count).
+   - Fewer than 3 rated articles: **TOO THIN, not counted**. Do not use it in the final decision.
+   - Otherwise score ≥ +0.30 → **BUY** (exactly +0.30 is BUY).
+   - Otherwise score ≤ −0.30 → **SELL** (exactly −0.30 is SELL).
+   - Otherwise → **HOLD**.
 6. **Site ratings.** Open `https://seekingalpha.com/symbol/<TICKER>/ratings/quant-ratings` (`/ratings/quant` returns 404). Record the SA Analysts, Wall Street and Quant ratings. If they are locked on a free account, write "locked". If only 6-months-ago values show, write them with "(6 months ago)". These are context only and are not part of the score.
 
 ## Step 6: consolidate into a short report, at most 12 lines per ticker
+The reader wants ONE weighted decision, not a list of bulls and bears. The output MUST lead with the verdict line, then one sentence on what tipped the weight. This applies to standalone reports and to every table cell or one-pager row.
+
 ```
-<TICKER> — Seeking Alpha: <Label> (score <x.xx>, <n> articles, <k> rated authors)
+SA verdict: BUY / HOLD / SELL (score ±0.xx, N articles)
+What tipped it: <one sentence naming the highest-weighted authors and their stance, with links>.
+Optional detail:
 News that matters (30d): <1–4 bullets with date + link, or "nothing material">
-Strongest bull case: <1–2 sentences> [link] — key number <confirmed/wrong/outdated>
-Strongest bear case: <1–2 sentences> [link] — key number <confirmed/wrong/outdated>
+Bull case: <1–2 sentences> [link] — key number <confirmed/wrong/outdated>
+Bear case: <1–2 sentences> [link] — key number <confirmed/wrong/outdated>
 SA ratings: SA Analysts <..> · Wall Street <..> · Quant <..>
-Caveats: <paywalled count, unrated count, stale/thin count, thin coverage>
-Does it change the filing-based verdict? <No / Yes — which question it raises and what to check>
+Caveats: <paywalled count, unrated count, stale/thin count>
 ```
 
+- Write exactly one verdict and one signed score, for example: `SA verdict: SELL (score −0.42, 6 articles)`.
+- Fewer than 3 rated articles: first line is `SA verdict: TOO THIN, not counted (N articles)`. In the second sentence, name the authors found and their stance, or say no rated articles were found.
+- The second sentence names the authors with the highest adjusted weights (Step 5) and their stance. If many lower-weighted authors together decided the result, say that in the same sentence. For HOLD, say which top authors offset each other.
+- Bull and bear lines are optional detail below the verdict. Never make them the headline, and never start a report, table cell or one-pager row with them.
+
 ## Step 7: how it feeds the decision
-- This report is supporting evidence. It never flips a HOLD to SELL, or SELL to HOLD, without filing evidence.
-- If the label disagrees with the filing-based verdict, take the opposing side's strongest argument, check it against the filings, and say in one line whether it holds up. If it holds up, the filing analysis must be redone. If not, explain why it fails.
+- This report is supporting evidence only. It never flips a HOLD to SELL, or SELL to HOLD, without filing evidence.
+- When the SA verdict disagrees with the final verdict (for example SA SELL vs final HOLD, or SA BUY vs final HOLD or SELL), state the disagreement explicitly and say why the filings override it. Format: `Disagrees: SA says <BUY/HOLD/SELL>, final verdict is <final>; filings show <specific facts with links>. Seeking Alpha is supporting evidence only.`
+- Before overriding SA, check the opposing side's strongest argument against the filings. If that argument holds up, redo the filing analysis. A TOO THIN result is not counted and is not a disagreement.
 - Price drops, price targets and "cheap"/"expensive" calls alone are never reasons to act.
 
 ## Maintenance
