@@ -135,3 +135,7 @@ Rule: every metric below carries its source, labelled. [Academic] = peer-reviewe
 ## Done when
 
 This skill is done when a run that uses it can state, for every ticker it covers, the source and filing date of each smart-money number, the price rule applied per form (Form 4 exact, PTR close on the trade date, 13F quarter-end close), and the final verdict built from the gates with any corroborated warning named with its facts. Check: pick any row of the delivered report and trace each of its smart-money cells back to the filing and rule named here; any cell with no traceable source means the run is not done.
+
+## Critic rule (Dec 30, 2026)
+
+- **No subagent redefines momentum.** The canonical rule above (Rising/Falling/Flat from the MACD histogram; Strong when |MACD line| is at least 5% of price) is the only momentum definition in every run file. Dec 24 the Weinstein pass substituted its own (5-session histogram change; Strong at histogram 0.5% of price), producing "Rising, Strong" for all nine report rows against the dip alert's and chart file's labels on the same closes. A run file stating a different formula is rejected as input for the Momentum column; the parent recomputes canonically or prints n/d.
