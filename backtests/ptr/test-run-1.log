@@ -1,0 +1,34 @@
+/home/hatch/workspace/backtest/backtests/ptr/ptr_backtest.py:275: RuntimeWarning: invalid value encountered in scalar divide
+  rets[b].append(float(close.iloc[i + h] / close.iloc[i] - 1) - COST)
+/home/hatch/workspace/backtest/backtests/ptr/ptr_backtest.py:275: RuntimeWarning: divide by zero encountered in scalar divide
+  rets[b].append(float(close.iloc[i + h] / close.iloc[i] - 1) - COST)
+/home/hatch/workspace/backtest/backtests/ptr/ptr_backtest.py:275: RuntimeWarning: invalid value encountered in scalar divide
+  rets[b].append(float(close.iloc[i + h] / close.iloc[i] - 1) - COST)
+/home/hatch/workspace/backtest/backtests/ptr/ptr_backtest.py:275: RuntimeWarning: divide by zero encountered in scalar divide
+  rets[b].append(float(close.iloc[i + h] / close.iloc[i] - 1) - COST)
+loaded 8215 stock buy/sell rows from /home/hatch/workspace/tmp/capitol-api/cache/trades.json
+skipped: {'no_ticker': 1046, 'no_filing_date': 0, 'not_stock': 103, 'not_buy_sell': 30, 'bad_date': 0}
+cache metadata: {'years': [2020, 2021, 2022, 2023, 2024, 2025, 2026], 'status': 'in_progress', 'lastUpdated': '2026-12-12T15:44:58.746Z'}
+signals after dedupe: buys=3303 sells=3631
+named-member buys: 87
+closes: 185/1190 tickers (processed 200)
+closes: 378/1190 tickers (processed 400)
+closes: 570/1190 tickers (processed 600)
+closes: 765/1190 tickers (processed 800)
+closes: 954/1190 tickers (processed 1000)
+closes: 1132/1190 tickers with price data
+tickers with no price data: 58 (sample: ['AIMC', 'ALE', 'ALEX', 'AMED', 'APPL', 'ARINA', 'ASHTY', 'AZPN', 'AZSEY', 'BERY'])
+pooled buys: signals without price data: 65
+Traceback (most recent call last):
+  File "/home/hatch/workspace/backtest/backtests/ptr/ptr_backtest.py", line 618, in <module>
+    ax.set_title("PTR buy (filing date) vs random timing (OOS, all members)")
+^^^^^^
+  File "/home/hatch/workspace/backtest/backtests/ptr/ptr_backtest.py", line 454, in main
+    
+  File "/home/hatch/workspace/backtest/backtests/ptr/ptr_backtest.py", line 305, in build_stats
+    r = float(exit_ / entry - 1) - COST
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/backtest/backtests/ptr/ptr_backtest.py", line 164, in bootstrap_p_pooled
+    sig = np.concatenate([np.asarray(v, dtype=float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: need at least one array to concatenate

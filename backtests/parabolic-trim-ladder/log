@@ -1,0 +1,66 @@
+parabolic-trim-ladder run 2026-12-19
+command: ~/.venv-stocks/bin/python test.py (yfinance daily adjusted closes, cache /tmp/parabolic_trim_px.pkl)
+hypothesis/design/split/verdict rules: test.py docstring, declared before the run
+ledger: H-107 (neighbours H-045/H-050/H-092 FAIL)
+trials: 1 exact rule, 5 arms x 2 subsets x IS/OOS/full, all reported, no tuning
+
+data 2010-09-09 2026-12-18 4095 {'COIN': '2021-04-14', 'MSTR': '2010-09-09', 'HOOD': '2021-07-29', 'MARA': '2012-05-04', 'TSLA': '2010-09-09', 'PLTR': '2020-09-30', 'NVDA': '2010-09-09', 'SMCI': '2010-09-09'}
+episodes 883 excluded_no_full_756d 288 parabolic 578
+
+== all IS n=485 by_ticker={'COIN': 0, 'MSTR': 101, 'HOOD': 0, 'MARA': 81, 'TSLA': 101, 'PLTR': 0, 'NVDA': 101, 'SMCI': 101}
+  HOLD         med 1.517 mean 2.933 p10 0.340
+  LADDER       med 1.680 mean 2.192 p10 0.619 paired_med +0.000 mean -0.741 beats 29.1% P_med 0.000 P_mean 0.000 Pcl_med 0.000
+  LADDER_CASH  med 1.563 mean 2.046 p10 0.615
+  TRAIL        med 1.586 mean 2.773 p10 0.577 paired_med +0.000 mean -0.160 beats 16.3% P_med 0.000 P_mean 0.000 Pcl_med 0.000
+  VOO          med 1.457 mean 1.480 p10 1.330
+  beta/alpha {'HOLD': {'beta': 7.821, 'alpha_per_756d': -1.8247}, 'LADDER': {'beta': 3.66, 'alpha_per_756d': -0.5664}, 'TRAIL': {'beta': 6.109, 'alpha_per_756d': -1.1621}} random_day_hold_med 1.5116
+
+== all OOS n=192 by_ticker={'COIN': 24, 'MSTR': 24, 'HOOD': 24, 'MARA': 24, 'TSLA': 24, 'PLTR': 24, 'NVDA': 24, 'SMCI': 24}
+  HOLD         med 4.660 mean 6.180 p10 1.077
+  LADDER       med 3.453 mean 3.856 p10 1.567 paired_med -1.232 mean -2.324 beats 33.9% P_med 0.000 P_mean 0.000 Pcl_med 0.000
+  LADDER_CASH  med 2.820 mean 3.325 p10 1.384
+  TRAIL        med 4.166 mean 5.264 p10 1.292 paired_med -0.302 mean -0.916 beats 30.2% P_med 0.000 P_mean 0.000 Pcl_med 0.000
+  VOO          med 1.751 mean 1.671 p10 1.394
+  beta/alpha {'HOLD': {'beta': 5.318, 'alpha_per_756d': 1.6115}, 'LADDER': {'beta': 3.158, 'alpha_per_756d': 0.7371}, 'TRAIL': {'beta': 4.368, 'alpha_per_756d': 1.3329}} random_day_hold_med 4.7465
+
+== all full n=883 by_ticker={'COIN': 33, 'MSTR': 160, 'HOOD': 30, 'MARA': 140, 'TSLA': 160, 'PLTR': 40, 'NVDA': 160, 'SMCI': 160}
+  HOLD         med 2.059 mean 4.111 p10 0.633
+  LADDER       med 2.220 mean 2.764 p10 0.722 paired_med -0.004 mean -1.346 beats 30.3% P_med 0.000 P_mean 0.000 Pcl_med 0.000
+  LADDER_CASH  med 1.938 mean 2.518 p10 0.718
+  TRAIL        med 2.252 mean 3.667 p10 0.698 paired_med +0.000 mean -0.444 beats 21.9% P_med 0.000 P_mean 0.000 Pcl_med 0.000
+  VOO          med 1.455 mean 1.501 p10 1.300
+  beta/alpha {'HOLD': {'beta': 7.47, 'alpha_per_756d': -0.6335}, 'LADDER': {'beta': 3.867, 'alpha_per_756d': -0.1741}, 'TRAIL': {'beta': 5.924, 'alpha_per_756d': -0.3028}} random_day_hold_med 2.1378
+
+== parabolic IS n=247 by_ticker={'COIN': 0, 'MSTR': 29, 'HOOD': 0, 'MARA': 34, 'TSLA': 66, 'PLTR': 0, 'NVDA': 80, 'SMCI': 38}
+  HOLD         med 3.082 mean 4.861 p10 1.259
+  LADDER       med 2.663 mean 3.349 p10 1.805 paired_med -0.534 mean -1.512 beats 23.5% P_med 0.000 P_mean 0.000 Pcl_med 0.000
+  LADDER_CASH  med 2.414 mean 3.090 p10 1.604
+  TRAIL        med 3.079 mean 4.547 p10 1.606 paired_med +0.000 mean -0.314 beats 32.0% P_med 0.000 P_mean 0.000 Pcl_med 0.000
+  VOO          med 1.470 mean 1.498 p10 1.336
+  fire {'r1': 1.0, 'r2': 1.0, 'trail': 0.7571} trail_only_fire 0.7571 peak_med 4.1325 capture HOLD/LADDER/TRAIL [0.7477, 0.4961, 0.6782] giveback [0.8396, 1.7324, 1.1633]
+  beta/alpha {'HOLD': {'beta': 9.441, 'alpha_per_756d': -0.8375}, 'LADDER': {'beta': 3.824, 'alpha_per_756d': 0.4461}, 'TRAIL': {'beta': 6.884, 'alpha_per_756d': 0.1214}} random_day_hold_med 1.5116
+
+== parabolic OOS n=169 by_ticker={'COIN': 20, 'MSTR': 24, 'HOOD': 24, 'MARA': 18, 'TSLA': 11, 'PLTR': 24, 'NVDA': 24, 'SMCI': 24}
+  HOLD         med 5.254 mean 6.882 p10 1.364
+  LADDER       med 3.717 mean 4.229 p10 2.247 paired_med -1.644 mean -2.652 beats 29.6% P_med 0.000 P_mean 0.000 Pcl_med 0.000
+  LADDER_CASH  med 3.161 mean 3.630 p10 1.723
+  TRAIL        med 4.791 mean 5.841 p10 1.942 paired_med -0.564 mean -1.041 beats 34.3% P_med 0.000 P_mean 0.000 Pcl_med 0.000
+  VOO          med 1.752 mean 1.696 p10 1.401
+  fire {'r1': 1.0, 'r2': 1.0, 'trail': 0.9763} trail_only_fire 0.9763 peak_med 9.8952 capture HOLD/LADDER/TRAIL [0.5669, 0.3856, 0.5143] giveback [2.8316, 5.5919, 3.4141]
+  beta/alpha {'HOLD': {'beta': 2.629, 'alpha_per_756d': 4.0517}, 'LADDER': {'beta': 1.7, 'alpha_per_756d': 2.0461}, 'TRAIL': {'beta': 2.111, 'alpha_per_756d': 3.3712}} random_day_hold_med 4.7465
+
+== parabolic full n=578 by_ticker={'COIN': 20, 'MSTR': 87, 'HOOD': 25, 'MARA': 82, 'TSLA': 100, 'PLTR': 28, 'NVDA': 139, 'SMCI': 97}
+  HOLD         med 3.944 mean 5.791 p10 1.379
+  LADDER       med 3.171 mean 3.699 p10 1.894 paired_med -0.996 mean -2.092 beats 26.5% P_med 0.000 P_mean 0.000 Pcl_med 0.000
+  LADDER_CASH  med 2.747 mean 3.338 p10 1.694
+  TRAIL        med 3.925 mean 5.112 p10 1.742 paired_med -0.088 mean -0.679 beats 33.4% P_med 0.000 P_mean 0.000 Pcl_med 0.000
+  VOO          med 1.493 mean 1.531 p10 1.307
+  fire {'r1': 1.0, 'r2': 1.0, 'trail': 0.8806} trail_only_fire 0.8806 peak_med 6.9014 capture HOLD/LADDER/TRAIL [0.6437, 0.4263, 0.5676] giveback [1.6098, 3.3668, 2.0089]
+  beta/alpha {'HOLD': {'beta': 5.914, 'alpha_per_756d': 1.65}, 'LADDER': {'beta': 2.808, 'alpha_per_756d': 1.207}, 'TRAIL': {'beta': 4.38, 'alpha_per_756d': 1.7861}} random_day_hold_med 2.1378
+sub all OOS 2022 n=96 {'HOLD': 5.9343, 'LADDER': 3.7627, 'TRAIL': 5.104, 'VOO': 1.57}
+sub all OOS 2023 n=96 {'HOLD': 3.4298, 'LADDER': 3.2521, 'TRAIL': 3.6373, 'VOO': 1.7676}
+sub parabolic OOS 2022 n=78 {'HOLD': 7.7004, 'LADDER': 4.3239, 'TRAIL': 6.18, 'VOO': 1.6098}
+sub parabolic OOS 2023 n=91 {'HOLD': 3.9462, 'LADDER': 3.3786, 'TRAIL': 3.686, 'VOO': 1.7756}
+
+AUDIT {'parabolic_OOS_HOLD_med': {'audit': 5.2543, 'reported': 5.2543, 'match': True}, 'parabolic_OOS_LADDER_med': {'audit': 3.7173, 'reported': 3.7173, 'match': True}, 'parabolic_OOS_TRAIL_med': {'audit': 4.7912, 'reported': 4.7912, 'match': True}, 'all_OOS_HOLD_med': {'audit': 4.6601, 'reported': 4.6601, 'match': True}, 'all_OOS_LADDER_med': {'audit': 3.4534, 'reported': 3.4534, 'match': True}, 'all_OOS_TRAIL_med': {'audit': 4.1663, 'reported': 4.1663, 'match': True}}
+wrote results.json + img/chart.webp

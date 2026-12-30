@@ -1,0 +1,67 @@
+loaded 26431 stock buy/sell rows from data/ptr-trades-2020-2026.json
+skipped: {'no_ticker': 3118, 'no_filing_date': 0, 'not_stock': 787, 'not_buy_sell': 147, 'bad_date': 0}
+cache metadata: {}
+signals after dedupe: buys=10179 sells=11539
+named-member buys: 384
+closes: 163/2638 tickers (processed 200)
+closes: 315/2638 tickers (processed 400)
+closes: 475/2638 tickers (processed 600)
+closes: 640/2638 tickers (processed 800)
+closes: 809/2638 tickers (processed 1000)
+closes: 980/2638 tickers (processed 1200)
+closes: 1153/2638 tickers (processed 1400)
+closes: 1321/2638 tickers (processed 1600)
+closes: 1485/2638 tickers (processed 1800)
+closes: 1647/2638 tickers (processed 2000)
+closes: 1812/2638 tickers (processed 2200)
+closes: 1975/2638 tickers (processed 2400)
+closes: 2137/2638 tickers (processed 2600)
+closes: 2166/2638 tickers with price data
+price cache saved (2166 tickers, 472 known-missing)
+tickers with no price data: 472 (sample: ['AAN', 'AAWW', 'ABB', 'ABC', 'ABMD', 'ACST', 'ADS', 'AE', 'AESE', 'AGAE'])
+pooled buys: signals without price data: 800
+wrote /home/hatch/workspace/backtest/backtests/ptr/ptr-backtest-2026-12-12.json
+ hor split     n sig_med% rnd_med%      P      verdict
+pooled buys:
+  21   is  3270     1.77     1.38 0.9368            -
+  21  oos  6036     1.17     0.43 0.9996         PASS
+  42   is  3270     3.93     2.62    1.0            -
+  42  oos  6035     1.59     0.95 0.6298 INCONCLUSIVE
+  63   is  3270     5.39     3.84    1.0            -
+  63  oos  6035     2.28     1.46 0.4291         FAIL
+named pooled:
+  21   is   145     2.84     1.71 0.9791            -
+  21  oos   130     2.81     1.12 0.9588         PASS
+  42   is   145     5.04     3.21 0.9931            -
+  42  oos   130     0.59     2.24 0.0668         FAIL
+  63   is   145    12.07     4.74    1.0            -
+  63  oos   130     4.88     3.47 0.7865 INCONCLUSIVE
+sensitivity:
+  21   is  3273      1.8     1.38 0.9587            -
+  21  oos  6033     1.18     0.43 0.9994         PASS
+  42   is  3273     4.13     2.62    1.0            -
+  42  oos  6032     1.76     0.95 0.8981 INCONCLUSIVE
+  63   is  3273     5.41     3.84    1.0            -
+  63  oos  6032     2.48     1.46 0.7689 INCONCLUSIVE
+sells (descriptive):
+  21   is  3447     2.14     1.37 0.9999
+  21  oos  7099     0.85     0.41 0.9172
+  42   is  3447     4.68     2.62    1.0
+  42  oos  7098     1.61     0.93 0.9116
+  63   is  3447     6.65     3.82    1.0
+  63  oos  7098     2.51     1.41 0.9777
+trump (descriptive):
+  21   is     0        -     2.95      -
+  21  oos     7    -6.92     1.43 0.0529
+  42   is     0        -     5.72      -
+  42  oos     7    -12.6     2.84 0.0193
+  63   is     0        -     8.49      -
+  63  oos     4    -7.21     4.44 0.1369
+per-member OOS 42d:
+  Daniel Meuser                  n=   0 med=None rnd=1.77 P=None INCONCLUSIVE
+  David J. Taylor                n=  74 med=0.27 rnd=2.57 P=0.0788 FAIL
+  John J. McGuire III            n=   6 med=-1.23 rnd=2.35 P=0.2819 FAIL
+  Maria Elvira Salazar           n=   8 med=7.5 rnd=1.63 P=0.9157 INCONCLUSIVE
+  Mark E. Green                  n=  19 med=8.16 rnd=2.14 P=0.9748 INCONCLUSIVE
+  Nancy Pelosi                   n=  23 med=-8.21 rnd=2.58 P=0.0012 FAIL
+chart saved.

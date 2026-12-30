@@ -1,0 +1,62 @@
+H-106 staged single-name entry — hypothesis declared in test.py header BEFORE run, 2026-12-19
+command: PYTHONPATH=$HOME/.local/lib/python3.12/site-packages python3 test.py
+audit:   PYTHONPATH=$HOME/.local/lib/python3.12/site-packages python3 audit.py  (PASS)
+trials N=1 variant, no parameter search; neighbors H-008/H-027/H-031/H-046/H-086/H-105 checked in hypotheses.md first
+
+downloading prices (yfinance, adjusted close)...
+cached /home/hatch/workspace/backtest/backtests/staged-single-name-entry/prices.csv.gz: (4095, 32), 2010-09-09..2026-12-18
+chart saved img/chart.webp
+
+== 252d IS n=3699 (124 monthly starts x Pool30) ==
+  lump    median 1.1831 mean 1.2328 p10 0.9291 P(uw) 0.167 medMaxDD -0.164
+  staged  median 1.1644 mean 1.2044 p10 0.9395 P(uw) 0.170 medMaxDD -0.152
+  split3  median 1.1698 mean 1.2111 p10 0.9338 P(uw) 0.173 medMaxDD -0.156
+  voo     median 1.1508 mean 1.1524 p10 1.0156 P(uw) 0.057 medMaxDD -0.101
+  random  median 1.1859 mean 1.2331 p10 0.9289 P(uw) 0.169 (pool 77483 days)
+  staged-lump: win share 0.347 median diff -0.0247 mean diff -0.0284 P(med diff>0) 0.0000
+  staged-split3: win share 0.394 median diff -0.0068 P(med diff>0) 0.0000
+  staged vs random bootstrap P 0.0000
+  fills: T2 triggered 0.058 T3 triggered 0.019
+  2x cost median lump 1.1825 staged 1.1639
+
+== 252d OOS n=1440 (48 monthly starts x Pool30) ==
+  lump    median 1.1684 mean 1.2566 p10 0.8876 P(uw) 0.241 medMaxDD -0.205
+  staged  median 1.1672 mean 1.2324 p10 0.9033 P(uw) 0.227 medMaxDD -0.190
+  split3  median 1.1674 mean 1.2389 p10 0.8953 P(uw) 0.226 medMaxDD -0.194
+  voo     median 1.1846 mean 1.1741 p10 1.0005 P(uw) 0.083 medMaxDD -0.100
+  random  median 1.1701 mean 1.2600 p10 0.8885 P(uw) 0.239 (pool 29820 days)
+  staged-lump: win share 0.442 median diff -0.0097 mean diff -0.0243 P(med diff>0) 0.0000
+  staged-split3: win share 0.458 median diff -0.0033 P(med diff>0) 0.0006
+  staged vs random bootstrap P 0.3700
+  fills: T2 triggered 0.086 T3 triggered 0.019
+  2x cost median lump 1.1678 staged 1.1667
+  OOS by start year: {"2022": {"n": 360, "median_lump": 1.0858, "median_staged": 1.0958, "median_voo": 1.0879, "p_uw_lump": 0.3222, "p_uw_staged": 0.2944}, "2023": {"n": 360, "median_lump": 1.3037, "median_staged": 1.2712, "median_voo": 1.2634, "p_uw_lump": 0.1167, "p_uw_staged": 0.0944}, "2024": {"n": 360, "median_lump": 1.143, "median_staged": 1.1278, "median_voo": 1.1665, "p_uw_lump": 0.25, "p_uw_staged": 0.25}, "2025": {"n": 360, "median_lump": 1.162, "median_staged": 1.1508, "median_voo": 1.1926, "p_uw_lump": 0.275, "p_uw_staged": 0.2694}}
+  VERDICT Q1 return vs random (252d): FAIL
+
+== 756d IS n=3009 (101 monthly starts x Pool30) ==
+  lump    median 1.6581 mean 1.8689 p10 1.0945 P(uw) 0.060 medMaxDD -0.253
+  staged  median 1.6420 mean 1.8260 p10 1.0901 P(uw) 0.063 medMaxDD -0.248
+  split3  median 1.6496 mean 1.8381 p10 1.0867 P(uw) 0.064 medMaxDD -0.248
+  voo     median 1.4698 mean 1.4846 p10 1.3344 P(uw) 0.000 medMaxDD -0.130
+  random  median 1.6618 mean 1.8682 p10 1.0908 P(uw) 0.062 (pool 62363 days)
+  staged-lump: win share 0.350 median diff -0.0318 mean diff -0.0429 P(med diff>0) 0.0000
+  staged-split3: win share 0.390 median diff -0.0091 P(med diff>0) 0.0000
+  staged vs random bootstrap P 0.0122
+  fills: T2 triggered 0.049 T3 triggered 0.012
+  2x cost median lump 1.6573 staged 1.6412
+
+== 756d OOS n=720 (24 monthly starts x Pool30) ==
+  lump    median 1.6827 mean 2.1890 p10 0.9522 P(uw) 0.126 medMaxDD -0.303
+  staged  median 1.6735 mean 2.1552 p10 0.9546 P(uw) 0.124 medMaxDD -0.298
+  split3  median 1.6871 mean 2.1658 p10 0.9516 P(uw) 0.126 medMaxDD -0.298
+  voo     median 1.7513 mean 1.6711 p10 1.3937 P(uw) 0.000 medMaxDD -0.187
+  random  median 1.7053 mean 2.2098 p10 0.9551 P(uw) 0.119 (pool 14700 days)
+  staged-lump: win share 0.485 median diff -0.0030 mean diff -0.0337 P(med diff>0) 0.2134
+  staged-split3: win share 0.469 median diff -0.0024 P(med diff>0) 0.0512
+  staged vs random bootstrap P 0.1157
+  fills: T2 triggered 0.097 T3 triggered 0.025
+  2x cost median lump 1.6818 staged 1.6726
+  OOS by start year: {"2022": {"n": 360, "median_lump": 1.5781, "median_staged": 1.6185, "median_voo": 1.57, "p_uw_lump": 0.1389, "p_uw_staged": 0.125}, "2023": {"n": 360, "median_lump": 1.735, "median_staged": 1.7393, "median_voo": 1.7676, "p_uw_lump": 0.1139, "p_uw_staged": 0.1222}}
+  VERDICT Q1 return vs random (756d): FAIL
+
+cohort 2016: {"start": "2016-01-04", "end": "2026-12-18", "note": "equal-weight Pool30, $1 total, descriptive one draw, rf=0", "terminal": {"lump": 12.6221, "staged": 12.9618, "split3": 13.0709, "voo": 4.3464}, "cagr_pct": {"lump": 26.09, "staged": 26.4, "split3": 26.49, "voo": 14.38}, "beta_alpha_vs_voo": {"staged": {"full": {"beta": 1.219, "alpha_pct_yr": 7.05}, "oos": {"beta": 1.447, "alpha_pct_yr": 5.73}}, "lump": {"full": {"beta": 1.225, "alpha_pct_yr": 6.73}, "oos": {"beta": 1.438, "alpha_pct_yr": 5.76}}}}
