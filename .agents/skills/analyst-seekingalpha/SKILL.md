@@ -1,5 +1,5 @@
 ---
-name: seekingalpha
+name: analyst-seekingalpha
 description: Read Seeking Alpha for a stock and produce an author-rating-weighted analyst recap (bullish vs bearish) as supporting evidence for a hold/sell or buy decision. Use whenever a Seeking Alpha recap, SA analyst sentiment, or SA ratings are needed. Keep this skill updated whenever access or page layout changes.
 ---
 
