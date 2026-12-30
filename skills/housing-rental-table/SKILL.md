@@ -33,3 +33,19 @@ Under the table: **one line** of recommendation with the reason, then what needs
 - Already-contacted or dead options: keep only if they still compete, marked in Amenities (`inquiry sent`, `Feb 7 — out`). Dead ones usually leave the table.
 - Estimates are labeled estimates. Unstated is `?`, not a guess.
 - Inquiries go out only for rows Den picks (or already authorized). The table ends by asking which rows, when that decision is open.
+
+## Contact numbers — verify before dialing or handing to Den (Den, 2026-12-21, after the 307 E Peak failure)
+
+- **Never dial, text, or give Den a phone number taken from a listing aggregator's click-to-call** (Zillow, HotPads, Zumper, Realtor.com). Those numbers are lead-routing relays or a different brokerage's line — on 2026-12-21 the Zillow number for 307 E Peak Loop #C routed to Penny Johnson / a HotPads relay in Reno, not to the listing agent; three calls and Den's own text went to the wrong party.
+- A contact number is usable only when verified on the **brokerage's or agent's own official page**, with the person's name and the number on the same page (or the brokerage's own contact page). Cross-check the listing's named agent against that page before any call.
+- If the only number available is an aggregator relay, say so plainly and use the brokerage's site contact form or published email instead.
+- Report a number to Den only after this verification, labeled with whose number it is (agent cell / office / toll-free).
+
+### Pre-contact checklist — run every item before ANY call, text, or number handed to Den
+
+1. **Whose number is this?** Name the exact person and role (listing agent / team realtor / office) from the brokerage's own page — not from the aggregator listing.
+2. **Name + number on the same official page?** Open the brokerage/agent page and confirm both appear together. A search snippet alone is not verification; open the page.
+3. **Aggregator check:** if the number came from Zillow/HotPads/Zumper/Realtor click-to-call or a "contact" relay, discard it and find the official one. Relay numbers often answer with a different brokerage's name — if a call connects and the greeting names a different company, hang up and re-verify, do not leave the inquiry there.
+4. **Agent match:** the person the number belongs to must be the person named on the listing (or their stated team/office). A mismatch = stop, re-verify.
+5. **Numbers in the message double-checked:** rent, deposit, term, and dates quoted in any call/text/email are re-read from the live listing in the same session — never from a cached copy, an earlier table, or memory (a stale Zillow cache showed $4,350 for 307 E Peak when the live rent was $2,650).
+6. **One verified number per person in the report:** when Den asks "what number do I call", answer with the single verified number for the decision-maker, labeled — not a list of candidates.
