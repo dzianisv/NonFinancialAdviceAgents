@@ -1,0 +1,4 @@
+# GDELT news cache for the Lynch agent walkforward (suite 7) is large
+# and append-only: keep it in git-lfs so a fetched month is never
+# re-fetched by anyone, instead of bloating the git history.
+backtests/lynch-agent-walkforward/data/cache/gdelt_*.json filter=lfs diff=lfs merge=lfs -text

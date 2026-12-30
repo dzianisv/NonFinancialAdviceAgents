@@ -1,0 +1,108 @@
+__pycache__/
+*.pyc
+.telegraph_token
+.telegraph_path
+.tasks/
+
+.DS_Store
+
+# cached intraday OHLCV (re-fetch via crypto_data.py)
+backtests/daytrade/data/
+
+# connector audit trail (append-only, runtime)
+connectors/audit_log.jsonl
+
+# portfolio-monitor: never commit real holdings / reports (public repo)
+stocks/portfolio-review.csv
+stocks/monitor-report-*.md
+.agents/skills/portfolio-monitor/scripts/__pycache__/
+
+# defi-portfolio-manager: investor wallet addresses + dated position cache (public repo — never commit)
+.crypto-portfolio.csv
+
+# local-only copyrighted source books; keep the catalog README tracked
+books/*
+!books/README.md
+
+# local generated skill source lock metadata
+skills-lock.json
+forecasts/
+.reflection/
+
+# local copies created by npx skills add --copy (repo-root only — must NOT match .agents/skills/)
+/skills/*
+# ...except skills Den placed here on purpose (analyst-trader-joe, 2026-12-17)
+!/skills/analyst-trader-joe/
+
+# claude code session artifacts
+*.session.txt
+*.session
+.claude/*
+# ...but DO ship the dynamic workflow scripts so `git clone` exposes them as /commands
+!.claude/workflows/
+.claude/workflows/*
+!.claude/workflows/*.js
+
+# committee report outputs (recommendations — not committed)
+reports/
+crypto/news/
+.agents/skills/crypto-news-store/.fetch_tmp.json
+
+# session / runtime artifacts
+bundle.session.txt
+records.json
+.telegraph_path_v2
+
+# agent session ledgers / handoff scratch (runtime, not committed)
+thoughts/
+HANDOFF.md
+
+# run error log (durable, not committed)
+logs/
+
+# unified news DB (runtime, re-created by news_fetch.py)
+.db/*
+!.db/.gitkeep
+
+# opencode / supervisor runtime state
+.opencode/
+.supervisor/
+.agents/supervisor/
+
+# git worktrees (linked working trees, not real content)
+.worktrees/
+
+# SQLite dbs from news feeds (runtime, not tracked)
+*.db
+!.claude/hooks/
+!.claude/settings.json
+!.opencode/
+!.opencode/plugins/
+
+# Generated portfolio position snapshots (stale by next run)
+positions_*.csv
+
+# Relocated skill runtime state + personal holdings under .cache/{skill}/ (public repo — never commit).
+# Intentionally NOT ignored (stay committed): .cache/analyst-smartmoney-*/ ledgers,
+# .cache/crypto-advisor/crypto-advisor.eval.csv, .cache/stocks-advisor/eval/stocks-advisor.eval.csv,
+# and per-skill .cache/*/notion.yaml.
+.cache/
+!.cache/stocks-trend-screener/notion.yaml
+.env
+
+
+# session scratch — temp fetch/analysis outputs (never commit)
+*_tmp.json
+*_scratch.json
+.aave_news_tmp.json
+.hype_asset_news.json
+.hype_news_tmp.json
+.sol_news_output.json
+.uni_news_asset.json
+.uni_news_out.json
+news_out.json
+_scorecard.json
+_eth_news_scratch.json
+# local screenshots — never commit (PR/issue attachments only)
+screenshot_*.png
+screenshots/
