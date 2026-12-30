@@ -108,7 +108,7 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 
 ## Case E — Tax-loss harvesting / portfolio sync
 
-1. `tax-loss-harvesting`: loss character, offsets, wash-sale window, partner security. Harvesting is its own decision — it never makes a broken-story call. Use the Case A snapshot (`stocks-report`) and `alert-stocks-uptrend` state to describe each replacement candidate, not to justify the sale.
+1. `tax-loss-harvesting`: start with its step-by-step workflow, which reviews every losing position through `stocks-hold-or-sell` (confidence scores and separate due diligence under 75%), then handles loss character, offsets, wash-sale window and partner security. Harvesting is its own decision — it never makes a broken-story call. Use the Case A snapshot (`stocks-report`) and `alert-stocks-uptrend` state to describe each replacement candidate, not to justify the sale.
 2. `stocks-portfolio`: refresh positions; holdings and cost basis stay in the private book, never in a public file.
 
 ## Operating rules
