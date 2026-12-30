@@ -6,9 +6,11 @@ Find vacant land Den can actually put a container house on. Entry point is `anal
 
 - Primary: Marin County. Equal priority: every other place inside the radius gate below, labeled by county. Everything outside the radius is out, however cheap.
 
-- Use: one permanent container dwelling for Den. Not STR, not a subdivision play, unless Den says otherwise.
+- Use: one permanent prefab / container dwelling for Den, Tesla-like in the sense of a factory-built unit delivered and set on site with minimal field construction. Not STR, not a subdivision play, unless Den says otherwise.
 
-- No budget, lot size, or container count from Den yet. Do not invent one and do not hard-filter on price. Rank by total project cost and buildability, show near misses labeled, and surface the price range of the real field so Den can set a ceiling.
+- Budget (Den, 2026-12-29): lot price no more than $250,000, hard cap. Lots above the cap are out, however buildable. No lot size or container count set yet.
+
+- Easy-setup requirement (Den, 2026-12-29): the lot must make setting the unit easy, not a project. In practice the kill gates below are weighted toward easy: confirmed recorded road access with room for a delivery truck and crane, a flat or near-flat pad area, public water and power at or near the lot line, public sewer or straightforward septic, and a jurisdiction whose code path for a factory-built dwelling is routine. A lot that needs a road built, a rezone, a variance fight, or a contested coastal permit fails easy-setup even under the cap, and goes under the table with that reason.
 
 - Radius gate (Den, 2026-12-29, replacing the earlier 25-minute rule): a parcel is in scope when its road distance from downtown SF (Financial District) is no more than Cupertino's, about 42 road miles, roughly 55 minutes off-peak. State the distance and off-peak drive time, with source, in every row. Peak traffic will be longer, say so.
 
