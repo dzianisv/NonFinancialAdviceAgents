@@ -60,6 +60,8 @@ buy back on a rebound. Do not sell merely to harvest a tax loss. Never place a t
 
 ## 4. Optional Seeking Alpha recap
 
+Follow the `seekingalpha` skill for access, collection and weighting.
+
 If available, add a short separate note summarizing recent Seeking Alpha articles on the company.
 
 **Access.** Plain HTTP fetches of seekingalpha.com usually return 403 and only RSS/search snippets, which
