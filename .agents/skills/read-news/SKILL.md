@@ -132,7 +132,7 @@ cross-run state, and the `[UNAVAILABLE]` honesty contract actually hold.
 | **Keyless per-asset** (5 sources, ticker-scoped) | TradingView, CoinMarketCap (crypto-only), Google Finance, Morningstar, **Yahoo Finance (new)** | Opt-in via `--asset`/`--assets` + `--source`; one fetch per source per requested ticker |
 | **Keyless discovery-only** (1 source, query/topic-scoped) | **Google News (new)** | Targeted `site:` search restricted to Bloomberg/Reuters/Business Insider/CNBC/IBD; requires `--query` or an explicit `--asset`/`--assets` symbol as the search topic — refuses (`[UNAVAILABLE]`, no network call) rather than silently fanning out an unscoped firehose search over default tickers |
 | **Entitlement-gated / not integrated** | **JPMorgan and BofA Global Research** (sell-side/analyst research) | `[UNAVAILABLE - license required]`. No endpoint, no scraping, no paywall bypass, no unofficial reseller, no placeholder vendor claim exists or will be added until a licensed official feed is explicitly configured. This is a **permanent documented limitation**, not a TODO. **Not the same product** as the public Bank of America Institute feed above — see note below. |
-| **Explicitly excluded** | Seeking Alpha | Is not, and will not be, added as a source. |
+| **Separate skill** | Seeking Alpha | Not read here; use `analyst-seekingalpha` (needs a signed-in browser). |
 
 Google News is fundamentally a free-text SEARCH endpoint, not a firehose — there is no "fetch everything"
 mode, so it is kept out of the per-asset `MARKET_SOURCES` loop and out of `NEWS_FEEDS`. Calling

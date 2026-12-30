@@ -260,3 +260,6 @@ Return, in this order:
 - No user name, wallet address, portfolio total, sheet URL, or personal dollar amount appears.
 - `skeptic` ran if the draft contains price levels, protocol mechanics, or macro claims.
 
+## Seeking Alpha
+
+For Seeking Alpha news and analyst sentiment on a crypto asset (e.g. `BTC-USD`) or a crypto-linked stock, run `analyst-seekingalpha`. Use it as sentiment and news input only, never as on-chain or valuation evidence.

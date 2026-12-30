@@ -1,50 +1,88 @@
 ---
 name: analyst-seekingalpha
-description: Read Seeking Alpha for a stock and produce an author-rating-weighted analyst recap (bullish vs bearish) as supporting evidence for a hold/sell or buy decision. Use whenever a Seeking Alpha recap, SA analyst sentiment, or SA ratings are needed. Keep this skill updated whenever access or page layout changes.
+description: Due diligence on Seeking Alpha for any ticker or asset (stock, ETF, crypto). Collect the latest analyst articles and news, read each one critically, weigh authors by their track record, and consolidate everything into a short report with a weighted bull/bear score. Use whenever a Seeking Alpha recap, analyst sentiment, a news check or SA ratings are needed. Supporting evidence only; it never decides a buy or sell alone. Keep this skill updated whenever access, URLs or page layout change.
 ---
 
-# Seeking Alpha recap
+# Seeking Alpha due diligence
 
-Supporting evidence only. It never turns HOLD into SELL (or back) without filing evidence.
+Follow the steps in order and do not skip any. Every number and claim in the report gets a link.
 
-## 1. Access (browser, signed in)
-- Plain HTTP fetches/WebFetch of seekingalpha.com return 403 or snippets only. Use a real browser session.
-- If signed out: open https://seekingalpha.com/ (the /login URL returns 404), click "Log in" -> "Sign in with Google", and pick a Google account already logged in to the browser.
-- If Google asks for a passkey, password, 2FA or device approval, hand that step to the user ("Try another way" lets them use password/phone; passkeys can't be used on a remote browser).
-- Never subscribe, start a trial or enter payment details. Close upsell / model-portfolio popups.
-- Free accounts: stock analysis articles are paywalled and show only the summary bullets and the opening lines; use those and mark the recap "summary-based". Free news and podcast transcripts are readable.
-- Many articles show no rating label. Take the stance from the title or summary, such as "Strong Sell" or "avoid", and mark it "(from title)". Leave out news, podcasts and articles on other tickers.
-- Author profiles usually show followers and a bio but no TipRanks star rating for the author. Stars shown for an author's paid Investing Group rate that service, not the author's stock calls, so don't use them as the weight. Treat TipRanks rankings that appear only in a bio as unverified. In practice most authors end up with weight 1.
-- If fewer than 3 articles fall in the 90-day window, say the coverage is too thin to score and report the score as n/a.
+## Step 0: inputs
+- `TICKER`: the symbol Seeking Alpha uses. Stocks and ETFs use the plain ticker (`NKE`). Crypto uses the `-USD` form (`BTC-USD`, `ETH-USD`). If unsure, type the name in the site's search box and use the symbol it shows.
+- `DECISION`: what the user is deciding, such as hold or sell, or buy or pass.
 
-## 2. What to collect (per ticker)
-Open `https://seekingalpha.com/symbol/<TICKER>/analysis`. Take the most recent articles, at least 5 and up to 10, from about the last 90 days.
+## Step 1: open a signed-in browser
+1. Plain web fetches of seekingalpha.com return 403 or snippets, so use a real browser.
+2. Open `https://seekingalpha.com/`. If the top right shows "Log in", click it, then "Sign in with Google", and pick a Google account already listed in the browser. (`/login` returns 404.)
+3. If Google asks for a passkey, password, 2FA or phone approval, stop and ask the user to do that step. They can choose "Try another way" to use a password or phone. A remote browser cannot use a passkey.
+4. Never click Subscribe, Start trial or anything that asks for payment. Close popups with the X.
 
-For each article:
-- date
-- title
-- article URL
-- author
-- author stance on the stock (Strong Buy / Buy / Hold / Sell / Strong Sell)
-- author track record shown, such as a TipRanks-style star rating, "Top Analyst" badge, ranking or followers
-- readable or paywalled
-- if readable, the core argument in 1–2 sentences
+## Step 2: collect the analyst articles
+1. Open `https://seekingalpha.com/symbol/<TICKER>/analysis`.
+2. Take the newest articles about this ticker from the last 90 days: at least 5, at most 10. Skip podcasts, "Wall Street Breakfast" and articles mainly about other tickers.
+3. If fewer than 3 qualify, write "coverage too thin" and set the score to n/a in Step 5. Still list what you found.
+4. For each article, record one row:
+   - date
+   - title
+   - URL
+   - author
+   - stance: the rating label on the article (Strong Buy, Buy, Hold, Sell or Strong Sell). If there is no label, take it from the title or summary, such as "avoid" for bearish or "upgrade" for bullish, and add "(from title)". If it is still unclear, write "unclear".
+   - price at publication, if shown
+   - the author's disclosure, if shown, such as "long" or "no position"
+   - whether the article is readable or paywalled
+5. Open each author's profile once and record:
+   - followers
+   - any star or accuracy rating for the author's own stock calls
+   - TipRanks or "Top Analyst" claims, marked "claim in bio" when they appear only in the bio text
+   - any Investing Group service rating, marked "service rating"
 
-Also record the SA Analysts rating, Wall Street rating and Quant rating from `https://seekingalpha.com/symbol/<TICKER>/ratings/quant-ratings` (`/ratings/quant` returns 404). On a free account the current ratings are locked; the 6-months-ago values are sometimes visible, so label them as old.
+## Step 3: collect the news
+1. Open `https://seekingalpha.com/symbol/<TICKER>/news`.
+2. List items from the last 30 days: date, headline, URL, and one line on what happened.
+3. Keep only items that touch the business story:
+   - earnings, guidance or a dividend change
+   - management change
+   - M&A, buybacks or an equity raise
+   - regulation or lawsuits
+   - insider or major-holder trades
+   - for crypto, protocol, custody or exchange events
+4. News is fact. It gets no stance and no weight.
 
-## 3. Weighting
-- Weight = the author's star rating when shown (e.g. 4.5 stars -> 4.5). Never invent a rating.
-- Unrated authors get weight 1 and are listed separately as "unrated".
-- Bullish = Buy or Strong Buy. Bearish = Sell or Strong Sell. Hold = neutral, which counts in the total weight only.
-- Score = (weighted bullish − weighted bearish) ÷ total weight, ranging from −1 to +1.
-- Show the arithmetic.
+## Step 4: read each article the right way
+For the 2 most bullish and the 2 most bearish articles, open them and read the summary bullets plus all visible text. Free accounts show only the summary and the first lines; say so. Then answer these five questions in one line each:
+1. **Thesis.** What is the one main argument?
+2. **Facts versus opinion.** Which claims are checkable numbers (revenue, margin, debt, share count), and which are opinion (multiple, "cheap", target price)?
+3. **Check the key number.** Compare the article's most important number with the company's latest filing or earnings release on SEC EDGAR, or the protocol's official data for crypto. Mark it "confirmed", "wrong" or "outdated", with a link to the source.
+4. **Staleness.** Was it written before the latest earnings report or a big news item from Step 3? If so, mark it "stale". Stale articles count half (see Step 5).
+5. **Bias.** Does the author disclose a position? Is the piece just a price-target or momentum call with no business evidence? If so, mark it "thin".
 
-## 4. Output (per ticker)
-- One line: Score, the count of bullish / neutral / bearish articles, and the SA Analysts / Wall Street / Quant ratings.
-- The 2–3 strongest bull and bear arguments, each with an article link.
-- Caveats: paywalled count, unrated count, and any stale articles.
+## Step 5: weigh and score
+1. **Author weight.**
+   - Use the author's own star or accuracy rating if the profile shows one: 4.5 stars gives weight 4.5.
+   - Otherwise the weight is 1.
+   - Never use Investing Group service ratings, bio claims or follower counts as the weight. Only mention them.
+   - Never invent a rating.
+2. **Adjustments.** Multiply the weight by 0.5 if the article is "stale", by 0.5 if it is "thin", and by 0.5 if its key number came back "wrong".
+3. **Stance value.** Strong Buy +2, Buy +1, Hold 0, Sell −1, Strong Sell −2. "Unclear" is left out.
+4. **Score** = Σ(weight × stance value) ÷ (2 × Σ weight). It runs from −1, all Strong Sell, to +1, all Strong Buy. Show the arithmetic.
+5. **Label.** ≥ +0.3 Bullish. ≤ −0.3 Bearish. Anything between is Mixed.
+6. **Site ratings.** Open `https://seekingalpha.com/symbol/<TICKER>/ratings/quant-ratings` (`/ratings/quant` returns 404). Record the SA Analysts, Wall Street and Quant ratings. If they are locked on a free account, write "locked". If only 6-months-ago values show, write them with "(6 months ago)". These are context only and are not part of the score.
 
-Every number has a source link next to it.
+## Step 6: consolidate into a short report, at most 12 lines per ticker
+```
+<TICKER> — Seeking Alpha: <Label> (score <x.xx>, <n> articles, <k> rated authors)
+News that matters (30d): <1–4 bullets with date + link, or "nothing material">
+Strongest bull case: <1–2 sentences> [link] — key number <confirmed/wrong/outdated>
+Strongest bear case: <1–2 sentences> [link] — key number <confirmed/wrong/outdated>
+SA ratings: SA Analysts <..> · Wall Street <..> · Quant <..>
+Caveats: <paywalled count, unrated count, stale/thin count, thin coverage>
+Does it change the filing-based verdict? <No / Yes — which question it raises and what to check>
+```
 
-## 5. Maintenance
-When access, URLs or page layout change, or a run hits a new blocker, update this skill in the same session. Keep it generic, with no personal data.
+## Step 7: how it feeds the decision
+- This report is supporting evidence. It never flips a HOLD to SELL, or SELL to HOLD, without filing evidence.
+- If the label disagrees with the filing-based verdict, take the opposing side's strongest argument, check it against the filings, and say in one line whether it holds up. If it holds up, the filing analysis must be redone. If not, explain why it fails.
+- Price drops, price targets and "cheap"/"expensive" calls alone are never reasons to act.
+
+## Maintenance
+When a run hits a new URL, a layout change, a login change or a paywall change, update this skill in the same session and push. Keep it generic, with no personal data.

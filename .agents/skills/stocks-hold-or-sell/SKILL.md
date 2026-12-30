@@ -58,23 +58,9 @@ state that new story.
 Do not use charts, moving averages or other technical indicators. Do not recommend selling at a low to
 buy back on a rebound. Do not sell merely to harvest a tax loss. Never place a trade.
 
-## 4. Optional Seeking Alpha recap
+## 4. Seeking Alpha recap
 
-Follow the `analyst-seekingalpha` skill for access, collection and weighting.
-
-If available, add a short separate note summarizing recent Seeking Alpha articles on the company.
-
-**Access.** Plain HTTP fetches of seekingalpha.com usually return 403 and only RSS/search snippets, which
-is too thin to weight. Read Seeking Alpha in a real browser session instead: if not already signed in, use
-"Continue with Google" from the https://seekingalpha.com/ home page (the /login URL returns 404) with a Google account that is already logged in to that browser (no password typing
-needed). Never buy a subscription or enter payment details; dismiss trial/upsell prompts. If Google asks
-for a password, passkey, 2FA or device approval, stop and hand that step to the user. If full articles are still
-paywalled after sign-in, say so and mark the recap as snippet-based.
-Record each article's date, stance and link, and the author's rating or track record (for example,
-TipRanks stars); show the weighting basis. If using stars, weight = stars, and compute
-(weighted bullish − weighted bearish) ÷ total weight; count articles without a rating separately as
-unrated. Do not invent a rating. This recap is supporting evidence only and cannot turn HOLD into SELL
-or SELL into HOLD without the filing evidence.
+Run the `analyst-seekingalpha` skill for each ticker and include its short report. It is supporting evidence only and cannot turn HOLD into SELL or SELL into HOLD without filing evidence.
 
 ## 5. Output
 
