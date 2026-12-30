@@ -43,6 +43,10 @@ the user uploaded, and portfolio/equity sheets. One row per account or issuer:
 | Bank, Treasury, savings interest | 1099-INT amounts | Small accounts |
 | Transfer (ACAT) and sign-up bonuses | Taxable cash bonuses reported as other income | Bonus treated as a transfer between the taxpayer's own accounts |
 | Crypto exchanges / on-chain (only accounts the taxpayer owns) | Disposals, staking/earn income | Ownership — see below |
+| Foreign funds held in a US broker (PFICs: e.g. Canadian/Irish/other non-US ETFs, closed-end bullion trusts) | One **Form 8621 per PFIC per year** while held; QEF/mark-to-market election status from the first-year 8621; fund's PFIC Annual Information Statement (QEF ordinary earnings + net capital gain, which is income even with no distribution and increases basis) | Treated as an ordinary US ETF because it trades on a US exchange; QEF inclusion missing from Schedule D; election made but 8621 never attached to the filed return |
+| Securities lending / fully-paid lending programs | Lending fees and substitute payments in lieu of dividends (usually Form 1099-MISC, taxed as ordinary income, **not** qualified dividends) | Counted as qualified dividends, or ignored as tiny |
+| Retirement accounts (IRA, Roth IRA, HSA) | Distributions, conversions, rollovers, contributions (1099-R, 5498, 5498-SA); purchases of the same securities sold at a loss in taxable accounts | A taxable-account loss whose replacement was bought in an IRA within 30 days (loss permanently disallowed) |
+| Foreign financial accounts | FBAR (FinCEN 114) if aggregate non-US accounts exceed $10,000 at any time; Form 8938 above its thresholds (assets held at a US broker are not reported on 8938) | Assumed none without asking |
 | Prior-year return and carryforwards | Form 8606 line 14 basis carried to this year; capital-loss carryforward; prior-year overpayment credited to this year | Using original figures after the prior year was amended |
 
 **Ownership check (mandatory).** For every account, confirm whose taxpayer ID it is under
@@ -169,6 +173,9 @@ Check every box before sending any tax verdict or drafted return:
 - [ ] No form-line error described as "cosmetic".
 - [ ] Both safe harbors computed (amended prior-year tax used if amended); withholding vs estimated-payment timing applied correctly.
 - [ ] Holding periods and dividend character verified from records, not assumed.
+- [ ] Every holding screened for PFIC status (non-US-domiciled fund, trust or holding company); each PFIC has a Form 8621 for the year with the issuer's annual information statement figures, and the prior-year election was actually attached to the filed return.
+- [ ] Wash sales checked across every account the taxpayer and spouse own, IRAs and HSAs included; ACAT/sign-up bonuses and securities-lending payments classified by the form that reports them (often 1099-MISC), not as interest or qualified dividends.
+- [ ] Foreign financial accounts asked about (FBAR / Form 8938), not assumed absent.
 - [ ] Loss-harvest amount (if given) uses actual marginal rate + NIIT where applicable, respects the $3,000 limit and wash-sale rule, and is due by Dec 31.
 - [ ] Every UI path verified from a live page or official documentation; every figure current as of today; sources linked.
 - [ ] Nothing filed, signed, submitted, or paid by the agent.
