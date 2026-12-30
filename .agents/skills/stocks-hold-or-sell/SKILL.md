@@ -64,9 +64,9 @@ If available, add a short separate note summarizing recent Seeking Alpha article
 
 **Access.** Plain HTTP fetches of seekingalpha.com usually return 403 and only RSS/search snippets, which
 is too thin to weight. Read Seeking Alpha in a real browser session instead: if not already signed in, use
-"Sign in with Google" with a Google account that is already logged in to that browser (no password typing
+"Continue with Google" from the https://seekingalpha.com/ home page (the /login URL returns 404) with a Google account that is already logged in to that browser (no password typing
 needed). Never buy a subscription or enter payment details; dismiss trial/upsell prompts. If Google asks
-for a password, 2FA or device approval, stop and hand that step to the user. If full articles are still
+for a password, passkey, 2FA or device approval, stop and hand that step to the user. If full articles are still
 paywalled after sign-in, say so and mark the recap as snippet-based.
 Record each article's date, stance and link, and the author's rating or track record (for example,
 TipRanks stars); show the weighting basis. If using stars, weight = stars, and compute
