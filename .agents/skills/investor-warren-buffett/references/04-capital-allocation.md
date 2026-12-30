@@ -1,43 +1,20 @@
-# Capital Allocation — Warren Buffett's Framework
-> Source: Berkshire letters 1984 (dividends/retained earnings test), 1987 (CEO as capital allocator), 2011 & 2016 (buybacks below intrinsic value), 1996/2009 (insurance float), Owner's Manual; annual-meeting Q&A on acquisitions. Distilled 2026-06-07. All reachable.
+# Management & Capital Allocation — Warren Buffett's Framework
+> Primary sources: Berkshire letters [1984](https://www.berkshirehathaway.com/letters/1984.html) ($1 retained-earnings test), [1987](https://www.berkshirehathaway.com/letters/1987.html) (CEO as capital allocator), [1989](https://www.berkshirehathaway.com/letters/1989.html) (institutional imperative), [2011](https://www.berkshirehathaway.com/letters/2011ltr.pdf) & [2016](https://www.berkshirehathaway.com/letters/2016ltr.pdf) & [2018](https://www.berkshirehathaway.com/letters/2018ltr.pdf) (buybacks), [2024](https://www.berkshirehathaway.com/letters/2024ltr.pdf) (candor and fidelity); [Owner's Manual](https://www.berkshirehathaway.com/ownman.pdf).
 
 ## Core thesis
-A CEO's most important job is capital allocation — deciding what to do with the cash the business throws off — yet most CEOs reach the top via marketing, operations, or politics and arrive untrained for it, so they "imitate" peers (the "institutional imperative"). Buffett judges retained earnings by one test: every dollar kept rather than paid out must create *at least* a dollar of market value over time; if not, it should be returned. Choose among reinvestment, acquisitions, buybacks **below intrinsic value**, and dividends according to which creates the most value per share. Berkshire's distinctive engine is **insurance float**: policyholder money held before claims are paid, which acts as low- or negative-cost leverage Buffett invests, compounding the whole machine. Acquisition discipline is the guardrail: most acquisitions destroy value through overpayment and ego ("animal spirits," the "thrill of the chase"), so he demands good economics, honest managers, and a price with a margin of safety — and walks away constantly.
+A CEO's most consequential job over a decade is **capital allocation**, yet most CEOs reach the top through operations, marketing, or politics and arrive untrained for it ([1987 letter](https://www.berkshirehathaway.com/letters/1987.html)). Judge management on three things: **candor/integrity**, **rational capital allocation**, and **resistance to the institutional imperative**.
 
-## Key frameworks / mental models
-- **CEO = chief capital allocator.** Over a decade, allocation decisions dwarf operating decisions in their effect on per-share value.
-- **The $1 retained-earnings test** (1984): "Unrestricted earnings should be retained only when there is a reasonable prospect — backed preferably by historical evidence — that for every dollar retained, at least one dollar of market value will be created for owners." Else, distribute it.
-- **Capital choices**: compare the value per share created by reinvesting in the existing business, acquisitions, buybacks *below* intrinsic value, and dividends. Choose the use that creates the most value.
-- **Buybacks only below intrinsic value** (2011/2016): repurchasing above value transfers wealth *from* continuing holders; below value it's a gift to them. Disciplined, not automatic.
-- **Insurance float as leverage**: hold others' money at low/negative cost and invest it — "free" leverage without margin-call risk.
-- **The institutional imperative**: managers mimic peers, resist change, and chase deals; resisting it is itself an allocation edge.
-- **Best business test**: one that returns *huge* capital at *high* rates — earns a lot and doesn't need to retain it.
+## Key frameworks and primary sources
+- **The $1 retained-earnings test** ([1984 letter](https://www.berkshirehathaway.com/letters/1984.html); [Owner's Manual](https://www.berkshirehathaway.com/ownman.pdf)): Unrestricted earnings should be retained only when there is a reasonable prospect that each $1 retained creates at least $1 of market value for owners; otherwise, return it via dividends or value-accretive buybacks. (Note: in the Owner's Manual, Buffett added a caveat that a sharp market-wide drop can distort a mechanical 5-year rolling window — always cross-check with underlying operating earnings.)
+- **Buybacks only below intrinsic value** ([2011 letter](https://www.berkshirehathaway.com/letters/2011ltr.pdf); [2016 letter](https://www.berkshirehathaway.com/letters/2016ltr.pdf); [2018 letter](https://www.berkshirehathaway.com/letters/2018ltr.pdf)): Repurchasing shares below conservative intrinsic value enriches continuing owners; repurchasing above value destroys wealth.
+- **Candor and fidelity** ([Owner's Manual](https://www.berkshirehathaway.com/ownman.pdf); [2024 letter](https://www.berkshirehathaway.com/letters/2024ltr.pdf)): Look for managers who report bad news plainly and admit mistakes (Buffett noted he used "mistake" or "error" 16 times in 2019–2023 letters while many boards ban those words). A failure of integrity/fidelity is an immediate sell.
+- **The institutional imperative** ([1989 letter](https://www.berkshirehathaway.com/letters/1989.html)): Managers mindlessly imitate peers, resist change, and pursue ego-driven acquisitions. Reward managers who walk away from overpriced deals.
+- **Conservative balance sheet & float** ([Owner's Manual](https://www.berkshirehathaway.com/ownman.pdf)): Avoid recourse debt that can force a sale in a crisis. Berkshire's non-perilous leverage comes from insurance float and deferred taxes — liabilities without covenants or margin calls.
 
-## Specific claims, mechanisms & data
-- **Float growth**: Berkshire's insurance float grew from ~$39M (1970) to billions, reaching well over **$160B+** in recent years, often at *negative* cost (underwriting profit) — the central reason BRK compounded faster than its equity returns alone would imply. "Our float has cost us less than nothing… it's as if someone deposits money with us and pays us for the privilege."
-- **Dividends**: Berkshire has paid only **one dividend, in 1967 ($0.10/share)**; Buffett quips he "must have been in the bathroom." He retains because BRK has historically passed the $1 test; he argues a dividend is right only when retained dollars create less than a dollar of value — and signals he'd return cash if reinvestment opportunities dried up.
-- **Buyback policy evolution**: BRK long refused buybacks above a stated cap (originally 1.1x, later 1.2x book); in **2018** the board removed the fixed cap, authorizing repurchases whenever price is below Buffett's conservative estimate of intrinsic value — leading to large buybacks 2020–2024.
-- **Acquisition discipline**: criteria are simple — businesses he understands, with durable economics, run by managers he trusts, at a sensible price; he rejects auctions, hostile deals, and "synergy" math. Famous restraint vs. the "elephant gun" (a large all-cash acquisition) sitting unused when prices are high.
-- **See's as a capital-allocation lesson**: See's threw off cash that *couldn't* be reinvested at See's-like returns, so Buffett redeployed See's cash into *other* businesses — the holding-company model: harvest a great-but-low-growth business and reallocate centrally.
+## How to apply
+1. Read recent 10-K/letters for candor: does management explain setbacks honestly or hide behind adjusted metrics and "happy talk"?
+2. Run the $1 test over 5 years (*practitioner heuristic* for the window) and cross-check with incremental operating earnings (see [06-calculations-and-example.md](06-calculations-and-example.md)).
+3. Check buybacks vs. valuation, insider ownership/alignment, and debt maturities relative to cash and owner earnings.
 
-## How to APPLY (decision rules for an agent using this lens)
-1. Evaluate management as capital allocators first: over about 5 years, compute (ending market cap − starting market cap) ÷ Σ(net income − dividends). ≥ 1.0 passes the $1 test; cross-check with incremental earnings (see [formulas](06-calculations-and-example.md)). Reward disciplined allocators; penalize empire-builders.
-2. Compare the value per share created by each use of capital: prefer firms that reinvest at high ROIC; accept buybacks only when done *below* a conservative intrinsic value; treat large dividends from low-return businesses as appropriate, not a weakness.
-3. Flag buybacks executed at rich valuations as value-destruction (and a governance red flag), regardless of EPS optics.
-4. Treat acquisition sprees, "transformative" deals, and auction wins as warning signs of the institutional imperative; reward managers who *walk away*.
-5. Value insurance/financials partly on cost-of-float and underwriting discipline — cheap, durable float is a structural advantage; chronic underwriting losses are not.
-6. Prefer the ideal business: high returns on capital *and* low reinvestment needs, returning the surplus — and a management team that redeploys surplus intelligently rather than hoarding or splurging.
-
-## Caveats / where he hedges
-- **Float and deal-flow are not replicable by retail** investors — negative-cost leverage and proprietary acquisition access are Berkshire-specific edges; the *principles* transfer, the *engine* does not.
-- **Size is now a drag**: at Berkshire's scale, the company can't find enough See's-sized deals; the "elephant gun" sits idle because few elephants move the needle and prices are high — capital allocation has partly become "park it in T-bills and buy back stock."
-- His **reluctance to pay dividends** has been questioned now that reinvestment opportunities are scarce relative to the cash pile; the $1 test gets harder to keep passing at scale.
-- Buyback discipline depends on an honest intrinsic-value estimate; "below intrinsic value" is self-graded and can rationalize repurchases.
-
-## Memorable quotes
-- "The heads of many companies are not skilled in capital allocation… they generally have come to the top because they excelled in an area such as marketing, production, engineering, administration or, sometimes, institutional politics."
-- "Unrestricted earnings should be retained only when there is a reasonable prospect… that for every dollar retained, at least one dollar of market value will be created for owners."
-- "When stock can be bought below a business's value it is probably the best use of cash."
-- "Charlie and I favor repurchases when two conditions are met: first, a company has ample funds… second, its stock is selling at a material discount to the company's intrinsic business value."
-- "Our float has cost us less than nothing… this pleasant result comes from many years of underwriting discipline."
-- "The really great business returns huge amounts of capital and is able to grow without much in the way of incremental investment."
+## Caveats
+- Insurance float and bespoke private-deal terms are Berkshire-specific edges that retail investors cannot replicate directly; the capital-allocation principles still apply.

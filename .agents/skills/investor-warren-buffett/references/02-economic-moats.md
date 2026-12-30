@@ -1,43 +1,26 @@
-# Economic Moats — Warren Buffett's Framework
-> Source: Berkshire letters 1977 (inflation essay), 1983 (Buffalo News/goodwill appendix), 1991 (economic franchise), 1992, 2007 (great/good/gruesome), 2011, 2024; Fortune "How Inflation Swindles the Equity Investor" (1977); annual-meeting Q&A on pricing power. Distilled 2026-06-07. All reachable.
+# Economic Moats & Industry Rules — Warren Buffett's Framework
+> Primary sources: Berkshire letters [1977](https://www.berkshirehathaway.com/letters/1977.html), [1979](https://www.berkshirehathaway.com/letters/1979.html), [1983](https://www.berkshirehathaway.com/letters/1983.html) (Economic Goodwill appendix), [1987](https://www.berkshirehathaway.com/letters/1987.html), [1989](https://www.berkshirehathaway.com/letters/1989.html), [1991](https://www.berkshirehathaway.com/letters/1991.html), [2007](https://www.berkshirehathaway.com/letters/2007ltr.pdf); 2020 Berkshire Annual Meeting (airlines).
 
 ## Core thesis
-A business worth owning is one protected by a durable competitive advantage — a "moat" — that lets it earn high returns on capital for a long time and defends those returns from competitors who are always trying to take them. Strong evidence of a moat is **pricing power**: the ability to raise prices without losing customers to a competitor. Buffett distinguishes an "economic franchise" (a product that is needed/desired, has no close substitute, and is not price-regulated — so it can set its prices and tolerate some mismanagement) from a mere "business" (which survives only by being a low-cost operator or by short supply). He sorts the world into great, good, and gruesome businesses by the returns they earn on capital and how much capital growth consumes. A great business earns high returns on invested capital; a good business earns good returns but needs substantial capital to grow; a gruesome one grows by consuming capital and earns little or nothing. Inflation is the acid test: moat businesses with low capital intensity and pricing power pass inflation through; capital-heavy "bad" businesses are swindled by it.
+A business worth owning is protected by a **durable competitive advantage ("moat")** that lets it earn high returns on unleveraged capital over many years and defend those returns from competitors. The best proof of a moat is **pricing power** — the ability to raise prices without losing customers — or a structural **low-cost position** (like GEICO or Costco). Growth without high returns on incremental capital destroys value.
 
-## Key frameworks / mental models
-- **The moat**: "a wide and long-lasting moat around an economic castle" defended by an "honest lord." Sources: brand/intangibles, pricing power, low-cost production, switching costs, network effects, and (rarely durable) scale.
-- **Economic franchise vs. business** (1991 letter): franchise = needed/wanted product, no close substitute, unregulated price → can raise prices and tolerate mediocre management. Business = competes on cost or scarcity.
-- **Great / Good / Gruesome** (2007 letter): Great = high return on capital that *rises* and needs little incremental capital (See's). Good = decent returns but needs capital to grow (FlightSafety). Gruesome = grows fast, eats capital, earns nothing (airlines).
-- **Return on invested capital, not growth, is the prize.** Growth only creates value when funded at returns above the cost of capital.
-- **Pricing power as the moat test**: "The single most important decision in evaluating a business is pricing power."
-- **The equity coupon** (1977): ROE behaves like a bond coupon stuck near ~12%; inflation doesn't lift it, so unleveraged capital-heavy equity is a poor inflation hedge.
+## Key frameworks and primary sources
+- **Economic Goodwill** ([1983 letter](https://www.berkshirehathaway.com/letters/1983.html)): A business earning far above-average returns on net tangible assets possesses real "Economic Goodwill" (e.g., See's Candies), which protects against inflation far better than capital-heavy businesses.
+- **Economic franchise vs. ordinary business** ([1991 letter](https://www.berkshirehathaway.com/letters/1991.html)): "An economic franchise arises from a product or service that: (1) is needed or desired; (2) is thought by its customers to have no close substitute and; (3) is not subject to price regulation." An ordinary business survives only by being the low-cost operator or during temporary supply shortages.
+- **Great, Good, and Gruesome** ([2007 letter](https://www.berkshirehathaway.com/letters/2007ltr.pdf)):
+  - **Great:** earns high returns on capital and requires little incremental capital to grow (See's Candies).
+  - **Good:** earns attractive returns but requires substantial capital to grow (FlightSafety).
+  - **Gruesome:** grows rapidly, consumes massive capital, and earns little or no return (airlines).
+- **ROE without leverage** ([1979 letter](https://www.berkshirehathaway.com/letters/1979.html); [1987 letter](https://www.berkshirehathaway.com/letters/1987.html)): Buffett measures operating performance on unleveraged equity. In the 1987 letter he noted only **25 of 1,000** Fortune companies averaged ROE > 20% over 10 years with no year below 15%.
+- **Industry beats management** ([1989 letter](https://www.berkshirehathaway.com/letters/1989.html)): "When a management with a reputation for brilliance tackles a business with a reputation for bad economics, it is the reputation of the business that remains intact."
 
-## Specific claims, mechanisms & data
-- **See's Candies**: bought 1972 for $25M on ~$4M pre-tax earnings and ~$8M tangible net assets. By later letters it had earned **well over $2 billion pre-tax cumulatively on a tiny incremental capital base** — the archetype of a great business: brand + box-of-chocolates emotional pricing power let it raise prices yearly with almost no added capital. "The business required little capital… and could raise prices regularly."
-- **Coca-Cola**: brand and global distribution = franchise; "share of mind" → pricing power and reinvestment-light growth.
-- **Airlines** (gruesome): "a durable competitive advantage has proven elusive ever since the days of the Wright Brothers… if a farsighted capitalist had been present at Kitty Hawk, he would have done his successors a huge favor by shooting Orville down." Massive capital, commodity product, no pricing power.
-- **Inflation mechanism (1977)**: corporate ROE was stuck ~12% across 1946–1975 regardless of inflation; the "coupon" doesn't reset upward, so real returns get swindled. Best inflation defenses: businesses needing little capital that raise prices easily (See's), and great brands — not asset-heavy commodity producers.
-- **Goodwill / intangibles (1983 appendix)**: economic goodwill (the moat) tends to *grow* in value with inflation while accounting goodwill amortizes — a low-tangible-asset franchise is worth more than its book suggests.
+## Commodity and capital-intensive industry rules (airlines, textiles)
+- **Airlines** ([2007 letter](https://www.berkshirehathaway.com/letters/2007ltr.pdf)): "Here a durable competitive advantage has proven elusive ever since the days of the Wright Brothers. Indeed, if a farsighted capitalist had been present at Kitty Hawk, he would have done his successors a huge favor by shooting Orville down."
+- **Textiles** ([1979 letter](https://www.berkshirehathaway.com/letters/1979.html); [1989 letter](https://www.berkshirehathaway.com/letters/1989.html)): Even honest, hard-working management could not overcome commodity economics and foreign competition; Berkshire eventually closed the mills.
+- **Never rotate inside a gruesome industry:** Avoid even the best-run operator in a structurally capital-intensive commodity industry unless the price is extreme. When airline economics broke again in 2020, Buffett exited **all four** U.S. airlines (including Delta and Southwest) rather than swapping a weak airline for a stronger one (2020 Berkshire annual meeting).
 
-Calculate returns with [06-calculations-and-example.md](06-calculations-and-example.md).
-
-## How to APPLY (decision rules for an agent using this lens)
-1. Test pricing power first: can this business raise prices ~with inflation-plus and keep its customers? If not, check for a low-cost advantage: GEICO and Costco have moats while keeping prices low ([2007 letter](https://www.berkshirehathaway.com/letters/2007ltr.pdf)). If neither exists, treat the business as having no demonstrated moat.
-2. Compute return on invested capital and, more importantly, return on *incremental* capital. Classify Great / Good / Gruesome. Concentrate in Great; own Good only at a discount; avoid Gruesome regardless of growth.
-3. Identify the moat *source* explicitly (brand, low-cost, switching costs, network) and ask what would breach it. A moat you can't name is a moat you can't trust.
-4. Prefer low-capital-intensity franchises: high returns + low reinvestment needs = a cash machine that funds itself and resists inflation.
-5. In an inflationary regime, overweight pricing-power, asset-light franchises; underweight capital-hungry commodity producers (the "equity coupon" trap).
-6. Reward durability over slope: a slower grower with a widening moat beats a fast grower whose advantage is eroding.
-
-## Caveats / where he hedges
-- **Moats erode** — Dexter Shoe's low-cost moat was destroyed by foreign labor; newspapers (Buffalo News) had a franchise that the internet dismantled. He now stresses moats must be *re-tested*, not assumed permanent.
-- The framework can **undervalue platform/network businesses early** (Amazon, Google) because their moats looked like uneconomic growth before scale — a blind spot in the 2010s growth regime.
-- "Pricing power above all" can miss volume-driven low-cost compounders that win without raising prices (Costco's reverse-pricing-power moat is the exception he and Munger admired).
-- Capital-light is a luxury; in capital-intensive regulated businesses (BNSF, energy utilities) he accepts lower-but-stable returns for size and bond-like predictability — a deliberate departure from the See's ideal as Berkshire grew too big to live on See's-sized deals.
-
-## Memorable quotes
-- "The single most important decision in evaluating a business is pricing power. If you've got the power to raise prices without losing business to a competitor, you've got a very good business."
-- "The most important thing for me is figuring out how big a moat there is around the business… I want a business with a moat around it, with a very valuable castle in the middle."
-- "Now let's move to the gruesome… The worst sort of business is one that grows rapidly, requires significant capital to engender the growth, and then earns little or no money. Think airlines."
-- "A truly great business must have an enduring 'moat' that protects excellent returns on invested capital."
-- "Leaving the question of price aside, the best business to own is one that over an extended period can employ large amounts of incremental capital at very high rates of return."
+## How to apply
+1. Name the specific moat source (brand/intangibles, switching costs, low-cost advantage, network effect, regulatory). If none exists, classify **NONE**.
+2. Check 5–10 years of unleveraged ROE and ROIC (see [06-calculations-and-example.md](06-calculations-and-example.md); ≥ 15% ROE in 4/5 years is a *practitioner heuristic*).
+3. Check whether the moat is widening (**INTACT**), narrowing (**ERODING** — multi-year margin/share loss with competitive cause), or gone (**LOST**).
+4. If the industry is **Gruesome** (airlines, textiles, undifferentiated commodities), reject new purchases and exit existing holdings rather than swapping into a peer.
