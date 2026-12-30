@@ -184,11 +184,12 @@ Every hold/sell review table, and the lens rows of every one-pager card, uses ex
 | **Why** | 2–3 plain-English sentences: the filing facts behind the decision, and any lens that disagrees | this skill |
 
 Rules:
+- **Every lens cell = verdict + plain-English reason, never a bare word (Dec 30, 2026).** Each lens cell (Peter Lynch, Buffett, News & analysts, Morningstar, options & insiders) states its verdict and then why, in plain words a reader can check, with the deciding facts and source links. A cell that says only "Sell", "Hold", "Buy", "Undervalued" or "No moat" is incomplete and must be rewritten before delivery. Buffett cells especially: name the moat reason and the letter or principle behind his lean.
 - **Disagreements are listed, not averaged.** When a lens points the other way (e.g. Lynch "intact" but News & analysts "SELL", or Buffett "sell" but Morningstar "undervalued"), the Why cell names the disagreement and the filing fact that settles it. Never blend lenses into a score.
 - **Supporting lenses never decide alone.** Options anomalies are a lead only: unusual options flow predicting returns tested FAIL (H-024 in backtests/hypotheses.md), and put/call gates are UNTESTED (H-022). Insider cluster buys tested FAIL out of sample (H-057). News & analysts and Morningstar are outside opinions to check against the filings.
 - **Funds/ETFs:** Lynch's company tests do not apply; judge the fund against its closest rival and its cost.
 - **Every number** carries its source link and date. A cell that could not be filled says n/d with the reason.
-- **Per-ticker checklist** before delivery: [ ] Lynch category + story status from filings [ ] Buffett moat + lean [ ] News & analysts leads with one weighted verdict + who tipped it, previews marked [ ] Morningstar with STALE/paywalled flags [ ] options & insiders marked as leads [ ] final decision tied to filings [ ] Why is 2–3 plain sentences [ ] disagreements listed.
+- **Per-ticker checklist** before delivery: [ ] Lynch category + story status from filings [ ] Buffett moat + lean + plain reason [ ] News & analysts leads with one weighted verdict + who tipped it, previews marked [ ] Morningstar with STALE/paywalled flags [ ] options & insiders marked as leads [ ] final decision tied to filings [ ] Why is 2–3 plain sentences [ ] disagreements listed.
 
 One-pager card: put these columns as short rows under the analyst rows in §1, in the same order. The News & analysts row starts with its one weighted verdict; the Morningstar row keeps the format Morningstar · Moat <..> · FV $<..> · <n>★ · P/FV <..> (<verdict>) · as of <date> + link, with STALE / paywalled / "no analyst coverage" as above.
 
