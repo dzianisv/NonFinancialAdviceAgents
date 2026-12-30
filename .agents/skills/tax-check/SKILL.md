@@ -57,7 +57,7 @@ Ledger contents:
   Jan–Apr: `W-2`, `W-2c`, `1099`, `1099-B`, `1099-DIV`, `1099-INT`, `1099-MISC`,
   `1099-NEC`, `1099-DA`, `1099-K`, `K-1`, `RSU`, `NSO`, `ISO`, `ESPP`, `vest`,
   `exercise`, `tender offer`, `equity`, `tax document`, `tax form available`,
-  `Form 3520`, `estimated payment`, `Direct Pay`, `EFTPS`.
+  `Form 3520`, `estimated payment`, `Direct Pay`, `EFTPS`, `bonus`, `money market`.
 - Portfolio / equity spreadsheets and notes tracking vests, exercises, and realized sales.
 - Prior-year return PDF or summary (issuer list, total tax, AGI, withholding).
 - The private ledger.
@@ -136,52 +136,87 @@ through W-2. Report each mismatch with transcript page and return line.
 
 Runs 10 days before each IRS estimated-tax deadline: **Jan 5 → Jan 15, Apr 5 → Apr 15,
 Jun 5 → Jun 15, Sep 5 → Sep 15** (next business day if the deadline falls on a weekend
-or holiday).
+or holiday), and again whenever a new statement, tax form, or income type is found.
+If a rerun follows an earlier verdict, state explicitly that the earlier verdict is
+**superseded** and why.
 
 Definitions (verify current-year figures on https://www.irs.gov/publications/p505 and
 https://www.irs.gov/instructions/i2210):
-- `PriorYearTax` = prior-year Form 1040 **line 24** (total tax), after amendments.
+- `PriorYearTax` = prior-year Form 1040 **line 24** (total tax) from the actual return,
+  after any amendments.
 - `PriorYearPct` = **110%** if prior-year AGI > **$150,000** (>$75,000 if married filing
   separately); **100%** if prior-year AGI ≤ those thresholds.
 - `RequiredAnnual` = min(`PriorYearPct` × `PriorYearTax`, 90% × projected current-year
-  total tax). Use the prior-year leg alone when the current-year projection is unknown.
-- Cumulative share due: Q1 (Apr 15) **25%**, Q2 (Jun 15) **50%**, Q3 (Sep 15) **75%**,
+  total tax). If the current-year projection is unknown, the prior-year figure alone is
+  only provisional.
+- Under the regular method, each required installment is **25%** of `RequiredAnnual`.
+  Cumulative share due: Q1 (Apr 15) **25%**, Q2 (Jun 15) **50%**, Q3 (Sep 15) **75%**,
   Q4 (Jan 15) **100%**.
-- `PaidToDate` = YTD federal withholding (W-2 + 1099) + estimated payments made for the
-  year. Withholding counts as paid evenly across the four periods unless the taxpayer
-  elects actual dates.
-- `Due` = max(0, cumulative share × `RequiredAnnual` − `PaidToDate`).
+- Withholding counts as paid evenly across the four quarters, unless the taxpayer elects
+  actual dates. Estimated payments count on the dates paid; a later estimated payment
+  does not erase an earlier quarter's underpayment.
+- `PaidToDate` (per quarter) = cumulative share × full-year withholding (or actual-date
+  withholding if elected) + estimated payments made by its deadline.
+- Cumulative underpayment per quarter (`Due`) = max(0, cumulative share ×
+  `RequiredAnnual` − `PaidToDate`). Report this shortfall separately from the penalty
+  itself, which also depends on how long the amount remained unpaid.
+- Year-end tax-loss harvesting lowers current-year tax. Under the regular method it
+  therefore lowers **every** quarter's required installment, as long as the 90%
+  current-year amount is the binding one.
+- If income was back-loaded, mention **Form 2210 Schedule AI (annualized income
+  installment method)**, which can lower earlier required installments.
 
 Steps:
-1. Get `PriorYearTax` and prior-year AGI from the ledger or prior return (use amended
-   figures if amended).
-2. Get YTD withholding from the latest paystub (Tier 2 drop or Tier 1 mail) and estimated
-   payments from Direct Pay / EFTPS receipts in mail or the ledger.
-3. Add realized gains logged this year (tender offers, large sales, crypto disposals) to
-   judge whether the current year will exceed the prior year.
-4. Confidence label: `EXACT` when prior-year tax, YTD withholding, and payments are all
-   sourced; otherwise `ESTIMATE — missing <item>` and ask only for that item
-   (e.g. "Confirm latest paystub YTD federal tax withheld").
-5. Lumpy late-year income: mention **Form 2210 Schedule AI (annualized income installment
-   method)**, which can lower earlier required installments, and that raising W-2
-   withholding late in the year counts as paid evenly.
-6. Output: one line — `Pay $<Due> by <deadline> via IRS Direct Pay` or
-   `$0 — covered by safe harbor`, the confidence label, the inputs with sources, and the
-   link https://www.irs.gov/payments/direct-pay. Note state estimated tax separately if
-   the state requires it.
+1. **Build a complete income inventory before any "no penalty" verdict.** Cover every
+   institution and account the taxpayer had this year, including accounts opened, closed,
+   or transferred during the year. Include other issuers from the ledger and mail.
+   - Wages (every employer).
+   - Brokerage dividends and interest, including money-market and sweep accounts and
+     reinvested dividends.
+   - T-bill interest and bank interest.
+   - Account-transfer (ACAT) and sign-up bonuses, which are taxable as other income.
+   - Realized gains and losses, with each short- or long-term classification verified.
+   - Equity compensation and tender proceeds, without double-counting amounts already
+     included in wages.
+   - Any other income found in the statements or ledger.
+
+   List each item with its amount, the months covered, and its source document
+   (see the [ledger template](references/tax-ledger-template.md)). A zero must also be
+   supported by a document. **If any institution or month is not covered, the verdict is
+   `UNVERIFIED`, not "no penalty"**; name what is missing.
+2. Get `PriorYearTax` and prior-year AGI from the **actual prior-year return**, and
+   check for any amended return (Form 1040-X); use the amended figures if one exists.
+   A ledger entry or memory alone is not verification.
+3. Get YTD withholding from the latest paystub for each employer (also 1099 withholding)
+   and estimated payments from Direct Pay / EFTPS receipts in mail or the ledger.
+4. Confidence label: `EXACT` when the income inventory is complete and current- and
+   prior-year tax, withholding, and payments are all sourced; otherwise
+   `ESTIMATE — missing <item>`. Flag any unverified withholding, such as a future
+   paycheck, separately and show the result both with and without it.
+5. **Margin:** show full-year `RequiredAnnual` minus total payments, and the
+   corresponding difference for each quarter (positive = shortfall, negative = surplus). If it is covered but thin (the
+   surplus is under 5% of the required amount, for example), say it is **at risk** and
+   name the unverified inputs that could flip it.
+6. Output: lead with `Pay $<Due> by <deadline> via IRS Direct Pay`,
+   `$0 — covered by safe harbor`, `at risk`, or `UNVERIFIED`. Then give **exact**
+   shortfall figures for Q1–Q4 and for the full year, each with the withholding amount
+   and its source document, plus the confidence label, the inputs with sources, and
+   https://www.irs.gov/payments/direct-pay. Do not round away a small difference. Note
+   state estimated tax separately if the state requires it.
 
 ## Routine behavior
 - **Quiet when clean:** scheduled runs send nothing when every expected form is accounted
-  for (Mode A) or `Due` = $0 with `EXACT` confidence (Mode B). Always send when something
-  is missing, a payment is due, or confidence is `ESTIMATE` on a number that could change
-  the result.
+  for (Mode A) or `Due` = $0 in every quarter with `EXACT` confidence and no thin margin (Mode B).
+  Always send when something is missing, a payment is due, the result is `UNVERIFIED`
+  or at risk, an earlier verdict is superseded, or confidence is `ESTIMATE` on a number
+  that could change the result.
 - Write ledger status updates back every run.
 - Keep reports short: decision first, then the missing items or payment, then sources.
 
 ## Output shape
 ```
 <Mode> — <TAX_YEAR> — <date>
-Result: <all forms accounted for | N missing | Pay $X by <date> | $0 — covered by safe harbor>  [EXACT | ESTIMATE — missing <item>]
+Result: <all forms accounted for | N missing | Pay $X by <date> | $0 — covered by safe harbor | at risk | UNVERIFIED>  [EXACT | ESTIMATE — missing <item>]
 Missing / action:
 - <issuer> — <form> — <why> — <source>
 Human checklist (only if needed):

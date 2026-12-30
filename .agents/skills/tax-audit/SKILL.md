@@ -41,6 +41,7 @@ the user uploaded, and portfolio/equity sheets. One row per account or issuer:
 | Equity portals (cap-table / stock-plan administrators) | Vest, exercise, tender, secondary-sale records; acquisition dates; tax basis | **Private tender offers paid by a paying agent are wired as cash and often do not appear in the broker's realized gain/loss report.** Reconcile deposits against equity-portal records |
 | Single-member LLC / Schedule C accounts | Revenue vs deductible expenses | Owner capital contributions and draws are **not** income or expense |
 | Bank, Treasury, savings interest | 1099-INT amounts | Small accounts |
+| Transfer (ACAT) and sign-up bonuses | Taxable cash bonuses reported as other income | Bonus treated as a transfer between the taxpayer's own accounts |
 | Crypto exchanges / on-chain (only accounts the taxpayer owns) | Disposals, staking/earn income | Ownership — see below |
 | Prior-year return and carryforwards | Form 8606 line 14 basis carried to this year; capital-loss carryforward; prior-year overpayment credited to this year | Using original figures after the prior year was amended |
 
@@ -109,7 +110,7 @@ and re-audit the regenerated PDF before the user signs.
 Sources: https://www.irs.gov/instructions/i2210 · https://www.irs.gov/publications/p505 ·
 26 U.S.C. § 6654: https://www.law.cornell.edu/uscode/text/26/6654
 
-1. **Gate 1 must be clear first.** A safe-harbor gap computed from partial income is wrong.
+1. **Gate 1 must be clear first.** A safe-harbor gap computed from partial income is wrong. Confirm the verdict against [`tax-check` Mode B](../tax-check/SKILL.md#mode-b--quarterly-estimated-tax-safe-harbor-check).
 2. **Compute both safe harbors** and use the lower one:
    - 90% of current-year total tax, **including NIIT** (Form 8960) and other additional taxes.
    - 100% of prior-year total tax, or **110%** if prior-year AGI was over $150,000

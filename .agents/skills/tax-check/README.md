@@ -66,14 +66,12 @@ and one human checklist. Never submit or amend a return.
 Run the tax-check skill (SKILL.md), Mode B, for tax year <TAX_YEAR>.
 Private ledger: <PRIVATE_TAX_DIR>/tax-ledger.md
 Drop folder: <PRIVATE_TAX_DIR>/Tax <TAX_YEAR>/
-Compute the safe-harbor target: 110% of prior-year total tax (Form 1040 line 24), or 100%
-if prior-year AGI was $150,000 or less ($75,000 or less if married filing separately);
-use 90% of projected current-year tax if lower and known. Compare YTD withholding plus
-estimated payments with the cumulative share due this quarter (25/50/75/100%).
-Send one line: "Pay $X by <deadline> via https://www.irs.gov/payments/direct-pay" or
-"$0 — covered by safe harbor", with EXACT or ESTIMATE confidence and sources.
+Follow every step of Mode B, including the complete income inventory.
+Lead with: "Pay $X by <deadline> via https://www.irs.gov/payments/direct-pay",
+"$0 — covered by safe harbor", "at risk", or "UNVERIFIED", followed by the required
+details and sources, with EXACT or ESTIMATE confidence.
 If a needed number is missing, ask only for it (e.g. latest paystub YTD federal
-withholding). Stay quiet when $0 is due with EXACT confidence. Never make a payment.
+withholding). Stay quiet only when the skill's Routine behavior rules allow it. Never make a payment.
 ```
 
 ### 3. Optional event-driven logging

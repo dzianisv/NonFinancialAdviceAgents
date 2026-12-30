@@ -98,6 +98,8 @@ The penalty applies when payments fall short of the required annual payment: the
 - A loss realized by Dec 31 lowers the whole year's tax, which lowers every installment. So compute two targets: the **annual** shortfall, and the shortfall **per quarter**. A December loss can clear earlier quarters that a January payment cannot.
 - Withholding counts toward the penalty even if paid late in the year, because of the even-payment rule.
 
+Before giving any underpayment-penalty target or saying there is no penalty, run [`tax-check` Mode B](../tax-check/SKILL.md#mode-b--quarterly-estimated-tax-safe-harbor-check) (complete income inventory, margin, and verified withholding), and rerun it after the harvest.
+
 ## 8. State tax
 
 States differ; check the state revenue department for the year and state of residence.
