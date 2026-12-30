@@ -17,6 +17,18 @@ Consolidated here Dec 7, 2026: VXUS was in nobody's scope — not a weekly-repor
 
 Short published backtest (numbers, charts, data sources, where every threshold comes from): `workspace/goals/smart-money-lynch-watchlist/files/knife-buy-backtest.md`.
 
+## Index −10% alert: catch every S&P 500 / Nasdaq-100 correction (added after a missed −11.8% close)
+
+The weekly knife gate can miss a sharp daily drop that recovers inside the week. So the daily run ALSO checks daily closes of ^GSPC and ^NDX against the trailing 52-week closing high and notifies the FIRST close at or below −10%, −15%, −20%, −25% (each tier once per episode; tiers reset when the index closes within 3% of its high). The S&P −10% crossing is rare (~5 episodes per decade since 1950) and always notifies.
+
+Every index-tier alert is an INFORMATION alert, not a buy signal (backtest `backtests/index-dip-10/`, H-126/H-127/H-128: all INCONCLUSIVE — too few episodes since 2022; −15% on Nasdaq FAILs at 252d). Each alert prints:
+1. **Panic-vs-knife confidence = the base rate only.** "Since 1950, 23 of 37 completed S&P −10% episodes (62%) recovered to a new high within 252 trading days without reaching −20%; 11 of 38 (29%) became a −20%+ bear. No market condition tested (VIX, credit spread, curve, dollar, 30-week MA, speed of drop, recession flag) separates panics from knives reliably, so no condition-adjusted probability is shown." Never print a higher or lower confidence from conditions until a backtest earns it.
+2. **Conditions panel (context, not a score):** VIX level and whether it was above 30 last week and is now falling; credit spread (FRED BAA10Y, plus BAMLH0A0HYM2 when available) level and its 4–8 week change — widening or easing; 10y−3m curve (FRED T10Y3M), inverted or not; dollar (DXY) vs its 10-week average; index vs its 30-week MA and the MA slope (stage); days from high to −10%; knife-buy rule state (fired / not). Link the source of every number.
+3. **Worst-case line:** after an S&P −10% signal the median further fall was −4.85%; the worst was −51.9% (Nov 2007 signal). Nasdaq worst −80.3% (Apr 2000).
+4. **Sizing note:** a partial buy (e.g., 1/3 at −10%, rest at −20% or the knife-buy confirmation) only helped in knife episodes and trailed all-in by ~4.5 pts at 252d on the full sample (H-128 INCONCLUSIVE). Present sizing as the user's choice with these numbers, not as a tested rule.
+
+Re-run H-127 when new episodes complete; promote a condition only if it PASSes per the backtest skill.
+
 ## The rule (backtested Dec 4, 2026)
 
 Weekly data, SPY 1993–2026 and QQQ 1999–2026 (Yahoo Finance, adjusted close). Outcome "uptrend follows" = no new low below the signal week's low in the next 4 weeks AND close 4 weeks later above the signal week's close.
