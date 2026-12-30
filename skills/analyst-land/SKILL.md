@@ -14,7 +14,9 @@ Find vacant land Den can actually put a container house on. Entry point is `anal
 
 - Radius gate (Den, 2026-12-29, replacing the earlier 25-minute rule): a parcel is in scope when its road distance from downtown SF (Financial District) is no more than Cupertino's, about 42 road miles, roughly 55 minutes off-peak. State the distance and off-peak drive time, with source, in every row. Peak traffic will be longer, say so.
 
-- In scope under the radius: all of Marin up to Novato and Fairfax, SF, the Peninsula up to Cupertino (Daly City, Brisbane, South SF, Pacifica, San Bruno, Millbrae, San Mateo, Belmont, San Carlos, Redwood City, Menlo Park, Atherton, Palo Alto, Mountain View, Los Altos and Los Altos Hills, Sunnyvale, Cupertino), the near and mid East Bay (Oakland, Berkeley, El Cerrito, Richmond, Alameda, San Leandro, Fremont, Pleasanton at the edge), and Santa Clara and Saratoga at the edge, labeled borderline when their measured distance is within about 2 miles of the limit.
+- In scope under the radius: SF, the Peninsula up to Cupertino (Daly City, Brisbane, South SF, Pacifica, San Bruno, Millbrae, San Mateo, Belmont, San Carlos, Redwood City, Menlo Park, Atherton, Palo Alto, Mountain View, Los Altos and Los Altos Hills, Sunnyvale, Cupertino), the near and mid East Bay (Oakland, Berkeley, El Cerrito, Richmond, Alameda, San Leandro, Fremont, Pleasanton at the edge), and Santa Clara and Saratoga at the edge, labeled borderline when their measured distance is within about 2 miles of the limit.
+
+- Marin sub-gate (Den, 2026-12-29): on the Marin side, nothing farther than Mill Valley. In: Sausalito, Mill Valley, Tiburon, Corte Madera, Larkspur. Out on this gate alone: San Rafael, San Anselmo, Fairfax, Lagunitas-Forest Knolls, Novato, and everything beyond, however cheap. Marin parcels outside the sub-gate are reference only.
 
 - Out on the radius alone: San Jose proper, Los Gatos, Sonoma, Napa, Santa Rosa, Livermore beyond the edge, Gilroy, Santa Cruz, and everything farther. A parcel measured beyond the radius is out however cheap it is.
 
