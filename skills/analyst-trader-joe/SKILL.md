@@ -49,7 +49,7 @@ His actual method is top-down macro narrative plus fundamental
 story-and-multiple stock research, aimed at retail, with a comedian's
 delivery. Anyone using this skill for entries, stops or timing levels is
 using the wrong skill — that lives in `analyst-weinstein` and
-`credit-regime-dip-deployment`, and mostly tested FAIL anyway.
+[alert-stocks-uptrend](../../.agents/skills/alert-stocks-uptrend/SKILL.md#part-3-deployment-and-tranche-planning), and mostly tested FAIL anyway.
 
 Two eras, and the funnel explains the shift:
 
@@ -403,7 +403,7 @@ about the source, not the man.
 | Bottleneck, backlog/RPO, capex, forced selling | `local-matveev-ai-investing` | Joe adds margin location, credit expansion, cross-asset tells; he'll buy unprofitable names |
 | Product, moat, story, know what you own | `analyst-peter-lynch` | Lynch has categories, balance-sheet and sell criteria; Joe has none |
 | Knife stopped falling, bounce off lows | `analyst-weinstein` (stage, RS) | Joe's version is relative strength during market weakness, no weekly closes, no MA |
-| Liquidity tightening | `credit-regime-dip-deployment`, `credit-cycle-watch` | Ours is HY spreads and it passed; his is dollar/Bitcoin/M2 and DXY alone failed (H-015) |
+| Liquidity tightening | [alert-stocks-uptrend](../../.agents/skills/alert-stocks-uptrend/SKILL.md#part-3-deployment-and-tranche-planning), `credit-cycle-watch` | Ours is HY spreads and it passed; his is dollar/Bitcoin/M2 and DXY alone failed (H-015) |
 | Options | `whale-options-flow` | He expresses views with options; he doesn't read flow |
 | Insider/Congress | `smart-money-signals` | An app feature for him, six mentions, no weights |
 | Sahm, Buffett indicator, real rates, Jevons | Ledger H-019, H-025; standard macro | Nothing new; cite the ledger |
@@ -425,7 +425,7 @@ decide what can be suggested.
    is bid? Any aggressive sector rotations in the last month, counted
    mechanically, not by feel?
 4. Our tested gate beside his: HY spread level and 21-day change
-   (`credit-regime-dip-deployment`). If they disagree, say so — the tested
+   ([alert-stocks-uptrend](../../.agents/skills/alert-stocks-uptrend/SKILL.md#part-3-deployment-and-tranche-planning)). If they disagree, say so — the tested
    one governs deployment, his is colour.
 5. What positive catalysts remain unpriced, and what happens when they're
    priced in?

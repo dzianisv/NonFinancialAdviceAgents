@@ -16,7 +16,7 @@ Conditions at the signal close (point-in-time, last value dated <= signal):
   monthly FRED BAA minus GS10, using the month before the signal month
   (monthly average, publication lag). Level, 21d and 42d change (daily) or
   1-month / 2-month change (monthly). Widening = change > 0
-  (credit-regime-dip-deployment convention). HY OAS (BAMLH0A0HYM2) is only
+  (alert-stocks-uptrend Part 3 convention). HY OAS (BAMLH0A0HYM2) is only
   served by FRED from 2023-12 now, so it covers 2023+ only. HYG/LQD 21d
   ratio change (proxy, 2007-) recorded as well.
 - Curve: 10y - 3m. Daily FRED T10Y3M 1982-; before 1982 monthly GS10 minus

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dip chart — % down from the 52-week high. The chart the dip alert posts.
-Tool: matplotlib (Python). One chart, one script — see stocks-dip-alert SKILL.md.
+Tool: matplotlib (Python). One chart, one script — see alert-stocks-uptrend SKILL.md, Part 1.
 Reads the run's JSON (argv 1):
   {"as_of": "Thu Nov 12, ~14:00 EST", "rows": [{"ticker": "COIN", "pct": -57.5}, ...],
    "footnote": "Prices ~14:00 EST Nov 12 (market open, closes 16:00 EST). NVDA -5.2% today, off the $148.80 low. AVGO +5.3% today."}
@@ -11,14 +11,14 @@ Vertical bars, worst (most negative) at the left. Colors by dip level:
 Dashed horizontal lines at -15% / -20% / -25% — the alert thresholds.
 Value labels inside the bar (white bold) when the bar is tall, else below it (dark).
 No dollar signs in matplotlib text (mathtext mangles $) — use USD wording."""
-import json, sys
+import json, os, sys
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
 in_path = sys.argv[1] if len(sys.argv) > 1 else '/tmp/dip_alert.json'
-out_path = sys.argv[2] if len(sys.argv) > 2 else '/home/hatch/workspace/your_files/dip-chart.png'
+out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser('~/workspace/your_files/dip-chart.png')
 D = json.load(open(in_path))
 rows = sorted(D['rows'], key=lambda r: r['pct'])
 names = [r['ticker'] for r in rows]

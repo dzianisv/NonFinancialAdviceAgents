@@ -1,13 +1,13 @@
 ---
 name: smart-money-signals
-description: The canonical resource list and weighting framework for smart-money signals: insider trading (SEC Form 4), congress trading (PTR, STOCK Act), hedge-fund 13F, options unusual activity, momentum, and company reports. Owns the data sources, the price rules, the warning definitions, and how each signal weighs into the final BUY / WAIT / HOLD / TRIM decision. Used by stocks-report, stocks-dip-alert and analyst-hedgefund; they point here, they do not duplicate it. Use when asked "what is the insider warning rule", "Form 4 warning definition", "congress exit veto", "13F lag", or "how much does each smart-money signal weigh".
+description: The canonical resource list and weighting framework for smart-money signals: insider trading (SEC Form 4), congress trading (PTR, STOCK Act), hedge-fund 13F, options unusual activity, momentum, and company reports. Owns the data sources, the price rules, the warning definitions, and how each signal weighs into the final BUY / WAIT / HOLD / TRIM decision. Used by stocks-report, alert-stocks-uptrend and analyst-hedgefund; they point here, they do not duplicate it. Use when asked "what is the insider warning rule", "Form 4 warning definition", "congress exit veto", "13F lag", or "how much does each smart-money signal weigh".
 ---
 
 # Smart Money Signals: one canonical copy
 
 > Governing skill: [`financial-advisor`](https://github.com/dzianisv/NonFinancialAdviceAgents/tree/main/.agents/skills/financial-advisor/SKILL.md) is the entry point for any investing advice. Its proof gate governs this skill's output — every suggestion carries a book citation (title + author) or a backtest we ran (suite + head + OOS + n), checked against `backtests/hypotheses.md`; FAIL rows are banned advice, UNTESTED is watch-only.
 
-Purpose: one place that says where every smart-money number comes from, what form it is filed on, how to get its price, and how much it weighs in the final decision. The three skills that use it, stocks-report (daily report), stocks-dip-alert (dip alert), analyst-hedgefund (deep dive), point here and do not duplicate it. Change a rule here once and all three pick it up. If a skill's own section disagrees with this file, this file wins.
+Purpose: one place that says where every smart-money number comes from, what form it is filed on, how to get its price, and how much it weighs in the final decision. The three skills that use it, stocks-report (daily report), alert-stocks-uptrend (dip alert), analyst-hedgefund (deep dive), point here and do not duplicate it. Change a rule here once and all three pick it up. If a skill's own section disagrees with this file, this file wins.
 
 ## Privacy: this skill lives in a PUBLIC repo
 
@@ -45,10 +45,10 @@ The final decision (BUY / WAIT / HOLD / TRIM / DON'T ADD) is built from gates, n
 
 ### Confirmations: strengthen a BUY, never make one alone
 
-- **Insiders buying (cluster): strongest confirmation.** Officers / directors buying in a cluster, at prices near or above the current price, with their own money. One insider buy is a signal; a cluster is a strong one. The insider leg of the STRONG BUY rule (see `stocks-dip-alert`) is this idea made testable: 3+ insiders in 30 days or one officer buy of $500K or more, $500K or more total in 90 days, buys within 15% of the level, no officer sales in the same window.
+- **Insiders buying (cluster): strongest confirmation.** Officers / directors buying in a cluster, at prices near or above the current price, with their own money. One insider buy is a signal; a cluster is a strong one. The insider condition for this observation (see [alert-stocks-uptrend](../alert-stocks-uptrend/SKILL.md#watchlist-alert-content-and-review); H-057 FAIL, context only) is this idea made testable: 3+ insiders in 30 days or one officer buy of $500K or more, $500K or more total in 90 days, buys within 15% of the level, no officer sales in the same window.
 - **Congress adding / holding: medium confirmation.** A tracked congressman adding or still holding says the stock still makes sense to hold. Discounted by the 45-day lag and by ranges (no exact price).
 - **13F adding: medium confirmation, discounted by age, direction only.** A fund adding in the latest filing. The older the position, the weaker the signal. A 13F add from last quarter is a weak signal; state the age in days. Never compare the quarter-end price to today's price. It is stale (see Price freshness).
-- **Options flow: timing confirmation only.** Whales buying calls for a recovery (not puts) confirms the entry; put walls set the floor. It never makes a BUY by itself and never vetoes one. The options leg of the STRONG BUY rule (see `stocks-dip-alert`) is this idea made testable: put wall at or within 5% below the entry, entry inside the straddle range, put-wall open interest 5,000 contracts or more.
+- **Options flow: timing confirmation only.** Whales buying calls for a recovery (not puts) confirms the entry; put walls set the floor. It never makes a BUY by itself and never vetoes one. The options condition for this observation (see [alert-stocks-uptrend](../alert-stocks-uptrend/SKILL.md#watchlist-alert-content-and-review); H-023 FAIL, context only) is this idea made testable: put wall at or within 5% below the entry, entry inside the straddle range, put-wall open interest 5,000 contracts or more.
 
 ### TRIM / SELL signals: weigh each; none fires by itself (Den, Dec 16, 2026)
 
@@ -128,7 +128,7 @@ Rule: every metric below carries its source, labelled. [Academic] = peer-reviewe
 
 ## How the three skills use this file
 
-- stocks-report (daily report), stocks-dip-alert (dip alert) and analyst-hedgefund (deep dive) point here for every smart-money source, weight and warning. They do not duplicate these rules.
+- stocks-report (daily report), alert-stocks-uptrend (dip alert) and analyst-hedgefund (deep dive) point here for every smart-money source, weight and warning. They do not duplicate these rules.
 - Each skill keeps only its own wiring: where the warning appears in its output, what its own decision section checks, and its own format.
 - If a rule here changes, change it here once. Do not edit the same rule in the three skills. That is how they drift.
 

@@ -29,7 +29,7 @@ only. A mid-week poke is not a signal (Nov 9, 2026 SPY retest trap).
    only 12 distinct weeks, legs selected on full-history evidence, so
    the split is not clean out-of-sample validation — the next live fire
    is the first true out-of-sample test. ~1 signal per 2-3 years per
-   ticker; a high-conviction tranche signal, not a routine entry.
+   ticker; an information signal, not a buy order.
 
 3. KNIFE (added Dec 5, 2026): the knife gate first turns true — one
    alert per knife episode. Buying the dip in a knife week wins the
@@ -160,8 +160,8 @@ def alert_text(r):
             f"STOCKS ALERT — {r['ticker']} falling knife, don't buy. "
             f"Week ending {week}, close ${r['last_close']:.2f} "
             f"({' and '.join(branches)}). Buys in knife weeks win the "
-            f"strict outcome only ~32% of the time. No tranche is due — "
-            f"the cash-deployment plan is unapproved. Regular weekly "
+            f"strict outcome only ~32% of the time. Information only — no buy order. "
+            f"Regular weekly "
             f"buys continue.")
     if r["verdict"] == "KNIFE-BUY":
         text = (
@@ -173,8 +173,8 @@ def alert_text(r):
             f"Backtest O1 90.0% (18/20, both halves 90%). Caveats: n=20 "
             f"on 12 distinct weeks, legs selected on full-history "
             f"evidence, next live fire is the first true out-of-sample "
-            f"test. High-conviction signal, not a routine entry. No "
-            f"tranche is due — cash allocation is undecided.")
+            f"test. Information only, not a buy order. Index confirmation "
+            f"test H-126: INCONCLUSIVE.")
         if r["reclaim"]:
             text += " The same week also reclaimed the 30-week MA."
         return text
@@ -185,8 +185,8 @@ def alert_text(r):
             f"${r['last_ma']:.2f}, MA slope {r['slope10']:+.2%}, volume "
             f"ratio {r['vol_ratio']:.2f} vs the 12-week average. The "
             f"reclaim rule is a ~50% signal (50.4% combined) — a watch, "
-            f"not an edge. This is the signal to move cash on — your "
-            f"decision, not an order.")
+            f"not an edge. Information only, not a buy "
+            f"order.")
     if r["verdict"] == "KNIFE-OVER":
         return (
             f"STOCKS ALERT — {r['ticker']} knife over. Week ending "

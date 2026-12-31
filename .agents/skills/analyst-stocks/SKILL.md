@@ -1,6 +1,6 @@
 ---
 name: analyst-stocks
-description: "Governing stock skills registry and decision checklist (Cases A-E). Use first for any individual-stock or equity-market question: is the story broken on an underwater holding (sell or hold), a new buy or entry, the market regime right now, trimming a winner or sizing, tax-loss harvesting or syncing the stock book. Routes to triage.py, analyst-peter-lynch (lynch_metrics.py), analyst-weinstein, analyse-technical, stocks-dip-alert, analyst-trader-joe, regime-detection, risk-desk, tax-loss-harvesting, stocks-portfolio, stocks-report (portfolio snapshot with technicals + guarded Lynch valuation) and alert-stocks-uptrend (uptrend / knife / 30-week reclaim / stage state), and hands every buy or sell to financial-advisor's proof gate. Stocks only, never crypto."
+description: "Governing stock skills registry and decision checklist (Cases A-E). Use first for any individual-stock or equity-market question: is the story broken on an underwater holding (sell or hold), a new buy or entry, the market regime right now, trimming a winner or sizing, tax-loss harvesting or syncing the stock book. Routes to triage.py, analyst-peter-lynch (lynch_metrics.py), analyst-weinstein, analyse-technical, analyst-trader-joe, regime-detection, risk-desk, tax-loss-harvesting, stocks-portfolio, stocks-report (portfolio snapshot with technicals + guarded Lynch valuation) and alert-stocks-uptrend (dip alerts / uptrend / knife / 30-week reclaim / stage state / deployment planning), and hands every buy or sell to financial-advisor's proof gate. Stocks only, never crypto."
 compatibility: opencode
 ---
 
@@ -50,7 +50,7 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 | `analyse-technical` → `scripts/ta.py` | Trend / structure / momentum entry read with an invalidation level. | Lens, weak evidence base; never decides a sell |
 | [`read-news`](../read-news/SKILL.md) → "Analyst articles" (formerly `analyst-seekingalpha`, now a stub) | FT, WSJ and Seeking Alpha articles for given tickers in one `--assets` command; read each article (full text or marked preview), one-line argument per author, filing check, weight by TipRanks track record, ONE weighted BUY / HOLD / SELL verdict naming who tipped it. | Supporting evidence only — never flips a filing-based verdict; free SA accounts lock most articles |
 | [`analyst-morningstar`](../analyst-morningstar/SKILL.md) | Morningstar view for a stock or ETF: Economic Moat, star rating, Fair Value Estimate, Price/Fair Value, Uncertainty, valuation verdict (Undervalued / Fairly valued / Overvalued), OUTDATED flag; ETF Medalist rating. Access ladder: public morningstar.com pages, brokerage research portals, public Morningstar articles. | Supporting evidence only — never decides a sell; free routes are public Morningstar articles, Yahoo report headlines and company-report headlines; quote-page numbers are unreliable; Quant-only stocks = "no analyst rating" |
-| `stocks-dip-alert` + `credit-regime-dip-deployment` | Dip triggers and tranche plans from the tested dip suites. | Entry only |
+| `alert-stocks-uptrend` | Dip alerts (information only) and tranche plans citing their backtest results. | Entry only |
 | `analyst-trader-joe` **(portable)** | Liquidity-regime tells, bottleneck / picks-and-shovels theme mapping, retail research template, selloff-driver falsification. | **UNTESTED** (H-094…H-103): questions and watchlists only — never timing, sizing or sells |
 | `regime-detection` → `regime_monitor.py` | SPY vs 200-day, VIX term structure, HYG/LQD credit proxy, 10y-3m curve → RISK_ON / NEUTRAL / RISK_OFF and an exposure dial. | Breadth often UNAVAILABLE; persistence rule 3–5 sessions |
 | `risk-desk` → `scripts/risk-desk.ts` | Concentration, cluster, give-back and winner-rollover rules over the book. | **Sizing only** — its trend-break rule is a price rule |
@@ -94,7 +94,7 @@ For several tickers, follow [Execution: one isolated worker per ticker](../stock
 1. `analyst-peter-lynch`: category, two-minute story, metrics, perfect-stock and avoid lists; PEG only where valid.
 2. Timing: `analyst-weinstein` `stage_check.py` (never buy Stage 4) and / or `analyse-technical` `ta.py` — timing only. Add `alert-stocks-uptrend` `check_uptrend.py` for the candidate's knife / 30-week reclaim / QUIET state and five-input momentum; a KNIFE state means the dip is still falling (entry veto / watch), a SIGNAL reclaim is a watch, not a buy.
 2a. `stocks-report` guarded Lynch numbers (`fetch_lynch_inputs.py` → `lynch_numbers.py`) as the forward-estimate valuation cross-check next to `lynch_metrics.py`; PEG N/A where the guard says so.
-3. Dip or tranche plan: `stocks-dip-alert` + `credit-regime-dip-deployment` (tested cells only; deep starter limits are banned, H-050).
+3. Dip or tranche plan: [alert-stocks-uptrend](../alert-stocks-uptrend/SKILL.md) Parts 1 and 3 (tested cells only; deep starter limits are banned, H-050).
 4. Theme leads: `analyst-trader-joe` for bottlenecks and watchlists (UNTESTED; never sizing).
 5. Hand the call to `financial-advisor`'s proof gate.
 

@@ -18,7 +18,7 @@ the specialists. Asset-specific checklists live in the hubs:
 | Real estate, housing, rentals | [`analyst-housing`](../../../skills/analyst-housing/SKILL.md) |
 | Testing a claim / running a backtest | [`backtest`](../backtest/SKILL.md); ledger [`backtests/hypotheses.md`](../../../backtests/hypotheses.md) |
 
-Stock specialists live in this repo (dzianisv/NonFinancialAdviceAgents, `.agents/skills/`): [`analyst-peter-lynch`](../analyst-peter-lynch/SKILL.md) (business quality, category, sell criteria), [`analyst-weinstein`](../analyst-weinstein/SKILL.md) (stage / timing), [`whale-options-flow`](../whale-options-flow/SKILL.md) (options, descriptive only), [`stocks-report`](../stocks-report/SKILL.md), [`stocks-dip-alert`](../stocks-dip-alert/SKILL.md), [`credit-regime-dip-deployment`](../credit-regime-dip-deployment/SKILL.md), [`smart-money-signals`](../smart-money-signals/SKILL.md), [`analyst-hedgefund`](../analyst-hedgefund/SKILL.md).
+Stock specialists live in this repo (dzianisv/NonFinancialAdviceAgents, `.agents/skills/`): [`analyst-peter-lynch`](../analyst-peter-lynch/SKILL.md) (business quality, category, sell criteria), [`analyst-weinstein`](../analyst-weinstein/SKILL.md) (stage / timing), [`whale-options-flow`](../whale-options-flow/SKILL.md) (options, descriptive only), [`stocks-report`](../stocks-report/SKILL.md), [`alert-stocks-uptrend`](../alert-stocks-uptrend/SKILL.md) (dip alerts, weekly uptrend and knife checks, deployment planning), [`smart-money-signals`](../smart-money-signals/SKILL.md), [`analyst-hedgefund`](../analyst-hedgefund/SKILL.md).
 
 Privacy: this skill lives in a PUBLIC repo. Never put the owner's name, net
 worth, portfolio totals, holding amounts, share counts, cost basis, account

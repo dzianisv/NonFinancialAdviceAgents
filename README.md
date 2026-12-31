@@ -453,7 +453,7 @@ graph TD
     LYN --> GATE[analyst-stocks sell gate<br/>+ rotation into a stronger name]
     AS -->|B: new entry| LYN
     AS -->|B: timing| TECH[analyst-weinstein / analyse-technical<br/>timing only]
-    AS -->|B: dips| DIP[stocks-dip-alert]
+    AS -->|B: dips| DIP[alert-stocks-uptrend<br/>dips / uptrend / deployment]
     AS -->|B/C: leads, UNTESTED| TJ[analyst-trader-joe]
     AS -->|C: market regime| REG[regime-detection]
     AS -->|D: sizing| RISK[risk-desk<br/>TRIM SIZING only]
