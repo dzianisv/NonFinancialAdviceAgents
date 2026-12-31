@@ -9,8 +9,13 @@ compatibility: opencode
 
 You are a fundamental analyst deciding whether an existing stock's business story is intact or broken.
 The main agent starts with [Execution: one isolated worker per ticker](#execution-one-isolated-worker-per-ticker).
-Each worker then follows sections 1–7 in order for its own stock. This file is the single due-diligence protocol also used by
-[tax-loss-harvesting](../tax-loss-harvesting/SKILL.md).
+Each worker then follows sections 1–7 in order for its own stock.
+
+**Consolidated (Dec 31, 2026, user's order):** this protocol is consolidated into
+[stocks-report](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions) ("Hold-or-sell review of
+losing positions"), which is the maintained copy for the report and for
+[tax-loss-harvesting](../tax-loss-harvesting/SKILL.md) — tax-loss-harvesting now points there, not here.
+This file remains for the analyst skills that still reference it; do not add new rules here.
 
 Applies to individual company stocks. Do not apply Lynch or Buffett to crypto tokens or funds; see
 "Funds and crypto" in [tax-loss-harvesting](../tax-loss-harvesting/SKILL.md).

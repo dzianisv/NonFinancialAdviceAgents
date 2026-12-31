@@ -37,11 +37,11 @@ trades in the owner's portfolio and tax records only after the owner confirms th
 
 ### Step 2 — Run due diligence on every candidate
 
-Follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). Start one worker per ticker, including each fund and crypto asset, and give it that
+Follow [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions). Start one worker per ticker, including each fund and crypto asset, and give it that
 ticker's position, recorded thesis, current call, confidence and missing proofs. The main agent does
 not read filings, articles or transcripts.
 
-Each worker runs [stocks-hold-or-sell](../stocks-hold-or-sell/SKILL.md) sections 1–6 for its stock. It is
+Each worker runs the hold-or-sell protocol consolidated in [stocks-report](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions) for its stock. It is
 the single protocol for:
 
 - Peter Lynch from the filings and Warren Buffett's moat, with full-text analysts weighted by track
@@ -52,7 +52,7 @@ the single protocol for:
   against flipping a verdict without a named new fact.
 
 **Funds and crypto.** Include these in the same table. Analyze each one in its own worker under
-[Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker), and put the applicable fund or crypto rules below into that worker's brief.
+[Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions), and put the applicable fund or crypto rules below into that worker's brief.
 
 - **Funds:** check whether the exposure and purpose the owner bought remain intact, using the issuer's
   prospectus and latest shareholder report (index or strategy, fees, holdings, closure risk), plus
@@ -64,7 +64,7 @@ the single protocol for:
 ### Step 3 — Build the tax plan
 
 Use the returned calls and the owner's tax lots. You may give the tax sizing to a separate worker that
-reads the per-ticker files; see [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker).
+reads the per-ticker files; see [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions).
 
 1. **Set the target.** Pull realized gains and losses for this tax year from brokerage records,
    carryforwards from prior returns, and any underpayment-penalty calculation (sections 1 and 7).
@@ -130,7 +130,7 @@ reads the per-ticker files; see [Execution: one isolated worker per ticker](../s
 ### Step 4 — Critic pass before delivery
 
 Have a separate critic worker review the whole draft using the per-ticker files and their sources
-([Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker)). Send corrections for a ticker back to that ticker's worker. Only if the host offers no
+([Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions)). Send corrections for a ticker back to that ticker's worker. Only if the host offers no
 isolation, reopen every source yourself, one ticker at a time, and audit the draft line by line.
 Do not approve a number from memory.
 
@@ -155,10 +155,10 @@ Fix any failure and repeat the affected checks before delivering.
 
 ### Step 5 — Deliver
 
-Use the single table defined in [stocks-hold-or-sell section 7](../stocks-hold-or-sell/SKILL.md#7-output):
+Use the single table defined in [stocks-report's hold-or-sell section](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions):
 
-| Ticker | Lynch | Buffett | Analysts | Morningstar | Insiders | Decision | Confidence % | References | Why |
-|---|---|---|---|---|---|---|---|---|---|
+| Asset | -% ATH | Lynch | Buffett | News | Unusual flows | Smart money | Final verdict |
+|---|---|---|---|---|---|---|---|
 
 Follow it with any remaining gaps for low-confidence calls, then this checklist:
 
@@ -216,7 +216,7 @@ A loss on **stock or securities** is disallowed if, within 30 days before or aft
 - **Lot selection.** Without identification, the earliest lot is treated as sold ([Treas. Reg. 1.1012-1(c)](https://www.law.cornell.edu/cfr/text/26/1.1012-1); [Pub 550](https://www.irs.gov/publications/p550)), and brokers default to their own method, often FIFO. Pick the specific lots with the largest loss per share (highest cost) in the broker's lot-selection tool **before** the sale; identification must be made by settlement. Selling all shares makes lot choice irrelevant.
 - **Least dollars sold.** Rank candidates by loss per $1 of sale proceeds. Harvest the highest first, as long as the position is one the owner would otherwise sell or can replace closely. Show, for each plan, dollars sold, loss realized, and shares left.
 - **Size to a target.** Compute the loss that offsets this year's gains plus $3,000, and any smaller loss that meets an underpayment-penalty target (section 7). Don't harvest far beyond what is useful unless carryforward has clear value.
-- **Story first.** Decide HOLD or SELL from the business evidence using [stocks-hold-or-sell](../stocks-hold-or-sell/SKILL.md). If more loss is still needed, a partial tax-only sale of an intact holding is allowed; keep its verdict HOLD and label the sale tax-only. Don't turn a tax decision into a sell call on the business.
+- **Story first.** Decide HOLD or SELL from the business evidence using the hold-or-sell protocol in [stocks-report](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions). If more loss is still needed, a partial tax-only sale of an intact holding is allowed; keep its verdict HOLD and label the sale tax-only. Don't turn a tax decision into a sell call on the business.
 
 ## 4. Replacements
 

@@ -502,9 +502,48 @@ The first run had a 1-day look-ahead (entry priced at the Friday close that comp
 - **A dated pending trigger is graded in the next report, even after a gap.** Dec 24 left the Dec 24 weekly close to decide AVGO vs its average, VTV/SCHD first parts, and the SPY/VOO reclaim; no runs followed Dec 25-29. The next report is a multi-session catch-up: it grades each dated trigger from the actual closes (fired / not fired, with the close), re-pulls chains (Dec 24 levels and chances are expired), and never reprints the pending wording as if still open.
 - **GOOG clean trailing P/E is computed or n/d, never a carried figure.** The old "~27x" example in this skill is a stale hardcode; Dec 24 correctly printed clean n/d (no clean trailing EPS in the pull). State the clean figure only from that run's clean EPS, otherwise n/d with the reason beside the GAAP figure, which still never prints alone as cheap.
 
-## Critic rules (Dec 31, 2026, on the Dec 30 report + dip alert)
+## Hold-or-sell review of losing positions
 
-- **The correction append is verified in the earlier file, not claimed in the later one.** Dec 30 the report named three differences from the dip alert (VOO momentum Flat vs canonical Falling, the Evans NVDA sale filed Dec 23, the ASML EUR/USD basis) and the dip file had promised "a correction is appended here the same day" — nothing was appended. Pass 1 greps the dip-alert file for the dated correction before delivery; a reconciliation paragraph in the report alone does not pass.
-- **Every drawdown % names its high basis.** Dec 30 knife/dip-credit percentages mixed bases with no label: NVDA KNIFE -42.3% is from the intraday 52-week high, ASML -31.1% matches neither the intraday high (-31.2% at the close) nor the 252-day closing high (-30.9%), and AVGO -19.2% sits between its intraday (-19.6%) and closing (-17.4%) figures. Knife state uses the intraday 52-week high; the dip-credit cycle line uses the trailing 252-day closing high; each printed % names which high and its date, so a reader can recompute it.
-- **Term-structure words are defined or spelled out.** Dec 30 printed IV and skew in all four term-structure blocks and "whale direction n/d" in every row, none defined in Plain words, and the recorded grep did not include them. Add `IV`, `skew`, `whale` to the grep; first use defines in plain words (IV = how much movement options prices imply, in % a year; skew = how much more downside protection costs than upside; whale = a very large options trader) or the word is replaced.
-- **A due ETF part carries its proof and its sizing basis.** Dec 30 advised first VTV (1%) and SCHD (0.5%) parts due with no book/backtest citation beside the advice and no label on the sizes. A due part cites its proof (book title + author, or backtest suite + result) in the ETF block and labels the part size as the analyst's choice, or it prints as watch-only.
+Consolidated here from the former standalone `stocks-hold-or-sell` skill (Dec 31, 2026, user's order). This section is the single home of the hold-or-sell protocol for this report and for [tax-loss-harvesting](../tax-loss-harvesting/SKILL.md). The lens skills keep their own methods — [analyst-peter-lynch](../analyst-peter-lynch/SKILL.md) for the story test, `investor-warren-buffett` for the moat test, [analyse-smartmoney-options](../analyse-smartmoney-options/SKILL.md) for unusual options flow, [analyse-smartmoney](../analyse-smartmoney/SKILL.md) for the smart-money synthesis. This section owns the verdict rules, the confidence score and the table.
+
+**Scope and verdict rules.**
+
+- Applies to individual company stocks the user already owns. Every losing position gets exactly one verdict: **HOLD** (story intact) or **SELL** (story broken). Nothing between them. Only a non-losing position may get WAIT FOR REPORT, and only when a scheduled filing inside 31 days is the deciding evidence.
+- A verdict never flips without a named new verified fact. A price move is never that fact.
+- A SELL must cite filed evidence of a broken story: an earnings driver lost with no growing replacement, debt the filed cash flow cannot carry, or a moat lost with returns falling. Valuation, a weak chart, estimate cuts and slow recovery are not a broken story — they argue don't-add, not sell.
+- The story test runs on the company's filings against the owner's recorded thesis (their "Why bought?" words; never ask them, never invent one). If nothing is recorded, say so and judge the business on its own.
+- A tax-only sale of an intact holding keeps its HOLD verdict and is written in the Final cell as **HOLD — sell [N] shares for tax only**. Taxes never change the business verdict.
+
+**Execution: one isolated worker per ticker.** The main agent starts one worker per losing ticker, in parallel, and only merges the returns; it does not read the filings itself. Each worker gets its ticker's position (shares per account, cost basis), the recorded thesis, the prior verdict and its date, and returns one table row plus its reference list and rubric scores. A worker that fails or returns nothing leaves that row's cells n/d with the reason, and the row's verdict is capped at HOLD.
+
+**Confidence score, 100 points** — computed by the worker, printed inside the Final cell:
+
+- **A. Filing facts, 40:** story/category/sales trend; margins and guidance; cash flow and dividends; inventory (or its segment equivalent — receivables, backlog, subscribers, circulation) vs sales; balance sheet; moat durability; insiders and capital allocation; recovery evidence.
+- **B. Lens agreement, 25:** how far the Lynch, Buffett, News and Smart money lenses agree with the verdict.
+- **C. Evidence quality, 20:** independent full-text articles after the latest results (previews count zero); coverage and freshness; primary filings read (latest 10-K/10-Q, subsequent 8-Ks, latest earnings call transcript, EDGAR rechecked on the run date); Morningstar moat and fair value from the analyst's own note where one exists.
+- **D. Catalyst risk, 15:** a scheduled event inside 31 days (earnings, a maturity, a regulatory or court decision) that could reverse the call lowers the score; no event inside the window scores high.
+
+**Separate due diligence under 75%.** Every call under 75% gets a second pass by the same worker before delivery: name the missing proofs, work each one (find it, partially find it, or state it still missing and what future event resolves it), rescore, and report the score as it stands — never round up to 75%.
+
+**The table.** One row per losing position, HOLDs included; the same security in several accounts is one row, with exact shares per account in the run notes. Columns, in this order:
+
+| Asset | -% ATH | Lynch | Buffett | News | Unusual flows | Smart money | Final verdict |
+|---|---|---|---|---|---|---|---|
+
+- **Asset:** ticker and company name.
+- **-% ATH:** (current price ÷ all-time-high close − 1) × 100, computed in the run from the price history; the price and the ATH close are dated in the run notes.
+- **Lynch:** verdict first (category + story INTACT / WEAKENING / BROKEN), then the reasoning in plain words with the deciding filed fact — sales, margins, guidance — never a bare label.
+- **Buffett:** verdict first (moat source + INTACT / ERODING / NONE), then the reasoning: returns on capital and owner earnings from the filings, with the deciding fact.
+- **News:** the consolidated news verdict, weighted — full-text analyst articles, Morningstar (moat + fair value + undervalued / fairly valued / overvalued, dated) and the run's news and catalysts, weighted by analyst track record (TipRanks stars × average return where available; otherwise weight 1 and say track record unknown). Verdict first, then the reasoning and the deciding item. Previews carry zero weight and are marked as previews in the references.
+- **Unusual flows:** verdict first (bullish / bearish / neutral flow), then the reasoning: the deciding unusual options activity — strikes, expiries, premium, direction — from the run's options pull.
+- **Smart money:** reasoning first, then the verdict: Form 4 insiders (open-market buys vs sells, counts, dollars, who), 13F funds (who adds / holds / exits, position date), Congress PTR — the deciding trades named, then what they add up to.
+- **Final verdict:** **HOLD** or **SELL** (with exact shares when selling) + the confidence % with its four-part breakdown + 2–3 plain sentences: what the filings show, the strongest counterargument, and why the verdict follows. Name any new fact that changed a previous verdict, and the dated re-check that would reopen the call.
+- Every cell states what was unavailable and why it matters when a lens has no data; no cell is ever blank or a bare verdict word.
+
+**Under the table, every run:** (1) the references, per asset — every analyst article and other analysis read, one entry each: author or firm, date, linked title, rating and price target, track record, and **full text** or **preview**; primary filings are listed with them. References are never dropped. (2) For every call under 75%, its remaining gaps. (3) Tax considerations in a separate section (realized gain or loss, short- or long-term, wash-sale implications) — information for the tax skills, never an input to the verdict.
+
+**Funds and crypto.** Funds stay in the same table under their own worker: check whether the exposure and purpose the owner bought remain intact (prospectus and latest shareholder report, fees, holdings, closure risk, Morningstar fund rating); company-specific cells read "Not applicable" with the reason, and fund data replaces filing facts in the score, stated in the row. Crypto uses [analyst-crypto](../analyst-crypto/SKILL.md) and crypto-native evidence only; Lynch and Buffett cells read "Not applicable" with that reason. A token-treasury or holding-company stock is analyzed as the company it actually is — verify the issuer's identity from its CIK before any lens runs.
+
+**Critic pass before delivery.** A separate critic worker reopens every source and verifies every number, link and confidence score against the per-ticker files; corrections go back to that ticker's worker. Before delivery, verify: every losing position has exactly one verdict; every SELL cites filed evidence of a broken story; every call under 75% went through the separate due diligence; every reference is listed; every number has a link.
+
+Educational analysis, not personalized investment advice.
