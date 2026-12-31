@@ -6,7 +6,7 @@
     {"type":"text","id":"subtitle","x":330,"y":34,"text":"risk desk is ALWAYS-ON and overrides the picker (Citadel/Millennium model)","fontSize":14,"strokeColor":"#757575"},
     {"type":"rectangle","id":"zdata","x":120,"y":70,"width":800,"height":110,"backgroundColor":"#dbe4ff","fillStyle":"solid","opacity":30,"roundness":{"type":3},"strokeColor":"#4a9eed","strokeWidth":1},
     {"type":"text","id":"zdatal","x":135,"y":76,"text":"DATA","fontSize":14,"strokeColor":"#2563eb"},
-    {"type":"rectangle","id":"pos","x":160,"y":100,"width":330,"height":60,"backgroundColor":"#a5d8ff","fillStyle":"solid","roundness":{"type":3},"label":{"text":"Positions: IBKR + Fidelity (chrome-use scrape) -> Sheet","fontSize":16}},
+    {"type":"rectangle","id":"pos","x":160,"y":100,"width":330,"height":60,"backgroundColor":"#a5d8ff","fillStyle":"solid","roundness":{"type":3},"label":{"text":"Positions: user's brokerages (chrome-use scrape) -> Sheet","fontSize":16}},
     {"type":"rectangle","id":"mkt","x":540,"y":100,"width":340,"height":60,"backgroundColor":"#a5d8ff","fillStyle":"solid","roundness":{"type":3},"label":{"text":"Market data: Yahoo 1y OHLCV + fundamentals.py","fontSize":16}},
     {"type":"rectangle","id":"zalpha","x":120,"y":210,"width":390,"height":230,"backgroundColor":"#e5dbff","fillStyle":"solid","opacity":30,"roundness":{"type":3},"strokeColor":"#8b5cf6","strokeWidth":1},
     {"type":"text","id":"zalphal","x":135,"y":216,"text":"ALPHA — the PICKER (on-demand)","fontSize":14,"strokeColor":"#7c3aed"},
@@ -19,7 +19,7 @@
     {"type":"rectangle","id":"r1","x":565,"y":245,"width":370,"height":44,"backgroundColor":"#ffc9c9","fillStyle":"solid","roundness":{"type":3},"label":{"text":"R1 trend-break: held + close < 200d MA -> TRIM","fontSize":15}},
     {"type":"rectangle","id":"r2","x":565,"y":297,"width":370,"height":44,"backgroundColor":"#ffc9c9","fillStyle":"solid","roundness":{"type":3},"label":{"text":"R2 give-back: gain >=50% & gives back >=30% -> TRIM","fontSize":15}},
     {"type":"rectangle","id":"r3","x":565,"y":349,"width":370,"height":44,"backgroundColor":"#ffc9c9","fillStyle":"solid","roundness":{"type":3},"label":{"text":"R3 concentration tiers: 5% review / 10% trim / 15% cap","fontSize":15}},
-    {"type":"rectangle","id":"r4","x":565,"y":401,"width":370,"height":44,"backgroundColor":"#ffd8a8","fillStyle":"solid","roundness":{"type":3},"label":{"text":"R4 NEM rule: weight>=5% + gain>=50% + <200d -> TRIM","fontSize":15}},
+    {"type":"rectangle","id":"r4","x":565,"y":401,"width":370,"height":44,"backgroundColor":"#ffd8a8","fillStyle":"solid","roundness":{"type":3},"label":{"text":"R4 winner-rollover rule: weight>=5% + gain>=50% + <200d -> TRIM","fontSize":15}},
     {"type":"rectangle","id":"r5","x":565,"y":453,"width":370,"height":44,"backgroundColor":"#fff3bf","fillStyle":"solid","roundness":{"type":3},"label":{"text":"R5 factor cluster: gold sleeve NEM+GDX+PHYS cap","fontSize":15}},
     {"type":"arrow","id":"a_mkt_risk","x":710,"y":160,"width":0,"height":50,"points":[[0,0],[0,50]],"endArrowhead":"arrow","strokeColor":"#4a9eed"},
     {"type":"arrow","id":"a_override","x":540,"y":375,"width":-60,"height":0,"points":[[0,0],[-60,0]],"endArrowhead":"triangle","strokeColor":"#ef4444","strokeWidth":3,"label":{"text":"OVERRIDES","fontSize":14}},
@@ -34,7 +34,7 @@
     {"type":"arrow","id":"a_eng_sheet","x":730,"y":635,"width":30,"height":0,"points":[[0,0],[30,0]],"endArrowhead":"arrow","strokeColor":"#22c55e"},
     {"type":"ellipse","id":"user","x":560,"y":760,"width":150,"height":60,"backgroundColor":"#fff3bf","fillStyle":"solid","label":{"text":"USER (pinged)","fontSize":16}},
     {"type":"arrow","id":"a_tg_user","x":635,"y":670,"width":0,"height":90,"points":[[0,0],[0,90]],"endArrowhead":"arrow","strokeColor":"#f59e0b","strokeWidth":2},
-    {"type":"text","id":"note","x":140,"y":770,"text":"NEM lesson: picker said WAIT (cheap) while R1+R2+R4 all breached for weeks","fontSize":16,"strokeColor":"#dc2626"},
+    {"type":"text","id":"note","x":140,"y":770,"text":"Illustrative lesson: picker says WAIT (cheap) while R1+R2+R4 all breached for weeks","fontSize":16,"strokeColor":"#dc2626"},
     {"type":"text","id":"note2","x":140,"y":796,"text":"-> risk verdicts fire independently of the alpha view and always get delivered","fontSize":16,"strokeColor":"#757575"}
   ]
 }

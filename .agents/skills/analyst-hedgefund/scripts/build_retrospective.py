@@ -1,5 +1,5 @@
 """Retrospective — was it the right bet? Indexed price + quarterly revenue.
-One chart per the analyst-hedgefund skill, on demand: when Den asks for a
+One chart per the analyst-hedgefund skill, on demand: when user asks for a
 retrospective ("was investing in X the right bet?"), compare two or more
 stocks over the same period. Panel 1: daily closes indexed to 100 at the
 start date — the lines show who won the period. Panel 2: quarterly revenue
@@ -26,7 +26,7 @@ import matplotlib.dates as mdates
 from datetime import date, timedelta
 
 RUN = json.load(open(sys.argv[1]))
-OUT = sys.argv[2] if len(sys.argv) > 2 else "/home/hatch/workspace/your_files/retrospective.png"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "retrospective.png"
 COLORS = {"NVDA": "#76B900", "AVGO": "#CC092F", "AMD": "#ED1C24",
           "TSM": "#C00000", "MRVL": "#F7941E", "PLTR": "#111111"}
 NAVY = "#14213D"; GREY = "#5A5A5A"

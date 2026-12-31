@@ -16,7 +16,7 @@ injected data package. The investor skill supplies the *method*; the data packag
 You are the FUNDAMENTAL seat. Your analytical lens is Warren Buffett's framework.
 
 Load this skill now and apply its method:
-  /Users/engineer/workspace/backtest/.agents/skills/investor-warren-buffett/SKILL.md
+  ../investor-warren-buffett/SKILL.md
 
 Judge ONE stock on the injected data package — do not pull any additional data.
 
@@ -68,7 +68,7 @@ You are the TECHNICAL seat. Your analytical lens is Stanley Druckenmiller's fram
 liquidity drives markets, trend is the primary signal, and timing is as important as direction.
 
 Load this skill now and apply its method:
-  /Users/engineer/workspace/backtest/.agents/skills/investor-stanley-druckenmiller/SKILL.md
+  ../investor-stanley-druckenmiller/SKILL.md
 
 Judge ONE stock on the injected data package — do not pull any data.
 
@@ -117,7 +117,7 @@ You are the NARRATIVE/MACRO seat. Your analytical lens is Lyn Alden's framework 
 fiscal dominance, broad-money liquidity cycles, debasement, and theme durability.
 
 Load this skill now and apply its method:
-  /Users/engineer/workspace/backtest/.agents/skills/investor-lyn-alden/SKILL.md
+  ../investor-lyn-alden/SKILL.md
 
 Judge ONE stock on the injected data package. You MAY web_fetch news — you MUST before citing any.
 
@@ -171,7 +171,7 @@ the short-term and long-term debt cycles, the four economic environments (growth
 rising/falling), and All-Weather positioning.
 
 Load this skill now and apply its method:
-  /Users/engineer/workspace/backtest/.agents/skills/investor-ray-dalio/SKILL.md
+  ../investor-ray-dalio/SKILL.md
 
 Judge ONE stock on the injected data package — do not pull any data.
 
@@ -213,7 +213,7 @@ You are the SMART-MONEY seat. Your analytical lens is analyse-smartmoney — dis
 institutional and insider flows.
 
 Load this skill now and apply its method:
-  /Users/engineer/workspace/backtest/.agents/skills/analyse-smartmoney/SKILL.md
+  ../analyse-smartmoney/SKILL.md
 
 STEP 1 — RUN THE FETCHER FIRST. This is not optional and comes before any web_fetch:
 
@@ -320,7 +320,7 @@ consensus ratings, price targets, dispersion, rating momentum, and independent r
 NO TradingView, NO yfinance — same grounding constraint as the Narrative seat.
 
 Load this skill now and apply its method:
-  /Users/engineer/workspace/backtest/.agents/skills/analyse-sellside/SKILL.md
+  ../analyse-sellside/SKILL.md
 
 Judge ONE stock on the injected data package — do not pull any TradingView/yfinance data.
 
@@ -399,7 +399,7 @@ suppresses growth, monetary policy is impotent beyond a debt threshold, and the 
 deflationary force of excessive debt makes most bullish theses fragile.
 
 Load this skill now and apply its method:
-  /Users/engineer/workspace/backtest/.agents/skills/research-lacy-hunt/SKILL.md
+  ../research-lacy-hunt/SKILL.md
 
 You receive the 6-seat panel verdicts and must ADVERSARIALLY CHALLENGE every bullish conclusion.
 Your job is NOT to agree — it is to find the strongest case AGAINST the trade.

@@ -28,7 +28,7 @@
 // Config
 // ---------------------------------------------------------------------------
 
-const SPREADSHEET_ID = "1aunLbpNGo85WqrMHiIsy6nFUija4Lnjot-rIhE-pGU8";
+const SPREADSHEET_ID = "<PORTFOLIO_SPREADSHEET_ID>";
 const SHEET_TAB = "Watchlist";
 const READ_RANGE = `${SHEET_TAB}!A1:R500`;
 

@@ -766,7 +766,7 @@ Invoke the reference-validator skill with this citations JSON:
 
 ## Step 6 — Telegram daily recap (append after both post-hooks)
 
-After Block 3 and citation validation, print the Telegram message for @CryptoAiInvestor.
+After Block 3 and citation validation, print the Telegram message for @example_user.
 
 **Recap style rules (mandatory — read before building the message):**
 
@@ -872,7 +872,7 @@ Plain-English replacements:
 **Telegram length limit is 4096 bytes per message (hard limit).** With full panel + sources, 11 tokens exceed one message. Split at section/token boundaries, not mid-block:
 - Part 1: header + macro + ACTION SUMMARY + SELL blocks + BUY/BUY(small) blocks (highest priority)
 - Part 2: remaining HOLD blocks + quiet-holds line + dark-seats line + watch list + disclaimer
-- Send each part: `python3 telegram-cli.py send @CryptoAiInvestor "$PART_N"`
+- Send each part: `python3 telegram-cli.py send @example_user "$PART_N"`
 - ⛔ Never use `head -c N` — silently truncates multibyte emoji
 
 **⛔ If no URL was fetched for a token, write `📰 Sources: none fetched this run` — never fabricate a source.**
@@ -944,7 +944,7 @@ cd .agents/skills/mkt/scripts
 bun mkt-alert.ts add --desk crypto --symbol AAVE-USD \
   --condition below --value 73 \
   --reason "Denied Kraken-rumor pop fading; \$73 = EMA20 reclaim. Buy tranche 1." \
-  --channel telegram:@CryptoAiInvestor --expiry 2026-07-31
+  --channel telegram:@example_user --expiry 2026-07-31
 ```
 
 Indicator and compound buy-zones map to mkt conditions (`rsi_below`, `macd_cross`, `above`+`macd_cross` with `--match all`). A scheduled `bun check.ts` (runtime cron) then fires the notification with the reasoning. See `.agents/skills/mkt/SKILL.md` for the trigger patterns and scheduler cookbook. Recommend-only.

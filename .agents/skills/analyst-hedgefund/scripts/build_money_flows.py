@@ -9,10 +9,10 @@ Reads the flows JSON (argv 1; if omitted, the embedded NVDA default is used):
   {"company": "NVDA", "nodes": [{"id", "label", "logo" (file in logos/ or null),
    "x", "y", "badge": bool}], "flows": [{"from", "to", "amount_b", "kind":
    "out"|"in"|"both", "label"}], "notes": [...]}
-Writes the PNG preview (argv 2, default ~/workspace/your_files/nvda-dependency-web.png).
+Writes the PNG preview (argv 2, default nvda-dependency-web.png).
 Arrow widths are LINEAR in the amount (Nov 12, 2026 — user: sqrt widths made
 Google 27B vs Meta 18B look identical): width = 12 * amount_b / 105, floor 1.5pt,
-cap 12pt. Logos: ~/workspace/your_files/logos/ (Wikimedia Commons); SB Energy and
+cap 12pt. Logos: logos/ (Wikimedia Commons); SB Energy and
 Neoclouds have no logos — text badges.
 NVDA default data (filed): 10-Q Q2 FY27, 8-K Aug 17 2026, company announcements.
 OpenAI ~400B in is an ESTIMATE (capped at 12pt). Neoclouds 59.5B includes CoreWeave
@@ -26,7 +26,7 @@ from matplotlib.offsetbox import OffsetImage, AnnotationBbox
 from matplotlib.patches import FancyBboxPatch
 import matplotlib.image as mpimg
 
-LOGO_DIR = '/home/hatch/workspace/your_files/logos'
+LOGO_DIR = 'logos'
 
 NVDA_DEFAULT = {
     "company": "NVDA",
@@ -70,7 +70,7 @@ def main():
     data = NVDA_DEFAULT
     if len(sys.argv) > 1 and sys.argv[1].endswith('.json'):
         data = json.load(open(sys.argv[1]))
-    out_path = sys.argv[2] if len(sys.argv) > 2 else '/home/hatch/workspace/your_files/nvda-dependency-web.png'
+    out_path = sys.argv[2] if len(sys.argv) > 2 else 'nvda-dependency-web.png'
     pos = {n['id']: (n['x'], n['y']) for n in data['nodes']}
     fig, ax = plt.subplots(figsize=(16, 10))
     ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis('off')

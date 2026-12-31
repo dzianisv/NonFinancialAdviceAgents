@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Contracts and customers chart — analyst-hedgefund deep dive.
 Tool: matplotlib (Python). One chart, one script — see SKILL.md "Scripts".
-Writes the PNG preview (argv 1, default ~/workspace/your_files/growth6-contracts.png).
+Writes the PNG preview (argv 1, default growth6-contracts.png).
 Data are FILED constants (they change only when a new 10-Q / 10-K / earnings release lands) —
 update the dicts below at run time from the filings, never from memory:
   RPO: NVDA 3.2 (10-Q Q2 FY27 — NOT the order book, POs convert in weeks),
@@ -18,7 +18,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else '/home/hatch/workspace/your_files/growth6-contracts.png'
+out_path = sys.argv[1] if len(sys.argv) > 1 else 'growth6-contracts.png'
 # ORDER: the tickers in this run (the RPO/CUST dicts below carry this run's
 # filed figures — update them at run time from the filings, never from memory).
 ORDER = ['NVDA', 'AVGO', 'AMD', 'PLTR', 'GOOG']

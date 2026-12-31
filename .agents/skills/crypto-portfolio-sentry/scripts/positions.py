@@ -359,7 +359,7 @@ GAPS = [
 
 
 def get_json(url, data=None, timeout=20, retries=2):
-    # Retry budget (Dec 21, 2026 hardening, ported from the dzianisv/skills
+    # Retry budget (Dec 21, 2026 hardening, ported from the <GITHUB_OWNER>/skills
     # copy): urllib retries are single-attempt-per-call here; callers that
     # loop (rpc) own the outer retries and must pass retries=0, or one bad
     # proxy episode multiplies into a 15+ min hang (12 urlopen attempts x

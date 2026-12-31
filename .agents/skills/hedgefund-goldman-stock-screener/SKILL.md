@@ -79,7 +79,7 @@ is dropped from the shortlist, not filled with plausible-looking values.
    ```bash
    mkdir -p .cache/hedgefund-screener/fund
    echo '{"symbol":"AVGO","period":"5y"}' > .cache/hedgefund-screener/AVGO.json
-   /Users/engineer/.venv/bin/python3 .agents/skills/analyst-stocks/scripts/fundamentals.py \
+   python3 .agents/skills/analyst-stocks/scripts/fundamentals.py \
      .cache/hedgefund-screener/AVGO.json --out-dir .cache/hedgefund-screener/fund/
    ```
    Gives price, fwd/trailing P/E, revenue_growth, margins, roe, fcf_yield, MAs, 52wk levels, analyst count.
@@ -89,7 +89,7 @@ is dropped from the shortlist, not filled with plausible-looking values.
    longer produces an ACTION here. Triage only tells you which names deserve the analyst grid first, and
    surfaces names whose data is MISSING instead of silently dropping them.
    ```bash
-   /Users/engineer/.venv/bin/python3 .agents/skills/analyst-stocks/scripts/triage.py .cache/hedgefund-screener/fund/
+   python3 .agents/skills/analyst-stocks/scripts/triage.py .cache/hedgefund-screener/fund/
    ```
    The ACTION for each name comes from **your** analyst work in steps 4–6. If that work concludes TRIM or
    EXIT, `analyst-stocks/references/panel-workflow.md` §SELL ORIGINATION RULE binds: the sell must be originated by a

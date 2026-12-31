@@ -65,7 +65,7 @@ expectations, output location convention — must be identical across variants.
 **Delegate large fan-outs to the workflow, not ad-hoc subagents.** Per the workflow rule in
 `~/.agents/AGENTS.md` (#Skills — "if a skill needs many parallel subagents, build it as a dynamic
 workflow"), when K×M exceeds a handful of runs, use
-`/Users/engineer/workspace/backtest/.claude/workflows/pairwise-eval-workflow.js` (or a workflow shaped
+`<HOME>/workspace/backtest/.claude/workflows/pairwise-eval-workflow.js` (or a workflow shaped
 like it) rather than manually spawning and tracking dozens of subagents from the main thread. That
 workflow already implements: parallel judge fan-out, deterministic position-swap by index (no
 `Math.random` in that runtime), and vote tally — reuse it for the judging step (Step 4) too rather than

@@ -10,7 +10,7 @@ Public API: `https://mkt.agentlabs.cc` (Cloudflare Tunnel — no open VM ports).
 
 ## Accounts
 
-Both GCP and Cloudflare use **bisonte.amigable@gmail.com** (separate from primary vibeteaichnologies@gmail.com).
+Both GCP and Cloudflare use **bisonte.amigable@gmail.com** (separate from primary <USER_EMAIL>).
 
 | Resource | Account | ID |
 |---|---|---|

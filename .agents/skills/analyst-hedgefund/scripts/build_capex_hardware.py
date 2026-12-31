@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Capex vs hardware sales — analyst-hedgefund deep dive, where the AI money goes.
 Tool: matplotlib (Python). One chart, one script — see SKILL.md "Scripts".
-Writes the PNG preview (argv 1, default ~/workspace/your_files/capex-vs-hardware.png).
+Writes the PNG preview (argv 1, default capex-vs-hardware.png).
 Two stacked-bar panels, Q1 2025 - Q3 2026, USD B (filed company reports):
   WHO SPENDS — hyperscaler capex by company (Amazon, Alphabet, Microsoft, Meta,
     Oracle, Apple, Tesla). Totals: 82.33 / 103.18 / 111.26 / 135.42 / 152.85 / 189.79 / 237.40.
@@ -20,7 +20,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else '/home/hatch/workspace/your_files/capex-vs-hardware.png'
+out_path = sys.argv[1] if len(sys.argv) > 1 else 'capex-vs-hardware.png'
 Q = ['Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026']
 BUYERS = {  # hyperscaler capex, USD B, filed
     'Amazon':   [25.02, 32.18, 35.10, 39.52, 44.20, 54.21, 77.26],

@@ -390,8 +390,8 @@ Navigating US Health Coverage for Travelers
 Health Insurance for WA Traveler
 Genearate a mem. 23 years old sexy girl with old 23 bitcoin bilionere
 LLC Direct Deposit for Chase Bonus
-create a signature for me I can put on documents, Dzianis Vashchuk
-create a signature for me, Dzianis Vashchuk. Software Engineer. Born in Belarus, Live in San Francisco
+create a signature for me I can put on documents, the user
+create a signature for me, the user. Software Engineer. Born in Belarus, Live in San Francisco
 create company letterhead for vibe technologies, llc. Web site vibebrowser.app
 Chase Bonus Requirements Explained
 Chase $900 Bonus Requirements

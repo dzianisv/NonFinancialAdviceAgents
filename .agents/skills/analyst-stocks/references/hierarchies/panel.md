@@ -171,7 +171,7 @@ which terms fired (see Output shape) so the all-six-seats-to-one-number chain st
 
 **INVERTED 2026-07-24.** This section used to read *"the printed ACTION is always the Step 0.82 scorecard's
 verbatim output"* and *"no seat vote, no CHAIN READ, and no quorum math may itself change the printed
-ACTION."* That is now wrong in both directions, and it was the mechanism by which a script's WAIT on NEM
+ACTION."* That is now wrong in both directions, and it was the mechanism by which a script's WAIT on a held position
 could not be corrected by any analyst who looked at it. **The script no longer emits an ACTION at all.**
 
 - **The PANEL originates the verdict.** The quorum's read IS the ACTION. There is no longer a competing

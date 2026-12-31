@@ -1,22 +1,22 @@
 # Land Search — Marin / Bay Area Container House
 
-Find vacant land Den can actually put a container house on. Entry point is `analyst-housing` (evidence rule and validation checklist apply in full). Price method borrows from `housing-deal-evaluation` (sold comps only). A cheap lot that cannot legally hold a dwelling is not a candidate, it is a trap.
+Find vacant land the user can actually put a container house on. Entry point is `analyst-housing` (evidence rule and validation checklist apply in full). Price method borrows from `housing-deal-evaluation` (sold comps only). A cheap lot that cannot legally hold a dwelling is not a candidate, it is a trap.
 
 ## 1. Scope and defaults
 
 - Primary: Marin County. Equal priority: every other place inside the radius gate below, labeled by county. Everything outside the radius is out, however cheap.
 
-- Use: one permanent prefab / container dwelling for Den, Tesla-like in the sense of a factory-built unit delivered and set on site with minimal field construction. Not STR, not a subdivision play, unless Den says otherwise.
+- Use: one permanent prefab / container dwelling for the user, Tesla-like in the sense of a factory-built unit delivered and set on site with minimal field construction. Not STR, not a subdivision play, unless the user says otherwise.
 
-- Budget (Den, 2026-12-29): lot price no more than $250,000, hard cap. Lots above the cap are out, however buildable. No lot size or container count set yet.
+- Budget (the user, 2026-12-29): lot price no more than $250,000, hard cap. Lots above the cap are out, however buildable. No lot size or container count set yet.
 
-- Easy-setup requirement (Den, 2026-12-29): the lot must make setting the unit easy, not a project. In practice the kill gates below are weighted toward easy: confirmed recorded road access with room for a delivery truck and crane, a flat or near-flat pad area, public water and power at or near the lot line, public sewer or straightforward septic, and a jurisdiction whose code path for a factory-built dwelling is routine. A lot that needs a road built, a rezone, a variance fight, or a contested coastal permit fails easy-setup even under the cap, and goes under the table with that reason.
+- Easy-setup requirement (the user, 2026-12-29): the lot must make setting the unit easy, not a project. In practice the kill gates below are weighted toward easy: confirmed recorded road access with room for a delivery truck and crane, a flat or near-flat pad area, public water and power at or near the lot line, public sewer or straightforward septic, and a jurisdiction whose code path for a factory-built dwelling is routine. A lot that needs a road built, a rezone, a variance fight, or a contested coastal permit fails easy-setup even under the cap, and goes under the table with that reason.
 
-- Radius gate (Den, 2026-12-29, replacing the earlier 25-minute rule): a parcel is in scope when its road distance from downtown SF (Financial District) is no more than Cupertino's, about 42 road miles, roughly 55 minutes off-peak. State the distance and off-peak drive time, with source, in every row. Peak traffic will be longer, say so.
+- Radius gate (the user, 2026-12-29, replacing the earlier 25-minute rule): a parcel is in scope when its road distance from downtown SF (Financial District) is no more than Cupertino's, about 42 road miles, roughly 55 minutes off-peak. State the distance and off-peak drive time, with source, in every row. Peak traffic will be longer, say so.
 
 - In scope under the radius: SF, the Peninsula up to Cupertino (Daly City, Brisbane, South SF, Pacifica, San Bruno, Millbrae, San Mateo, Belmont, San Carlos, Redwood City, Menlo Park, Atherton, Palo Alto, Mountain View, Los Altos and Los Altos Hills, Sunnyvale, Cupertino), the near and mid East Bay (Oakland, Berkeley, El Cerrito, Richmond, Alameda, San Leandro, Fremont, Pleasanton at the edge), and Santa Clara and Saratoga at the edge, labeled borderline when their measured distance is within about 2 miles of the limit.
 
-- Marin sub-gate (Den, 2026-12-29): on the Marin side, nothing farther than Mill Valley. In: Sausalito, Mill Valley, Tiburon, Corte Madera, Larkspur. Out on this gate alone: San Rafael, San Anselmo, Fairfax, Lagunitas-Forest Knolls, Novato, and everything beyond, however cheap. Marin parcels outside the sub-gate are reference only.
+- Marin sub-gate (the user, 2026-12-29): on the Marin side, nothing farther than Mill Valley. In: Sausalito, Mill Valley, Tiburon, Corte Madera, Larkspur. Out on this gate alone: San Rafael, San Anselmo, Fairfax, Lagunitas-Forest Knolls, Novato, and everything beyond, however cheap. Marin parcels outside the sub-gate are reference only.
 
 - Out on the radius alone: San Jose proper, Los Gatos, Sonoma, Napa, Santa Rosa, Livermore beyond the edge, Gilroy, Santa Cruz, and everything farther. A parcel measured beyond the radius is out however cheap it is.
 
@@ -46,7 +46,7 @@ A lot failing any gate is out, with the gate named. Do not score it, do not soft
 
 ## 3. Sources
 
-- Sweep every channel, every run. A run that only checked the big portals is a failed run. Den's standing instruction (2026-12-29): opportunities exist off the main portals, find any option.
+- Sweep every channel, every run. A run that only checked the big portals is a failed run. The user's standing instruction (2026-12-29): opportunities exist off the main portals, find any option.
 
   - MLS first: BAREIS (Marin), SFAR, and BridgeMLS listings, via the listing brokerage or agent page. MLS is the fresher record and carries parcels the portals syndicate late or never.
   - Portals: Zillow, Redfin, Realtor dot com, Homes dot com, Trulia, Compass, Redfin land filters, saved searches with alerts on.
@@ -54,7 +54,7 @@ A lot failing any gate is out, with the gate named. Do not score it, do not soft
   - Commercial and auction channels, which list residential-capable land too: Crexi, LoopNet, Auction dot com, Xome, Hubzu, foreclosure and REO listings.
   - Classifieds and FSBO: Craigslist, Facebook Marketplace, Nextdoor posts, OfferUp, local FSBO signs and boards, Marin IJ classifieds.
   - Public and distressed sales: Marin County tax-defaulted land sales and surplus property sales, probate and estate sales, trust sales, divorce and bankruptcy listings, code-enforcement and vacant-lot lists where published.
-  - Off-market: buildable vacant parcels identified in MarinMap with no listing, long-held by one owner, land value only on the assessor roll. Record them as off-market leads with APN and owner of record. No outreach without Den, but the lead itself is a result and belongs in the report.
+  - Off-market: buildable vacant parcels identified in MarinMap with no listing, long-held by one owner, land value only on the assessor roll. Record them as off-market leads with APN and owner of record. No outreach without the user, but the lead itself is a result and belongs in the report.
   - Local brokers who specialize in Marin land and builders who buy lots: their coming-soon and pocket listings are a source, checked by their own listing pages.
 
 - Dedupe across channels by APN. The same parcel on five sites is one candidate, priced once, from the freshest source.
@@ -109,7 +109,7 @@ A lot failing any gate is out, with the gate named. Do not score it, do not soft
 
 - Verdict bands match `housing-deal-evaluation`: good is more than 5 percent below the sold comp model, fair is within 5 percent, overpriced is more than 5 percent above. Small land samples are common, so state n and the range.
 
-- Total project cost is the number Den decides on, never the land price alone. Itemize it: land, closing, survey, geotechnical and perc tests, design and engineering, permit and school and utility connection fees, site work and driveway, foundation, water and septic or sewer work, container purchase and conversion or factory built unit, delivery and crane set, and utility runs. Unsourced lines are labeled estimate with their basis.
+- Total project cost is the number the user decides on, never the land price alone. Itemize it: land, closing, survey, geotechnical and perc tests, design and engineering, permit and school and utility connection fees, site work and driveway, foundation, water and septic or sewer work, container purchase and conversion or factory built unit, delivery and crane set, and utility runs. Unsourced lines are labeled estimate with their basis.
 
 - Cheap land with expensive site work is expensive land. Rank the table by total project cost, and state the land share of it per row.
 
@@ -125,11 +125,11 @@ A lot failing any gate is out, with the gate named. Do not score it, do not soft
 
 - Include the APN in every row. Vacant land is identified by APN, not by a marketing address.
 
-- No outreach, no offer, and no deposit without Den. Research, verification, and the table are delegated. A seller or agent reply is reported the same day.
+- No outreach, no offer, and no deposit without the user. Research, verification, and the table are delegated. A seller or agent reply is reported the same day.
 
 ## 8. Watch jobs
 
-- One memory file per watch, in its goal workspace at `~/workspace/goals/<goal-slug>/hidden_files/memory.md`, holding seen APNs, rejected parcels with the gate that killed them, and contacted sellers. Never re-report or recontact a seen parcel.
+- One memory file per watch, in its goal workspace at `<PRIVATE_WORKSPACE>/goals/<goal-slug>/hidden_files/memory.md`, holding seen APNs, rejected parcels with the gate that killed them, and contacted sellers. Never re-report or recontact a seen parcel.
 
 - Read the memory file first, search second, update the memory file last.
 

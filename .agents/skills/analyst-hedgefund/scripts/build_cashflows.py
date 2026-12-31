@@ -3,7 +3,7 @@
 Tool: matplotlib (Python). One chart, one script — see SKILL.md "Scripts".
 Reads the run's summary JSON (argv 1, default /tmp/growth6_summary.json):
   per ticker: ocf_ttm_b, fcf_ttm_b, net_cash_incl_b (incl. securities / ST investments).
-Writes the PNG preview (argv 2, default ~/workspace/your_files/growth6-cashflows.png).
+Writes the PNG preview (argv 2, default growth6-cashflows.png).
 Left panel: operating vs free cash flow, TTM, USD B. Right panel: net cash (+) / net debt (-).
 No dollar signs in matplotlib text (mathtext mangles $) — use USD wording."""
 import json, sys
@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 summary_path = sys.argv[1] if len(sys.argv) > 1 else '/tmp/growth6_summary.json'
-out_path = sys.argv[2] if len(sys.argv) > 2 else '/home/hatch/workspace/your_files/growth6-cashflows.png'
+out_path = sys.argv[2] if len(sys.argv) > 2 else 'growth6-cashflows.png'
 S = json.load(open(summary_path))
 # ORDER: the tickers in this run, in canonical order.
 PREFERRED = ['NVDA', 'AVGO', 'AMD', 'PLTR', 'GOOG', 'TSM', 'MRVL']

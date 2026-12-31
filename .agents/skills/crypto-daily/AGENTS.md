@@ -9,7 +9,7 @@
 
 Three outputs per daily run:
 1. **Notion** — full analyst report (signal table + per-token Block 2 with researcher recaps + Block 3 sources)
-2. **Telegram** (@CryptoAiInvestor) — multi-part messages, one per-token block each
+2. **Telegram** (@example_user) — multi-part messages, one per-token block each
 3. **X.com** — ≤280 char tweet summary
 
 ---

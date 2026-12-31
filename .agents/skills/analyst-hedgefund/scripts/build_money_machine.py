@@ -1,6 +1,6 @@
 """The AI Money Machine — Nvidia at the center (Bloomberg-style network).
 Rich network diagram: every player, every flow, colored by type.
-Built after Den said the 3-box circular-earnings diagram was too primitive
+Built after user said the 3-box circular-earnings diagram was too primitive
 and sent the Bloomberg "How Nvidia and OpenAI Fuel the AI Money Machine"
 diagram as the reference (Nov 14, 2026).
 
@@ -39,7 +39,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/hatch/workspace/your_files/nvda-money-machine-v1.png"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "nvda-money-machine-v1.png"
 D = "\\$"  # escaped dollar for matplotlib text
 
 NAVY = "#14213D"; GREY = "#5A5A5A"

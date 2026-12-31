@@ -18,7 +18,7 @@ the specialists. Asset-specific checklists live in the hubs:
 | Real estate, housing, rentals | [`analyst-housing`](../../../skills/analyst-housing/SKILL.md) |
 | Testing a claim / running a backtest | [`backtest`](../backtest/SKILL.md); ledger [`backtests/hypotheses.md`](../../../backtests/hypotheses.md) |
 
-Stock specialists live in this repo (dzianisv/NonFinancialAdviceAgents, `.agents/skills/`): [`analyst-peter-lynch`](../analyst-peter-lynch/SKILL.md) (business quality, category, sell criteria), [`analyst-weinstein`](../analyst-weinstein/SKILL.md) (stage / timing), [`whale-options-flow`](../whale-options-flow/SKILL.md) (options, descriptive only), [`stocks-report`](../stocks-report/SKILL.md), [`alert-stocks-uptrend`](../alert-stocks-uptrend/SKILL.md) (dip alerts, weekly uptrend and knife checks, deployment planning), [`smart-money-signals`](../smart-money-signals/SKILL.md), [`analyst-hedgefund`](../analyst-hedgefund/SKILL.md).
+Stock specialists live in this repo (`.agents/skills/`): [`analyst-peter-lynch`](../analyst-peter-lynch/SKILL.md) (business quality, category, sell criteria), [`analyst-weinstein`](../analyst-weinstein/SKILL.md) (stage / timing), [`whale-options-flow`](../whale-options-flow/SKILL.md) (options, descriptive only), [`stocks-report`](../stocks-report/SKILL.md), [`alert-stocks-uptrend`](../alert-stocks-uptrend/SKILL.md) (dip alerts, weekly uptrend and knife checks, deployment planning), [`smart-money-signals`](../smart-money-signals/SKILL.md), [`analyst-hedgefund`](../analyst-hedgefund/SKILL.md).
 
 Privacy: this skill lives in a PUBLIC repo. Never put the owner's name, net
 worth, portfolio totals, holding amounts, share counts, cost basis, account
@@ -61,7 +61,7 @@ plus either
    cite it, delete it.
 6. **Choices are not proof.** Sizing and drawdown preference are the
    owner's choice, labelled as such. Analyst proposals are never presented
-   as the owner's decisions. The owner places his own orders; never assume
+   as the owner's decisions. The owner places their own orders; never assume
    a fill.
 7. **Every book claim gets checked against the reference file or source
    before sending, and no number gets attributed to an author unless the

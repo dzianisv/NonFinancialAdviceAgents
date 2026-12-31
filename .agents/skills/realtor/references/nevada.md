@@ -38,7 +38,7 @@ $0.**
 - **Feasibility is the binding constraint.** If the HOA or CC&Rs ban short-term rentals, the entire
   §469 depreciation plan is **moot** regardless of the math. Verify permit **and** HOA/CC&Rs before
   presenting any STR shell. See `insurance-and-feasibility.md`.
-- **Reno / other NV localities:** verify the **specific** municipal code live each run; do not assume
+- **<EXAMPLE_CITY> / other NV localities:** verify the **specific** municipal code live each run; do not assume
   Washoe rules apply elsewhere.
 
 ## Insurance: wildfire is the swing variable

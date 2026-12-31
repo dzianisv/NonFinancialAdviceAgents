@@ -131,7 +131,7 @@ When a position is hit by a depeg, bad debt or exploit, the loss and any compens
 
 ### Trade history (1inch)
 
-The user's BTC/ETH buys go through the user's own wallets via 1inch, and 1inch transaction history is the source for verifying the user's trades. The public developer API (`api.1inch.dev`) is key-gated: orderbook by maker returns 401 without a key. Use **Blockscout `tokentx` per chain** for fills (keyless, verified Dec 4): `https://<chain>.blockscout.com/api?module=account&action=tokentx&address=<wallet>&page=1&offset=100` — it also resolves unknown receipt-token contracts (fUSDT was found this way). 1inch tokens list works but has no fUSDT.
+If the user's BTC/ETH buys go through the user's own wallets via 1inch, 1inch transaction history is the source for verifying those trades. The public developer API (`api.1inch.dev`) is key-gated: orderbook by maker returns 401 without a key. Use **Blockscout `tokentx` per chain** for fills (keyless, verified Dec 4): `https://<chain>.blockscout.com/api?module=account&action=tokentx&address=<wallet>&page=1&offset=100` — it also resolves unknown receipt-token contracts (fUSDT was found this way). 1inch tokens list works but has no fUSDT.
 
 **Open limit orders, address-only (verified Dec 7, 2026):** the 1inch web app's own proxy works without a wallet signature or API key, but only from inside the page context. Load `https://1inch.com/trade?mode=limit` in a browser, then in page context: `GET https://proxy-app.1inch.com/v2.0/auth/token`, then `GET https://proxy-app.1inch.com/v2.0/orderbook/v4.1/<chainId>/address/<wallet>?page=1&limit=100` with `Authorization: Bearer <access_token>`. This returned the live open order (items, remainingMakerAmount, makerBalance, makerRate/takerRate, expiry in makerTraits). Notes: v4.0 returns 401, v4.1 is the app's current endpoint; the same token used from curl outside the browser returned 401 (token is bound to the browser context), and in-page calls intermittently 401 — retry in a fresh page. A fake injected `window.ethereum` provider (eth_accounts/eth_chainId, signing rejected) was not needed and the app never called it in the test; address-only proxy reads are the route. Balances via `/v2.0/balance/v1.2/<chainId>/balances/<wallet>` also returned 200 in-page. Never sign or send anything for a read.
 
@@ -232,7 +232,7 @@ One short alert per event, with the source link and what it means for the positi
 
 ## Reused from DefiAlerts (read-only audit, 2026-12-04)
 
-Source: `dzianisv/DefiAlerts` (Telegram bot @cryptoscamalert_bot, dormant since Aug 2026). Audited file by file; nothing was copied, the reusable logic was re-implemented in stdlib Python.
+Source: `<GITHUB_OWNER>/DefiAlerts` (Telegram bot @<RETIRED_TELEGRAM_BOT>, dormant since Aug 2026). Audited file by file; nothing was copied, the reusable logic was re-implemented in stdlib Python.
 
 REUSED:
 - `src/news.ts` — DeFiLlama hacks feed → `scripts/news.py`. Matching fixed to whole-word (see above).

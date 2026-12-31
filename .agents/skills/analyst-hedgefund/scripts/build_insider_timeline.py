@@ -9,7 +9,7 @@ Reads (argv 1-4, defaults under /tmp + the persistent filings file):
   growth6_summary.json — per ticker: price (latest close), n_sales, sales_total_m,
     wavg_sale_vs_close_pct.
   filings6.json — ptr (235 PTR congress trades) and holders13f (top-5 funds, Q2 2026).
-Writes the PNG preview (argv 5, default ~/workspace/your_files/growth6-smart-money-timeline.png).
+Writes the PNG preview (argv 5, default growth6-smart-money-timeline.png).
 One panel per stock: daily close line; Form 4 sales red dots sized by value, buys green
 dots; PTR congress buys purple up-triangles, sells orange down-triangles (size = bracket
 midpoint); dashed line at the latest close; largest Form 4 sale and largest PTR trade
@@ -30,8 +30,8 @@ import numpy as np
 g_path = sys.argv[1] if len(sys.argv) > 1 else '/tmp/growth6.json'
 c_path = sys.argv[2] if len(sys.argv) > 2 else '/tmp/closes16m.json'
 s_path = sys.argv[3] if len(sys.argv) > 3 else '/tmp/growth6_summary.json'
-f_path = sys.argv[4] if len(sys.argv) > 4 else '/home/hatch/workspace/goals/investor-daily-stocks-report-and-dip-alert/hidden_files/filings6.json'
-out_path = sys.argv[5] if len(sys.argv) > 5 else '/home/hatch/workspace/your_files/growth6-smart-money-timeline.png'
+f_path = sys.argv[4] if len(sys.argv) > 4 else 'filings.json'
+out_path = sys.argv[5] if len(sys.argv) > 5 else 'growth6-smart-money-timeline.png'
 G = json.load(open(g_path))
 C = json.load(open(c_path))
 S = json.load(open(s_path))

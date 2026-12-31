@@ -7,7 +7,7 @@ Sources may be correlated.
 
 Reads (any subset that exists):
   .cache/dip-scanner/dip_candidates.jsonl   {"ticker": "...", ...}   source=dip (≤5d)
-  ~/.openclaw/workspace/investor/pools/narrative.jsonl        {"ticker": "...", ...}   source=journalism (≤5d)
+  ~/.config/alert-smart-money-trades/market-data/pools/narrative.jsonl        {"ticker": "...", ...}   source=journalism (≤5d)
   <13F ledger>.jsonl          {"ticker": "...", ...}            source=13f       (last 14d)
   <congress ledger>.jsonl     {"ticker": "...", ...}            source=congress  (last 14d)
   <13D ledger>.jsonl          {"ticker": "...", ...}            source=13d       (last 14d)
@@ -25,7 +25,7 @@ from datetime import datetime, timedelta, timezone
 # DURABLE pool paths — NOT /tmp. openclaw isolated cron sessions don't share /tmp, so the dip job
 # (07:45) and convergence job (08:30) run in separate sandboxes; the pool MUST live on disk between them.
 # Daily pools carry a freshness window (stale dips/narratives don't count as "today's convergence").
-_POOLS_DIR = os.path.expanduser("~/.openclaw/workspace/investor/pools")
+_POOLS_DIR = os.path.expanduser("~/.config/alert-smart-money-trades/market-data/pools")
 
 # Repo-local fallback paths (for running outside openclaw, e.g. local dev).
 # Resolved relative to this script's directory → repo root.
@@ -50,10 +50,10 @@ def _resolve_path(env_var: str, openclaw_default: str, repo_fallback: str) -> st
 POOLS = [
     ("dip", _resolve_path("DIP_POOL", os.path.join(_REPO_ROOT, ".cache", "dip-scanner", "dip_candidates.jsonl"), ".cache/dip-scanner/dip_candidates.jsonl"), 5),
     ("journalism", _resolve_path("NARRATIVE_POOL", os.path.join(_POOLS_DIR, "narrative.jsonl"), "pools/narrative.jsonl"), 5),
-    ("13f", _resolve_path("THIRTEENF_LEDGER", os.path.expanduser("~/.openclaw/workspace/investor/13f/recommended.jsonl"), ".cache/analyst-smartmoney-13f/recommended.jsonl"), 14),
-    ("congress", _resolve_path("CONGRESS_LEDGER", os.path.expanduser("~/.openclaw/workspace/investor/congress/recommended.jsonl"), ".cache/analyst-smartmoney-ptr/recommended.jsonl"), 14),
-    ("13d", _resolve_path("THIRTEEND_LEDGER", os.path.expanduser("~/.openclaw/workspace/investor/13d/recommended.jsonl"), ".cache/analyst-smartmoney-13d/recommended.jsonl"), 14),
-    ("form4", _resolve_path("FORM4_LEDGER", os.path.expanduser("~/.openclaw/workspace/investor/form4/recommended.jsonl"), ".cache/analyst-smartmoney-form4/recommended.jsonl"), 14),
+    ("13f", _resolve_path("THIRTEENF_LEDGER", os.path.expanduser("~/.config/alert-smart-money-trades/market-data/13f/recommended.jsonl"), ".cache/analyst-smartmoney-13f/recommended.jsonl"), 14),
+    ("congress", _resolve_path("CONGRESS_LEDGER", os.path.expanduser("~/.config/alert-smart-money-trades/market-data/congress/recommended.jsonl"), ".cache/analyst-smartmoney-ptr/recommended.jsonl"), 14),
+    ("13d", _resolve_path("THIRTEEND_LEDGER", os.path.expanduser("~/.config/alert-smart-money-trades/market-data/13d/recommended.jsonl"), ".cache/analyst-smartmoney-13d/recommended.jsonl"), 14),
+    ("form4", _resolve_path("FORM4_LEDGER", os.path.expanduser("~/.config/alert-smart-money-trades/market-data/form4/recommended.jsonl"), ".cache/analyst-smartmoney-form4/recommended.jsonl"), 14),
 ]
 
 

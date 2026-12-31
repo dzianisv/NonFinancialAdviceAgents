@@ -33,7 +33,7 @@ ambiguous rule your own way, that's a hidden assumption the backtest result can'
 
 ### 1. Translate rules -> Python script
 Write to `.cache/hedge-backtesting/<slug>/backtest_<slug>.py`, where `<slug>` is a short kebab-case name for
-the strategy (e.g. `sma-cross-spy`). Use the venv interpreter: `/Users/engineer/.venv/bin/python3`
+the strategy (e.g. `sma-cross-spy`). Use the venv interpreter: `python3`
 (`yfinance`, `pandas`, `numpy` available — verify with `python3 -c "import yfinance, pandas, numpy"` first
 if unsure).
 
@@ -63,7 +63,7 @@ final report must appear in this file. Do not paraphrase or round in a way that 
 numbers out of the log verbatim.
 
 ```bash
-/Users/engineer/.venv/bin/python3 .cache/hedge-backtesting/<slug>/backtest_<slug>.py 2>&1 | tee .cache/hedge-backtesting/<slug>/run.log
+python3 .cache/hedge-backtesting/<slug>/backtest_<slug>.py 2>&1 | tee .cache/hedge-backtesting/<slug>/run.log
 ```
 
 ### 3. Metrics table (every cell traceable to run.log)

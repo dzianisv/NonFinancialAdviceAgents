@@ -47,7 +47,7 @@ property cannot legally be rented short-term. Check all three gates and stop at 
 |---|---|---|
 | **Washoe County / Incline Village, NV** | Permit required **before advertising or renting < 28 days** [Washoe STR FAQ] | FEASIBLE *subject to permit + HOA* |
 | **San Francisco, CA** | **SF Admin Code Ch. 41A §41A.5**: host must **certify the unit is their primary residence** (live sf.gov guide requires two primary-residence proofs); un-hosted-night cap commonly cited **90/yr** — confirm exact count against Ch. 41A §41A.5 (`[UNVERIFIED]` until fetched) | GENERALLY NOT FEASIBLE as a pure investment STR |
-| **Reno / other NV & CA localities** | Verify the **specific** municipal code live each run | UNKNOWN until verified |
+| **<EXAMPLE_CITY> / other NV & CA localities** | Verify the **specific** municipal code live each run | UNKNOWN until verified |
 
 ### Gate B — HOA / CC&Rs (can override a valid county permit)
 

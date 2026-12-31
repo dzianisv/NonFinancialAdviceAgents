@@ -25,8 +25,8 @@ so the script also prints the PEG and fair-price range (Dec 3, 2026: the
 range is standard in every Lynch pass).
 
 Usage:
-    ~/workspace/.stocks-venv/bin/python fetch_lynch_inputs.py --ticker GOOG
-    ~/workspace/.stocks-venv/bin/python fetch_lynch_inputs.py \
+    python3 fetch_lynch_inputs.py --ticker GOOG
+    python3 fetch_lynch_inputs.py \
         --ticker GOOG META NVDA
 """
 
@@ -41,7 +41,7 @@ try:
     import yfinance as yf
 except ImportError:
     print("error: yfinance is not installed; run with "
-          "~/workspace/.stocks-venv/bin/python", file=sys.stderr)
+          "python3", file=sys.stderr)
     sys.exit(2)
 
 

@@ -19,7 +19,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/hatch/workspace/your_files/nvda-circular-earnings-v2.png"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "nvda-circular-earnings-v2.png"
 S = "\\$"
 NAVY = "#14213D"; GREY = "#5A5A5A"
 ORANGE = "#E07B00"; ORANGE_BG = "#FFF1DE"

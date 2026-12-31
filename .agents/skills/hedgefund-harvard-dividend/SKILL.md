@@ -25,12 +25,12 @@ reasoning (durable income, capital preservation, decade-horizon DRIP), nothing m
 **Every yield, payout ratio, FCF figure, growth streak, and 5yr DGR must come from a live source — never
 memory, never a plausible-sounding estimate.** Sources, in order:
 
-1. `/Users/engineer/.venv/bin/python3 .agents/skills/analyst-stocks/scripts/fundamentals.py <ticker.json>` —
+1. `python3 .agents/skills/analyst-stocks/scripts/fundamentals.py <ticker.json>` —
    gives `price`, `fcf`, `fcf_yield`, `market_cap`, `roe`, margins. (It does **not** emit dividend yield or
    payout ratio — get those from yfinance below.)
 2. yfinance in that same venv for the dividend fields fundamentals.py lacks:
    ```bash
-   /Users/engineer/.venv/bin/python3 -c "import yfinance as yf; i=yf.Ticker('KO').info; \
+   python3 -c "import yfinance as yf; i=yf.Ticker('KO').info; \
    print(i.get('dividendYield'), i.get('payoutRatio'), i.get('dividendRate'), \
    i.get('fiveYearAvgDividendYield'), i.get('freeCashflow'))"
    ```

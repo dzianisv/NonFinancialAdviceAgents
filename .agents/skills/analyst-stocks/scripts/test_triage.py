@@ -4,7 +4,7 @@
 The headline test is `test_input_space_is_total`: it ENUMERATES the
 (drawdown x RSI x trend200 x trend50 x weight x gain x quote_type) input space
 and asserts no input falls into a silent default. That is the specific bug class
-that caused both NEM incidents — the old scorecard.py had an entire quadrant
+that can cause missed deep trend-break incidents — the old scorecard.py had an entire quadrant
 ({dd <= -25%} AND {RSI >= 40}) that matched no trend-break rule and fell through
 to a confident "WAIT".
 
@@ -195,11 +195,11 @@ class TestTotality(unittest.TestCase):
 
     def test_old_scorecard_gap_is_now_covered(self):
         """Re-implements the OLD rule 0.5 / 0.7 predicates, collects every input
-        that satisfied NEITHER while price was below the 200d (the NEM hole),
+        that satisfied NEITHER while price was below the 200d (the deep trend-break hole),
         and asserts the new triage covers all of them.
 
         This is what makes the fix structural rather than a wider threshold: it
-        is not asserting 'dd=-29.6 now works', it is asserting the whole
+        is not asserting 'dd=-30 now works', it is asserting the whole
         uncovered region works."""
         gap, covered = 0, 0
         for dd in DDS:
@@ -211,9 +211,9 @@ class TestTotality(unittest.TestCase):
                 if old_rule_05 or old_rule_07:
                     continue
                 gap += 1
-                # price below BOTH MAs, a +119% winner — the NEM signature
+                # price below BOTH MAs, a +100% winner — illustrative winner-rollover signature
                 d = make_input(dd, rsi, -8.5, -5.7, "EQUITY")
-                rec = T.triage_one(d, {"context": "HELD", "weight": 2.3, "gain_pct": 119.4})
+                rec = T.triage_one(d, {"context": "HELD", "weight": 2.0, "gain_pct": 100.0})
                 tb = [f for f in rec["findings"] if f["code"] == "TREND_BREAK_200D"][0]
                 self.assertEqual(tb["status"], T.FIRED, f"dd={dd} rsi={rsi} trend break not seen")
                 self.assertEqual(rec["attention"], T.REVIEW_NOW, f"dd={dd} rsi={rsi} not escalated")
@@ -385,7 +385,7 @@ class TestNoVerdicts(unittest.TestCase):
                 self.assertEqual(fin["class"], T.CLASS_THESIS)
 
 class TestIncidentRegressions(unittest.TestCase):
-    """The two real incidents, with their real 2026-07-24 numbers."""
+    """Two regression cases, with illustrative invented portfolio data."""
 
     NEM = {"symbol": "NEM", "quote_type": "EQUITY", "price": 94.94, "ma50": 100.66,
            "ma200": 103.75, "forward_pe": 8.97, "revenue_growth": 15.1,
@@ -393,7 +393,7 @@ class TestIncidentRegressions(unittest.TestCase):
            "fcf_yield": 8.62, "dd_from_52wh": -29.6, "vs_200d_ma": -8.5,
            "vs_50d_ma": -5.7, "rsi14": 47.9, "short_percent": 1.4,
            "days_to_earnings": 64}
-    NEM_POS = {"context": "HELD", "weight": 2.34, "gain_pct": 119.4}
+    NEM_POS = {"context": "HELD", "weight": 2.0, "gain_pct": 100.0}
 
     MRVL = {"symbol": "MRVL", "quote_type": "EQUITY", "price": 199.26, "ma50": 239.2,
             "ma200": 132.75, "forward_pe": 31.93, "revenue_growth": 27.6,
@@ -401,12 +401,12 @@ class TestIncidentRegressions(unittest.TestCase):
             "fcf_yield": 1.27, "dd_from_52wh": -39.6, "vs_200d_ma": 50.1,
             "vs_50d_ma": -16.7, "rsi14": 40.3, "short_percent": 4.7,
             "days_to_earnings": 24}
-    MRVL_POS = {"context": "HELD", "weight": 0.75, "gain_pct": 128.2}
+    MRVL_POS = {"context": "HELD", "weight": 1.0, "gain_pct": 100.0}
 
     def test_nem_surfaces_as_review_now(self):
         rec = T.triage_one(self.NEM, self.NEM_POS)
         self.assertEqual(rec["attention"], T.REVIEW_NOW,
-                         "NEM silently fell through again — this is incident #3")
+                         "Illustrative position silently fell through — trend break must be flagged")
         self.assertIn("TREND_BREAK_200D", rec["fired"])
         self.assertIn("TREND_BREAK_50D", rec["fired"])
         self.assertIn("DRAWDOWN", rec["fired"])
