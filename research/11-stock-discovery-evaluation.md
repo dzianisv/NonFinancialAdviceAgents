@@ -105,7 +105,7 @@ The journalism-first approach is the only one that *could* catch a pre-move infl
 
 ---
 
-### 4. Signal Convergence (`signal-convergence-alert`)
+### 4. Signal Convergence (`alert-smart-money-trades`)
 
 **Initial run (2026-06-17 AM):** Zero convergences. No ticker appeared in ≥2 sources.
 

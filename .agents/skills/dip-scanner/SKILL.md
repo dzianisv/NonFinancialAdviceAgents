@@ -16,7 +16,7 @@ Scans **two universes daily** for assets meaningfully below their 52-week intrad
 1. **Equity (S&P 100)** — catch the next Google -30%, Meta -40%. Gated on regime-detection (RISK_ON).
 2. **Crypto (BTC/ETH/SOL/BNB/AVAX/LINK)** — catch the next BTC at $61k. Gated on Fear & Greed < 25.
 
-Both emit to the **convergence pool** consumed by `signal-convergence-alert`.
+Both emit to the **convergence pool** consumed by `alert-smart-money-trades`.
 
 ## Hard rule
 
@@ -145,7 +145,7 @@ Run with `--emit-pool` to deterministically append HIGH+MEDIUM rows:
 python3 .agents/skills/dip-scanner/dip_scanner.py --universe all --emit-pool
 # writes to .cache/dip-scanner/dip_candidates.jsonl (durable, not /tmp)
 ```
-That path is read by `signal-convergence-alert` at 08:30 UTC.
+That path is read by `alert-smart-money-trades` at 08:30 UTC.
 
 ## Cross-checks
 

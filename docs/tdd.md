@@ -162,7 +162,7 @@ same pipeline serially in-agent). Parallelism is the design: independent lenses 
 | `regime-detection` | daily 08:00 + weekly P1 | RISK_ON/OFF gate (gates every buy) |
 | `feed-fomc` | daily 08:00 + weekly P1 | Fed tone delta |
 | `trend-stock-research` | daily 08:15 + weekly P1 | narrative pool (catches SanDisk buildup) |
-| `signal-convergence-alert` | daily 08:30 | ≥2-source DM (the SanDisk pattern) |
+| `alert-smart-money-trades` | daily 08:30 | ≥2-source DM (the SanDisk pattern) |
 | `analyse-smartmoney-13f` | weekly P1 | new institutional buys → ledger → convergence |
 | `analyse-smartmoney-ptr` | weekly P1 | STOCK Act buys → ledger → convergence |
 | `multi-lens-quorum` | weekly P2 | buy/sell/hold verdict engine |
@@ -183,7 +183,7 @@ same pipeline serially in-agent). Parallelism is the design: independent lenses 
 |---|---|---|---|---|
 | dip-screener | `dip_screener.py` | yfinance, `SP100[]` (100 tickers), 1y `Close` | batch try/except → skip batch; ticker drop → skip | HIGH (`≤−30%` from 52w high) AND regime=RISK_ON → DM. MEDIUM (`−25..−30%`) → `~/.openclaw/workspace/investor/pools/dip_candidates.jsonl` |
 | crypto-dip-scanner | `crypto_dip_scanner.py` | yfinance BTC/ETH/SOL/BNB/AVAX/LINK `-USD`; F&G `api.alternative.me/fng/?limit=1`; funding `fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT` | F&G/funding fetch fail → `None` (omit line); funding 451 geo-block → omit | PRIMARY: any coin `≤−30%` from ATH AND F&G `<25` → DM. Funding = bonus only, never required |
-| signal-convergence-alert | `convergence.py` | reads `~/.openclaw/workspace/investor/pools/dip_candidates.jsonl`, `~/.openclaw/workspace/investor/pools/narrative.jsonl`, 13F ledger (`~/.openclaw/workspace/investor/13f/recommended.jsonl`, 14d), congress ledger (`…/congress/recommended.jsonl`, 14d) | missing pool → skipped silently; bad JSON line → skipped | `n_sources ≥ 2` same ticker → DM; `≥ 3` → route `/multi-lens-quorum` |
+| alert-smart-money-trades | `convergence.py` | reads `~/.openclaw/workspace/investor/pools/dip_candidates.jsonl`, `~/.openclaw/workspace/investor/pools/narrative.jsonl`, 13F ledger (`~/.openclaw/workspace/investor/13f/recommended.jsonl`, 14d), congress ledger (`…/congress/recommended.jsonl`, 14d) | missing pool → skipped silently; bad JSON line → skipped | `n_sources ≥ 2` same ticker → DM; `≥ 3` → route `/multi-lens-quorum` |
 | regime-detection | `regime_monitor.py` | yfinance `SPY`,`^VIX`,`^VIX3M`; FRED CSV `BAMLH0A0HYM2` | FRED fail → `credit=0`; VIX NaN → `vix_ts=0` | weights: sma200×3, vix_ts×2, credit×2 → score → RISK_ON/NEUTRAL/RISK_OFF |
 
 Tiers — dip stock: HIGH `≤−30`, MED `≤−25`, WATCH `≤−20`. Crypto: HIGH `≤−40`, MED `≤−30`, WATCH `≤−20`.
@@ -229,7 +229,7 @@ hermes per its scheduler. Pick the slot times per backend so they land at the sa
 | 07:50 | M–F | crypto-dip-scanner | coin `≤−30%` AND F&G`<25` |
 | 08:00 | M–F | regime + fomc | regime flipped OR new FOMC |
 | 08:15 | M–F | trend-stock-research broad | never — append `~/.openclaw/workspace/investor/pools/narrative.jsonl` |
-| 08:30 | M–F | signal-convergence-alert | ticker in ≥2 sources |
+| 08:30 | M–F | alert-smart-money-trades | ticker in ≥2 sources |
 | 09:30 | Mon | weekly brief | always |
 
 ## 4. Data Contracts
@@ -307,7 +307,7 @@ manager), FinRobot (Director-over-specialists), Anthropic orchestrator-workers, 
 | Desk | Employees (skills) | Owns | Decides? |
 |------|--------------------|------|:--------:|
 | Research analysts | analyse-smartmoney-13f, analyse-smartmoney-ptr, trend-stock-research, regime-detection, feed-fomc, analyse-smartmoney-polymarket, dip-screener, crypto-dip-scanner, analyse-fundamental | gather a structured report | NO |
-| Chief of staff | signal-convergence-alert + the workflow aggregator | cluster by ticker, build ONE briefing packet | NO |
+| Chief of staff | alert-smart-money-trades + the workflow aggregator | cluster by ticker, build ONE briefing packet | NO |
 | Investment committee | multi-lens-quorum lenses (Buffett/Graham/Druckenmiller/Lyn-Alden/**Lacy-Hunt dissent seat**), macro-panel, superforecasting | debate the packet, vote independently | advise |
 | CRO | risk-management | binding VETO + sizing | gate |
 | PM / CIO | hedge-fund-manager | integrate, write the memo, own it | YES |

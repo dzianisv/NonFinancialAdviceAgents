@@ -18,7 +18,7 @@ then report what you did. Use YOUR OWN native cron tool to register jobs — do 
 STEP 1 — INSTALL SKILLS. One command pulls every skill + its .py helpers (openclaw is a first-class
 target of the skills installer; --copy ships the Python files, not just SKILL.md):
   npx -y skills add dzianisv/backtest --agent openclaw --copy --dangerously-accept-openclaw-risks
-  Confirm the install listed dip-screener, crypto-dip-scanner, signal-convergence-alert,
+  Confirm the install listed dip-screener, crypto-dip-scanner, alert-smart-money-trades,
   liveness-monitor, trend-stock-research, regime-detection (and the rest).
   Then create the durable pool dir the cron sessions share (NOT /tmp):
   mkdir -p ~/.openclaw/workspace/investor/pools
@@ -43,7 +43,7 @@ must end by logging a heartbeat so a silent outage is detectable:
       Run python3 $S/trend-stock-research/mention_velocity.py --json (auto-feeds the convergence pool).
       Collect only, do NOT DM. Then liveness log --job narrative-velocity.
   • "Daily signal convergence"  30 8 * * 1-5 :
-      Run python3 $S/signal-convergence-alert/convergence.py --json --min-sources 2. DM ONLY if any
+      Run python3 $S/alert-smart-money-trades/scripts/convergence.py --json --min-sources 2. DM ONLY if any
       ticker n_sources>=2 (note: sources may be correlated). Else NO_REPLY. Then liveness log --job signal-convergence.
   • "Advisor health check"  0 9 * * 1-5 :
       Run python3 $S/liveness-monitor/liveness.py check --expect dip-screener,crypto-dip-scanner,signal-convergence,narrative-velocity --max-age-hours 26.

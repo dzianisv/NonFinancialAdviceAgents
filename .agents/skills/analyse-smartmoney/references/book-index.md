@@ -119,7 +119,7 @@ Neither Pabrai nor Tian focus primarily on 13F cloning; these books address valu
 | `analyse-smartmoney-polymarket` | Market-implied spoke — prediction-market event odds |
 | `multi-lens-quorum` | Quorum synthesis across multiple analyst lenses; use when cross-skill consensus is needed |
 | `superforecasting` | Calibrated probability estimation; applies to prediction-market haircut procedure |
-| `signal-convergence-alert` | Alert when multiple signal classes converge on the same direction |
+| `alert-smart-money-trades` | Alert when multiple signal classes converge on the same direction |
 
 ---
 

@@ -70,7 +70,7 @@ QUESTION TYPE
 |-------|---------|-------------|
 | dip-screener | daily | silent-unless-signal |
 | regime-detection | daily | silent-unless-transition |
-| signal-convergence-alert | daily | silent-unless-≥2-pool-hits |
+| alert-smart-money-trades | daily | silent-unless-≥2-pool-hits |
 | feed-fomc | daily | silent-unless-fed-event |
 | trend-stock-research (mention_velocity.py) | daily | feeds convergence pool |
 | analyse-smartmoney-13f | weekly | silent-unless-new-filing |

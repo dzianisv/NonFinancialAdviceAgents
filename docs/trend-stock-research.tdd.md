@@ -198,7 +198,7 @@ Backtest edge (OOS 2021-2026): Sharpe 0.71, max DD -22%, win rate 61%
 
 This workflow is the **SLOW tier's primary research engine** — it is run weekly (Monday) as part of `hedge-fund-committee.workflow.js`.
 
-The **FAST tier** feeds it: `dip-screener`, `crypto-dip-scanner`, and `signal-convergence-alert` can surface names that then get routed into `stocks-trend-screener` for journalism verification before entering the quorum.
+The **FAST tier** feeds it: `dip-screener`, `crypto-dip-scanner`, and `alert-smart-money-trades` can surface names that then get routed into `stocks-trend-screener` for journalism verification before entering the quorum.
 
 ```
 FAST tier alert (dip-screener / convergence)

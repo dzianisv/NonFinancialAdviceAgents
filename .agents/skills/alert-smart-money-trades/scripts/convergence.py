@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 convergence.py — Cross-reference the day's signal pools; surface tickers hit by >= N
-independent sources. The point: a ticker that shows up in BOTH a dip screen AND journalism
-AND a 13F buy is a high-conviction, time-sensitive convergence — DM it immediately.
+source pools. The point: a ticker that shows up in BOTH a dip screen AND journalism
+AND a 13F buy is an elevated, time-sensitive convergence — DM it immediately.
+Sources may be correlated.
 
 Reads (any subset that exists):
   .cache/dip-scanner/dip_candidates.jsonl   {"ticker": "...", ...}   source=dip (≤5d)
@@ -28,8 +29,8 @@ _POOLS_DIR = os.path.expanduser("~/.openclaw/workspace/investor/pools")
 
 # Repo-local fallback paths (for running outside openclaw, e.g. local dev).
 # Resolved relative to this script's directory → repo root.
-_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-_REPO_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, "..", "..", ".."))
+_SCRIPT_DIR = os.path.dirname(os.path.realpath(__file__))
+_REPO_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, "..", "..", "..", ".."))
 
 
 def _resolve_path(env_var: str, openclaw_default: str, repo_fallback: str) -> str:

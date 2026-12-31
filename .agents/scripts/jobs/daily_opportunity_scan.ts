@@ -640,7 +640,7 @@ async function main(): Promise<number> {
   }
 
   const convergenceStep = await runJsonStep<ConvergenceOutput>("convergence", 120_000, () =>
-    $`${PYTHON} .agents/skills/signal-convergence-alert/convergence.py --min-sources ${String(options.minSources)} --json`
+    $`${PYTHON} .agents/skills/alert-smart-money-trades/scripts/convergence.py --min-sources ${String(options.minSources)} --json`
       .quiet()
       .nothrow(),
   );

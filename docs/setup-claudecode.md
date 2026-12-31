@@ -17,7 +17,7 @@ phone you'd bolt on an external sender. The native loop keeps a live agent that 
 
 ```bash
 npx -y skills add dzianisv/backtest --agent claude-code
-ls ~/.claude/skills/   # dip-screener, crypto-dip-scanner, signal-convergence-alert, regime-detection, ...
+ls ~/.claude/skills/   # dip-screener, crypto-dip-scanner, alert-smart-money-trades, regime-detection, ...
 ```
 
 ## 2. Durable cadence — Routines (recommended) or Desktop tasks

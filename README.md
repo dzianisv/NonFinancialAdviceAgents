@@ -58,7 +58,7 @@ Two tiers run on any backend. FAST catches same-day setups; SLOW produces a week
   feed-fomc                           |
   trend-stock-research           2. PANEL  (multi-lens-quorum)
           |                         4+ analyst lenses
-  signal-convergence-alert               |
+  alert-smart-money-trades               |
   (>=2 sources match)            3. DECIDE
           |                         risk veto -> buy brief
           +-------------+---------------+
@@ -629,7 +629,7 @@ That's the whole setup. **You don't run a workflow or type a slash command** —
 "Run the weekly committee."                    → hedge-fund-manager
 "What's the market regime right now?"          → regime-detection
 "What would Lyn Alden think of this?"          → investor-lyn-alden
-"Is there a multi-source convergence signal?"  → signal-convergence-alert
+"Is there a multi-source convergence signal?"  → alert-smart-money-trades
 ```
 
 Each skill's description is written as a routing trigger, so the right desk answers the right question with no ceremony.
@@ -730,7 +730,7 @@ Full spec: [`docs/crypto-advisor-panel.prd.md`](docs/crypto-advisor-panel.prd.md
 | `risk-desk` | Portfolio risk rules and written-trigger discipline check |
 | `analyse-smartmoney-polymarket` | Polymarket / Kalshi odds for macro/market events |
 | `regime-detection` | Market regime classifier (risk-on / risk-off / transition) |
-| `signal-convergence-alert` | Multi-source convergence signal detector |
+| `alert-smart-money-trades` | Multi-source convergence signal detector |
 
 ### Crypto data
 

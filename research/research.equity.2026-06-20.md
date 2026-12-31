@@ -184,7 +184,7 @@ Defense/drone battery safety + nascent BBU aspirations do not constitute the opt
 - Sizing: Zero allocation. No position warranted at any price until: (1) operating business reaches cash-flow breakeven without ATM, (2) BTC treasury strategy is unwound or explicitly ring-fenced, (3) gross margin sustains >40% for 4+ consecutive quarters, (4) $100M BBU JDA converts to signed commercial revenue. If speculating: max 0.25% of risk capital, size for total loss, treat as a lottery ticket not an investment. * Flips if: Bull case that changes verdict: BBU JDA converts to a signed Tier-1 hyperscaler supply agreement with disclosed $20M+ year-1 revenue; gross margin sustains >45% for two consecutive quarters post-ramp; ATM fully terminated (not merely paused); BTC treasury unwound and cash returned to operating business; operating cash flow turns positive. None of these are currently in evidence.
 
 ## Behavioral guardrail (non-voting)
-Now I have the guardrail rules. Applying signal-convergence-alert as NON-VOTING guardrail across all 6 assets.
+Now I have the guardrail rules. Applying alert-smart-money-trades as NON-VOTING guardrail across all 6 assets.
 
 ---
 

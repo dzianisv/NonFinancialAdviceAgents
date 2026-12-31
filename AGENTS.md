@@ -235,7 +235,7 @@ structure, prompt) in stocks-advisor / crypto-advisor / stocks-daily / research 
 | Skill | Role |
 |---|---|
 | `dip-scanner` | equity (S&P100 ≥20/25/30% below 52w high, RISK_ON gate) + crypto (F&G <25 gate). `dip_scanner.py --universe all` |
-| `signal-convergence-alert` | crosses pools/ledgers; DMs on ≥2 sources per ticker; ≥3 → `multi-lens-quorum`. `convergence.py` |
+| `alert-smart-money-trades` | crosses pools/ledgers; DMs on ≥2 sources per ticker; ≥3 → `multi-lens-quorum`. `convergence.py` |
 | `stocks-trend-screener` | mention-velocity vs ticker's own baseline → convergence pool. `mention_velocity.py` |
 
 ### Slow advisor (weekly workflow)

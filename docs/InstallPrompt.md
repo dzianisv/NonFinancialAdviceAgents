@@ -78,7 +78,7 @@ Daily 08:00 UTC (Mon–Fri) — run silently, DM ONLY if an alert fires:
 • crypto-dip-scanner → if Fear&Greed <25 AND BTC >20% off high → DM alert
 • trend-stock-research → collect FT/WSJ tickers, add to pool silently
 • analyse-smartmoney-13f + analyse-smartmoney-ptr → new buys, add to pool silently
-• signal-convergence-alert → same ticker in 2+ pools → DM immediately
+• alert-smart-money-trades → same ticker in 2+ pools → DM immediately
 
 Weekly Monday 09:30 UTC — full brief, always DM:
 • Pool → top 5 tickers by signal count

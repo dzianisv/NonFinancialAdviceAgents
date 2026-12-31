@@ -96,7 +96,7 @@ USER QUESTION
      │        → crypto-defi-portfolio-manager (DeFi-native: yield + risk + protocol audit)
      │
      └── "find trending stocks / any convergence?"
-              → stocks-trend-screener → signal-convergence-alert
+              → stocks-trend-screener → alert-smart-money-trades
 ```
 
 ---
@@ -309,7 +309,7 @@ hedge-fund-committee.workflow.js
 │      └── dip-screener + crypto-dip-scanner
 │
 ├── 2. AGGREGATE by conviction
-│      └── signal-convergence-alert (≥2 sources → elevated)
+│      └── alert-smart-money-trades (≥2 sources → elevated)
 │
 ├── 3. PANEL (multi-lens-quorum)
 │      └── 4+ analyst lenses, independent vote
@@ -349,7 +349,7 @@ dip-screener   crypto-dip-     analyse-smartmoney-13f          trend-stock-
             │                                          │
             └──────────────┬───────────────────────────┘
                            │
-                signal-convergence-alert
+                alert-smart-money-trades
                 (same ticker in ≥2 pools → elevated conviction)
                            │
                      ┌─────┴─────┐
@@ -588,7 +588,7 @@ robinhood-connector ───── Robinhood agentic MCP (notification → live
 | [analyse-smartmoney-form4](analyse-smartmoney-form4/SKILL.md) | Pull insider Form 4 buy disclosures; dedupe ledger | weekly |
 | [stocks-trend-screener](stocks-trend-screener/SKILL.md) | Read financial journalism; surface emerging tickers | weekly |
 | [hedge-fund-13f-analysis](hedge-fund-13f-analysis/SKILL.md) | Deep-read a single 13F filing (EDGAR) | on-demand |
-| [signal-convergence-alert](signal-convergence-alert/SKILL.md) | Cross-reference ≥2 source pools → elevated conviction | daily |
+| [alert-smart-money-trades](alert-smart-money-trades/SKILL.md#signal-convergence) | Cross-reference ≥2 source pools → elevated conviction | daily |
 
 ### Judgment (quorum + forecasting)
 
@@ -722,7 +722,7 @@ robinhood-connector ───── Robinhood agentic MCP (notification → live
 - `dip-tranches-strategy/check_drawdown.py` — drawdown-from-52w-high → which tranche fires.
 - `dip-screener/dip_screener.py` — S&P 100 dip scan with convergence pool output.
 - `crypto-dip-scanner/crypto_dip_scanner.py` — crypto dip scan + Fear & Greed.
-- `signal-convergence-alert/convergence.py` — cross-pool convergence detection.
+- `alert-smart-money-trades/scripts/convergence.py` — cross-pool convergence detection.
 - `risk-desk/scripts/portfolio_monitor.py` — discipline check on reviewed CSV book.
 
 ## Provenance

@@ -45,7 +45,7 @@ Ranked by impact.
 | 1 | dip-screener | Google -30% | scan S&P100 daily, >=20/25/30% below 52w high; HIGH tier >=-30% | BUILT |
 | 2 | crypto-dip-scanner | BTC $61k | BTC/ETH/SOL/BNB/AVAX % below 52w high + F&G + funding; primary = dip>=-30% AND F&G<25 | BUILT |
 | 3 | narrative-velocity | SanDisk buildup | rolling mention-rate vs own baseline; spike feeds convergence | BUILT (`mention_velocity.py` in trend-stock-research) |
-| 4 | signal-convergence-alert | SanDisk multi-signal | DM when 2+ sources same ticker (may be correlated) | BUILT |
+| 4 | alert-smart-money-trades | SanDisk multi-signal | DM when 2+ sources same ticker (may be correlated) | BUILT |
 | 5 | watchlist-monitor | — | standing price triggers on candidates | CUT → folded into `risk-desk` (written triggers and CSV discipline check) |
 | 6 | recommendation-journal | — | log every rec + 30/60/90d outcome | CUT → `forecast-ledger` already does this |
 | 7 | liveness-monitor | silent outage | dead-man's-switch: scans log heartbeats, health cron DMs if stale | BUILT |

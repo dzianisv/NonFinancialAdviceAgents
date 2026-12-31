@@ -265,7 +265,7 @@ For each T1/T2 candidate, check other signal feeds:
 - `.cache/analyse-smartmoney-13d/recommended.jsonl` — same ticker in 13D activist filings?
 - `.cache/analyse-smartmoney-ptr/recommended.jsonl` — same ticker in congressional disclosures?
 - Dip-screener pools — is this name also trading ≥20% below 52w high?
-- `signal-convergence-alert` — already flagged as multi-source convergence?
+- `alert-smart-money-trades` — already flagged as multi-source convergence?
 
 Flag convergence count: `n_sources` ≥ 2 = elevated, ≥ 3 = route to quorum immediately.
 

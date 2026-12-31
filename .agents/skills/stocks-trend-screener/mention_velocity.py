@@ -5,7 +5,7 @@ mention_velocity.py — deterministic narrative-velocity counter (the SanDisk in
 trend-stock-research's SYNTHESIZE does prose/theme acceleration; this is the hard, testable backstop:
 count how many RECENT-DATED headlines mention each watchlist ticker, compare to that ticker's OWN
 trailing baseline, and FLAG a spike (e.g. 0→3+/week). Spikes feed ~/.openclaw/workspace/investor/pools/narrative.jsonl so
-signal-convergence-alert can cross them with dips/13F/congress — catching a multi-week narrative
+alert-smart-money-trades can cross them with dips/13F/congress — catching a multi-week narrative
 build (SanDisk Sept-2025) BEFORE it's obvious.
 
 Data: fetched via `bun .agents/skills/read-news/scripts/read_news.ts --source googlenews` (a

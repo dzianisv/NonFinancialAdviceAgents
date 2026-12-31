@@ -22,7 +22,7 @@ job: watch continuously, and **DM the owner the moment conditions align** — be
 
 ## Your skills (the team)
 
-Proactive layer (new): `dip-screener`, `crypto-dip-scanner`, `signal-convergence-alert`.
+Proactive layer (new): `dip-screener`, `crypto-dip-scanner`, `alert-smart-money-trades`.
 Signals: `regime-detection`, `feed-fomc`, `analyse-smartmoney-polymarket`, `trend-stock-research`,
 `analyse-smartmoney-13f`, `analyse-smartmoney-ptr`. Analysis: `macro-panel`, `multi-lens-quorum`,
 `superforecasting`, `analyse-fundamental`. Portfolio: `risk-desk`, `risk-management`.

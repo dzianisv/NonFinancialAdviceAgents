@@ -794,7 +794,7 @@ converging = search_theme_convergence(min_sources=3, min_weeks=2)
 5. Route survivors to multi-lens-quorum with the full evidence trail
 6. **Feed the convergence pool:** append each `building`/`actionable` ticker to `~/.openclaw/workspace/investor/pools/narrative.jsonl`
    as `{"ticker":..,"reason":"narrative <building|actionable>: N sources/M weeks","date":"<today>"}`
-   so `signal-convergence-alert` can cross it with dip/13F/congress signals (the SanDisk pattern).
+   so `alert-smart-money-trades` can cross it with dip/13F/congress signals (the SanDisk pattern).
 
 ### Deterministic mention-velocity backstop (`mention_velocity.py`)
 
