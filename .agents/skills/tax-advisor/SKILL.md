@@ -289,7 +289,9 @@ figures there.
   therefore lowers **every** quarter's required installment, as long as the 90%
   current-year amount is the binding one. A December loss can clear earlier quarters that
   a January payment cannot. Sizing the loss is in
-  [tax-loss-harvesting](../tax-loss-harvesting/SKILL.md).
+  [tax-loss-harvesting](../tax-loss-harvesting/SKILL.md), and a harvest sized from this
+  run inherits this run's status: while the run is `UNVERIFIED` or `ESTIMATE`, the
+  harvest plan is provisional and no penalty target from it is stated as fact.
 - If income was back-loaded, mention **Form 2210 Schedule AI (annualized income
   installment method)**, which can lower earlier required installments. If income was
   front-loaded (for example a large gain early in the year), Schedule AI usually does not
