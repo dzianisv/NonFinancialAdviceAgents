@@ -136,7 +136,7 @@ Do not approve a number from memory.
       including IRAs. Set the earliest rebuy date to the sale date + 31 calendar days.
 - [ ] List every open sell order to cancel and every DRIP or recurring buy to turn off **before**
       selling. Confirm the deadline.
-- [ ] Run [tax-audit](../tax-audit/SKILL.md) for the tax figures.
+- [ ] Run the [tax-advisor](../tax-advisor/SKILL.md) Part 4 final pre-delivery gate for the tax figures.
 
 Fix any failure and repeat the affected checks before delivering.
 
@@ -242,14 +242,18 @@ Pull the data from the brokerages; don't ask the user for what the accounts show
 
 ## 7. Underpayment-penalty targets
 
-The penalty applies when payments fall short of the required annual payment: the lesser of 90% of this year's tax or 100% of last year's (110% if last year's AGI was over $150,000) ([IRC 6654(d)](https://www.law.cornell.edu/uscode/text/26/6654)). No penalty if the balance due after withholding is under $1,000 ([6654(e)](https://www.law.cornell.edu/uscode/text/26/6654)).
+The safe-harbor math (90% of current-year tax, 100%/110% of prior-year tax, the four
+installments, withholding timing, and the $1,000 rule) lives in one place:
+[tax-advisor Part 2](../tax-advisor/SKILL.md#part-2--quarterly-estimated-tax--safe-harbor).
 
-- Each of the four installments (due Apr 15, Jun 15, Sep 15, Jan 15) is 25% of the required annual payment ([6654(c)–(d)](https://www.law.cornell.edu/uscode/text/26/6654)).
-- Withholding is treated as paid evenly across the four installments unless the taxpayer shows when it was withheld ([6654(g)](https://www.law.cornell.edu/uscode/text/26/6654)). A late estimated payment counts only from the date paid, so a January payment fixes only the last installment.
-- A loss realized by Dec 31 lowers the whole year's tax, which lowers every installment. So compute two targets: the **annual** shortfall, and the shortfall **per quarter**. A December loss can clear earlier quarters that a January payment cannot.
-- Withholding counts toward the penalty even if paid late in the year, because of the even-payment rule.
+For a harvest, use that math to compute two targets: the **annual** shortfall, and the
+shortfall **per quarter**. A loss realized by the last trading day of the year lowers the
+whole year's tax, which can lower every installment, including earlier quarters that a
+January payment cannot fix.
 
-Before giving any underpayment-penalty target or saying there is no penalty, run [`tax-check` Mode B](../tax-check/SKILL.md#mode-b--quarterly-estimated-tax-safe-harbor-check) (complete income inventory, margin, and verified withholding), and rerun it after the harvest.
+Before giving any underpayment-penalty target or saying there is no penalty, run
+[tax-advisor](../tax-advisor/SKILL.md) Part 1 (complete income inventory) and Part 2
+(margin and verified withholding), and rerun them after the harvest.
 
 ## 8. State tax
 

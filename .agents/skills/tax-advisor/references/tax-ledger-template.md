@@ -29,6 +29,7 @@ One row per institution and income type; include closed and transferred accounts
 | <EMPLOYER_1> | wages | <from–to> | <$> | — | <paystub / W-2> | <verified / missing> |
 | <BROKER_1> | <dividends / money-market / sweep / interest / transfer bonus / realized gains> | <from–to> | <$> | <short / long / n/a> | <statement / 1099> | <verified / missing> |
 | <BANK_1> | <interest / T-bill interest / sign-up bonus> | <from–to> | <$> | — | <statement / 1099> | <verified / missing> |
+| <AGENCY_1> | <unemployment compensation / state-paid benefit / other government payment> | <from–to> | <$> | — | <1099-G / benefit statement / deposit> | <verified / missing> |
 | <EQUITY_PORTAL> | <vest / exercise / tender proceeds> | <from–to> | <$> | <short / long / n/a> | <portal record> | <verified / missing> |
 
 ## Taxable event log (record as events happen)
@@ -54,5 +55,5 @@ One row per institution and income type; include closed and transferred accounts
 
 When a check is superseded, record the new result and why it replaced the earlier one.
 
-## Open human checklist
+## Open human-only checklist
 - [ ] <issuer> — <form> — <URL/place> — <why>
