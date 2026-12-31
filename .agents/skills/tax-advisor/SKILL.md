@@ -53,6 +53,17 @@ inventory and the safe-harbor figures that skill needs.
   needed", "safe", "final", or "ready to sign" while any required input is missing. Say
   **not enough data to decide** (status `UNVERIFIED`), list every missing item in
   **bold**, and go get it first.
+- **Compute only from the Part 1 inventory — never from a prior estimate.** A summary
+  sheet, a notes page, or another model's earlier output is a lead, not a source. When
+  two builds disagree, the one built from primary records with the later source dates
+  governs. When a figure is superseded, strike or replace it in its own record in the
+  same session — a stale figure left standing will be quoted again (2026-12-30: a
+  shortfall verdict was computed from a Dec 29 estimate row while a fuller audit build
+  already existed).
+- **One set of figures across every surface.** When the same tax figures live on more
+  than one surface (ledger, sheet tab, audit tab, notes page), a check that changes
+  any of them updates or explicitly flags every other surface in the same session.
+  Surfaces left disagreeing are listed as a missing item.
 
 ## Dated record of every check
 Every check, manual or scheduled, complete or incomplete, gets its own dated record in
@@ -165,6 +176,17 @@ Form 1099-B. Unemployment and other government benefits also arrive as deposits.
   quarter's deadline or additional withholding, or document whether the
   **Form 2210 Schedule AI annualized income installment method** applies. Do not defer
   the check to year-end: a later payment does not erase an earlier quarter's underpayment.
+
+### Employer equity — trace the basis chain
+When reconciling a sale or tender of employer stock, trace the cost basis back to
+the original compensation event on the W-2 for the year it happened: Box 12 Code V
+(NSO exercise spread), RSU vesting inside Box 1 wages, or an ESPP Form 3922. The
+amount already taxed as wages is the basis credit — the later sale is taxed only on
+the gain above it. After a spinoff or split, pre-split events appear under the
+**predecessor** employer's name and EIN, never under the new company's; search the
+predecessor before concluding an event is undocumented, and carry the basis through
+the split (2026 tender of post-split shares: basis traced to a Code V line on the
+predecessor's 2025 W-2).
 
 ### Full income and account inventory
 
@@ -320,6 +342,16 @@ figures there.
    both safe-harbor tests, the inputs with sources, the link to the saved record, and
    https://www.irs.gov/payments/direct-pay. Do not round away a small difference. Note
    state estimated tax separately if the state requires it.
+
+### If a payment is due — mechanics
+- Use **one** Form 2210 method on the return. Ticking two methods (e.g. actual
+  withholding dates **and** the default even spread) lets the IRS discard the
+  favorable one and recompute its own way (2025 return: both boxes ticked, the IRS
+  spread the withholding evenly and billed more than the filed penalty).
+- Pay early enough for the payment to **settle** before the deadline, counting
+  weekends and federal holidays; a payment initiated on the deadline that settles
+  days later is late for that quarter (2025 Q4 payment settled after a holiday
+  weekend). Record the confirmation number in the ledger the same day.
 
 ## Part 3 — Return review and reconcile
 
