@@ -1,5 +1,5 @@
 """Real P/E by quarter — Nvidia, with the "fake" sales taken out.
-Built Nov 15, 2026 after Den asked for real P/E by quarter (the long
+Built Nov 15, 2026 after user asked for real P/E by quarter (the long
 borrowing dossier was too much reading).
 
 Four bars per quarter, price $162.85 (Nov 13 close):
@@ -30,7 +30,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/hatch/workspace/your_files/nvda-real-pe-quarterly.png"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "nvda-real-pe-quarterly.png"
 
 NAVY = "#14213D"; GREY = "#5A5A5A"
 

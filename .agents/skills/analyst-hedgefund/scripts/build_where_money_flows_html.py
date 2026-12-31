@@ -31,7 +31,7 @@ Output: self-contained HTML page (no external assets).
 """
 import sys
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/hatch/workspace/your_files/nvda-money-flows.html"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "nvda-money-flows.html"
 
 CSS = """
 * { box-sizing: border-box; }

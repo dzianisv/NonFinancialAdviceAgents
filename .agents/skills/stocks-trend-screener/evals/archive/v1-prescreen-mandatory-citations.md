@@ -152,7 +152,7 @@ Run the static scanner FIRST. Show its output before proceeding to Step 2. This 
 you read — without it you're guessing which sectors to research.
 
 ```bash
-/Users/engineer/.venv/bin/python3 .agents/skills/trend-stock-research/scripts/emerging_scan.py --top 25
+python3 .agents/skills/trend-stock-research/scripts/emerging_scan.py --top 25
 ```
 
 Also check sector ETFs vs SPY (XLK, SMH, XLE, XLV, ITA, XLF, XLU, ARKK, ICLN, TAN, HACK, ROBO)

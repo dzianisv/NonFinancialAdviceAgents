@@ -8,10 +8,10 @@ ADD/WAIT). Two things were structurally wrong with it and both bit the same
 ticker twice:
 
   1. UNREACHABLE STATES. Its rules were a first-match-wins tree whose branches
-     were gated on *windows* of drawdown and RSI. On 2026-07-24 NEM — a +119%
-     winner trading below BOTH its 50d and 200d MA — matched nothing:
-       rule 0.5 (exhaustion HOLD) needed RSI < 40 ....... NEM RSI = 47.9  ✗
-       rule 0.7 (early trend-break TRIM) needed dd > -25% NEM dd  = -29.6% ✗
+      were gated on *windows* of drawdown and RSI. Illustrative example: a stock — a +100%
+      winner trading below BOTH its 50d and 200d MA (invented data) — matches nothing:
+        rule 0.5 (exhaustion HOLD) needed RSI < 40 ....... example RSI = 50  ✗
+        rule 0.7 (early trend-break TRIM) needed dd > -25% example dd = -30% ✗
      The position fell through into rule 4 and the script confidently printed
      WAIT ("do nothing"). The whole quadrant {dd <= -25% AND RSI >= 40} had NO
      trend-break coverage. Widening a threshold would not have fixed the class
@@ -19,7 +19,7 @@ ticker twice:
 
   2. TECHNICALS ORIGINATING SELLS. Rule 3 emitted TRIM on "expensive + uptrend"
      — a pure price/multiple read. MRVL got a TRIM that no thesis seat had
-     asked for.
+      — a price/multiple read. Illustrative example: a stock gets a TRIM that no thesis seat had
 
 The fix is not a better tree. The fix is that this script STOPS DECIDING.
 
@@ -163,7 +163,7 @@ def position_relevance(weight_pct, gain_pct, position_context):
 
 
 # Findings that may NEVER be graded below REVIEW, no matter how small the
-# position. These are the two that caused the NEM and MRVL incidents plus the
+# position. These are the two that caused the trend-break and unsupported-TRIM incidents plus the
 # two risk/data checks whose suppression would blind the whole run. Relevance
 # grading exists to RANK, and it is not allowed to silence these.
 SEVERITY_FLOOR = {
@@ -242,7 +242,7 @@ def check_concentration(ctx):
 
 
 def check_trend_break_200d(ctx):
-    """THE NEM FIX. Fires on ANY close below the 200d MA, at ANY drawdown depth
+    """THE TREND-BREAK FIX. Fires on ANY close below the 200d MA, at ANY drawdown depth
     and ANY RSI. The old rule 0.7 gated this on -25% < dd <= -8%, which left the
     deep-drawdown-but-not-oversold quadrant with no coverage at all. There is no
     window here: below the 200d is below the 200d.

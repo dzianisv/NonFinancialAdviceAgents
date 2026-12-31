@@ -7,14 +7,14 @@ The agent will monitor markets, news, filings, and the Fed — and DM you weekly
 
 ```bash
 # openclaw  (--copy required — includes runnable scripts: watch.py, portfolio_monitor.py, etc.)
-npx --yes skills add dzianisv/backtest \
+npx --yes skills add <GITHUB_OWNER>/backtest \
   --agent openclaw --yes --copy --dangerously-accept-openclaw-risks
 
 # hermes-ai
-npx -y skills add dzianisv/backtest --agent hermes-agent
+npx -y skills add <GITHUB_OWNER>/backtest --agent hermes-agent
 
 # Claude Code / opencode
-npx -y skills add dzianisv/backtest --agent claude-code   # or opencode
+npx -y skills add <GITHUB_OWNER>/backtest --agent claude-code   # or opencode
 ```
 
 ## 2. Prepare your portfolio file

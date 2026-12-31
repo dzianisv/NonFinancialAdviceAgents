@@ -22,7 +22,7 @@ high-yield bond timing — `analyst-crypto` covers DeFi pool yields only,
 `feed-fomc` covers Fed events only, `tradfi-portfolio-manager` owns the
 stock book. This skill is the only credit-cycle judge.
 
-## Main rule — no statement without proof (Dec 12, 2026, Den)
+## Main rule — no statement without proof (Dec 12, 2026, the user)
 
 Every statement carries its source and date. Every verdict carries a backtest with historical data AND a reference to the book it comes from (Ilmanen, Marks, Altman, Thau — named in the test below). A verdict with no backtest is watch-only, never delivered as a decision.
 
@@ -212,7 +212,7 @@ Every run **reads the state file first** and **writes it back at the end**,
 even when silent. Without it the stabilization trigger, verdict-change
 detection and the EXIT rule cannot work.
 
-- **Path:** `~/workspace/goals/daily-portfolio-review-peter-lynch-style/hidden_files/credit-cycle-watch-state.md`
+- **Path:** `<PRIVATE_WORKSPACE>/goals/daily-portfolio-review-peter-lynch-style/hidden_files/credit-cycle-watch-state.md`
   (the job body may point at a different goal's `hidden_files/` — the skill
   reads whatever path the job gives; the path above is the default.)
 - **Schema:**

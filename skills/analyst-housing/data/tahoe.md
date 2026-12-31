@@ -13,7 +13,7 @@ Target yield for "makes sense" = live SGOV + ~1–1.4 pts illiquidity premium (�
 
 ## Sold comps — Tahoe Village condos
 
-Dataset and fit script: `~/workspace/research_notes/tahoe-village-price-regression/` (data.csv, model.py, report.md). Refit when new sold records appear; do not quote the fit past 30 days without checking for new sales.
+Dataset and fit script: `<PRIVATE_RESEARCH_DIR>/price-regression/` (data.csv, model.py, report.md). Refit when new sold records appear; do not quote the fit past 30 days without checking for new sales.
 
 | Figure | Value | As of |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Verify live before any verdict: GIS point query (see analyst-housing source regi
 
 | Neighborhood | Cap | Issued | Open | As of |
 | --- | --- | --- | --- | --- |
-| Tahoe Village (331/356/495 Tramway, Quaking Aspen) | 358 | 162 | 196 | Dec 18, 2026 |
+| Tahoe Village | 358 | 162 | 196 | Dec 18, 2026 |
 | Lake Village | 50 | 49 | 1 | Dec 16–18, 2026 |
 | Upper Kingsbury Multi-Family (incl. Summit Village) | — | full / waitlist | 0 | Dec 18, 2026 |
 | Tahoe Beach Club | 14 | 14 | 0 | Dec 1, 2026 |
@@ -59,22 +59,22 @@ Fees (county schedule; +15% from Nov 1, 2026 — always re-read the current sche
 - Fire life-safety inspection: $300; book at (775) 588-3591; appointments up to 60 days out.
 - New permits and renewals via OPAL portal only (since Mar 23, 2026). A permit does not transfer with a sale.
 
-## Assessor land values — verified examples (Douglas County Assessor, 2026 column)
+## Assessor land values — illustrative example data only (not actual parcels)
 
 Full parcel record: https://douglasnv-search.gsacorp.io/parcel/<APN without dashes>. Always open the parcel page for the specific unit — never reuse another unit's land value.
 
 | Property | Land | As of |
 | --- | --- | --- |
-| 331 Tramway Dr units (Snowdown, Tahoe Village) | $120,000/unit | Dec 18, 2026 |
-| 356 Quaking Aspen Ln #A | $135,000 | Dec 18, 2026 |
-| 317 Quaking Aspen Ln #6 (APN 131930540006) | $170,000 | Dec 10, 2026 |
-| 495 Tramway Dr #7 (APN 131930710007) | $240,000 | Dec 10, 2026 |
-| 754 Boulder Ct Ste 2 (APN 131930512007) | $120,000 | Dec 10, 2026 |
-| 754 Milky Way Ct #B (APN 131930612002) | $290,000 | Dec 10, 2026 |
-| 313 Tramway Dr #19 (APN 131930520020) | $120,000 | Dec 10, 2026 |
-| 748 Tina Ct | $220,000 | Dec 18, 2026 |
-| 111 Roxanne Ct | $245,000 | Dec 18, 2026 |
+| Example property A | $120,000/unit | Example date |
+| Example property B | $140,000 | Example date |
+| Example property C (APN EXAMPLE-C) | $170,000 | Example date |
+| Example property D (APN EXAMPLE-D) | $240,000 | Example date |
+| Example property E (APN EXAMPLE-E) | $120,000 | Example date |
+| Example property F (APN EXAMPLE-F) | $290,000 | Example date |
+| Example property G (APN EXAMPLE-G) | $120,000 | Example date |
+| Example property H | $220,000 | Example date |
+| Example property I | $250,000 | Example date |
 
 ## External cross-check — GrokBot winter STR screen (Dec 21, 2026)
 
-Independent screen of 9 winter STR markets (Granby CO, Sunriver OR, Killington VT, Sandpoint ID, Big Bear CA, Brian Head UT, Lake Harmony PA, Mammoth Lakes CA, Stateline NV): no market beats SGOV 3.99% as pure STR or under winter-split; recommendation rent + SGOV. Agrees with our Dec 21, 2026 candidate table's conclusion. Method differs — do NOT merge its numbers into our tables: its NOI stack deducts a 15.5% Airbnb host fee + 20% management in every scenario (ours: 3% host fee self-managed, management as a separate column); gross from AirROI medians (ours: Fairly segment medians); taxes mostly third-party effective-rate estimates. Open conflict: it reports 17 VHR slots open at 162 Juniper Dr's parcel (its own GIS query, Dec 21, 2026) vs our Dec 16, 2026 Kingsbury Village count of 1 of 36 left — re-query the parcel before quoting either. Report: https://app.notion.com/p/2026-12-21-Winter-STR-Market-Comparison-43dac25eb49f817babcae8999f6167c7
+Independent screen of 9 winter STR markets (Granby CO, Sunriver OR, Killington VT, Sandpoint ID, Big Bear CA, Brian Head UT, Lake Harmony PA, Mammoth Lakes CA, Stateline NV): no market beats SGOV 3.99% as pure STR or under winter-split; recommendation rent + SGOV. Agrees with our Dec 21, 2026 candidate table's conclusion. Method differs — do NOT merge its numbers into our tables: its NOI stack deducts a 15.5% Airbnb host fee + 20% management in every scenario (ours: 3% host fee self-managed, management as a separate column); gross from AirROI medians (ours: Fairly segment medians); taxes mostly third-party effective-rate estimates. Open conflict example: two sources can report different VHR slots for the same area (illustrative example: 10 slots open for one parcel vs 1 of 30 left for the surrounding area) — re-query the parcel before quoting either.

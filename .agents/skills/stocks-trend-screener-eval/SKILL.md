@@ -88,7 +88,7 @@ Wait for judge to complete. Extract scores.
 
 Get current git commit:
 ```bash
-COMMIT=$(cd /Users/engineer/workspace/backtest && git rev-parse --short HEAD)
+COMMIT=$(cd <HOME>/workspace/backtest && git rev-parse --short HEAD)
 ```
 
 Append one row to `.agents/skills/stocks-trend-screener/eval.csv`:
@@ -107,7 +107,7 @@ Where:
 import csv, subprocess, datetime, os
 
 commit = subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD'],
-                                  cwd='/Users/engineer/workspace/backtest').decode().strip()
+                                  cwd='<HOME>/workspace/backtest').decode().strip()
 
 row = {
     'commit_id': commit,

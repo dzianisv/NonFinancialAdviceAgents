@@ -36,9 +36,9 @@ metadata:
 ## CONFIG
 
 ```
-POSITIONS_CSV  = /Users/engineer/workspace/backtest/.cache/stocks-daily/positions.csv
-TELEGRAM_YAML  = /Users/engineer/workspace/backtest/.cache/stocks-daily/telegram.yaml   # channel target (read at runtime)
-NOTION_YAML    = /Users/engineer/workspace/backtest/.cache/analyst-stocks/notion.yaml    # Notion target (owned by analyst-stocks)
+POSITIONS_CSV  = <HOME>/workspace/backtest/.cache/stocks-daily/positions.csv
+TELEGRAM_YAML  = <HOME>/workspace/backtest/.cache/stocks-daily/telegram.yaml   # channel target (read at runtime)
+NOTION_YAML    = <HOME>/workspace/backtest/.cache/analyst-stocks/notion.yaml    # Notion target (owned by analyst-stocks)
 ```
 
 - `POSITIONS_CSV` — the user maintains this file; the skill NEVER invents or edits it.

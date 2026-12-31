@@ -118,7 +118,7 @@ print(json.dumps({
 }))
 ")
 
-INDICATORS_OUT=$(/Users/engineer/.venv/bin/python3 "$INDICATORS" <(echo "$INPUT_JSON"))
+INDICATORS_OUT=$(python3 "$INDICATORS" <(echo "$INPUT_JSON"))
 ```
 
 **200wMA sufficiency rule:**

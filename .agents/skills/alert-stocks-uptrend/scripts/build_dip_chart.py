@@ -5,7 +5,7 @@ Reads the run's JSON (argv 1):
   {"as_of": "Thu Nov 12, ~14:00 EST", "rows": [{"ticker": "COIN", "pct": -57.5}, ...],
    "footnote": "Prices ~14:00 EST Nov 12 (market open, closes 16:00 EST). NVDA -5.2% today, off the $148.80 low. AVGO +5.3% today."}
   pct = price vs 52-week high, in percent (negative = below the high).
-Writes the PNG preview (argv 2, default ~/workspace/your_files/dip-chart.png).
+Writes the PNG preview (argv 2, default ~/charts/dip-chart.png).
 Vertical bars, worst (most negative) at the left. Colors by dip level:
   red <= -25% | orange -25% to -20% | gold -20% to -15% | green above -15%.
 Dashed horizontal lines at -15% / -20% / -25% — the alert thresholds.
@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 in_path = sys.argv[1] if len(sys.argv) > 1 else '/tmp/dip_alert.json'
-out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser('~/workspace/your_files/dip-chart.png')
+out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser('~/charts/dip-chart.png')
 D = json.load(open(in_path))
 rows = sorted(D['rows'], key=lambda r: r['pct'])
 names = [r['ticker'] for r in rows]

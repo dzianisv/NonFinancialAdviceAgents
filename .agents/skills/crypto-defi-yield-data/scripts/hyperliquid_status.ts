@@ -7,7 +7,7 @@
  *   1) it can't tell you the HLP/vault equity or that the perp account is empty — only HL's API is
  *      authoritative for those USD figures;
  *   2) it (and the naive fix of "use the protocol's own spot mid") MISPRICES illiquid native dust — HL's
- *      own spot mid quotes MAX/USDC at $6.57, valuing a 1.3M-unit dust bag at $8.65M; the realizable
+ *      own spot mid can misquote an illiquid token (illustrative example: $5 × 1,000 units = $5,000); the realizable
  *      value is ~$0. A thin last-trade spot mid is NOT a realizable price.
  * So this helper pulls HL's authoritative numbers and prices spot balances ONLY off the canonical
  * oracle HL exposes — the PERP MARK price — never the spot mid. Any spot token with no perp oracle and

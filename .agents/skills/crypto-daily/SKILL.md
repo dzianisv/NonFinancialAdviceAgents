@@ -3,7 +3,7 @@ name: crypto-daily
 description: >
   Daily crypto publishing workflow. Finds today's completed crypto-advisor analysis,
   then publishes three outputs: (1) Notion page with full report, (2) Telegram post to the
-  @CryptoAiInvestor channel, (3) short tweet on X.com. If today's analysis is missing or stale
+  @example_user channel, (3) short tweet on X.com. If today's analysis is missing or stale
   (>12h), re-runs crypto-advisor first. Triggers on: "/crypto-daily", "post crypto
   daily", "publish today's crypto report", "send telegram crypto update", "tweet crypto signals".
 compatibility: opencode
@@ -241,12 +241,12 @@ DYOR. Educational only. Not financial advice. #Bitcoin #DeFi #Crypto
 **3b. Send via telegram-cli:**
 ```bash
 TELEGRAM_CLI=~/.agents/skills/telegram-cli/telegram-cli.py
-python3 "$TELEGRAM_CLI" send @CryptoAiInvestor "$RECAP"
+python3 "$TELEGRAM_CLI" send @example_user "$RECAP"
 ```
 
 **3c. Verify delivery:**
 ```bash
-python3 "$TELEGRAM_CLI" read @CryptoAiInvestor --limit 1
+python3 "$TELEGRAM_CLI" read @example_user --limit 1
 ```
 The sent message appears as the most recent message. Confirm the Notion URL is live before sending.
 
@@ -254,7 +254,7 @@ The sent message appears as the most recent message. Confirm the Notion URL is l
 | Error | Fix |
 |---|---|
 | `session not authenticated` | `python3 "$TELEGRAM_CLI" login` |
-| `ChatWriteForbiddenError` | Account must be admin of @CryptoAiInvestor |
+| `ChatWriteForbiddenError` | Account must be admin of @example_user |
 | Notion URL not accessible | Enable "Share to web" in Notion before sending |
 
 ---
@@ -351,7 +351,7 @@ Print a summary of all three publishing actions:
 📓 Notion:   ✅ https://www.notion.so/Crypto-Daily-{date}-{id}
              (or ❌ <error message>)
 
-💬 Telegram: ✅ Sent to @CryptoAiInvestor (msg_id={id})
+💬 Telegram: ✅ Sent to @example_user (msg_id={id})
              (or ❌ <error message>)
 
 🐦 X.com:    ✅ Posted (screenshot attached)
@@ -503,7 +503,7 @@ WARNING: LOW SCORE — consider re-running crypto-advisor with stricter guardrai
 
 For cron, add to `crontab`:
 ```
-0 9 * * * cd <repo root of dzianisv/NonFinancialAdviceAgents> && copilot "run /crypto-daily"
+0 9 * * * cd <repo root of <GITHUB_OWNER>/NonFinancialAdviceAgents> && copilot "run /crypto-daily"
 ```
 
 ---
@@ -515,7 +515,7 @@ For cron, add to `crontab`:
 | Notion: `401 Unauthorized` | Re-check `NOTION_TOKEN` in `~/.env.d/notion.env` |
 | Notion: `404 object not found` | `NOTION_PARENT_PAGE_ID` wrong — re-copy from Notion URL |
 | Telegram: `session not authenticated` | `python3 telegram-cli.py login` |
-| Telegram: `ChatWriteForbiddenError` | Add account as admin of @CryptoAiInvestor |
+| Telegram: `ChatWriteForbiddenError` | Add account as admin of @example_user |
 | X.com: wrong `@eN` ref | Re-run `$CHROME snapshot -i` and use the new ref |
 | X.com: not logged in | Log in manually in Chrome, then retry |
 | Analysis stale | Delete `research/crypto-portfolio-{today}.md` and re-invoke |

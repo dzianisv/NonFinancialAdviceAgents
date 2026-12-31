@@ -45,7 +45,7 @@ move, no reaction stat is recalled from memory or invented.** Specifically:
   point, then **confirm against IR** (the guardrail above).
   ```bash
   echo '{"symbol":"ORCL","period":"1y"}' > .cache/hedgefund-earnings/ORCL.json
-  /Users/engineer/.venv/bin/python3 .agents/skills/analyst-stocks/scripts/fundamentals.py \
+  python3 .agents/skills/analyst-stocks/scripts/fundamentals.py \
     .cache/hedgefund-earnings/ORCL.json --out-dir .cache/hedgefund-earnings/
   ```
 - **Polymarket adapter** → if the repo's `analyse-smartmoney-polymarket` skill is the cleanest way to check

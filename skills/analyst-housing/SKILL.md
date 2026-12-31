@@ -1,6 +1,6 @@
 # Analyst — Housing
 
-Entry point for all of Den's housing work: buying, renting, and the tax math behind a purchase. This skill routes, holds the canonical sources, and sets the evidence rules — the method lives in the three skills below.
+Entry point for all of the user's housing work: buying, renting, and the tax math behind a purchase. This skill routes, holds the canonical sources, and sets the evidence rules — the method lives in the three skills below.
 
 ## Which skill to use when
 
@@ -9,7 +9,7 @@ Entry point for all of Den's housing work: buying, renting, and the tax math beh
 | A property for sale: is the price good, what is it worth, what to offer, seller/agent outreach, a Notion report on a finalist | `housing-deal-evaluation` |
 | Cost segregation, bonus depreciation, Year-1 deduction size, §280A personal-use trap, material participation, whether the tax saving is usable this year | `housing-cost-segregation` |
 | Rentals, house sits, monthly stays — finding, comparing, or reporting places to live (not buy) | `housing-rental-table` |
-| Vacant land in Marin / Bay Area for a container house — search, buildability kill gates, land comps, total project cost | `analyst-land` |
+| Vacant land for a custom build (for example, Marin / Bay Area) — search, buildability kill gates, land comps, total project cost | `analyst-land` |
 | A purchase where the tax saving is part of the verdict | `housing-deal-evaluation` first for price/yield, then `housing-cost-segregation` for the deduction — never quote a tax saving the cost-seg skill has not produced |
 | A watch/daily search job | The job's own memory file + the skill for its kind (deal-evaluation for purchases, rental-table for rentals) |
 
@@ -27,14 +27,14 @@ Method lives in the skills; **numbers live in `analyst-housing/data/<market>.md`
 | Liens, deeds, title issues | Douglas County Recorder online index (search by parcel / owner name); Assessor tax status on the parcel page | Deeds, liens, judgments, lis pendens; taxes current or delinquent. Preliminary title report at contract closes the check |
 | Room tax, business license | Douglas County VHR / room-tax pages (room tax is administered by HdL — the owner files monthly; Airbnb does not collect it in Douglas County); Nevada Secretary of State for a state business license | Registration requirements as they stand today |
 | Risk-free yield (SGOV) | iShares SGOV fund page (cross-check: https://yieldfinder.app/funds/sgov/) | 30-day SEC yield and distribution yield, dated the day of the evaluation |
-| Listings + sold comps | MLS portals first (realestatetahoe.com, nevadarealestategroup.com), then Zillow / Redfin | MLS is the fresher record — Zillow lagged a live price by $23,500 on Dec 18, 2026; sold rows from price history / MLS closed records only |
-| Sold-comp model | Dataset + fit script: ~/workspace/research_notes/tahoe-village-price-regression/ (data.csv, model.py, report.md) | Refit when new sales land; coefficients and medians live in the data file, not in skill text |
+| Listings + sold comps | MLS portals first (realestatetahoe.com, nevadarealestategroup.com), then Zillow / Redfin | MLS is the fresher record — a common discrepancy is Zillow lagging a live price (illustrative example: lagging by $20,000); sold rows from price history / MLS closed records only |
+| Sold-comp model | Dataset + fit script: <PRIVATE_RESEARCH_DIR>/price-regression/ (data.csv, model.py, report.md) | Refit when new sales land; coefficients and medians live in the data file, not in skill text |
 
 Freshness limits: SGOV yield — same day. VHR counts, fee schedule, sold comps, segment medians — 30 days. A figure past its limit is re-fetched before it is quoted, and the data file is updated with the new as-of date.
 
-## Evidence rule — links or it did not happen (Den, Dec 20, 2026)
+## Evidence rule — links or it did not happen
 
-Anti-hallucination rule, no exceptions: **every factual statement in a reply to Den carries a link to its source.** A price, an HOA figure, a tax amount, a rent, a revenue median, a permit count, a fee schedule — if it is stated, the page it came from is linked in the same message, as a full visible URL or a linked address/title. A number with no link is treated as invented and does not ship.
+Anti-hallucination rule, no exceptions: **every factual statement in a reply to the user carries a link to its source.** A price, an HOA figure, a tax amount, a rent, a revenue median, a permit count, a fee schedule — if it is stated, the page it came from is linked in the same message, as a full visible URL or a linked address/title. A number with no link is treated as invented and does not ship.
 
 - Links are copied verbatim from a tool result — never constructed, never guessed (no invented zpids, slugs, or IDs). No verbatim URL → say the figure is unverified instead of linking a search page as if it were the source.
 - Market data names its source, segment, and period next to the number (e.g. "Fairly, studio/1bd median, 12 months to Oct 2026").
@@ -51,4 +51,4 @@ Anti-hallucination rule, no exceptions: **every factual statement in a reply to 
 7. **Links check:** every link in the output was returned by a tool this episode; click-risky IDs (zpid, MLS slug) re-verified against the listing they claim to point to.
 8. **Completeness:** no found option silently dropped — every candidate is in the table with its catch, or named as out with the reason.
 9. **Completeness of the evaluation:** carrying cost computed (HOA + tax + insurance + maintenance + owner utilities), licenses/permits checked, liens/tax status checked, ROI shown against SGOV and in both columns (cash / mortgage with terms stated) — a report missing any of these is not finished (`housing-deal-evaluation` §6–§7).
-10. **Offers:** any offer at or below the makes-sense price follows `housing-deal-evaluation`'s delegation; counters above walk-away, acceptances, contracts, and payments go to Den, and every sent offer is recorded in the watch memory the same day.
+10. **Offers:** any offer at or below the makes-sense price follows `housing-deal-evaluation`'s delegation; counters above walk-away, acceptances, contracts, and payments go to the user, and every sent offer is recorded in the watch memory the same day.

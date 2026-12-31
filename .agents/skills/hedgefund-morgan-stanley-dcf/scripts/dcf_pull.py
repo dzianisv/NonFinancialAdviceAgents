@@ -69,12 +69,12 @@ def _first_present(df, keys):
     return None
 
 
-def _ratio_series(num, den, dp=1):
-    """Elementwise num/den*100; None where either side missing/zero."""
-    if num is None or den is None:
+def _ratio_series(num, user, dp=1):
+    """Elementwise num/user*100; None where either side missing/zero."""
+    if num is None or user is None:
         return None
     out = []
-    for a, b in zip(num, den):
+    for a, b in zip(num, user):
         if a is None or b in (None, 0):
             out.append(None)
         else:

@@ -29,7 +29,7 @@ recompute indicators by hand.
 Every indicator, price, support/resistance, and Fibonacci level MUST be a live pull from
 `analyse-technical`'s `scripts/ta.py`, the TradingView MCP, or a cited `web_fetch` — **no invented
 support/resistance levels; derive them from real OHLCV.** Anything unavailable → `INSUFFICIENT`, never
-estimated. Fundamentals fallback: `/Users/engineer/.venv/bin/python3
+estimated. Fundamentals fallback: `python3
 .agents/skills/analyst-stocks/scripts/fundamentals.py <ticker.json>` supplies price + MA50/MA200 only.
 
 ## TradingView is ORCHESTRATOR-ONLY

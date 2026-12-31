@@ -110,8 +110,8 @@ def main():
     ax.set_title("BTC/USDT — volume profile, последние 12 мес (красное = POC)")
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
-    fig.savefig("/home/hatch/workspace/your_files/btc-volume-profile.png", dpi=130)
-    print("\nГрафик: ~/workspace/your_files/btc-volume-profile.png")
+    fig.savefig("btc-volume-profile.png", dpi=130)
+    print("\nГрафик: btc-volume-profile.png")
 
 
 if __name__ == "__main__":

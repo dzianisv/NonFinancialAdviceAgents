@@ -61,7 +61,7 @@ Load first for any crypto / DeFi / on-chain question, then route:
 
 Only real skills. If a name is not installed in this runtime, say so and use the nearest installed specialist — never invent a skill.
 
-Homes: `.agents/skills/<name>/` in this repo (`dzianisv/NonFinancialAdviceAgents`) unless marked otherwise. A skill marked `external` lives outside this repo — load the installed copy by skill name.
+Homes: `.agents/skills/<name>/` in this repo (`<GITHUB_OWNER>/NonFinancialAdviceAgents`) unless marked otherwise. A skill marked `external` lives outside this repo — load the installed copy by skill name.
 
 ### Governing, proof, alerts
 

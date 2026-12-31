@@ -1,5 +1,5 @@
 """Earnings minus self-funded earnings — Nvidia, by quarter (USD B).
-Built Nov 15, 2026 after Den asked for EARNINGS (not the P/E) minus
+Built Nov 15, 2026 after user asked for EARNINGS (not the P/E) minus
 self-funded earnings, and questioned the per-quarter split.
 
 Stacked bars: GAAP net income = paper gains (net of tax) + self-funded
@@ -36,7 +36,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/hatch/workspace/your_files/nvda-real-earnings-quarterly.png"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "nvda-real-earnings-quarterly.png"
 
 NAVY = "#14213D"; GREY = "#5A5A5A"
 

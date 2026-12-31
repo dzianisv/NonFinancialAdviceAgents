@@ -28,7 +28,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/hatch/workspace/your_files/pe-fpe.png"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "pe-fpe.png"
 
 QUARTERS = ["Q3 25", "Q4 25", "Q1 26", "Q2 26", "Q3 26", "Today"]
 # None = not published / not meaningful (At Loss / n/m)

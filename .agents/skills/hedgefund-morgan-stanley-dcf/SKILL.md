@@ -40,7 +40,7 @@ cost-of-equity assumption explicitly and show it, or output INSUFFICIENT — nev
   cashflow, balance sheet). This is the ONE place the numbers come from.
 - **Current snapshot cross-check** (price, PE, analyst count) → `analyst-stocks`'s `fundamentals.py` if a
   second read is useful. Do not duplicate its logic.
-- Uses the repo venv: `/Users/engineer/.venv/bin/python3`.
+- Uses the repo venv: `python3`.
 
 ## Procedure
 
@@ -48,7 +48,7 @@ cost-of-equity assumption explicitly and show it, or output INSUFFICIENT — nev
    ```bash
    mkdir -p .cache/hedgefund-dcf
    echo '{"symbol":"ORCL"}' > .cache/hedgefund-dcf/ORCL.in.json
-   /Users/engineer/.venv/bin/python3 .agents/skills/hedgefund-morgan-stanley-dcf/scripts/dcf_pull.py \
+   python3 .agents/skills/hedgefund-morgan-stanley-dcf/scripts/dcf_pull.py \
      .cache/hedgefund-dcf/ORCL.in.json --out-dir .cache/hedgefund-dcf/
    # -> .cache/hedgefund-dcf/ORCL.dcf.json : revenue[], operating_margin[], free_cash_flow[], capex[],
    #    diluted_shares[], effective_tax_rate[], beta, shares_outstanding, net_debt, rev_cagr_pct, notes[]

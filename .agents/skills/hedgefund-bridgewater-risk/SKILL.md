@@ -30,7 +30,7 @@ defers to **`tradfi-portfolio-manager`**. Do NOT reimplement concentration/trend
 ## No-fabrication guardrail (non-negotiable)
 
 Every number reported must come from one of: the `risk-desk` engine output, `fundamentals.py`
-(`/Users/engineer/.venv/bin/python3 .agents/skills/analyst-stocks/scripts/fundamentals.py <ticker.json>`),
+(`python3 .agents/skills/analyst-stocks/scripts/fundamentals.py <ticker.json>`),
 the TradingView MCP, or a cited `web_fetch` (URL + date + verbatim quote). **If a metric is unavailable,
 label it `INSUFFICIENT` — never estimate, interpolate, or recall a number from memory.** Correlation and
 recession-drawdown figures must be grounded in cited historical data or explicitly marked as an

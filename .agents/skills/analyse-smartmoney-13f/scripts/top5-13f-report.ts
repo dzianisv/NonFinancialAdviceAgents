@@ -104,7 +104,7 @@ import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 // real endpoint. This default swaps in a UA that keeps the tool name + contact email
 // (satisfying SEC's fair-access User-Agent policy: "Sample Company Name
 // AdminContact@sample.com") but drops the offending substring.
-const DEFAULT_UA = "analyse-smartmoney-13f-top5-report/1.0 (research@agentlabs.cc)";
+const DEFAULT_UA = "analyse-smartmoney-13f-top5-report/1.0 (research@<SERVICE_DOMAIN_3>)";
 const DEFAULT_UNIVERSE_TAG = "top5-aum";
 const DEFAULT_TOP_N = 10;
 const SEC_DELAY_MS = 300; // polite delay between requests to SEC endpoints

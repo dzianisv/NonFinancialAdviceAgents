@@ -84,7 +84,7 @@ differs. Pin everything; force a fixed return shape; forbid cross-contamination.
 
 ```
 Read ONLY this lens and judge through ONLY it:
-  /Users/engineer/workspace/backtest/.agents/skills/<LENS>/SKILL.md
+  <HOME>/workspace/backtest/.agents/skills/<LENS>/SKILL.md
   (load the relevant references/ file before any load-bearing claim)
 
 SHARED FACTS (identical for every seat — do not add or assume others):

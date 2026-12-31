@@ -1,8 +1,13 @@
+---
+name: analyst-weinstein
+description: "Judge stock timing the way Stan Weinstein did — stage analysis (30-week MA, volume, Mansfield relative strength): dip vs falling knife, and when a downtrend becomes buyable."
+---
+
 # Stan Weinstein Stage Analysis
 
-> Governing skill: [`financial-advisor`](https://github.com/dzianisv/NonFinancialAdviceAgents/tree/main/.agents/skills/financial-advisor/SKILL.md) is the entry point for any investing advice. Its proof gate governs this skill's output — every suggestion carries a book citation (title + author) or a backtest we ran (suite + head + OOS + n), checked against `backtests/hypotheses.md`; FAIL rows are banned advice, UNTESTED is watch-only.
+> Governing skill: [`financial-advisor`](../financial-advisor/SKILL.md) is the entry point for any investing advice. Its proof gate governs this skill's output — every suggestion carries a book citation (title + author) or a backtest we ran (suite + head + OOS + n), checked against `backtests/hypotheses.md`; FAIL rows are banned advice, UNTESTED is watch-only.
 
-This repo copy IS the canonical skill (dzianisv/NonFinancialAdviceAgents, `.agents/skills/analyst-weinstein/`). It is self-contained: the framework and all stage criteria live in `references/weinstein-framework.md`, the computation in `scripts/stage_check.py`. The slim copy in the workspace custom-skills folder points here and must never contradict this one.
+This repo copy IS the canonical skill (<GITHUB_OWNER>/NonFinancialAdviceAgents, `.agents/skills/analyst-weinstein/`). It is self-contained: the framework and all stage criteria live in `references/weinstein-framework.md`, the computation in `scripts/stage_check.py`. The slim copy in the workspace custom-skills folder points here and must never contradict this one.
 
 ## When to use it
 
@@ -22,7 +27,7 @@ This layer judges **TIMING only — it never overrides a fundamentals verdict, i
 - Fundamentals decide **WHAT** deserves capital. Weinstein decides **WHEN** capital moves.
 - A stage-2 breakout does not make a bad business buyable — Weinstein has no view on the business. Weinstein's sell is his own, stated as the book states it: the first stage-3 weekly close below the 30-week MA is the sell; stage 4 means be out, never average down. The call is a timing call, not a value call; whether the portfolio acts on it against a fundamentals verdict is the portfolio's standing arrangement, not a Weinstein rule.
 - When the layers conflict (fundamentals say buy, chart says stage 4), the honest output is both verdicts side by side with the tension named — not a blend, and not one layer silently winning. The portfolio's standing compromise (small limit tranches into weakness) is a portfolio rule, not a Weinstein rule, and must be labeled as such when it is used.
-- Wired into the weekly report (stocks-report skill, 2026-11-23): every row carries its stage call, stated as the book states it — the first stage-3 close below the 30-week MA is Weinstein's sell, stage 4 means be out, never average down. The report's combination (a stage-4 call caps the row at no-add and flags the exit as a timing call, a stage-3 call blocks adds) is Den's standing arrangement for merging the two layers, not a Weinstein rule.
+- Wired into the weekly report (stocks-report skill, 2026-11-23): every row carries its stage call, stated as the book states it — the first stage-3 close below the 30-week MA is Weinstein's sell, stage 4 means be out, never average down. The report's combination (a stage-4 call caps the row at no-add and flags the exit as a timing call, a stage-3 call blocks adds) is the user's standing arrangement for merging the two layers, not a Weinstein rule.
 
 ## Workflow — forest, trees, leaves
 
@@ -34,14 +39,14 @@ This layer judges **TIMING only — it never overrides a fundamentals verdict, i
 ## Computation
 
 ```bash
-/home/hatch/workspace/.stocks-venv/bin/python .agents/skills/analyst-weinstein/scripts/stage_check.py NVDA GOOG
+python3 .agents/skills/analyst-weinstein/scripts/stage_check.py NVDA GOOG
 ```
 
 Prints, per ticker plus the index (SPY) first: last weekly close, 30-week MA, price vs MA %, MA slope over 10 weeks, up/down-week volume averages (12w), RS vs the index (26-week change + position vs its 52-week average), overhead resistance (distance from the 52-week high), and the mechanical stage call per the framework's operational definitions. Definitions are fixed in the framework file so every run — script or hand call — is identical.
 
-On-chain cost-basis chart (BTC): `scripts/btc_cost_basis_chart.py` draws daily closes with the realized / STH / LTH levels and the 30-week MA, all labeled in Russian, and prints the numbers in text. What each level means, where to refresh them, and how to run it live in the script's docstring (Russian). Levels default to Glassnode Dec 1, 2026 — refresh them before running: `python3 scripts/btc_cost_basis_chart.py --fetch-levels` runs the defined discovery chain (BGeometrics API first, CoinMetrics derivation for realized price, manual flags `--realized` / `--sth` / `--lth` / `--levels-date` last). Run with the stocks venv python: `/home/hatch/workspace/.stocks-venv/bin/python scripts/btc_cost_basis_chart.py --out btc_cost_basis.png`.
+On-chain cost-basis chart (BTC): `scripts/btc_cost_basis_chart.py` draws daily closes with the realized / STH / LTH levels and the 30-week MA, all labeled in Russian, and prints the numbers in text. What each level means, where to refresh them, and how to run it live in the script's docstring (Russian). Levels default to Glassnode Dec 1, 2026 — refresh them before running: `python3 scripts/btc_cost_basis_chart.py --fetch-levels` runs the defined discovery chain (BGeometrics API first, CoinMetrics derivation for realized price, manual flags `--realized` / `--sth` / `--lth` / `--levels-date` last). Run with the stocks venv python: `python3 scripts/btc_cost_basis_chart.py --out btc_cost_basis.png`.
 
-Coinbase premium monitor (BTC): the crypto-alert-uptrend skill, `scripts/watch.py` in dzianisv/NonFinancialAdviceAgents (`.agents/skills/crypto-alert-uptrend/`) — it prints the current premium vs Binance, the consecutive-positive-hours streak from its state file, and `ALERT` on the third consecutive positive hour; it also checks the last completed hour's Binance taker-buy volume against its 24h mean and prints `ALERT: BUY VOLUME` on a spike with an up close. The script sends the Telegram alert itself when its state file has chat_id + notify_cmd. State defaults to `~/.cache/crypto-alert-uptrend/state.json` (`--state` overrides). Run with the stocks venv python.
+Coinbase premium monitor (BTC): the crypto-alert-uptrend skill, `scripts/watch.py` in <GITHUB_OWNER>/NonFinancialAdviceAgents (`.agents/skills/crypto-alert-uptrend/`) — it prints the current premium vs Binance, the consecutive-positive-hours streak from its state file, and `ALERT` on the third consecutive positive hour; it also checks the last completed hour's Binance taker-buy volume against its 24h mean and prints `ALERT: BUY VOLUME` on a spike with an up close. The script sends the Telegram alert itself when its state file has chat_id + notify_cmd. State defaults to `~/.cache/crypto-alert-uptrend/state.json` (`--state` overrides). Run with the stocks venv python.
 
 ## Diagnosing a drop or dip
 
@@ -74,6 +79,6 @@ When the user asks why something fell — or a stage call shows a sharp drop —
 
 ## Local run notes (merged Dec 16, 2026 reconciliation)
 
-- Wired into the daily report (stocks-report skill, 2026-11-23): every row carries its stage call, stated as the book states it — the first stage-3 close below the 30-week MA is Weinstein's sell, stage 4 means be out, never average down. The report's combination (a stage-4 call caps the row at no-add and flags the exit as a timing call, a stage-3 call blocks adds) is Den's standing arrangement for merging the two layers, not a Weinstein rule.
-~/workspace/.venv-stocks/bin/python scripts/stage_check.py NVDA GOOG
+- Wired into the daily report (stocks-report skill, 2026-11-23): every row carries its stage call, stated as the book states it — the first stage-3 close below the 30-week MA is Weinstein's sell, stage 4 means be out, never average down. The report's combination (a stage-4 call caps the row at no-add and flags the exit as a timing call, a stage-3 call blocks adds) is the user's standing arrangement for merging the two layers, not a Weinstein rule.
+python3 scripts/stage_check.py NVDA GOOG
 Prints, per ticker plus the index (SPY) first: last weekly close, 30-week MA, price vs MA %, MA slope over 10 weeks, up/down-week volume averages (12w), RS vs the index (26-week change + position vs its 52-week average), distance from the 52-week high, and the mechanical stage call per the framework's operational definitions. Definitions are fixed in the framework file so every run — script or hand call — is identical.

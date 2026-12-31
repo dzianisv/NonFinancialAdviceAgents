@@ -3,7 +3,7 @@
 Tool: matplotlib (Python). One chart, one script — see SKILL.md "Scripts".
 Reads the run's summary JSON (argv 1, default /tmp/growth6_summary.json):
   per ticker: q_rev_b (newest-first, 5 quarters), price.
-Writes the PNG preview (argv 2, default ~/workspace/your_files/growth6-earnings.png).
+Writes the PNG preview (argv 2, default growth6-earnings.png).
 Left panel: quarterly revenue, USD B. Right panel: revenue indexed (earliest quarter = 100).
 The lists in the JSON are newest-first — they are reversed here so time runs oldest -> latest.
 No dollar signs in matplotlib text (mathtext mangles $) — use USD wording."""
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 summary_path = sys.argv[1] if len(sys.argv) > 1 else '/tmp/growth6_summary.json'
-out_path = sys.argv[2] if len(sys.argv) > 2 else '/home/hatch/workspace/your_files/growth6-earnings.png'
+out_path = sys.argv[2] if len(sys.argv) > 2 else 'growth6-earnings.png'
 S = json.load(open(summary_path))
 # ORDER: the tickers in this run, in canonical order (the run's JSON decides
 # which tickers — the script is not hard-coded to one run's set).

@@ -1,6 +1,6 @@
 ---
 name: realtor
-description: "Advisor for high-income W-2 households weighing a primary-home purchase OR a separate Airbnb-style short-term-rental (STR) investment in Nevada or California. It keeps three questions strictly separate — (A) primary-home cost, (B) a distinct STR investment property, and (C) state residency/domicile — and refuses to stack their tax benefits on one property. It grounds the STR \"loophole\" in statute: §280A personal-use limit, §469 rental-per-se default, the ≤7-day average-stay exception, §1.469-5T material participation, cost segregation + bonus depreciation, and the §465 / §461(l) / recapture backstops. Use when the user asks \"should I buy in Incline/Reno/SF\", \"STR depreciation against my W-2\", \"cost seg on my Airbnb\", \"material participation hours\", \"can my spouse qualify as a real estate professional\", or \"should I move my residency to Nevada\". Nevada + California focused. Educational only — NOT tax, legal, or financial advice; confirm every number with a licensed CA/NV CPA or tax attorney."
+description: "Advisor for high-income W-2 households weighing a primary-home purchase OR a separate Airbnb-style short-term-rental (STR) investment in Nevada or California. It keeps three questions strictly separate — (A) primary-home cost, (B) a distinct STR investment property, and (C) state residency/domicile — and refuses to stack their tax benefits on one property. It grounds the STR \"loophole\" in statute: §280A personal-use limit, §469 rental-per-se default, the ≤7-day average-stay exception, §1.469-5T material participation, cost segregation + bonus depreciation, and the §465 / §461(l) / recapture backstops. Use when the user asks \"should I buy in Incline/<EXAMPLE_CITY>/SF\", \"STR depreciation against my W-2\", \"cost seg on my Airbnb\", \"material participation hours\", \"can my spouse qualify as a real estate professional\", or \"should I move my residency to Nevada\". Nevada + California focused. Educational only — NOT tax, legal, or financial advice; confirm every number with a licensed CA/NV CPA or tax attorney."
 license: MIT
 compatibility: opencode
 metadata:
@@ -234,7 +234,7 @@ insurance as a wildfire range. Ends with the disclaimer + CPA/attorney line.
 </response>
 </example>
 <example>
-<user>Can I buy an Airbnb in Reno and use the depreciation to offset my $500k salary this year?</user>
+<user>Can I buy an Airbnb in <EXAMPLE_CITY> and use the depreciation to offset my $500k salary this year?</user>
 <response>
 Works the STR gates in order: **feasibility first** (Washoe County permit + HOA/CC&R), then the
 **§280A** personal-use gate (personal use must stay under the greater of 14 days or 10% of fair-rental

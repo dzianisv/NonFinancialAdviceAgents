@@ -44,7 +44,7 @@ does not talk to the Sheets API directly.
 
 ## The sheet
 
-- Spreadsheet ID `1aunLbpNGo85WqrMHiIsy6nFUija4Lnjot-rIhE-pGU8`, tab title
+- Spreadsheet ID `<PORTFOLIO_SPREADSHEET_ID>`, tab title
   `Watchlist` (matched case-insensitively; sheetId resolved dynamically via
   `spreadsheets.get`, not hardcoded).
 - Columns A:J are the ones this script reads/writes: Alert ID, Symbol, Desk,
@@ -152,7 +152,7 @@ the project `AGENTS.md`) at:
 
 ```bash
 TELEGRAM_BOT_TOKEN=... TELEGRAM_ALERTS_CHAT_ID=... TELEGRAM_ALERTS_THREAD_ID=... \
-  bun /Users/engineer/workspace/backtest/.agents/skills/watchlist-alerts/watchlist-alerts.ts
+  bun <HOME>/workspace/backtest/.agents/skills/watchlist-alerts/watchlist-alerts.ts
 ```
 
 Omit the env vars (or keep `--dry-run`) to test without side effects.

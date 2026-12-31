@@ -203,7 +203,7 @@ def main():
                     help="run date YYYY-MM-DD; the 6-month Form 4 window ends here")
     ap.add_argument("--levels", nargs="*", default=[])
     ap.add_argument("--filings",
-                    default="/home/hatch/workspace/goals/investor-daily-stocks-report-and-dip-alert/hidden_files/filings6.json")
+                    default=".cache/stocks-report/filings.json")
     ap.add_argument("--ptr-extra", default=None)
     ap.add_argument("--form4-extra", default=None)
     ap.add_argument("--q3-13f", default=None)

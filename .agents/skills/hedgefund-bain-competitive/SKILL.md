@@ -27,7 +27,7 @@ scrutiny), nothing more.
 UNAVAILABLE.** No invented percentages — not for share, not for margin, not for anything.
 
 - Per-ticker financials (market cap, revenue growth, gross/operating margin, FCF, ROE): run
-  `/Users/engineer/.venv/bin/python3 .agents/skills/analyst-stocks/scripts/fundamentals.py <ticker.json>`
+  `python3 .agents/skills/analyst-stocks/scripts/fundamentals.py <ticker.json>`
   once per constituent and read the fields directly.
 - **Market-share %, 3yr share trend, and absolute R&D spend**: fundamentals.py does **not** provide these.
   Get them only from a **cited `web_fetch`** (10-K/annual report, IDC/Gartner/Statista, company IR) with the

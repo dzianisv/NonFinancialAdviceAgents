@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collar payoff chart — analyst-hedgefund deep dive, hedge layer.
 Tool: matplotlib (Python). One chart, one script — see SKILL.md "Scripts".
-Writes the PNG preview (argv 1, default ~/workspace/your_files/nvda-collar-payoff.png).
+Writes the PNG preview (argv 1, default nvda-collar-payoff.png).
 Numbers below are the WORKED EXAMPLE from the skill (NVDA, Nov 2026, spot 158.50):
 Jan 15, 2027 collar, long 150 put / short 185 call, net cost 8.08 per share.
 Floor = 150 - 8.08 = 141.92 per share. Cap = 185 - 8.08 = 176.92 per share.
@@ -14,7 +14,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else '/home/hatch/workspace/your_files/nvda-collar-payoff.png'
+out_path = sys.argv[1] if len(sys.argv) > 1 else 'nvda-collar-payoff.png'
 SPOT = 158.50
 PUT, CALL, COST = 150.0, 185.0, 8.08
 FLOOR, CAP = PUT - COST, CALL - COST

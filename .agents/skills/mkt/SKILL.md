@@ -55,7 +55,7 @@ Job shape (stored in `.cache/mkt/agent-alerts.json` in the repo):
   "conditions": [{ "condition": "below", "value": 73 }],
   "match": "all",                   // only when >1 condition
   "reasoning": "WHY SET: Denied Kraken-rumor pop fading; $73 = EMA20 reclaim + pre-pop base. Buy-zone tranche 1.",
-  "channel": "telegram:@CryptoAiInvestor",  // telegram:<target> | ntfy:<topic> | email:<addr> | stdout
+  "channel": "telegram:@example_user",  // telegram:<target> | ntfy:<topic> | email:<addr> | stdout
   "created": "2026-06-25T23:50:00Z",
   "expiry": "2026-07-31",           // optional; job inactive after
   "cooldownSec": 0,                 // 0 = one-shot (fire once, then disable)
@@ -70,7 +70,7 @@ cd .agents/skills/mkt/scripts
 bun mkt-alert.ts add --desk crypto --symbol AAVE-USD \
   --condition below --value 73 \
   --reason "Denied Kraken-rumor pop fading; \$73 = EMA20 reclaim. Buy tranche 1." \
-  --channel telegram:@CryptoAiInvestor --expiry 2026-07-31 \
+  --channel telegram:@example_user --expiry 2026-07-31 \
   --link https://telegra.ph/AAVE-analysis-2026-06-26
 
 # Oversold indicator alert (stocks), repeatable every 6h:
@@ -83,7 +83,7 @@ bun mkt-alert.ts add --desk stocks --symbol NVDA \
 bun mkt-alert.ts add --desk crypto --symbol UNI-USD --match all \
   --condition above --value 2.90 --condition macd_cross --value 0 \
   --reason "Spark×Uniswap FX-Layer catalyst; confirm with \$2.90 reclaim + MACD cross up." \
-  --channel telegram:@CryptoAiInvestor
+  --channel telegram:@example_user
 
 bun mkt-alert.ts list                 # see active + inactive jobs
 bun mkt-alert.ts remove --id <id>     # cancel a job
@@ -134,7 +134,7 @@ Register with `mkt-alert.ts`, then schedule `bun check.ts` on an interval.
 Use the `manage_schedule` tool with a recurring prompt that runs the check:
 ```
 interval: "15m"
-prompt: "cd /Users/engineer/workspace/backtest/.agents/skills/mkt/scripts && bun check.ts"
+prompt: "cd <SKILLS_DIR>/mkt/scripts && bun check.ts"
 ```
 When a job fires it notifies via its channel; when all jobs are fired/expired, stop the schedule.
 </example>
@@ -142,7 +142,7 @@ When a job fires it notifies via its channel; when all jobs are fired/expired, s
 <example>
 <scenario>OS cron (Claude Code, OpenCode, Hermes-AI, or any host) — universal fallback</scenario>
 ```cron
-*/15 * * * * cd /Users/engineer/workspace/backtest/.agents/skills/mkt/scripts && /opt/homebrew/bin/bun check.ts >> ~/.config/mkt/check.log 2>&1
+*/15 * * * * cd <SKILLS_DIR>/mkt/scripts && /opt/homebrew/bin/bun check.ts >> ~/.config/mkt/check.log 2>&1
 ```
 This is the portable path for any runtime whose native scheduler you can't verify — do NOT
 invent a runtime's scheduler API; fall back to cron and let the user adapt it.
@@ -188,7 +188,7 @@ threshold-match. Schedule a recurring prompt; the agent calls `mkt mcp` (`get_qu
 ```
 # scheduled prompt (Copilot/Claude/OpenCode/OpenClaw):
 "Read AAVE-USD via mkt mcp get_quote + query_history. If price ≤ 73 OR RSI(14) < 35, DM me
-on Telegram @CryptoAiInvestor with the current read and whether tranche-1 buy is justified
+on Telegram @example_user with the current read and whether tranche-1 buy is justified
 given: <thesis>. Otherwise stay silent."
 ```
 

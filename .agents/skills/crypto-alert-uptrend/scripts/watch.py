@@ -214,13 +214,13 @@ FUNDING_CROSS_MAX_AGE_H = 48  # never alert on a stale cross
 # bars stay readable on a phone (the on-request chart defaults to 60d).
 FUNDING_CHART_DAYS = 30
 FUNDING_CHART_PATH = os.path.expanduser(
-    "~/workspace/your_files/btc-funding-chart-30d.png")
+    "~/charts/btc-funding-chart-30d.png")
 # Volume chart attached to buy-volume alerts (Dec 7, 2026). 72 completed
 # hours: three days of hourly bars stay readable on a phone and the
 # alert hour's 24h baseline window is visible.
 VOLUME_CHART_HOURS = 72
 VOLUME_CHART_PATH = os.path.expanduser(
-    "~/workspace/your_files/btc-volume-chart.png")
+    "~/charts/btc-volume-chart.png")
 DEFAULT_STATE = os.path.expanduser("~/.cache/alert-crypto-uptrend/state.json")
 ALERT_STREAK = 3
 VOLUME_MULTIPLE = 2.0
@@ -1115,9 +1115,9 @@ def main():
         print(status)
         if chart_path:
             rel = os.path.relpath(
-                chart_path, os.path.expanduser("~/workspace"))
+                chart_path, os.path.expanduser("~/charts"))
             print(f"CHART-ATTACH: ![BTC funding, {FUNDING_CHART_DAYS}d]"
-                  f"(sandbox://workspace/{rel})")
+                  f"(sandbox://charts/{rel})")
         return 0 if status.startswith("CHART SENT") else 1
 
     if args.test_volume_chart:
@@ -1129,9 +1129,9 @@ def main():
         print(status)
         if chart_path:
             rel = os.path.relpath(
-                chart_path, os.path.expanduser("~/workspace"))
+                chart_path, os.path.expanduser("~/charts"))
             print(f"CHART-ATTACH: ![BTC volume, {VOLUME_CHART_HOURS}h]"
-                  f"(sandbox://workspace/{rel})")
+                  f"(sandbox://charts/{rel})")
         return 0 if status.startswith("CHART SENT") else 1
 
     today_utc = datetime.datetime.now(datetime.timezone.utc).date()
@@ -1527,9 +1527,9 @@ def main():
         print(status)
         if chart_path:
             rel = os.path.relpath(
-                chart_path, os.path.expanduser("~/workspace"))
+                chart_path, os.path.expanduser("~/charts"))
             print(f"CHART-ATTACH: ![BTC volume, {VOLUME_CHART_HOURS}h]"
-                  f"(sandbox://workspace/{rel})")
+                  f"(sandbox://charts/{rel})")
     elif fired:
         print(f"VOLUME OK (still elevated, already alerted): {detail}.")
     else:
@@ -1585,9 +1585,9 @@ def main():
             # The hourly job includes this line in its chat report so
             # the image posts with the alert there too.
             rel = os.path.relpath(
-                chart_path, os.path.expanduser("~/workspace"))
+                chart_path, os.path.expanduser("~/charts"))
             print(f"CHART-ATTACH: ![BTC funding, {FUNDING_CHART_DAYS}d]"
-                  f"(sandbox://workspace/{rel})")
+                  f"(sandbox://charts/{rel})")
 
     if not alerted_this_run:
         print(table_text(streak))

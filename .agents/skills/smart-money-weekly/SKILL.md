@@ -13,9 +13,9 @@ You are the smart-money flow desk. You report **one thing**: what moved this wee
 
 This is a **flow digest**, not a valuation and not a daily report. No Lynch verdicts, no PEG calls, no Weinstein stages, no dip levels, no options flow. Five legs only: funds, politicians, insiders, ARK, flows. If a leg has no new movement, it says nothing.
 
-## Main rule — no statement without proof (Dec 12, 2026, Den)
+## Main rule — no statement without proof (Dec 12, 2026, the user)
 
-Every statement carries its source and date. This digest reports movements only — it issues no verdict, level, allocation, pick or plan. Any conclusion drawn from a movement carries the backtest and book reference behind it, or it is not stated. Tag movements in the daily report table as [TABLE] — never [HELD]: Den does not hold every table name (AMD, INTC are table names, not holdings). State unverified dates or amounts as unverified in the note, never silently.
+Every statement carries its source and date. This digest reports movements only — it issues no verdict, level, allocation, pick or plan. Any conclusion drawn from a movement carries the backtest and book reference behind it, or it is not stated. Tag movements in the daily report table as [TABLE] — never [HELD]: the user does not hold every table name (AMD, INTC are table names, not holdings). State unverified dates or amounts as unverified in the note, never silently.
 
 **Gap filled (repo rule: grep first):** no existing skill combines the five legs into one weekly notify-only digest. `analyse-smartmoney-13f`, `analyse-smartmoney-ptr` and `analyse-smartmoney-form4` are gather seats — they pull one form each. `smart-money-signals` is the canonical rules copy — sources, forms, lags, price rules — not a run. `stocks-report` is a daily full-table report. None of them diffs against a state file and reports only what is new. This skill is the consolidation layer on top of them.
 
@@ -58,7 +58,7 @@ Thresholds above are operational, not research — they exist to keep the digest
 
 ## State file — the memory between runs
 
-The state file is mandatory. Default path `~/workspace/goals/daily-portfolio-review-peter-lynch-style/hidden_files/smart-money-weekly-state.md` (a job may point elsewhere). Read it first, write it back every run even when silent. Never reset its history. Never report a movement already recorded in it.
+The state file is mandatory. Default path `<PRIVATE_WORKSPACE>/goals/daily-portfolio-review-peter-lynch-style/hidden_files/smart-money-weekly-state.md` (a job may point elsewhere). Read it first, write it back every run even when silent. Never reset its history. Never report a movement already recorded in it.
 
 Schema (all entries with as-of dates):
 
@@ -78,7 +78,7 @@ First run establishes the baseline without alerting on the seed: it records the 
 
 ## Chart — port the who-sold chart on every 13F quarter
 
-When a 13F quarter lands (new largest-movers list), or when asked, the run renders the who-sold chart and attaches it to the digest. The builder script lives at `~/workspace/goals/daily-portfolio-review-peter-lynch-style/hidden_files/build-nvda-chart-v3.py` — re-run it with fresh prices; do not hand-draw a new chart.
+When a 13F quarter lands (new largest-movers list), or when asked, the run renders the who-sold chart and attaches it to the digest. The builder script lives at `<PRIVATE_WORKSPACE>/goals/daily-portfolio-review-peter-lynch-style/hidden_files/build-nvda-chart-v3.py` — re-run it with fresh prices; do not hand-draw a new chart.
 
 Chart spec (the readability rules — a chart that fails any of these is not sent):
 
@@ -95,7 +95,7 @@ Notify only when at least one movement fires. Otherwise silent: update the state
 
 The note is short — one line per movement: who, what, direction, size, dates. Held movements first, marked `[HELD]`. Example shape: "Bridgewater cut NVDA ~30% to 2.69M sh (Q3 13F, quarter ended Sep 30, filed Nov 16)". No verdict, no recommendation, no price target. Suggestions only — never trade, never move money. Attach the chart when one was rendered.
 
-Delivery is the job's business, not this skill's: the job posts the note to its chat and to Telegram via the shared helper `~/workspace/bin/telegram-notify "<note>"`. If the helper prints "no chat id yet", note "telegram pending /start" in the state file, skip Telegram, do not fail the run. Never paste a bot token anywhere.
+Delivery is the job's business, not this skill's: the job posts the note to its chat and to Telegram via the shared helper `<PRIVATE_WORKSPACE>/bin/telegram-notify "<note>"`. If the helper prints "no chat id yet", note "telegram pending /start" in the state file, skip Telegram, do not fail the run. Never paste a bot token anywhere.
 
 ## Worked example — Dec 11, 2026 baseline (public filings only)
 

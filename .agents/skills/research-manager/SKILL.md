@@ -19,9 +19,9 @@ its **full skill directory name** (no aliases, no keys).
 
 ## Step 1 — Discover what's available (do NOT hardcode)
 
-List the skills catalog live and read what each does. Skills live in `/Users/engineer/workspace/backtest/.agents/skills/`.
+List the skills catalog live and read what each does. Skills live in `<HOME>/workspace/backtest/.agents/skills/`.
 ```bash
-cd /Users/engineer/workspace/backtest/.agents/skills
+cd <HOME>/workspace/backtest/.agents/skills
 for d in */; do n="${d%/}"; desc=$(grep -m1 '^description:' "$n/SKILL.md" 2>/dev/null | sed 's/^description: //'); echo "$n :: $desc"; done
 ```
 Read the list. Group by convention (this is the discovery rule, not a fixed roster):

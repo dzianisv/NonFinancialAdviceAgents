@@ -30,7 +30,7 @@ Entry point for stock questions. It routes; it does not duplicate the specialist
 
 ## Stock skills registry
 
-Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFinancialAdviceAgents) or marked **(portable)** = this repo's `skills/<name>/`. If a name is not installed in the runtime, say so and use the nearest installed specialist — never invent a skill.
+Only real skills. Homes: `.agents/skills/<name>/` in this repo (<GITHUB_OWNER>/NonFinancialAdviceAgents) or marked **(portable)** = this repo's `skills/<name>/`. If a name is not installed in the runtime, say so and use the nearest installed specialist — never invent a skill.
 
 ### Governing, proof
 

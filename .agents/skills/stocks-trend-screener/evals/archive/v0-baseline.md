@@ -145,7 +145,7 @@ about information you have not read — investigate first, then reason.
 <step_1_actions>
 Run the static scanner for awareness of what's already moving:
 ```bash
-/Users/engineer/.venv/bin/python3 .agents/skills/trend-stock-research/scripts/emerging_scan.py --top 25
+python3 .agents/skills/trend-stock-research/scripts/emerging_scan.py --top 25
 ```
 
 Also check sector ETFs vs SPY (XLK, SMH, XLE, XLV, ITA, XLF, XLU, ARKK, ICLN, TAN, HACK, ROBO)

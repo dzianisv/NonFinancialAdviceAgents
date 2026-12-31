@@ -11,7 +11,7 @@
  * still be a TRIM from here if it's oversized, trending down, or a winner
  * rolling over.
  *
- * Origin story: NEM was 8.3% of book, +112% unrealized gain, and had broken
+ * Illustrative example (invented data): a stock is 8% of book, +100% unrealized gain, and has broken
  * below its 200d MA for weeks. The old scorecard.py decide() scored it
  * WAIT under the picker's val/trend logic ("cheap, downtrending -- don't
  * catch the knife") -- a fine answer to "should I buy more?" and a useless
@@ -44,7 +44,7 @@ import { join } from "node:path";
 // Config
 // ---------------------------------------------------------------------------
 
-const SPREADSHEET_ID = "1aunLbpNGo85WqrMHiIsy6nFUija4Lnjot-rIhE-pGU8";
+const SPREADSHEET_ID = "<PORTFOLIO_SPREADSHEET_ID>";
 const SHEET_TAB = "Watchlist";
 
 const YAHOO_USER_AGENT =
@@ -69,7 +69,7 @@ const NON_EQUITY_RE = /^(cash|cash holdings|t-?bills?|money\s*market|sweep)$/i;
 // through drawdowns -- risk-desk still reports breaches on them (never
 // silently suppresses risk), it just tags the directive as a tripwire
 // instead of an instruction to trim.
-const HOLD_ONLY = new Set(["COIN", "TONX"]);
+const HOLD_ONLY = new Set((process.env.RISK_DESK_HOLD_ONLY ?? "").split(",").map(s => s.trim().toUpperCase()).filter(Boolean));
 
 // Static correlation sleeves for R5 (portfolio-level concentration by theme,
 // not just by single name).
@@ -449,7 +449,7 @@ function evaluatePosition(pos: PositionRow, q: Quote): EvaluatedPosition {
     });
   }
 
-  // R4 WINNER_ROLLOVER (the NEM rule)
+  // R4 WINNER_ROLLOVER (the winner-rollover rule)
   if (weightPct >= 5 && gainPct !== null && gainPct >= 50 && belowMa200) {
     fires.push({
       rule: "R4",
@@ -656,7 +656,7 @@ function appendWatchlistRow(rowIndex0: number, f: ArmRowFields): void {
     f.dataSource,
     f.invalidation,
     "[UNAVAILABLE]",
-    "telegram:@CryptoAiInvestor",
+    (process.env.RISK_DESK_ALERT_CHANNEL ?? "stdout"),
     nowIso,
     nowIso,
     "[UNAVAILABLE]",

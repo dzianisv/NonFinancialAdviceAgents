@@ -87,7 +87,7 @@ or env `SMART_MONEY_NOTIFY_CMD` and `SMART_MONEY_CHAT_ID`. With either missing t
 
 For each new trade (and each seeded trade filed in the last 14 days) the script appends one JSON line, with `ticker`, `date` (filing date), `note` and trade fields, to:
 
-- `~/.openclaw/workspace/investor/smart-money/trades.jsonl` — every trade, buys and sells (not read by convergence).
+- `~/.config/alert-smart-money-trades/market-data/smart-money/trades.jsonl` — every trade, buys and sells (not read by convergence).
 - Buys only, in the ledgers `scripts/convergence.py` reads (same env overrides): `congress/recommended.jsonl` (Trump, Pelosi), `13f/recommended.jsonl` (Berkshire 13F), `13d/recommended.jsonl` (Berkshire 13D/G), `form4/recommended.jsonl` (Berkshire Form 4). Sells stay out because convergence counts buys.
 
 ### Verification
@@ -105,11 +105,11 @@ Cross-reference the day's signal pools and fire an immediate alert when the same
 | Source | Pool file | Env override | Window | Written by |
 |---|---|---|---|---|
 | `dip` | `<repo>/.cache/dip-scanner/dip_candidates.jsonl` | `DIP_POOL` | ≤5d | dip-scanner (07:45 UTC, `--emit-pool`) |
-| `journalism` | `~/.openclaw/workspace/investor/pools/narrative.jsonl`, fallback `<repo>/pools/narrative.jsonl` | `NARRATIVE_POOL` | ≤5d | mention_velocity (08:10 UTC) |
-| `13f` | `~/.openclaw/workspace/investor/13f/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-13f/recommended.jsonl` | `THIRTEENF_LEDGER` | ≤14d | analyse-smartmoney-13f; disclosed-trade alerts above |
-| `congress` | `~/.openclaw/workspace/investor/congress/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-ptr/recommended.jsonl` | `CONGRESS_LEDGER` | ≤14d | analyse-smartmoney-ptr; disclosed-trade alerts above |
-| `13d` | `~/.openclaw/workspace/investor/13d/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-13d/recommended.jsonl` | `THIRTEEND_LEDGER` | ≤14d | analyse-smartmoney-13d; disclosed-trade alerts above |
-| `form4` | `~/.openclaw/workspace/investor/form4/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-form4/recommended.jsonl` | `FORM4_LEDGER` | ≤14d | analyse-smartmoney-form4; disclosed-trade alerts above |
+| `journalism` | `~/.config/alert-smart-money-trades/market-data/pools/narrative.jsonl`, fallback `<repo>/pools/narrative.jsonl` | `NARRATIVE_POOL` | ≤5d | mention_velocity (08:10 UTC) |
+| `13f` | `~/.config/alert-smart-money-trades/market-data/13f/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-13f/recommended.jsonl` | `THIRTEENF_LEDGER` | ≤14d | analyse-smartmoney-13f; disclosed-trade alerts above |
+| `congress` | `~/.config/alert-smart-money-trades/market-data/congress/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-ptr/recommended.jsonl` | `CONGRESS_LEDGER` | ≤14d | analyse-smartmoney-ptr; disclosed-trade alerts above |
+| `13d` | `~/.config/alert-smart-money-trades/market-data/13d/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-13d/recommended.jsonl` | `THIRTEEND_LEDGER` | ≤14d | analyse-smartmoney-13d; disclosed-trade alerts above |
+| `form4` | `~/.config/alert-smart-money-trades/market-data/form4/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-form4/recommended.jsonl` | `FORM4_LEDGER` | ≤14d | analyse-smartmoney-form4; disclosed-trade alerts above |
 
 Each pool resolves to the first existing path: env override, default, then repo fallback.
 

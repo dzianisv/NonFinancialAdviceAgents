@@ -1,6 +1,6 @@
 # Installing the Investment-PM Skill Stack
 
-How to install the full skill set from `dzianisv/backtest` onto any supported AI agent platform.
+How to install the full skill set from `<GITHUB_OWNER>/backtest` onto any supported AI agent platform.
 
 Skills: `analyse-smartmoney-13f`, `analyse-smartmoney-ptr`, `trend-stock-research`, `superforecasting`,
 `multi-lens-quorum`, `analyse-smartmoney-polymarket`, `forecast-ledger`, `hedge-fund-13f-analysis`,
@@ -17,24 +17,24 @@ The `skills` npm package supports Claude Code, opencode, hermes-agent, openclaw,
 
 ```bash
 # Claude Code
-npx -y skills add dzianisv/backtest --agent claude-code
+npx -y skills add <GITHUB_OWNER>/backtest --agent claude-code
 
 # opencode
-npx -y skills add dzianisv/backtest --agent opencode
+npx -y skills add <GITHUB_OWNER>/backtest --agent opencode
 
 # hermes-agent
-npx -y skills add dzianisv/backtest --agent hermes-agent
+npx -y skills add <GITHUB_OWNER>/backtest --agent hermes-agent
 
 # openclaw (--copy required to include watch.py / ledger.py scripts)
-npx --yes skills add dzianisv/backtest \
+npx --yes skills add <GITHUB_OWNER>/backtest \
   --agent openclaw --yes --copy --dangerously-accept-openclaw-risks
 ```
 
 **Individual skill install** (add `--skill <name>`):
 ```bash
-npx -y skills add dzianisv/backtest --skill analyse-smartmoney-13f --agent claude-code
-npx -y skills add dzianisv/backtest --skill analyse-smartmoney-ptr --agent opencode
-npx -y skills add dzianisv/backtest --skill trend-stock-research --agent hermes-agent
+npx -y skills add <GITHUB_OWNER>/backtest --skill analyse-smartmoney-13f --agent claude-code
+npx -y skills add <GITHUB_OWNER>/backtest --skill analyse-smartmoney-ptr --agent opencode
+npx -y skills add <GITHUB_OWNER>/backtest --skill trend-stock-research --agent hermes-agent
 ```
 
 ---
@@ -42,16 +42,16 @@ npx -y skills add dzianisv/backtest --skill trend-stock-research --agent hermes-
 ## hermes-agent (alternative: URL install)
 
 ```bash
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/analyse-smartmoney-13f/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/analyse-smartmoney-ptr/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/trend-stock-research/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/hedge-fund-manager/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/multi-lens-quorum/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/superforecasting/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/macro-panel/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/regime-detection/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/forecast-ledger/SKILL.md
-hermes skills install https://raw.githubusercontent.com/dzianisv/backtest/main/.agents/skills/hedge-fund-13f-analysis/SKILL.md
+hermes skills install https://raw.githubusercontent.com/<GITHUB_OWNER>/backtest/main/.agents/skills/analyse-smartmoney-13f/SKILL.md
+hermes skills install https://raw.githubusercontent.com/<GITHUB_OWNER>/backtest/main/.agents/skills/analyse-smartmoney-ptr/SKILL.md
+hermes skills install https://raw.githubusercontent.com/<GITHUB_OWNER>/backtest/main/.agents/skills/trend-stock-research/SKILL.md
+hermes skills install https://raw.githubusercontent.com/<GITHUB_OWNER>/backtest/main/.agents/skills/hedge-fund-manager/SKILL.md
+hermes skills install https://raw.githubusercontent.com/<GITHUB_OWNER>/backtest/main/.agents/skills/multi-lens-quorum/SKILL.md
+hermes skills install https://raw.githubusercontent.com/<GITHUB_OWNER>/backtest/main/.agents/skills/superforecasting/SKILL.md
+hermes skills install https://raw.githubusercontent.com/<GITHUB_OWNER>/backtest/main/.agents/skills/macro-panel/SKILL.md
+hermes skills install https://raw.githubusercontent.com/<GITHUB_OWNER>/backtest/main/.agents/skills/regime-detection/SKILL.md
+hermes skills install https://raw.githubusercontent.com/<GITHUB_OWNER>/backtest/main/.agents/skills/forecast-ledger/SKILL.md
+hermes skills install https://raw.githubusercontent.com/<GITHUB_OWNER>/backtest/main/.agents/skills/hedge-fund-13f-analysis/SKILL.md
 
 # Verify
 hermes skills list
@@ -67,14 +67,14 @@ hermes -s analyse-smartmoney-13f,analyse-smartmoney-ptr,trend-stock-research,hed
 ```sh
 # Per-agent install — run on the deployment, HOME = openclaw home:
 cd ~/.openclaw/workspace/investor
-HOME="${OPENCLAW_HOME_DIR:-$HOME}" npx --yes skills add dzianisv/backtest \
+HOME="${OPENCLAW_HOME_DIR:-$HOME}" npx --yes skills add <GITHUB_OWNER>/backtest \
   --agent openclaw --yes --copy --dangerously-accept-openclaw-risks
 ```
 
 - `--copy` is **required** — it copies the full skill dir including `watch.py`, `ledger.py` scripts.
 - Drop `cd …/investor` + add `--global` to install for every agent instead:
   ```sh
-  HOME="${OPENCLAW_HOME_DIR:-$HOME}" npx --yes skills add dzianisv/backtest \
+  HOME="${OPENCLAW_HOME_DIR:-$HOME}" npx --yes skills add <GITHUB_OWNER>/backtest \
     --agent openclaw --yes --copy --dangerously-accept-openclaw-risks --global
   ```
 - Private repo? The CLI needs git access (SSH key / `gh auth`) on the deployment.

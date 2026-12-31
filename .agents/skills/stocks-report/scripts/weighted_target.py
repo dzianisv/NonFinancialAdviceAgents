@@ -52,7 +52,7 @@ Fetch status (checked Dec 4, 2026 — re-run --fetch-check to re-test):
     success rate, average return, full rating history AND the star
     rating (rankings[].stars / originalStars) — the one field the
     >=4-star filter needs. Fetch + map with
-    ~/workspace/custom-connectors/custom.api-sh/bin/fetch_forecast.py
+    <CONNECTORS_DIR>/fetch_forecast.py
     (custom.api-sh connection, x-api-key header); it writes the rows
     JSON this script consumes. Account + key pending as of Dec 4, 2026
     (free signup at api.sh, email confirmation, key under API keys);

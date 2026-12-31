@@ -10,13 +10,13 @@ Read-only snapshot of the investor's whole DeFi book, one normalized row per pos
 1. **DeBank browser read (PRIMARY for EVM).** For each EVM wallet in `wallets.yaml`, open `https://debank.com/profile/<address>` via claude-in-chrome / chrome-use (NEVER api.debank.com — keyed + rate-limited, explicitly forbidden). Wait for the portfolio to load; capture per-protocol positions: protocol, type, pool, assets, balances, USD. This is the primary EVM position list.
 2. **API pipeline cross-check + machine-readable balances.**
    ```bash
-   cd <repo root of dzianisv/NonFinancialAdviceAgents>
+   cd <repo root of <GITHUB_OWNER>/NonFinancialAdviceAgents>
    set -a; source .env; set +a   # provides ZERION_API_KEY — keyless Zerion returns 402
    python3 .agents/skills/crypto-defi-yield-data/scripts/lister/defi_positions.py
    ```
    Outputs to `.cache/crypto-portfolio/` (overwritten each run): `defi_positions.csv` + `defi_positions_totals.json` (per-wallet totals pre-dust-filter, honest against raw sources). Reconcile per-wallet totals against DeBank: ≤3% is price drift, ignore. A protocol present on DeBank but absent from the API read is a COVERAGE GAP — flag it (standing example: Lighter on a DeBank-only wallet). Wire a module (like `hyperliquid_positions.py`) or list it under Known gaps with its DeBank value.
 3. **Non-EVM stays API-primary.** TON = swap.coffee (DeBank has no TON coverage). Solana = Zerion (DeBank Solana coverage is partial).
-4. **Hyperliquid: DeBank discovers, HL API values.** HL positions are VALUED from the HL info API (perp marks, vault equity, $0 for no-oracle dust) even though DeBank lists them — DeBank misprices HL illiquid spot (a 1.3M MAX bag at spot mid) and cannot see perp-account/vault state. Same principle everywhere: DeBank = discovery/completeness, per-venue API = valuation.
+4. **Hyperliquid: DeBank discovers, HL API values.** HL positions are VALUED from the HL info API (perp marks, vault equity, $0 for no-oracle dust) even though DeBank lists them — DeBank misprices HL illiquid spot (illustrative example: a 1,000-unit illiquid token bag at spot mid) and cannot see perp-account/vault state. Same principle everywhere: DeBank = discovery/completeness, per-venue API = valuation.
 
 Per-wallet modules are runnable standalone for debugging: `zerion_positions.py <label> <evm|solana> <addr>` · `ton_positions.py <label> <addr>` · `hyperliquid_positions.py <label> <0xaddr>` (each prints JSON rows).
 
@@ -47,7 +47,7 @@ Build the tab from the MERGED view: DeBank-discovered EVM positions valued per t
 
 ## Pricing infra (Apps Script price feed)
 
-The Google Sheet's live crypto prices come from `quoteCoinmarketcap()`, a custom function in a **separate** GitHub repo `dzianisv/GoogleAppScripts` (`GoogleScript/Crypto.gs`) — that repo is the ONLY source of truth for this code, not this skill's Python pipeline. (A flat, hand- copied `apps-script-source.txt` used to live in this repo as a second mirror; it drifted out of sync with the real repo more than once, so it was retired 2026-07-09 — clone `GoogleAppScripts` directly instead of trusting a local snapshot.)
+The Google Sheet's live crypto prices come from `quoteCoinmarketcap()`, a custom function in a **separate** GitHub repo `<GITHUB_OWNER>/GoogleAppScripts` (`GoogleScript/Crypto.gs`) — that repo is the ONLY source of truth for this code, not this skill's Python pipeline. (A flat, hand- copied `apps-script-source.txt` used to live in this repo as a second mirror; it drifted out of sync with the real repo more than once, so it was retired 2026-07-09 — clone `GoogleAppScripts` directly instead of trusting a local snapshot.)
 
 - **Past "CoinMarketCap-throttle" bug reports were mislabeled.** Despite the function's name, it was actually calling CoinGecko's anonymous public API (~5-15 req/min, shared across all Apps Script users on Google's IPs). A 429 throttle response body ("Throttled", plaintext) was fed straight into `JSON.parse()` with no status check, crashing and cascading into `#VALUE!`/$0 on `Crypto!F89` and `Totals!C6/C7/C11`. Root-caused 2026-07-09 — not a sheet-formula bug, all rows already used the correct VLOOKUP pattern. Don't assume the old label was accurate.
 - **Fixed (2026-07-09):** rewritten to hit CMC's own internal, no-API-key website endpoint — `GET api.coinmarketcap.com/data-api/v3/cryptocurrency/quote/latest?id=<ids>&convertId=2781` — batching ALL tracked symbols into one request per cache miss (not one call per cell), with retry+backoff and a persisted last-known-good price so a transient failure degrades to stale-but-real instead of N/A/#VALUE!. No auth/cookies/key needed; just send a non-empty `User-Agent` header.

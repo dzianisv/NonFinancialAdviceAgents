@@ -36,7 +36,7 @@ DEFAULT_CACHE = os.path.join(HOME, ".cache/alert-smart-money-trades/cache")
 DEFAULT_NOTIFY = os.path.join(HOME, ".config/alert-smart-money-trades/notify.json")
 DEFAULT_HOLDINGS = [os.path.join(HOME, ".config/alert-smart-money-trades/holdings.json"),
                     os.path.join(HERE, "..", "config", "holdings.json")]
-POOL_DIR = os.path.join(HOME, ".openclaw/workspace/investor")  # same root convergence.py reads
+POOL_DIR = os.path.join(HOME, ".config/alert-smart-money-trades/market-data")  # same root convergence.py reads
 TODAY = dt.date.today()
 
 ALWAYS_REFRESH = ("getsignal_president_trades.json", "crew_trump_trades.json")

@@ -33,7 +33,7 @@ Add alerts as a script on bun/typescript. Setup it on hermes-ai agent using tele
 Use scheduled task https://hermes-agent.nousresearch.com/docs/user-guide/features/cron.
 Post to the new topic, like Market Alerts.
 
-Also, keep updated the list of alerts on google sheet https://docs.google.com/spreadsheets/d/1aunLbpNGo85WqrMHiIsy6nFUija4Lnjot-rIhE-pGU8/edit?gid=143777201#gid=143777201 tab watchlist.
+Also, keep updated the list of alerts on google sheet https://docs.google.com/spreadsheets/d/<PORTFOLIO_SPREADSHEET_ID>/edit?gid=143777201#gid=143777201 tab watchlist.
 
 **Schema (columns A:R, 18 total):**
 
@@ -71,12 +71,12 @@ Conditions are written deterministically, e.g. `above:210`, `rsi_below(14):30`; 
 **Read example:**
 ```bash
 export GOOGLE_WORKSPACE_CLI_KEYRING_BACKEND=file
-gws sheets spreadsheets values get --params '{"spreadsheetId":"1aunLbpNGo85WqrMHiIsy6nFUija4Lnjot-rIhE-pGU8","range":"Watchlist!A1:R200","valueRenderOption":"FORMULA"}'
+gws sheets spreadsheets values get --params '{"spreadsheetId":"<PORTFOLIO_SPREADSHEET_ID>","range":"Watchlist!A1:R200","valueRenderOption":"FORMULA"}'
 ```
 
 **Write example (batchUpdate/updateCells only — no secrets in the payload):**
 ```bash
-gws sheets spreadsheets batchUpdate --params '{"spreadsheetId":"1aunLbpNGo85WqrMHiIsy6nFUija4Lnjot-rIhE-pGU8"}' --json '{
+gws sheets spreadsheets batchUpdate --params '{"spreadsheetId":"<PORTFOLIO_SPREADSHEET_ID>"}' --json '{
   "requests": [{
     "updateCells": {
       "range": {"sheetId": 143777201, "startRowIndex": 17, "endRowIndex": 18, "startColumnIndex": 0, "endColumnIndex": 18},

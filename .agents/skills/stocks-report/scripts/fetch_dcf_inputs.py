@@ -32,7 +32,7 @@ to terminal growth + 6pp; capex scenarios are rules relative to the
 fetched TTM capex %). The rules are explicit, not hidden constants.
 
 Usage:
-    ~/workspace/.stocks-venv/bin/python fetch_dcf_inputs.py \
+    python3 fetch_dcf_inputs.py \
         --ticker GOOG --mrp 5.0 --terminal-growth 3.0 \
         --cost-of-debt-spread 0.5 \
         --output dcf-goog-inputs-2026-12-02.json

@@ -28,7 +28,7 @@ track** — never mix it with this one.
   *structural*. Propose nothing for real money that hasn't been tested with no look-ahead bias.
 - **Hard risk caps live in code, not judgement.** Do not propose leverage, options, or concentration that
   breaches the v3 sleeve caps without explicit human sign-off.
-- **Main rule (Den, 2026-12-12):** no statement without proof — every statement carries its source and date; no conclusion or advice without a backtest with historical data AND a reference to the book or strategy it comes from. A verdict, level, allocation, pick or plan with no backtest and no book reference is watch-only, never delivered as a decision. Levels Den never set are never presented as his decisions. Carried flags are re-verified from source every run: a "pending" or "still awaiting" note expires after one run and must be re-checked (EDGAR, filings, prints) before it is repeated. A BUY / TRIM / SELL verdict imported from the daily review is delivered only if the level behind it has a backtest PASS on record. An unbacktested level is carried as WATCH with the missing backtest named — never as an open suggestion.
+- **Main rule (the user, 2026-12-12):** no statement without proof — every statement carries its source and date; no conclusion or advice without a backtest with historical data AND a reference to the book or strategy it comes from. A verdict, level, allocation, pick or plan with no backtest and no book reference is watch-only, never delivered as a decision. Levels the user never set are never presented as his decisions. Carried flags are re-verified from source every run: a "pending" or "still awaiting" note expires after one run and must be re-checked (EDGAR, filings, prints) before it is repeated. A BUY / TRIM / SELL verdict imported from the daily review is delivered only if the level behind it has a backtest PASS on record. An unbacktested level is carried as WATCH with the missing backtest named — never as an open suggestion.
 
 ## The portfolio (v3 Balanced — the target)
 
@@ -49,7 +49,7 @@ fails this check.
 
 ## The weekly loop
 
-Run these from the repo root with `/Users/engineer/.venv/bin/python3`.
+Run these from the repo root with `python3`.
 
 1. **REVIEW — pull the live state.**
    ```

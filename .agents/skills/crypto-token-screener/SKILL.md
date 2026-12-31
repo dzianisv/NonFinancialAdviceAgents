@@ -53,7 +53,7 @@ fails #4 (BTC-trend) is a **watch-list value bet**, not a buy — name the BTC-r
    python3 skills/crypto-token-screener/scripts/screen.py --token hyperliquid:hyperliquid
    ```
    It returns, per token: holder revenue (1y), 30d run-rate, mcap, P/E (mcap÷holder-rev), holder yield,
-   mcap/FDV, and **% vs BTC** over the window. Use `/Users/engineer/.venv/bin/python3` if system python
+   mcap/FDV, and **% vs BTC** over the window. Use `python3` if system python
    lacks stdlib networking.
 3. **Fix coverage gaps before judging.** A `holder_rev_1y = n/a` means DefiLlama lacks a holdersRevenue
    series for that slug — a coverage gap, **NOT** proof of zero accrual (it returns n/a for AAVE/JUP/

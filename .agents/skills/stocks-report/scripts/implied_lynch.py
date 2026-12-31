@@ -24,11 +24,11 @@ not judged against the degenerate plain fair at sub-1% growth
 (Dec 3, 2026, owner — the CMCSA $2.18 fair).
 
 Usage:
-    ~/workspace/.stocks-venv/bin/python implied_lynch.py \\
+    python3 implied_lynch.py \\
         --ticker GOOG --price 303
-    ~/workspace/.stocks-venv/bin/python implied_lynch.py \\
+    python3 implied_lynch.py \\
         --ticker GOOG --price 290 --shares 200 --cost-basis 288
-    ~/workspace/.stocks-venv/bin/python implied_lynch.py \\
+    python3 implied_lynch.py \\
         --ticker NVDA --price 160 --shares 700 --cost-basis 175
 """
 
@@ -72,7 +72,7 @@ def fetch_estimates(ticker):
     """Forward EPS + forecast growth from Yahoo's earnings-estimate table."""
     if yf is None:
         raise ValueError("yfinance is not installed; run with "
-                         "~/workspace/.stocks-venv/bin/python")
+                         "python3")
     t = yf.Ticker(ticker)
     ee = t.get_earnings_estimate()
     if ee is None or "+1y" not in ee.index:

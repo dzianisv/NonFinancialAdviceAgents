@@ -1,6 +1,6 @@
 ---
 name: backtest
-description: Backtest a financial skill as an agent — freeze point-in-time monthly packets (news + financials + market data), run the skill on each packet in isolated subagents, score the verdicts against forward returns, and report probability of gain/loss with bootstrap confidence. Use when Den asks to backtest a skill (Lynch, Weinstein, stocks-report) or when a verdict needs a backtest PASS before it can be delivered as a decision. Also the entry point when someone asks to test a trading idea, market pattern or timing claim; one-off rules are routed to strategy-discovery-backtest.
+description: Backtest a financial skill as an agent — freeze point-in-time monthly packets (news + financials + market data), run the skill on each packet in isolated subagents, score the verdicts against forward returns, and report probability of gain/loss with bootstrap confidence. Use when the user asks to backtest a skill (Lynch, Weinstein, stocks-report) or when a verdict needs a backtest PASS before it can be delivered as a decision. Also the entry point when someone asks to test a trading idea, market pattern or timing claim; one-off rules are routed to strategy-discovery-backtest.
 compatibility: opencode
 license: MIT
 metadata:
@@ -21,7 +21,7 @@ You are an evaluator that tests a financial skill by running the skill itself on
 
 ## When to use
 
-- Den asks to backtest a skill (analyst-peter-lynch, analyst-weinstein, stocks-report, a new signal skill).
+- The user asks to backtest a skill (analyst-peter-lynch, analyst-weinstein, stocks-report, a new signal skill).
 - A verdict, level, or allocation needs a backtest PASS before it can be delivered as a decision (main rule, Dec 12, 2026).
 
 ## Which method (decide first)
@@ -33,11 +33,11 @@ You are an evaluator that tests a financial skill by running the skill itself on
 
 ## Inputs
 
-- `skill`: path to the skill under test, e.g. `~/workspace/skills/skills/analyst-peter-lynch/SKILL.md`.
+- `skill`: path to the skill under test, e.g. `<SKILLS_DIR>/analyst-peter-lynch/SKILL.md`.
 - `universe`: tickers (default: the 30-name plan universe in `backtests/PLAN.md`).
 - `window`: months (default: 10 years = 120 monthly packets).
 - `horizons`: 21/42/63 trading days.
-- `benchmark`: three benchmarks, always — (a) buying the same stock on a random day, same horizon; (b) buy-and-hold of the asset; (c) S&P 500 (VOO/SPY, state which). CAGR or win-rate without benchmark is not a result and is never presented as one (Den, Dec 16, 2026, after the Public SMH mistake: a strategy presented as "works" on CAGR/win-rate alone, best-of-46 selection, no benchmark, no OOS; house-standard rerun: FAIL).
+- `benchmark`: three benchmarks, always — (a) buying the same stock on a random day, same horizon; (b) buy-and-hold of the asset; (c) S&P 500 (VOO/SPY, state which). CAGR or win-rate without benchmark is not a result and is never presented as one. A common mistake is presenting a strategy as "works" on CAGR/win-rate alone after selecting the best of many trials, with no benchmark and no OOS; a house-standard rerun of such a strategy can FAIL.
 
 ## The skill contract (record before building packets)
 
@@ -119,13 +119,13 @@ Verdict (mechanical, from `backtests/PLAN.md`): PASS if P ≥ 0.95 AND OOS media
 
 Costs: 5 bps per trade. No tuning on OOS. IS < 2022-01-01, OOS ≥ 2022-01-01, OOS is the headline.
 
-Method rules (Den, Dec 16, 2026 — no exceptions):
+Method rules (no exceptions):
 
 - Benchmark always: same-asset random-day entry AND buy-and-hold of the asset AND S&P 500 (VOO/SPY, stated). A strategy that loses to buy-and-hold is failing as a return strategy whatever its win rate.
 - IS/OOS split declared before running; parameters/assets selected on IS only, judged on OOS.
 - Selection bias disclosed: if the asset or parameters were picked as best of N tried, state N and show the median of the N, not only the winner.
 - No look-ahead: signal from completed bars/filings only; entry next open/close, stated. Hindsight-universe caveat stated (today's leaders are not a point-in-time universe; returns flattered).
-- Beta and alpha vs S&P 500 computed from strategy vs index returns over the same window, reported in readme.md table (full period and OOS) AND annotated on `img/chart.webp` itself (legend/annotation: beta vs S&P 500, alpha annualized, full + OOS, risk-free assumption stated). A chart without alpha/beta is incomplete (Den, Dec 16, 2026).
+- Beta and alpha vs S&P 500 computed from strategy vs index returns over the same window, reported in readme.md table (full period and OOS) AND annotated on `img/chart.webp` itself (legend/annotation: beta vs S&P 500, alpha annualized, full + OOS, risk-free assumption stated). A chart without alpha/beta is incomplete.
 - Audit before delivery: independent recomputation of headline cells by a second code path; readme numbers match results JSON exactly.
 
 ## Overfitting controls (literature, adopted Dec 16, 2026)
@@ -148,9 +148,9 @@ Noted for later (not adopted, with reason):
 - Full CPCV/PBO machinery (CSCV over all split combinations): correct but heavy for agent-packet suites (120 subagent runs per path); adopt for script-based rule suites when a PASS would move real money. Until then, trial count + DSR + sub-period table is the control.
 - Synthetic-data backtesting (AFML ch. 13) and triple-barrier labeling (ch. 3): useful for rule calibration, out of scope for skill-verdict suites.
 
-## Out-of-sample limits — a filter, not a certificate (Den, Dec 16, 2026)
+## Out-of-sample limits — a filter, not a certificate
 
-Test window vs split: the full window (e.g. 2016–2026) is always tested and reported. Inside it, IS (<2022) is design/tuning data and OOS (≥2022) is the judge. Full-period numbers are context, never evidence: reporting full-period CAGR as proof a strategy works is the Public SMH mistake (full +18.6% CAGR looked good; OOS +7.4%, below S&P 500 — FAIL). Verdicts rest on OOS; full-period tables sit beside them, labeled.
+Test window vs split: the full window (e.g. 2016–2026) is always tested and reported. Inside it, IS (<2022) is design/tuning data and OOS (≥2022) is the judge. Full-period numbers are context, never evidence: reporting full-period CAGR as proof a strategy works is a common mistake (illustrative example: full +20% CAGR looks good; OOS +5%, below S&P 500 — FAIL). Verdicts rest on OOS; full-period tables sit beside them, labeled.
 
 OOS 2022–2026 catches memorized/fake rules — a rule tuned on 2016–2021 usually dies there. It does not certify real ones. Limits, stated in every readme.md:
 
@@ -236,9 +236,9 @@ Any unchecked box = not deliverable. Fix or downgrade the verdict; never ship ar
 - A PASS here is evidence for the `strategy-discovery-backtest` gate, not a bypass of it. Law #0 still applies: no trade reaches a live order without the gate.
 - Scripts: packet builder in Bun + TypeScript (`.agents/scripts/`, repo convention for new scripts); scoring in Python (existing `.py` backtests stay Python). Self-contained, signals on prior close only, net of costs.
 
-## Outputs — storage layout (mandatory, Den Dec 16, 2026)
+## Outputs — storage layout (mandatory)
 
-Every backtest lives in `backtests/<name>/` in the `dzianisv/NonFinancialAdviceAgents` repo with:
+Every backtest lives in `backtests/<name>/` in the configured working repo with:
 
 - `test.py` — the runnable test script (packet builder + scorer entry point; rerunning it reproduces results).
 - `readme.md` — final results recap: method, results tables (per horizon, per ticker where relevant), verdict, **beta and alpha vs S&P 500**, caveats.
@@ -246,7 +246,7 @@ Every backtest lives in `backtests/<name>/` in the `dzianisv/NonFinancialAdviceA
 - `img/chart.webp` — **mandatory chart**: equity curves on one timeline — backtested strategy vs S&P 500 (VOO/SPY stated) vs buy-and-hold of the asset, normalized to a common start, IS/OOS boundary marked, legend with CAGR per line, **alpha and beta vs S&P 500 annotated on the chart** (beta, alpha annualized, full + OOS, risk-free assumption stated; same numbers as the readme.md table). The chart must show over/underperformance vs buy-and-hold and S&P 500 at a glance.
 - `results.json` may sit beside them; agent suites also keep `packets/` (one JSON per month) and verdict files.
 
-Commit and push all of it at each suite boundary via the GitHub API helper (`~/workspace/bin/commit_file.py`), verify origin readback byte-match. A backtest that exists only in chat, /tmp, or a goal folder does not count as stored. Update the results page and the tested skill's backtest citation section.
+Commit and push all of it at each suite boundary via the configured GitHub API helper, verify origin readback byte-match. A backtest that exists only in chat, /tmp, or a goal folder does not count as stored. Update the results page and the tested skill's backtest citation section.
 
 ## Self-check
 
@@ -256,12 +256,12 @@ Before finishing, run the End-validation checklist above in full — every box c
 
 The Lynch monthly backtest (120 packets, 10 years) is the reference implementation: `backtests/lynch-agent-monthly/`. Build it first; later skills copy its packet builder and scoring scripts.
 
-## Hypothesis ledger — mandatory (Den, Dec 17 2026)
+## Hypothesis ledger — mandatory
 
 `backtests/hypotheses.md` is the canonical ledger. Every new investing
-hypothesis — Den's, Muse's, or from a book — gets a row there when it is
+hypothesis — the user's, Muse's, or from a book — gets a row there when it is
 first raised, BEFORE any suggestion based on it: id, statement, origin
-(Den/Muse/book+author), date added, status, date resolved, next step.
+(User/Muse/book+author), date added, status, date resolved, next step.
 No row = the hypothesis doesn't exist; don't cite it, don't build on it.
 
 - UNTESTED = watch-only, per the proof rule: a suggestion needs either a
