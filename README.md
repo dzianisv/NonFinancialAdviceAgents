@@ -727,7 +727,7 @@ Full spec: [`docs/crypto-advisor-panel.prd.md`](docs/crypto-advisor-panel.prd.md
 | `dip-scanner` | Unified equity (S&P 100) + crypto (BTC/ETH/SOL/BNB/AVAX) dip scanner with alerts |
 | `dip-tranches-strategy` | Staged entry / tranche sizing for dip entries |
 | `feed-fomc` | Fed FOMC calendar, statement, and dot-plot monitor |
-| `portfolio-monitor` | Portfolio state monitor |
+| `risk-desk` | Portfolio risk rules and written-trigger discipline check |
 | `analyse-smartmoney-polymarket` | Polymarket / Kalshi odds for macro/market events |
 | `regime-detection` | Market regime classifier (risk-on / risk-off / transition) |
 | `signal-convergence-alert` | Multi-source convergence signal detector |

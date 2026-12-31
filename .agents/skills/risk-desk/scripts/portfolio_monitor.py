@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-portfolio-monitor — living DISCIPLINE check over an already-reviewed book.
+risk-desk — living DISCIPLINE check over an already-reviewed book.
 
 Not a screener, not prediction. It reads a book that already has theses + written triggers
 (stocks/portfolio-review.csv), pulls LIVE prices, detects which triggers have FIRED, flags new
@@ -125,7 +125,7 @@ def main():
 
     date = datetime.now().strftime("%Y-%m-%d")
     deltas.sort(key=lambda x: -x[1])
-    L = [f"# portfolio-monitor — {date}", "",
+    L = [f"# risk-desk — written triggers — {date}", "",
          "_Discipline delta over the reviewed book. Notification-only; not advice. "
          "Hand the action list to multi-lens-quorum for the buy/sell/hold call._", "",
          f"## ⚑ WHAT NEEDS ACTION NOW ({len(deltas)} positions)", ""]

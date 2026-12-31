@@ -123,7 +123,7 @@ persists in the backend's own store (openclaw SQLite / hermes `jobs.json`) — n
 ```
 
 Reused signal skills feeding the pools/brief: `analyse-smartmoney-13f` + `analyse-smartmoney-ptr` (write their
-dedup ledgers, deduped, weekly), `portfolio-monitor` (holdings triggers → PRIORITY ACTIONS in brief),
+dedup ledgers, deduped, weekly), `risk-desk` (holdings triggers → PRIORITY ACTIONS in brief),
 `analyse-smartmoney-polymarket` (Fed/Polymarket odds, consumed by fomc + weekly macro context).
 
 ### 1b. Complete wiring — WEEKLY brief (the dynamic workflow)
@@ -169,13 +169,13 @@ same pipeline serially in-agent). Parallelism is the design: independent lenses 
 | `macro-panel` + `investor-*`/`research-*` | weekly P2 | the quorum lenses + macro backdrop |
 | `analyse-fundamental` | weekly P2 | valuation lens |
 | `risk-management` | weekly P3 (+ daily gate) | VETO authority |
-| `portfolio-monitor` | weekly P3 | holdings triggers → PRIORITY ACTIONS |
+| `risk-desk` (CSV check) | weekly P3 | holdings triggers → PRIORITY ACTIONS |
 | `analyse-smartmoney-polymarket` | weekly P1 (via fomc) | crowd odds for Fed/macro |
 | `forecast-ledger` | weekly committee cron (logs each DM'd buy, scores 30/60/90d) | the feedback loop — WIRED, but no scored cycles yet |
 | `superforecasting` | roster — not yet wired | dated probability/timing; future per-candidate use |
 | `mention_velocity.py` (in trend-stock-research) | daily 08:10 | narrative-velocity counter → feeds convergence pool (BUILT) |
 | `liveness-monitor` | daily 09:00 health cron | dead-man's-switch over the daily jobs (BUILT) |
-| watchlist-monitor / recommendation-journal | CUT (folded into portfolio-monitor / forecast-ledger) | not separate skills — see AGENTS.md anti-bloat |
+| watchlist-monitor / recommendation-journal | CUT (folded into risk-desk / forecast-ledger) | not separate skills — see AGENTS.md anti-bloat |
 
 ## 2. Skills
 

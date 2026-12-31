@@ -63,7 +63,7 @@ Only real skills. Homes: `.agents/skills/<name>/` in this repo (dzianisv/NonFina
 
 | Skill / signal | Why not |
 |---|---|
-| `portfolio-monitor` | Regex over trigger levels written in a CSV; tests nothing about the business |
+| [`risk-desk` CSV check](../risk-desk/SKILL.md#written-triggers-and-csv-discipline-check) | Regex over trigger levels written in a CSV; tests nothing about the business |
 | Raw Weinstein Stage 4 / 200-day break / drawdown bands | Price rules; would sell bottoms (H-043; triage classes them PRICE) |
 | `alert-stocks-uptrend` KNIFE / stage-4 state, `stocks-report` TRIM rows | Price / trend or report leads; open research, never the verdict |
 | `risk-desk` trend-break (R1) on a loser | A sizing alarm, not thesis evidence |

@@ -46,13 +46,13 @@ Ranked by impact.
 | 2 | crypto-dip-scanner | BTC $61k | BTC/ETH/SOL/BNB/AVAX % below 52w high + F&G + funding; primary = dip>=-30% AND F&G<25 | BUILT |
 | 3 | narrative-velocity | SanDisk buildup | rolling mention-rate vs own baseline; spike feeds convergence | BUILT (`mention_velocity.py` in trend-stock-research) |
 | 4 | signal-convergence-alert | SanDisk multi-signal | DM when 2+ sources same ticker (may be correlated) | BUILT |
-| 5 | watchlist-monitor | — | standing price triggers on candidates | CUT → folded into `portfolio-monitor` |
+| 5 | watchlist-monitor | — | standing price triggers on candidates | CUT → folded into `risk-desk` (written triggers and CSV discipline check) |
 | 6 | recommendation-journal | — | log every rec + 30/60/90d outcome | CUT → `forecast-ledger` already does this |
 | 7 | liveness-monitor | silent outage | dead-man's-switch: scans log heartbeats, health cron DMs if stale | BUILT |
 
 ## Reused Signal Skills
 
-Already shipped: regime-detection (RISK_ON/OFF from SPY 200dMA+VIX+HY spread), feed-fomc, analyse-smartmoney-polymarket, trend-stock-research, analyse-smartmoney-13f, analyse-smartmoney-ptr, macro-panel, multi-lens-quorum (buy/sell/hold verdict engine), superforecasting, risk-management (VETO authority), portfolio-monitor.
+Already shipped: regime-detection (RISK_ON/OFF from SPY 200dMA+VIX+HY spread), feed-fomc, analyse-smartmoney-polymarket, trend-stock-research, analyse-smartmoney-13f, analyse-smartmoney-ptr, macro-panel, multi-lens-quorum (buy/sell/hold verdict engine), superforecasting, risk-management (VETO authority), risk-desk.
 
 ## Cadence — Proactive Layer
 

@@ -77,7 +77,7 @@ QUESTION TYPE
 | analyse-smartmoney-13d | weekly | silent-unless-activist->5% |
 | analyse-smartmoney-ptr | weekly | silent-unless-new-disclosure |
 | analyse-smartmoney-form4 | weekly | silent-unless-new-filing |
-| portfolio-monitor | weekly | silent-unless-discipline-breach |
+| risk-desk (CSV check) | weekly | silent-unless-discipline-breach |
 | credit-cycle-watch | weekly | silent-unless-verdict-change-or-trigger |
 | smart-money-weekly | weekly | silent-unless-movement |
 

@@ -27,7 +27,7 @@ SPY,10,480.00,"Core index hold","$450 = reduce 20%","Hold above 200dMA","LOW"
 AAPL,25,165.00,"Quality compounder","$150 = add; $220 = trim","Watch earnings","MEDIUM"
 ```
 
-The `portfolio-monitor` script reads this file and fires alerts when your written triggers hit.
+The `risk-desk/scripts/portfolio_monitor.py` script reads this file and fires alerts when your written triggers hit.
 
 ## 2b. Environment requirements (openclaw pod)
 
@@ -79,7 +79,7 @@ ANALYSIS SKILLS:
   analyse-fundamental     (valuation, FCF, quality screen — cross-checks with hedge-fund-13f-analysis)
 
 PORTFOLIO SKILLS:
-  portfolio-monitor        (discipline check: fires price triggers on your holdings — has runnable portfolio_monitor.py)
+  risk-desk                (CSV discipline check: fires price triggers on your holdings — has runnable portfolio_monitor.py)
   risk-management          (concentration cap, drawdown circuit-breaker, veto authority)
   hedge-fund-manager       (PM orchestrator — delegates to all sub-skills above)
 
@@ -138,8 +138,8 @@ F) CONGRESSIONAL PURCHASES (analyse-smartmoney-ptr):
    - DEDUPE against ledger.
    - Output: new candidates only.
 
-G) PORTFOLIO DISCIPLINE CHECK (portfolio-monitor):
-   - Run: python3 <skills>/portfolio-monitor/scripts/portfolio_monitor.py --csv ~/portfolio.csv
+G) PORTFOLIO DISCIPLINE CHECK (risk-desk):
+   - Run: python3 <skills>/risk-desk/scripts/portfolio_monitor.py --csv ~/portfolio.csv
    - Output: which price triggers FIRED, which positions are NEAR a trigger, any EUPHORIA flags
      (position >30% above 200dMA), any CONCENTRATION alerts (>10% of book in one name).
    - These are priority actions — fired triggers beat new buy ideas in urgency.
@@ -161,7 +161,7 @@ After collecting all signals above, do the following synthesis:
    - Tickers from analyse-smartmoney-13f (new institutional buys)
    - Tickers from analyse-smartmoney-ptr (new congressional purchases)
    - Tickers from journalism scan (companies with live catalysts in FT/WSJ/SA)
-   - Tickers from portfolio-monitor triggers (FIRED sell signals = sell candidates)
+   - Tickers from risk-desk written triggers (FIRED sell signals = sell candidates)
    A ticker appearing in 2+ independent sources = elevated conviction; note the overlap.
 
 3. QUORUM VERDICT on top candidates (multi-lens-quorum):

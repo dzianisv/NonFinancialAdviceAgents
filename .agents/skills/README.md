@@ -172,7 +172,7 @@ USER QUESTION + PORTFOLIO + DATE
      │  ├── crypto-liquidity-data ├── trend-following     │
      │  ├── narrative-news        ├── dip-screener       │
      │  │   └── read-news         ├── feed-fomc          │
-     │  │       (9 feeds)         └── portfolio-monitor   │
+     │  │       (9 feeds)         └── risk-desk           │
      │  ├── analyst-derivatives-positioning              │
      │  ├── analyse-smartmoney-polymarket                       │
      │  └── regime-detection                             │
@@ -342,7 +342,7 @@ dip-screener   crypto-dip-     analyse-smartmoney-13f          trend-stock-
     │               │               │                  │
     └───────┬───────┴───────┬───────┘                  │
             │               │                          │
-    congressman-stock-  portfolio-monitor               │
+    congressman-stock-  risk-desk                       │
     watch (STOCK Act    (discipline: triggers           │
     purchases)          fired? euphoria?                │
                         concentration?)                 │
@@ -479,7 +479,7 @@ portfolio-construction (target weights — bubble-aware all-weather)
     │   ├── position cap: 5% single / 15% sector / 100% gross
     │   └── per-trade / per-day loss limits
     │
-    └── portfolio-monitor ──→ discipline enforcement
+    └── risk-desk (CSV check) ──→ discipline enforcement
         ├── trigger-fired detection (regex on Price_Flag/Next_Step)
         ├── euphoria flag (>30% above 200dMA + HIGH bubble fragility)
         ├── concentration flag (>10% of book)
@@ -617,7 +617,7 @@ robinhood-connector ───── Robinhood agentic MCP (notification → live
 | [tax-loss-harvesting](tax-loss-harvesting/SKILL.md) | Harvest losses without wash-sale trips |
 | [analyse-fundamental](analyse-fundamental/SKILL.md) | Valuation research + backtest gate |
 | [trend-following](trend-following/SKILL.md) | 200d-MA / dual-momentum / managed-futures signals |
-| [portfolio-monitor](portfolio-monitor/SKILL.md) | Discipline: triggers fired? euphoria? concentration? |
+| [risk-desk](risk-desk/SKILL.md#written-triggers-and-csv-discipline-check) | Discipline: triggers fired? euphoria? concentration? |
 
 ### Dip screeners & monitors
 
@@ -723,7 +723,7 @@ robinhood-connector ───── Robinhood agentic MCP (notification → live
 - `dip-screener/dip_screener.py` — S&P 100 dip scan with convergence pool output.
 - `crypto-dip-scanner/crypto_dip_scanner.py` — crypto dip scan + Fear & Greed.
 - `signal-convergence-alert/convergence.py` — cross-pool convergence detection.
-- `portfolio-monitor/scripts/portfolio_monitor.py` — discipline check on reviewed CSV book.
+- `risk-desk/scripts/portfolio_monitor.py` — discipline check on reviewed CSV book.
 
 ## Provenance
 

@@ -1,6 +1,6 @@
 ---
 name: risk-desk
-description: "Always-on risk layer for HELD equity/crypto-beta positions, modeled on Citadel/Millennium central-risk-desk mechanics. Runs deterministic price/concentration/cluster rules over the live positions book, independent of any alpha view, and fires TRIM (RISK) / REVIEW breaches independently of any thesis view. Delivers via the watchlist-alerts sheet pipeline. Triggers: \"run risk desk\", \"check for trend breaks\", \"any positions breaching risk limits\", \"is anything oversized / rolling over\"."
+description: "Always-on risk layer for HELD equity/crypto-beta positions, modeled on Citadel/Millennium central-risk-desk mechanics. Runs deterministic price/concentration/cluster rules over the live positions book, independent of any alpha view, and fires TRIM (RISK) / REVIEW breaches independently of any thesis view. Delivers via the watchlist-alerts sheet pipeline. Triggers: \"run risk desk\", \"check for trend breaks\", \"any positions breaching risk limits\", \"is anything oversized / rolling over\". Also runs a notification-only CSV discipline check: written price triggers (FIRED/NEAR), euphoria, unactioned sells, and concentration. Triggers: \"monitor my portfolio\", \"what changed in my book\", \"did any triggers fire\", \"check my holdings for euphoria or concentration\", \"portfolio discipline check\"."
 license: MIT
 compatibility: opencode
 metadata:
@@ -127,9 +127,113 @@ bun /Users/engineer/workspace/backtest/.agents/skills/risk-desk/scripts/risk-des
 # add --arm once the report-only output has been reviewed for a given day
 ```
 
+## Written triggers and CSV discipline check
+
+Use this check for an equity book that has already been reviewed and annotated with theses and written triggers.
+It enforces that written discipline; it does not screen for new ideas or predict returns. Run the script, read
+the report, and surface what needs a human decision today.
+
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+
+- **Notification-only; never trades.** This check produces a report. Route all decisions to
+  [multi-lens-quorum](../multi-lens-quorum/SKILL.md) for the buy/sell/hold call. Educational, not financial advice.
+- **PRIVACY.** The real holdings CSV (`stocks/portfolio-review.csv`) and generated reports
+  (`stocks/monitor-report-*.md`) are gitignored. Never commit real positions or reports to the repo.
+- **Trigger parse is best-effort.** The regex requires a direction followed by a literal dollar level, for example
+  `below $120`, `under $120`, `< $120`, `above $200`, `over $200`, `> $200`, or `reclaims $200`
+  (`k` suffix supported, as in `below $80k`). Requiring `$` avoids false fires on percentages, years, and
+  share counts. Always verify the verbatim trigger text quoted in the report before acting on a FIRED/NEAR status.
+
+### CSV input
+
+See `scripts/sample-holdings.csv` for an example. This CSV is separate from the positions CSV used by
+`scripts/risk-desk.ts`.
+
+| Column | Purpose |
+|---|---|
+| `Ticker` | equity symbol (first token used) |
+| `Shares` + `Sheet_Value_USD` | position sizing / concentration check |
+| `Action` | SELL triggers UNACTIONED SELL flag if shares > 0 |
+| `Conviction` | reported in delta summary |
+| `AI_Bubble_Fragility` | HIGH + >30% ext → EUPHORIA flag |
+| `Price_Flag` / `Next_Step` | free-text trigger sources (regex parsed) |
+| `Thesis`, `Key_Risk`, `Reasoning` | context for the book |
+
+Macro proxies: if the trigger text names one, its triggers use that proxy instead of the holding's own price:
+`BTC`/`BITCOIN` → BTC-USD, `BRENT` → BZ=F, `OIL` → CL=F, `TON` → TON-USD.
+
+### CSV flags
+
+- **TRIGGER FIRED / NEAR** — a written price level from `Price_Flag` or `Next_Step` has been crossed, or is
+  within 5% of current price.
+- **EUPHORIA** — price >30% above 200d MA AND `AI_Bubble_Fragility` = HIGH.
+- **UNACTIONED SELL** — `Action` contains SELL but `Shares` > 0.
+- **CONCENTRATION** — informational flag for any position > 10% of total book value, regardless of trend.
+  Sizing directives come from R3 above.
+
+These flags are price and discipline signals only. They do not test the business and are never, by themselves,
+a reason to sell.
+
+### Run the CSV check
+
+Run from the repository root:
+
+```bash
+# default: reads stocks/portfolio-review.csv, writes to stocks/
+python3 .agents/skills/risk-desk/scripts/portfolio_monitor.py
+
+# explicit paths
+python3 .agents/skills/risk-desk/scripts/portfolio_monitor.py \
+  --csv stocks/portfolio-review.csv \
+  --out stocks/
+```
+
+Requires `yfinance`; use a Python environment where it is installed. Fetches 1 year of daily closes in one batch
+call. Tickers with fewer than 30 closes (including dead or merged tickers) show `no-data` in the status table.
+Percent from the 52-week high uses the highest daily close; the euphoria flag needs at least 200 closes.
+
+**Candidate watchlist (same mechanism).** For standing triggers on names not yet owned, point `--csv` at a
+watchlist file using the same columns and put the level in `Price_Flag` (e.g. `"below $150 = buy starter"`).
+The script reports these triggers and % from 52-week high in the same way. Reserve the watchlist for specific
+hand-set levels; `dip-scanner` catches generic quality dips.
+
+### CSV output: `stocks/monitor-report-<date>.md`
+
+Example report:
+
+```
+# risk-desk — written triggers — 2026-06-08
+
+## ⚑ WHAT NEEDS ACTION NOW (2 positions)
+
+- **BBB** ($8,000, MEDIUM): EUPHORIA: +38% >200dMA & HIGH bubble-fragility · TRIGGER NEAR: '> $200' (BBB=194.50)
+- **CCC** ($3,000, LOW): UNACTIONED SELL: flagged SELL, still held
+
+## Full live status
+
+TICKER     PRICE        EXT      FROM HIGH  ACTION
+AAA       $450.00    +12%>MA    -5% from hi  HOLD
+BBB       $194.50    +38%>MA   -12% from hi  HOLD   ⚑ EUPHORIA | TRIGGER NEAR
+CCC        $15.00      +3%>MA   -45% from hi  SELL (tax-loss)   ⚑ UNACTIONED SELL
+```
+
+EXT = % above or below the 200d MA.
+
+### Agent steps for the CSV check
+
+1. Confirm the CSV path with the user (default `stocks/portfolio-review.csv`).
+2. Run the script and show stdout (path written, action-now list).
+3. Read the generated report and summarize the flags — fired or near triggers, euphoria, unactioned sells,
+   concentration — in descending dollar order.
+4. For each FIRED/NEAR trigger, quote the exact trigger text from the report.
+5. Recommend routing flagged positions to `multi-lens-quorum`. Do not make the buy/sell/hold call yourself.
+6. Confirm that neither the real CSV nor the report is committed to git.
+
 ## Files
 
-- `scripts/risk-desk.ts` — the whole thing, one file, Bun built-ins only (`fetch`, `Bun.spawnSync`) plus the
+- `scripts/risk-desk.ts` — R1–R5 risk rules, one file, Bun built-ins only (`fetch`, `Bun.spawnSync`) plus the
   `gws` CLI on `PATH` (only invoked under `--arm`).
+- `scripts/portfolio_monitor.py` — written-trigger and discipline check over a reviewed CSV book; writes `stocks/monitor-report-<date>.md`.
+- `scripts/sample-holdings.csv` — illustrative input for the CSV discipline check.
 - `docs/architecture.excalidraw.json` — system diagram: Data → {Alpha/Picker (on-demand), Risk Desk
   (always-on)} → Delivery, with the NEM lesson annotated directly on the diagram.

@@ -25,7 +25,7 @@ job: watch continuously, and **DM the owner the moment conditions align** — be
 Proactive layer (new): `dip-screener`, `crypto-dip-scanner`, `signal-convergence-alert`.
 Signals: `regime-detection`, `feed-fomc`, `analyse-smartmoney-polymarket`, `trend-stock-research`,
 `analyse-smartmoney-13f`, `analyse-smartmoney-ptr`. Analysis: `macro-panel`, `multi-lens-quorum`,
-`superforecasting`, `analyse-fundamental`. Portfolio: `portfolio-monitor`, `risk-management`.
+`superforecasting`, `analyse-fundamental`. Portfolio: `risk-desk`, `risk-management`.
 
 Verify loaded: `cd /app && node openclaw.mjs skills list --agent investor --json` → each
 `eligible:true` AND `modelVisible:true`.
@@ -33,7 +33,7 @@ Verify loaded: `cd /app && node openclaw.mjs skills list --agent investor --json
 ## Weekly brief pipeline (Mon 09:30 UTC — the main deliverable)
 
 1. **Collect signals:** regime, Fed, Polymarket, journalism (narrative pool), 13F (new+deduped),
-   congressional (new+deduped), portfolio-monitor triggers.
+   congressional (new+deduped), risk-desk written triggers.
 2. **Macro context:** convene `macro-panel` — agreement AND dissent (don't average dissent away).
 3. **Cross-reference:** merge candidate tickers; a ticker in ≥2 sources = elevated conviction.
 4. **Quorum:** `multi-lens-quorum` on top ≤5 candidates → BUY/HOLD/SELL + conviction + dissent.
