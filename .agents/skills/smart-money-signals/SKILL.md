@@ -139,3 +139,7 @@ This skill is done when a run that uses it can state, for every ticker it covers
 ## Critic rule (Dec 30, 2026)
 
 - **No subagent redefines momentum.** The canonical rule above (Rising/Falling/Flat from the MACD histogram; Strong when |MACD line| is at least 5% of price) is the only momentum definition in every run file. Dec 24 the Weinstein pass substituted its own (5-session histogram change; Strong at histogram 0.5% of price), producing "Rising, Strong" for all nine report rows against the dip alert's and chart file's labels on the same closes. A run file stating a different formula is rejected as input for the Momentum column; the parent recomputes canonically or prints n/d.
+
+## Critic rule (Dec 31, 2026)
+
+- **A cleared warning is OFF and is never labelled a warning.** Dec 30 the NVDA cell read "INSIDER WARNING (Form 4, SEC EDGAR) fires on numbers, cleared by Nov 17 earnings" — a reader scanning for the warning label sees a warning that the clearance rule already turned off. Print "No warning — cleared by <earnings date> earnings" with the same facts (count, total $, average vs price, biggest seller), so the label and the conclusion agree.

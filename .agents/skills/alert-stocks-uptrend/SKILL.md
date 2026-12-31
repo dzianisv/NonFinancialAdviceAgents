@@ -401,3 +401,8 @@ The main OOS period, 2022–2026, is one market era. Events cluster in crashes, 
 - Weekly signals follow Part 2, including provisional-week handling and Telegram fallback.
 - Every proposed buy cites a current ledger result; no alert or plan placed an order.
 - Any user-facing full report shows all checked index and broad-ETF tickers in one table.
+
+## Critic rules (Dec 31, 2026, on the Dec 30 dip alert)
+
+- **A reference-only level does not replace the entry.** Dec 30 eleven rows printed "reference level only ... not the entry" and several WAIT rows (MRVL, URNM, CRCL, AMD) then carried no entry price at all. Every row still names its entry price with its reason, or entry n/d with the reason and when it becomes available; the reference level is extra, never the row's only price.
+- **The standing warning test is stated, not only the new-sale test.** Dec 30 tested only the new AVGO sales against today's price and never stated the 6-month tally result for any ticker. Each run states the standing result from the latest tally file (count, total $, average vs price) for the names it covers, or "EDGAR tally not yet pulled" with the correction owed when the report's tally lands.
