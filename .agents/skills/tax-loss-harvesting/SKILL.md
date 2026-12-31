@@ -72,13 +72,22 @@ reads the per-ticker files; see [Execution: one isolated worker per ticker](../s
    filing separately), or the smaller amount that meets the owner's tax or penalty target. In the base
    plan, use only confirmed data. If a payment or withholding is expected but not received, show the
    result without it as the base plan and the result with it as a separate scenario.
+   **The target inherits the tax-advisor run's status.** If the Part 1 / Part 2 run behind
+   the target is `UNVERIFIED`, or its confidence is `ESTIMATE — missing <item>`, do not
+   present the sized plan as final and do not state a penalty target as fact: label the
+   plan provisional, name the missing inputs, and re-run Parts 1–2 when they land. Sizing
+   to offset *confirmed realized gains* may proceed; sizing to a penalty or safe-harbor
+   target may not.
 2. **Order the sales.** First include all shares of positions whose story is broken (**SELL**). Deduct
    only their usable losses from the target.
 3. **Fill any remainder only if useful.** If the target is still unmet, a partial sale of an intact
    holding may be proposed **for tax only** (sections 3 and 4). Keep its business verdict **HOLD** and
    label the action as tax-only. Explain the cost of being out of the position during the wash-sale
    window. Do not propose selling at lows to buy back on a rebound.
-4. **Size each tax-only sale** at the latest price, lot by lot:
+4. **Size each tax-only sale** at the latest price, lot by lot. **First** run the item 6
+   wash-sale scan for every candidate: purchases in the prior 30 days, scheduled or
+   recurring buys, DRIP, and IRA activity can disallow part of a lot's loss before it is
+   sized. Size on the usable loss only.
    - `C` = adjusted cost per share = the lot's adjusted cost basis ÷ shares in the lot.
    - `P` = latest price; `F` = total selling fees for the proposed sale (usually $0).
    - `loss per share` = `C − P`.
@@ -104,8 +113,12 @@ reads the per-ticker files; see [Execution: one isolated worker per ticker](../s
    adjustment and the proposed sale trade date ([Pub 550](https://www.irs.gov/publications/p550)). Net
    short-term with short-term and long-term with long-term, then cross-net (section 1). Note if a lot
    will change character before the planned sale.
-6. **Check wash sales.** Run section 5 across every account, including IRAs. Subtract any disallowed
-   loss from the usable loss; do not count a disallowed loss toward the target.
+6. **Check wash sales — twice.** Run section 5 across every account, including IRAs: once
+   before sizing (item 4), to exclude or haircut lots with known replacement purchases,
+   and again after sizing, on the final sale list. Subtract any disallowed loss from the
+   usable loss; do not count a disallowed loss toward the target. If the subtraction
+   drops usable loss below the target `R`, return to item 4 and size the next lots;
+   repeat until the target is covered or the lots run out.
 7. **Say where the cash goes.** Name a specific destination for all proceeds, consistent with the
    owner's goal: for example a Treasury-bill fund or money-market fund if the owner needs cash, or a
    different investment that is not substantially identical (section 4). Explain the choice in one
@@ -253,7 +266,9 @@ January payment cannot fix.
 
 Before giving any underpayment-penalty target or saying there is no penalty, run
 [tax-advisor](../tax-advisor/SKILL.md) Part 1 (complete income inventory) and Part 2
-(margin and verified withholding), and rerun them after the harvest.
+(margin and verified withholding), and rerun them after the harvest. If that run returns
+`UNVERIFIED` or `ESTIMATE`, the harvest plan is provisional (Step 3.1) — no penalty
+target is stated as fact until the run is `EXACT`.
 
 ## 8. State tax
 
