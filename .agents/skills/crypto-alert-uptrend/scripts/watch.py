@@ -180,6 +180,16 @@ import sys
 import time
 import urllib.request
 
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_crypto_alert_uptrend",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
+
 COINBASE_TICKER = "https://api.exchange.coinbase.com/products/BTC-USD/ticker"
 BINANCE_TICKER = "https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT"
 BINANCE_KLINES = (
@@ -214,13 +224,13 @@ FUNDING_CROSS_MAX_AGE_H = 48  # never alert on a stale cross
 # bars stay readable on a phone (the on-request chart defaults to 60d).
 FUNDING_CHART_DAYS = 30
 FUNDING_CHART_PATH = os.path.expanduser(
-    "~/charts/btc-funding-chart-30d.png")
+    _private_config.join('CHARTS_DIR', 'btc-funding-chart-30d.png', '~/charts/btc-funding-chart-30d.png'))
 # Volume chart attached to buy-volume alerts (Dec 7, 2026). 72 completed
 # hours: three days of hourly bars stay readable on a phone and the
 # alert hour's 24h baseline window is visible.
 VOLUME_CHART_HOURS = 72
 VOLUME_CHART_PATH = os.path.expanduser(
-    "~/charts/btc-volume-chart.png")
+    _private_config.join('CHARTS_DIR', 'btc-volume-chart.png', '~/charts/btc-volume-chart.png'))
 DEFAULT_STATE = os.path.expanduser("~/.cache/alert-crypto-uptrend/state.json")
 ALERT_STREAK = 3
 VOLUME_MULTIPLE = 2.0
@@ -1115,9 +1125,8 @@ def main():
         print(status)
         if chart_path:
             rel = os.path.relpath(
-                chart_path, os.path.expanduser("~/charts"))
-            print(f"CHART-ATTACH: ![BTC funding, {FUNDING_CHART_DAYS}d]"
-                  f"(sandbox://charts/{rel})")
+                chart_path, os.path.expanduser(_private_config.get('CHART_LINK_ROOT', '~/charts')))
+            print(f"CHART-ATTACH: ![BTC funding, {FUNDING_CHART_DAYS}d]({_private_config.template('<CHART_LINK_PREFIX>', 'sandbox://charts/')}{rel})")
         return 0 if status.startswith("CHART SENT") else 1
 
     if args.test_volume_chart:
@@ -1129,9 +1138,8 @@ def main():
         print(status)
         if chart_path:
             rel = os.path.relpath(
-                chart_path, os.path.expanduser("~/charts"))
-            print(f"CHART-ATTACH: ![BTC volume, {VOLUME_CHART_HOURS}h]"
-                  f"(sandbox://charts/{rel})")
+                chart_path, os.path.expanduser(_private_config.get('CHART_LINK_ROOT', '~/charts')))
+            print(f"CHART-ATTACH: ![BTC volume, {VOLUME_CHART_HOURS}h]({_private_config.template('<CHART_LINK_PREFIX>', 'sandbox://charts/')}{rel})")
         return 0 if status.startswith("CHART SENT") else 1
 
     today_utc = datetime.datetime.now(datetime.timezone.utc).date()
@@ -1527,9 +1535,8 @@ def main():
         print(status)
         if chart_path:
             rel = os.path.relpath(
-                chart_path, os.path.expanduser("~/charts"))
-            print(f"CHART-ATTACH: ![BTC volume, {VOLUME_CHART_HOURS}h]"
-                  f"(sandbox://charts/{rel})")
+                chart_path, os.path.expanduser(_private_config.get('CHART_LINK_ROOT', '~/charts')))
+            print(f"CHART-ATTACH: ![BTC volume, {VOLUME_CHART_HOURS}h]({_private_config.template('<CHART_LINK_PREFIX>', 'sandbox://charts/')}{rel})")
     elif fired:
         print(f"VOLUME OK (still elevated, already alerted): {detail}.")
     else:
@@ -1585,9 +1592,8 @@ def main():
             # The hourly job includes this line in its chat report so
             # the image posts with the alert there too.
             rel = os.path.relpath(
-                chart_path, os.path.expanduser("~/charts"))
-            print(f"CHART-ATTACH: ![BTC funding, {FUNDING_CHART_DAYS}d]"
-                  f"(sandbox://charts/{rel})")
+                chart_path, os.path.expanduser(_private_config.get('CHART_LINK_ROOT', '~/charts')))
+            print(f"CHART-ATTACH: ![BTC funding, {FUNDING_CHART_DAYS}d]({_private_config.template('<CHART_LINK_PREFIX>', 'sandbox://charts/')}{rel})")
 
     if not alerted_this_run:
         print(table_text(streak))

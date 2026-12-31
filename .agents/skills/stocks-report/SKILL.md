@@ -3,6 +3,8 @@ name: stocks-report
 description: Build and update a weekly watchlist of stocks bought by Trump, Pelosi, Berkshire Hathaway and Bridgewater, analysed Peter Lynch style, to discover good buy opportunities and warn when it makes sense to trim; includes the one-pager card per stock format (one-screen web card, Lynch/Weinstein/Options rows, yellow flags, smart-money chart, options scale, segment-vs-competitor bars). Use when asked to "track smart money", "what are Trump / Pelosi / Buffett buying", "Lynch watchlist", "is this a good buy now", "should I trim", "show me the pile diagram", "one-pager", "one pager", or "stock card" for a ticker.
 ---
 
+> **Local configuration:** If `~/.config/stocks-report/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `STOCKS_REPORT_CONFIG` selects another config file; `STOCKS_REPORT_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # Stocks Report
 
 > Governing skill: [`financial-advisor`](../financial-advisor/SKILL.md) is the entry point for any investing advice. Its proof gate governs this skill's output — every suggestion carries a book citation (title + author) or a backtest we ran (suite + head + OOS + n), checked against `backtests/hypotheses.md`; FAIL rows are banned advice, UNTESTED is watch-only.

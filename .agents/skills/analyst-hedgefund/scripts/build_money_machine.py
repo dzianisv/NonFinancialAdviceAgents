@@ -35,11 +35,21 @@ Output: PNG preview (sheet "Circular earnings" + "Quarterly real P/E" are canoni
 import sys
 import math
 import matplotlib
+
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_analyst_hedgefund",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "nvda-money-machine-v1.png"
+OUT = sys.argv[1] if len(sys.argv) > 1 else _private_config.join('CHARTS_DIR', 'nvda-money-machine-v1.png', 'nvda-money-machine-v1.png')
 D = "\\$"  # escaped dollar for matplotlib text
 
 NAVY = "#14213D"; GREY = "#5A5A5A"

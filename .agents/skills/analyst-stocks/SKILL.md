@@ -4,6 +4,8 @@ description: "Governing stock skills registry and decision checklist (Cases A-E)
 compatibility: opencode
 ---
 
+> **Local configuration:** If `~/.config/analyst-stocks/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `ANALYST_STOCKS_CONFIG` selects another config file; `ANALYST_STOCKS_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # Stock Analyst (governing registry + decision checklist)
 
 Entry point for stock questions. It routes; it does not duplicate the specialists. `financial-advisor` ([`../financial-advisor/SKILL.md`](../financial-advisor/SKILL.md)) stays the governing cross-asset proof gate: every buy, sell, trim or sizing call that comes out of a case below is handed to it, with a book citation or a backtest from `backtests/hypotheses.md`, and any sell goes through the seven-item sell / trim gate in this skill (below). This skill owns the stock-specific decision logic and decides which specialist runs and which checklist the case must pass.

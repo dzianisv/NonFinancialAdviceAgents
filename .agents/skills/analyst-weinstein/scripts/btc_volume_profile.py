@@ -15,6 +15,16 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 import matplotlib
+
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_analyst_weinstein",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -110,8 +120,8 @@ def main():
     ax.set_title("BTC/USDT — volume profile, последние 12 мес (красное = POC)")
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
-    fig.savefig("btc-volume-profile.png", dpi=130)
-    print("\nГрафик: btc-volume-profile.png")
+    fig.savefig(_private_config.join('CHARTS_DIR', 'btc-volume-profile.png', 'btc-volume-profile.png'), dpi=130)
+    print(('\nГрафик: ' + _private_config.join('CHARTS_DIR', 'btc-volume-profile.png', 'btc-volume-profile.png')))
 
 
 if __name__ == "__main__":

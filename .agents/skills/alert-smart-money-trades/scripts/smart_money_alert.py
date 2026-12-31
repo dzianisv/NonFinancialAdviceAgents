@@ -22,6 +22,16 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_alert_smart_money_trades",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import smart_money_sources as S  # noqa: E402
@@ -36,7 +46,7 @@ DEFAULT_CACHE = os.path.join(HOME, ".cache/alert-smart-money-trades/cache")
 DEFAULT_NOTIFY = os.path.join(HOME, ".config/alert-smart-money-trades/notify.json")
 DEFAULT_HOLDINGS = [os.path.join(HOME, ".config/alert-smart-money-trades/holdings.json"),
                     os.path.join(HERE, "..", "config", "holdings.json")]
-POOL_DIR = os.path.join(HOME, ".config/alert-smart-money-trades/market-data")  # same root convergence.py reads
+POOL_DIR = os.path.join(HOME, os.path.expanduser(_private_config.get('MARKET_DATA_DIR', '.config/alert-smart-money-trades/market-data')))  # same root convergence.py reads
 TODAY = dt.date.today()
 
 ALWAYS_REFRESH = ("getsignal_president_trades.json", "crew_trump_trades.json")

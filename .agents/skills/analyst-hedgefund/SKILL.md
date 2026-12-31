@@ -3,6 +3,8 @@ name: analyst-hedgefund
 description: Lynch-first stock analysis with a timing and hedging layer. Peter Lynch metrics decide WHAT to buy (and can veto any buy); momentum, options flow and dip levels decide only WHEN to enter; collars bound the downside so a position does not go far underwater. Use when asked to "analyse this stock the Lynch way", "when should I buy", "how do I hedge this", "find an entry that will not go underwater", or "is this a good buy now".
 ---
 
+> **Local configuration:** If `~/.config/analyst-hedgefund/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `ANALYST_HEDGEFUND_CONFIG` selects another config file; `ANALYST_HEDGEFUND_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # Hedge Analyst
 
 > **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.

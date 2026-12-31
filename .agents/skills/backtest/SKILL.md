@@ -9,6 +9,8 @@ metadata:
   role: evaluator
 ---
 
+> **Local configuration:** If `~/.config/backtest/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `BACKTEST_CONFIG` selects another config file; `BACKTEST_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # Backtest (agent-based)
 
 > Governing skill: `financial-advisor` ([`../financial-advisor/SKILL.md`](../financial-advisor/SKILL.md)) is the entry point for any investing advice. This skill supplies its proof: suites here plus `backtests/hypotheses.md` decide what may be advised — FAIL rows are banned, UNTESTED is watch-only.

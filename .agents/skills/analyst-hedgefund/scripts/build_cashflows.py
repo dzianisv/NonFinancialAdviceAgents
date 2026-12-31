@@ -8,12 +8,22 @@ Left panel: operating vs free cash flow, TTM, USD B. Right panel: net cash (+) /
 No dollar signs in matplotlib text (mathtext mangles $) — use USD wording."""
 import json, sys
 import matplotlib
+
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_analyst_hedgefund",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
 summary_path = sys.argv[1] if len(sys.argv) > 1 else '/tmp/growth6_summary.json'
-out_path = sys.argv[2] if len(sys.argv) > 2 else 'growth6-cashflows.png'
+out_path = sys.argv[2] if len(sys.argv) > 2 else _private_config.join('CHARTS_DIR', 'growth6-cashflows.png', 'growth6-cashflows.png')
 S = json.load(open(summary_path))
 # ORDER: the tickers in this run, in canonical order.
 PREFERRED = ['NVDA', 'AVGO', 'AMD', 'PLTR', 'GOOG', 'TSM', 'MRVL']

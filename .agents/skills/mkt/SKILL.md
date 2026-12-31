@@ -9,6 +9,8 @@ metadata:
   role: alert-engine
 ---
 
+> **Local configuration:** If `~/.config/mkt/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `MKT_CONFIG` selects another config file; `MKT_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # mkt — alert engine for "notify me when to buy, and why"
 
 You are an alerting layer that turns an advisor's thesis ("buy AAVE near $73 because the

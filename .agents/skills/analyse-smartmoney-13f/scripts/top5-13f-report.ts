@@ -104,7 +104,28 @@ import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 // real endpoint. This default swaps in a UA that keeps the tool name + contact email
 // (satisfying SEC's fair-access User-Agent policy: "Sample Company Name
 // AdminContact@sample.com") but drops the offending substring.
-const DEFAULT_UA = "analyse-smartmoney-13f-top5-report/1.0 (research@<SERVICE_DOMAIN_3>)";
+import * as privateFs from "node:fs";
+import * as privatePath from "node:path";
+import * as privateOs from "node:os";
+
+function privateSkillValue(key: string, fallback: string): string {
+  const prefix = "ANALYSE_SMARTMONEY_13F";
+  const override = process.env[prefix + "_" + key];
+  if (override !== undefined) return override;
+  const configured = process.env[prefix + "_CONFIG"] || privatePath.join(privateOs.homedir(), ".config", "analyse-smartmoney-13f", "config");
+  const file = configured.startsWith("~/") ? privatePath.join(privateOs.homedir(), configured.slice(2)) : configured;
+  let raw: string;
+  try {
+    raw = privateFs.readFileSync(file, "utf8");
+  } catch (error: any) {
+    if (error && error.code === "ENOENT") return fallback;
+    throw error;
+  }
+  const values = JSON.parse(raw).values || {};
+  return values[key] === undefined ? fallback : String(values[key]);
+}
+
+const DEFAULT_UA = "analyse-smartmoney-13f-top5-report/1.0 (research@" + privateSkillValue("SERVICE_DOMAIN_3", "<SERVICE_DOMAIN_3>") + ")";
 const DEFAULT_UNIVERSE_TAG = "top5-aum";
 const DEFAULT_TOP_N = 10;
 const SEC_DELAY_MS = 300; // polite delay between requests to SEC endpoints

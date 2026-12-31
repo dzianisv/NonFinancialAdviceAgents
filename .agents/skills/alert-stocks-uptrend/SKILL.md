@@ -3,6 +3,8 @@ name: alert-stocks-uptrend
 description: "Stock index and ETF dip alerts, weekly uptrend and falling-knife checks, and dip deployment planning for VOO, QQQ, broad ETFs (VXUS, VTV, SCHD) and a user-configured stock watchlist. Use when asked to \"warn me when VOO is a falling knife\", \"tell me when the dip is safe to buy\", \"alert me when VOO turns up\", \"notify me when VOO / QQQ drops 20%\", \"show only what dropped\", \"how to buy the dip\", \"ladder or DCA\", or to make a tranche plan. Stocks and stock ETFs only, never crypto. Alerts are information only, never buy orders."
 ---
 
+> **Local configuration:** If `~/.config/alert-stocks-uptrend/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `ALERT_STOCKS_UPTREND_CONFIG` selects another config file; `ALERT_STOCKS_UPTREND_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # Alert Stocks Uptrend
 
 One skill for dip alerts, weekly trend checks and deployment planning.

@@ -20,13 +20,23 @@ Output: PNG preview (no sheet tab — a retrospective is a one-off comparison).
 import json
 import sys
 import matplotlib
+
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_analyst_hedgefund",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 from datetime import date, timedelta
 
 RUN = json.load(open(sys.argv[1]))
-OUT = sys.argv[2] if len(sys.argv) > 2 else "retrospective.png"
+OUT = sys.argv[2] if len(sys.argv) > 2 else _private_config.join('CHARTS_DIR', 'retrospective.png', 'retrospective.png')
 COLORS = {"NVDA": "#76B900", "AVGO": "#CC092F", "AMD": "#ED1C24",
           "TSM": "#C00000", "MRVL": "#F7941E", "PLTR": "#111111"}
 NAVY = "#14213D"; GREY = "#5A5A5A"

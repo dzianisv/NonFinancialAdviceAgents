@@ -28,8 +28,18 @@ import sys
 import time
 import urllib.request
 
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_crypto_alert_uptrend",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
+
 BINANCE_KLINES = "https://data-api.binance.vision/api/v3/klines"
-DEFAULT_OUT = os.path.expanduser("~/charts/btc-volume-chart.png")
+DEFAULT_OUT = os.path.expanduser(_private_config.join('CHARTS_DIR', 'btc-volume-chart.png', '~/charts/btc-volume-chart.png'))
 MULTIPLE = 2.0  # same threshold as watch.py VOLUME_MULTIPLE
 BASELINE_HOURS = 24
 

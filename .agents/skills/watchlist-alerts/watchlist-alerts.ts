@@ -28,7 +28,28 @@
 // Config
 // ---------------------------------------------------------------------------
 
-const SPREADSHEET_ID = "<PORTFOLIO_SPREADSHEET_ID>";
+import * as privateFs from "node:fs";
+import * as privatePath from "node:path";
+import * as privateOs from "node:os";
+
+function privateSkillValue(key: string, fallback: string): string {
+  const prefix = "WATCHLIST_ALERTS";
+  const override = process.env[prefix + "_" + key];
+  if (override !== undefined) return override;
+  const configured = process.env[prefix + "_CONFIG"] || privatePath.join(privateOs.homedir(), ".config", "watchlist-alerts", "config");
+  const file = configured.startsWith("~/") ? privatePath.join(privateOs.homedir(), configured.slice(2)) : configured;
+  let raw: string;
+  try {
+    raw = privateFs.readFileSync(file, "utf8");
+  } catch (error: any) {
+    if (error && error.code === "ENOENT") return fallback;
+    throw error;
+  }
+  const values = JSON.parse(raw).values || {};
+  return values[key] === undefined ? fallback : String(values[key]);
+}
+
+const SPREADSHEET_ID = privateSkillValue("PORTFOLIO_SPREADSHEET_ID", "<PORTFOLIO_SPREADSHEET_ID>");
 const SHEET_TAB = "Watchlist";
 const READ_RANGE = `${SHEET_TAB}!A1:R500`;
 
