@@ -7,7 +7,7 @@ metadata:
   audience: skill-and-workflow-authors
   domain: evaluation-methodology
   role: evaluator/orchestration
-  source: "Promoted from stocks-advisor/references/eval-protocol.md, proven 2026-07-08 rounds 1 & 2 (hierarchy comparison)"
+  source: "Promoted from the retired equity-panel workflow, proven 2026-07-08 rounds 1 & 2 (hierarchy comparison)"
 ---
 
 # Blind pairwise eval — the method
@@ -162,11 +162,11 @@ Apply these when the decision is expensive enough to warrant the extra cost — 
 ## History (worked examples — hierarchy comparison, 2026-07-08)
 
 - **Round 1** (bsc / bridgewater / millennium hierarchies, tickers FIS + ESTC): bsc won 4–0.
-  `.cache/stocks-advisor/eval/RESULTS-2026-07-08-hierarchy-pairwise.md`
+  `.cache/analyst-stocks/eval/RESULTS-2026-07-08-hierarchy-pairwise.md`
 - **Round 2** (bsc vs a multi-lens panel hierarchy, 5 diverse tickers): panel won 3–2 on count, but bsc led
   55.8–44.2 on average weighted margin → bsc kept as the default (the margin overturned what the raw count
   suggested).
-  `.cache/stocks-advisor/eval/round2/RESULTS-round2-bsc-vs-panel.md`
+  `.cache/analyst-stocks/eval/round2/RESULTS-round2-bsc-vs-panel.md`
 - **Round 3** (bsc vs PATCHED panel, 5 FRESH tickers — patches not taught to the round-2 bug names): panel
   won 3–2 count AND flipped the margin to 52.6–47.4 (round-2 patches moved it ~8.4 pts). A reversal — but
   modest (~5 pts), n=5, and one panel win (AMD) was **prompt-confounded** (the orchestrator's per-ticker
@@ -175,7 +175,7 @@ Apply these when the decision is expensive enough to warrant the extra cost — 
   a stray per-ticker instruction difference confounds the comparison exactly like an input difference would.
   Verdict: not clean enough to auto-flip a twice-validated default; recommend a clean round 4 (identical
   prompts) + the Step-6 3-judge-majority upgrade before deciding.
-  `.cache/stocks-advisor/eval/round3/RESULTS-round3-bsc-vs-panel.md`
+  `.cache/analyst-stocks/eval/round3/RESULTS-round3-bsc-vs-panel.md`
 - **Round 4** (bsc vs panel, SAME 5 tickers as round 3 — reused deliberately to isolate the fix, not a fresh
   sample — with the AMD prompt confound closed and the Step-6 3-judge-majority upgrade applied: 3
   judges/pair, 15 judge votes total): panel won 3–2 on count (identical to round 3) and 53.05–46.95 on
@@ -191,4 +191,4 @@ Apply these when the decision is expensive enough to warrant the extra cost — 
   patch-next item, did not cost panel the round. **Verdict: round 4 clears round 3's bar for a flip — two
   consecutive rounds, similar margin, high judge agreement, confound resolved in panel's favor. Default
   hierarchy flipped from `bsc` to `panel`**; bsc remains available via `--hierarchy bsc`.
-  `.cache/stocks-advisor/eval/round4/RESULTS-round4-bsc-vs-panel.md`
+  `.cache/analyst-stocks/eval/round4/RESULTS-round4-bsc-vs-panel.md`

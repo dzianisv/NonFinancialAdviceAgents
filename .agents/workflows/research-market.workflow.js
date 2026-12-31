@@ -1255,7 +1255,7 @@ ${(screenedResult && screenedResult.screen_notes) || '(none)'}
 // runHoldingsSweep — args.mode === "holdings-sweep". Full-book review of HELD positions (vs discovery
 // of new names). Reads positions.csv (Position,Quantity,Type,Unrealized_PnL). ETFs/commodity trusts get
 // one cheap batched trend-only screen; single-name stocks and any hold-only-tagged positions each get
-// ONE agent running the full stocks-advisor BSC hierarchy (6-seat panel + skeptic + CIO synthesis +
+// ONE agent running the full analyst-stocks BSC hierarchy (6-seat panel + skeptic + CIO synthesis +
 // DATA-COVERAGE GATE) internally in a single turn. This workflow is unbiased by default -- it has no
 // opinion on any ticker. A position is policy-capped at ADD/HOLD (never TRIM/EXIT) ONLY if the CALLER
 // said so, via one of two caller-supplied sources: (a) args.hold_only (explicit ticker list passed at
@@ -1356,10 +1356,10 @@ async function runHoldingsSweep() {
       `For the sell-side seat web_fetch analyst consensus/price-target pages per the analyse-sellside skill ` +
       `(Yahoo Finance analysis tab, StockAnalysis.com forecast, TipRanks, MarketBeat, Zacks, Morningstar) -- ` +
       `no fetched page = INSUFFICIENT_DATA for that seat, never guess a rating or PT.\n` +
-      `2. Run the 6-seat panel using the verbatim seat prompts in ${SKILL}/stocks-advisor/references/seat-prompts.md ` +
+      `2. Run the 6-seat panel using the verbatim seat prompts in ${SKILL}/analyst-stocks/references/seat-prompts.md ` +
       `(Fundamental/Buffett, Technical/Druckenmiller, Narrative-Macro, Sentiment-Positioning, Smart-Money, Sell-Side) -- ` +
       `apply each seat's framework yourself, one at a time, to the data you gathered.\n` +
-      `3. Apply the BSC hierarchy in ${SKILL}/stocks-advisor/references/hierarchies/bsc.md: mandatory Skeptic step, ` +
+      `3. Apply the BSC hierarchy in ${SKILL}/analyst-stocks/references/hierarchies/bsc.md: mandatory Skeptic step, ` +
       `then CIO Synthesis -- INCLUDING the DATA-COVERAGE GATE (>=2/6 seats with no real data caps the verdict at HOLD).\n` +
       `4. Use HOLDINGS-PATH vocabulary: FINAL VERDICT must be one of ADD | HOLD | TRIM | EXIT (cost basis is known ` +
       `from the unrealized P&L given above).\n` +
@@ -1476,7 +1476,7 @@ ${cashRows.map(r => `- ${r.position}: ${r.quantity}`).join('\n') || '(none)'}
     agent(
       `Use Bash to run EXACTLY (appends one dated forecast row):\n\n` +
       `python3 ${LEDGER_PY} add --asset ${v.ticker} --q ${JSON.stringify('holdings-sweep panel: ' + String(v.cio_memo || v.final_verdict).slice(0, 160))} ` +
-      `--p ${(verdictProb[v.final_verdict] ?? 0.5).toFixed(2)} --by ${JSON.stringify(horizon)} --lens stocks-advisor-bsc ` +
+      `--p ${(verdictProb[v.final_verdict] ?? 0.5).toFixed(2)} --by ${JSON.stringify(horizon)} --lens analyst-stocks-bsc ` +
       `--source research-market-workflow-holdings-sweep --flip ${JSON.stringify(String(v.dissent_logged || 'thesis break').slice(0, 160))} --created ${JSON.stringify(REPORT_DATE)}\n\n` +
       `If "id exists", re-run once with --id ${String(v.ticker).toLowerCase()}-${REPORT_DATE}-holdings. Reply with the CLI's stdout line.`,
       { label: `ledger-holding-${v.ticker}`, phase: 'Ledger', model: MODEL }))

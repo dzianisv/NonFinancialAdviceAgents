@@ -5,10 +5,10 @@ Two-layer decision chain: a plain, persona-free research desk assembles the fact
 seats each read the *whole* briefing and vote independently. Best for names where you want the historical
 "how would Buffett / Druckenmiller / Dalio / Alden / Graham / Hunt actually read this" lens made explicit and
 auditable, rather than folded into one CIO's prose. Candidate hierarchy — unscored, eval pending (see the
-table in `SKILL.md`).
+table in `analyst-stocks/references/panel-workflow.md`).
 
 ## Key mechanism
-**Layer 1 = research desk, no personas.** The briefing arrives pre-assembled (Steps 0.8/1 of `SKILL.md`:
+**Layer 1 = research desk, no personas.** The briefing arrives pre-assembled (Steps 0.8/1 of `analyst-stocks/references/panel-workflow.md`:
 `fundamentals.py` + TradingView + narrative/news + smart-money flows + sell-side consensus + macro regime).
 This hierarchy does not build that briefing and does not run a fact-gathering seat of its own — it consumes
 what already exists in `$RUN_DIR/{TICKER}/data_package.json` and the seat briefs from Step 0.8/1. If those
@@ -167,7 +167,7 @@ which terms fired (see Output shape) so the all-six-seats-to-one-number chain st
 
 ---
 
-## AUTHORITY (non-negotiable — matches Step 0.82 and §SELL ORIGINATION RULE of `SKILL.md`)
+## AUTHORITY (non-negotiable — matches Step 0.82 and §SELL ORIGINATION RULE of `analyst-stocks/references/panel-workflow.md`)
 
 **INVERTED 2026-07-24.** This section used to read *"the printed ACTION is always the Step 0.82 scorecard's
 verbatim output"* and *"no seat vote, no CHAIN READ, and no quorum math may itself change the printed
@@ -282,7 +282,7 @@ Portfolio tail stress: {Hunt's -30%/-50% dollar-impact numbers at current weight
 DATA COVERAGE: {N}/6 briefing sections had real evidence this run — {name any DARK section} | GATE: {capped at HOLD/WATCH | not triggered}
 ```
 
-Execution entry: one P0/P1/P2/P3 row in the run's final EXECUTION TABLE (Step 3.6 of `SKILL.md`).
+Execution entry: one P0/P1/P2/P3 row in the run's final EXECUTION TABLE (Step 3.6 of `analyst-stocks/references/panel-workflow.md`).
 
 > Source: crypto-advisor's Investment Panel (Phase 2) — six independent investor-school votes on one shared,
 > pre-assembled briefing, synthesized by conviction (HIGH=3/MED=2/LOW=1) rather than headcount, with a

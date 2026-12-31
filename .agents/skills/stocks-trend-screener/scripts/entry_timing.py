@@ -41,7 +41,7 @@ import yfinance as yf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TA_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "analyse-technical", "scripts"))
-FUND_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "stocks-advisor", "scripts"))
+FUND_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "analyst-stocks", "scripts"))
 for p in (TA_DIR, FUND_DIR):
     if p not in sys.path:
         sys.path.append(p)

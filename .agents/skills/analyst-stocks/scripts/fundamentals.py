@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Pull current fundamentals + price levels for ONE stock via yfinance, so the
-stocks-advisor orchestrator can inject them into the data package the
+analyst-stocks orchestrator can inject them into the data package the
 analyst seats reason over. Subagents cannot call yfinance (no network tools), so
 the orchestrator runs this once per ticker and merges the output.
 
@@ -35,7 +35,7 @@ OUTPUT (written to {out-dir}/{symbol}.out.json, also printed to stdout):
   the rest of this file it is point-in-time-unsafe and additionally can be stale
   or entirely missing for small-caps and ADRs; never fabricate a date when absent.
 
-  --out-dir defaults to .cache/stocks-advisor/fundamentals/ and is created if
+  --out-dir defaults to .cache/analyst-stocks/fundamentals/ and is created if
   missing. Output NEVER lands next to the input file or inside this scripts/
   directory — the skill's own source tree must stay free of runtime artifacts.
 
@@ -301,7 +301,7 @@ def fundamentals(symbol, period="1y"):
     return out
 
 
-DEFAULT_OUT_DIR = os.path.join(".cache", "stocks-advisor", "fundamentals")
+DEFAULT_OUT_DIR = os.path.join(".cache", "analyst-stocks", "fundamentals")
 
 
 def main():

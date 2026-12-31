@@ -17,7 +17,7 @@
 >   Print `ORIGINATED BY: {seat} — {evidence}` on the ACTION line. **Technicals may not originate or decide a
 >   sell**: price is execution timing after a thesis seat has called impairment, or a pre-declared hard stop
 >   (which prints as `TRIM (RISK)`). A trend break with no thesis impairment is `WATCH` + an armed alert.
->   Concentration prints as `TRIM (SIZING) — {weight}% of book`. See `SKILL.md` §SELL ORIGINATION RULE.
+>   Concentration prints as `TRIM (SIZING) — {weight}% of book`. See `analyst-stocks/references/panel-workflow.md` §SELL ORIGINATION RULE.
 > - A DISSENT that exists only because this chain disagreed with a script is now moot — log real seat
 >   disagreements instead.
 

@@ -1,6 +1,6 @@
 ---
 name: hedgefund-jpmorgan-earnings
-description: "JPMorgan-equity-research-style pre-earnings brief for ONE company. Leads with a top-of-brief decision (BUY-BEFORE / SELL-BEFORE / WAIT), then: last-4-quarters beat/miss history (revenue + EPS), upcoming consensus rev/EPS, the key metrics Wall Street watches for THIS specific company, segment-revenue trends, last-call guidance summary, the options-implied move for earnings day, the stock's historical reaction after the last 4 prints, and bull/bear scenarios with price impact. Every figure is a real fetch (Zacks/MarketBeat/Yahoo/company IR) with the earnings DATE confirmed from IR; if the options-implied move isn't findable it says so and uses realized last-move as a proxy; checks Polymarket/Kalshi for a real market and states honestly when none exists. Cross-refs stocks-advisor's EVENT_SOON earnings flag. Triggers: \"earnings preview for <co>\", \"what to expect from X earnings\", \"is X a buy before earnings\", \"pre-earnings brief on X\", \"options-implied move for X earnings\"."
+description: "JPMorgan-equity-research-style pre-earnings brief for ONE company. Leads with a top-of-brief decision (BUY-BEFORE / SELL-BEFORE / WAIT), then: last-4-quarters beat/miss history (revenue + EPS), upcoming consensus rev/EPS, the key metrics Wall Street watches for THIS specific company, segment-revenue trends, last-call guidance summary, the options-implied move for earnings day, the stock's historical reaction after the last 4 prints, and bull/bear scenarios with price impact. Every figure is a real fetch (Zacks/MarketBeat/Yahoo/company IR) with the earnings DATE confirmed from IR; if the options-implied move isn't findable it says so and uses realized last-move as a proxy; checks Polymarket/Kalshi for a real market and states honestly when none exists. Cross-refs analyst-stocks's EVENT_SOON earnings flag. Triggers: \"earnings preview for <co>\", \"what to expect from X earnings\", \"is X a buy before earnings\", \"pre-earnings brief on X\", \"options-implied move for X earnings\"."
 license: MIT
 compatibility: opencode
 metadata:
@@ -40,12 +40,12 @@ move, no reaction stat is recalled from memory or invented.** Specifically:
 
 ## Reuse, don't reimplement
 
-- **Earnings-date sanity + timing flag** → `stocks-advisor`'s `fundamentals.py` emits `next_earnings_date`,
+- **Earnings-date sanity + timing flag** → `analyst-stocks`'s `fundamentals.py` emits `next_earnings_date`,
   `days_to_earnings`, `earnings_date_confirmed` and the panel's `EVENT_SOON` flag. Use it as the STARTING
   point, then **confirm against IR** (the guardrail above).
   ```bash
   echo '{"symbol":"ORCL","period":"1y"}' > .cache/hedgefund-earnings/ORCL.json
-  /Users/engineer/.venv/bin/python3 .agents/skills/stocks-advisor/scripts/fundamentals.py \
+  /Users/engineer/.venv/bin/python3 .agents/skills/analyst-stocks/scripts/fundamentals.py \
     .cache/hedgefund-earnings/ORCL.json --out-dir .cache/hedgefund-earnings/
   ```
 - **Polymarket adapter** → if the repo's `analyse-smartmoney-polymarket` skill is the cleanest way to check

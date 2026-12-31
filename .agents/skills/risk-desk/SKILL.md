@@ -7,14 +7,14 @@ metadata:
   audience: equity-allocators
   domain: portfolio-risk-management
   role: risk-manager
-  source: "Built after the NEM incident (2026-06/07): the since-removed scorecard.py scored NEM WAIT while it sat 8%+ of book, +100%+ gain, and broken below its 200d MA for weeks — nothing in the picker layer asked 'is this still sized right', only 'is this worth buying more of'. The picker layer no longer emits verdicts at all (stocks-advisor Step 0.82 is now attention-ranking only); this desk remains the sizing/stop authority."
+  source: "Built after the NEM incident (2026-06/07): the since-removed scorecard.py scored NEM WAIT while it sat 8%+ of book, +100%+ gain, and broken below its 200d MA for weeks — nothing in the picker layer asked 'is this still sized right', only 'is this worth buying more of'. The picker layer no longer emits verdicts at all (analyst-stocks Step 0.82 is now attention-ranking only); this desk remains the sizing/stop authority."
 ---
 
 # risk-desk
 
 ## risk-desk is NOT a picker
 
-`stocks-advisor`'s removed the picker layer `decide()` answered one question: **is this a good time to add?**
+`analyst-stocks`'s removed the picker layer `decide()` answered one question: **is this a good time to add?**
 Its WAIT verdict ("cheap but downtrending — do not add") is the *correct* answer to that question and a
 *useless* answer to a completely different one that nothing else in the stack was asking: **is this
 position still sized right, given what it's already done?**
@@ -36,7 +36,7 @@ logs recorded as **+112% to +120%**, and had rolled over below its 200-day movin
 since-removed `scorecard.py` scored it **WAIT** — cheap valuation, downtrend, don't catch the knife — which
 is right for "should I buy more" and silent on "should I still hold this much." Nothing ever trimmed it.
 (It recurred on 2026-07-24 for a different reason: NEM matched no rule at all and fell through to WAIT. That
-is why the picker layer no longer emits verdicts — see stocks-advisor Step 0.82.)
+is why the picker layer no longer emits verdicts — see analyst-stocks Step 0.82.)
 
 Checked against live Yahoo data for this build: NEM's daily close **crossed below its 200d MA on
 2026-06-22** (with a brief false reclaim on 2026-06-15 after an earlier 2026-06-05 break), and was still

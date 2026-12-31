@@ -1,6 +1,6 @@
 # Hedge Fund Decision Hierarchies
 
-Comparison of investment decision architectures across top funds — for implementation in the stocks-advisor skill.
+Comparison of investment decision architectures across top funds — for implementation in the analyst-stocks skill.
 
 ---
 

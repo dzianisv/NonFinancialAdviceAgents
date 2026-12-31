@@ -27,7 +27,7 @@ scrutiny), nothing more.
 UNAVAILABLE.** No invented percentages — not for share, not for margin, not for anything.
 
 - Per-ticker financials (market cap, revenue growth, gross/operating margin, FCF, ROE): run
-  `/Users/engineer/.venv/bin/python3 .agents/skills/stocks-advisor/scripts/fundamentals.py <ticker.json>`
+  `/Users/engineer/.venv/bin/python3 .agents/skills/analyst-stocks/scripts/fundamentals.py <ticker.json>`
   once per constituent and read the fields directly.
 - **Market-share %, 3yr share trend, and absolute R&D spend**: fundamentals.py does **not** provide these.
   Get them only from a **cited `web_fetch`** (10-K/annual report, IDC/Gartner/Statista, company IR) with the
@@ -43,7 +43,7 @@ If a required number is unavailable, mark it INSUFFICIENT/UNAVAILABLE. **Never e
 
 No competitive-analysis skill existed in the repo — this is new and does not duplicate one. For the **entry
 timing** on the single best pick (zone + bar-close trigger + market-based stop), cross-reference and hand off
-to **`stocks-advisor`** — this skill decides *which name wins the sector*, `stocks-advisor` decides *when and
+to **`analyst-stocks`** — this skill decides *which name wins the sector*, `analyst-stocks` decides *when and
 where to buy it*. For a macro overlay on the sector's cycle exposure, cross-reference
 **`hedgefund-mckinsey-macro`**.
 
@@ -81,5 +81,5 @@ where to buy it*. For a macro overlay on the sector's cycle exposure, cross-refe
 
 Output covers 5-7 real constituents with **live** financials (as-of dated), moat + management + R&D + SWOT +
 threats, every market-share/R&D figure either **cited** or explicitly **UNAVAILABLE** (zero invented
-percentages), one justified best pick, dated 12-month catalysts, and a hand-off note to `stocks-advisor` for
+percentages), one justified best pick, dated 12-month catalysts, and a hand-off note to `analyst-stocks` for
 entry timing.

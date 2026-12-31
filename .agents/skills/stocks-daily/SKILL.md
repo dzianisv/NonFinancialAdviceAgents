@@ -2,12 +2,12 @@
 name: stocks-daily
 description: >
   Daily portfolio accumulation monitor. Reads the user's cached positions
-  (.cache/stocks-daily/positions.csv), runs the stocks-advisor 6-seat holdings panel,
+  (.cache/stocks-daily/positions.csv), runs the analyst-stocks 6-seat holdings panel,
   ranks which holdings are undervalued enough to BUY MORE of today, and emits a SWAP
   table where every buy is paired with a funding SELL (the user is fully invested, so
   buys are sourced from broken/no-catalyst names that are NOT flagged hold-only by the
   caller). Publishes three
-  outputs: (1) a dated Notion page (via stocks-advisor), (2) a per-stock recap + swap
+  outputs: (1) a dated Notion page (via analyst-stocks), (2) a per-stock recap + swap
   to the configured Telegram channel (target read from .cache/stocks-daily/telegram.yaml
   at runtime, never hardcoded), and (3) optionally a short X.com tweet. Triggers on:
   "/stocks-daily", "what should I buy more of", "what's undervalued now", "post stocks
@@ -23,7 +23,7 @@ metadata:
 
 > **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
 
-**One-liner:** A DAILY monitor of the user's book answering one question — *"what that I own (or want) is undervalued enough to buy MORE of today, and what do I sell to fund it?"* Reads cached positions, runs the stocks-advisor 6-seat panel, ranks accumulate-on-weakness candidates, and emits a **SWAP table** (every buy paired with a funding sell). Publishes to three outputs: (1) a dated Notion page (via stocks-advisor), (2) a per-stock recap + swap to the **Telegram channel** (config-driven target), and (3) optionally a short X.com tweet. Educational, not investment advice.
+**One-liner:** A DAILY monitor of the user's book answering one question — *"what that I own (or want) is undervalued enough to buy MORE of today, and what do I sell to fund it?"* Reads cached positions, runs the analyst-stocks 6-seat panel, ranks accumulate-on-weakness candidates, and emits a **SWAP table** (every buy paired with a funding sell). Publishes to three outputs: (1) a dated Notion page (via analyst-stocks), (2) a per-stock recap + swap to the **Telegram channel** (config-driven target), and (3) optionally a short X.com tweet. Educational, not investment advice.
 
 **Triggers:** `/stocks-daily`, "run the daily stocks monitor", "what should I buy more of / what's undervalued", "publish stocks report", "post stocks to telegram"
 
@@ -38,14 +38,14 @@ metadata:
 ```
 POSITIONS_CSV  = /Users/engineer/workspace/backtest/.cache/stocks-daily/positions.csv
 TELEGRAM_YAML  = /Users/engineer/workspace/backtest/.cache/stocks-daily/telegram.yaml   # channel target (read at runtime)
-NOTION_YAML    = /Users/engineer/workspace/backtest/.cache/stocks-advisor/notion.yaml    # Notion target (owned by stocks-advisor)
+NOTION_YAML    = /Users/engineer/workspace/backtest/.cache/analyst-stocks/notion.yaml    # Notion target (owned by analyst-stocks)
 ```
 
 - `POSITIONS_CSV` — the user maintains this file; the skill NEVER invents or edits it.
 - `TELEGRAM_YAML` — holds `channel_id` (e.g. `-1004393946155`) + `invite_link`. **Read the channel id at
   runtime — never hardcode it in this file or in a message.** If the file is missing or `channel_id` is
   empty, **skip the Telegram step silently** (absence is not an error).
-- `NOTION_YAML` — read by stocks-advisor; Notion publishing is delegated there (Step 4).
+- `NOTION_YAML` — read by analyst-stocks; Notion publishing is delegated there (analyst-stocks/references/panel-workflow.md).
 
 ---
 
@@ -88,20 +88,20 @@ caller-supplied (see Step 1.4). Fund buys from broken/extended non-hold-only nam
 
 ---
 
-## Step 2 — Run the analysis (delegate to stocks-advisor; do NOT reimplement)
+## Step 2 — Run the analysis (delegate to analyst-stocks; do NOT reimplement)
 
 1. Read the project daily log (`.agents/memory/YYYY-MM-DD.md`) to extract any prior context for these
    tickers — pass it as `prior_context` to bias the run toward changed names and known watch levels.
-2. Invoke the `stocks-advisor` skill in **holdings-review mode** on the parsed positions list.
-   stocks-advisor handles: Step -1 memory recall, Step 0.7 TradingView health check (DEGRADED fallback = MA-only, WATCH-only verdicts), Step 0.8 triage (N>12 → full-panel top K≈10, one-line screen the rest), 6-seat panel analysis, Step 3.5 SOURCES & DATA appendix, Step 3.6 high-confidence RECAP + SETUP ALERTS.
-3. Do NOT pull TradingView data, yfinance, or fundamentals yourself — stocks-advisor's orchestrator does that.
+2. Invoke the `analyst-stocks` skill and follow its `.agents/skills/analyst-stocks/references/panel-workflow.md` on the parsed positions list.
+   analyst-stocks screens and triages the positions, runs the optional 6-seat panel, and returns the Sources & data provenance appendix, high-confidence recap, and setup alerts from that panel workflow.
+3. Do NOT pull TradingView data, yfinance, or fundamentals yourself — analyst-stocks's orchestrator does that.
 4. **Rank for accumulation.** From the panel output, rank holdings by *undervaluation + intact thesis +
    near-term catalyst* — the names worth buying MORE of today. A cheap name with NO catalyst is a value trap,
    not an accumulate candidate; say so. This ranked list feeds the SWAP table (Step 3c).
 5. **Pair each accumulate candidate with a funding SELL.** For every ADD, name the non-hold-only holding to
    sell to fund it (broken/below-200d/no-catalyst/extended names are the funding pool), and state in one line
    why the buy-side is the better 1–2yr hold than the sell-side. Never emit a naked buy (Core funding rule).
-6. Collect stocks-advisor's full output for assembly in Step 3.
+6. Collect analyst-stocks's full output for assembly in Step 3.
 
 ---
 
@@ -116,8 +116,8 @@ Compose a single Markdown document in this order:
 - Hold-only % (caller-flagged HOLD-ONLY names as % of total book)
 
 ### (b) Financial Narrative
-- Sourced narrative from stocks-advisor's narrative seat.
-- Every factual claim MUST include a URL citation. Reuse stocks-advisor's narrative output verbatim where possible.
+- Sourced narrative from analyst-stocks's narrative seat.
+- Every factual claim MUST include a URL citation. Reuse analyst-stocks's narrative output verbatim where possible.
 
 ### (c) SWAP TABLE — the headline output (accumulate-on-weakness, funded by a sell)
 The most important section. One row per paired action. **No naked buys** (Core funding discipline).
@@ -135,7 +135,7 @@ Earnings-timing awareness, sourced from triage's `days_to_earnings` / `next_earn
 window: next 14 days. Every holding with `days_to_earnings` in that window gets a row, ranked by
 weight desc (biggest positions first — an earnings print on a large weight matters more than on a
 rounding-error position). This is informational — it does NOT change any ACTION (EVENT_SOON is
-non-gating, see stocks-advisor triage.py — which ranks attention and never emits an action); it
+non-gating, see analyst-stocks triage.py — which ranks attention and never emits an action); it
 exists so the user isn't surprised by a print.
 
 ```
@@ -148,8 +148,8 @@ Ticker  Company  Earnings date  Days  Weight%  Action  Note
 If nothing falls inside the window, print "No earnings prints in the next 14 days — see table above."
 
 ### (d) ACCUMULATE WATCH — undervalued, buy MORE only when a condition fires
-- Names that are undervalued but not buy-today (need a level/indicator trigger). Source: stocks-advisor
-  Step 3.6 SETUP ALERTS. Columns: Asset | Exact condition | Then buy $N (funded by → SELL Y) | Thesis.
+- Names that are undervalued but not buy-today (need a level/indicator trigger). Source: analyst-stocks
+  panel workflow SETUP ALERTS. Columns: Asset | Exact condition | Then buy $N (funded by → SELL Y) | Thesis.
 - After the table, add: "Register these alerts via the `mkt` skill."
 
 ### (e) DROP / FUNDING POOL List
@@ -158,19 +158,19 @@ If nothing falls inside the window, print "No earnings prints in the next 14 day
 - Never include caller-flagged HOLD-ONLY names here.
 
 ### (f) ETF Section
-- Which ETFs in the portfolio are fair/undervalued vs extended, per stocks-advisor ETF analysis.
+- Which ETFs in the portfolio are fair/undervalued vs extended, per analyst-stocks ETF analysis.
 - Note if only trend/MA data was available (no fundamental data for ETFs).
 
 ### (g) SOURCES & DATA Appendix
 - All web-fetched URLs used in analysis.
 - Fundamentals.py provenance (which tickers used live data vs cached).
-- Reuse stocks-advisor Step 3.5 output verbatim.
+- Reuse the Sources & data provenance appendix returned by analyst-stocks verbatim.
 
 ---
 
-## Step 4 — Publishing (delegated to stocks-advisor)
+## Step 4 — Publishing (delegated to analyst-stocks)
 
-Notion publishing is owned by `stocks-advisor`. When `.cache/stocks-advisor/notion.yaml` is configured, the Step 2 delegation to stocks-advisor publishes the research as a dated Notion page (title `YYYY-MM-DD <narrative>`) and returns its URL. stocks-daily does NOT publish separately — this avoids duplicated publish logic. Capture the URL stocks-advisor returns for the Telegram link (Step 4.5) and the memory step. If stocks-advisor's Notion config is absent, no page is published (publishing is opt-in there); surface that to the user rather than re-implementing publishing here.
+Notion publishing is owned by `analyst-stocks`. When `.cache/analyst-stocks/notion.yaml` is configured, the Step 2 delegation to analyst-stocks publishes the research as a dated Notion page (title `YYYY-MM-DD <narrative>`) and returns its URL. stocks-daily does NOT publish separately — this avoids duplicated publish logic. Capture the URL analyst-stocks returns for the Telegram link (Step 4.5) and the memory step. If analyst-stocks's Notion config is absent, no page is published (publishing is opt-in there); surface that to the user rather than re-implementing publishing here.
 
 ---
 
@@ -206,8 +206,8 @@ CHANNEL=$(grep '^channel_id:' .cache/stocks-daily/telegram.yaml 2>/dev/null | se
    EVENT_SOON finding (triage `fired`, from (c.5) UPCOMING CATALYSTS), append `— earnings in {N}d ({date})`
    to that ticker's ACTION SUMMARY line so the reader knows a print is imminent before the trade settles.
 
-**4.5b — Build the message(s).** Use the exact stocks-advisor seat labels, each carrying its investor lens
-(see stocks-advisor's `references/seat-prompts.md`) — `Fundamental — Buffett lens` / `Technical —
+**4.5b — Build the message(s).** Use the exact analyst-stocks seat labels, each carrying its investor lens
+(see analyst-stocks's `references/seat-prompts.md`) — `Fundamental — Buffett lens` / `Technical —
 Druckenmiller lens` / `Narrative — Alden lens` / `Cycle/Regime — Dalio lens` / `Smart-Money — flows` /
 `Sell-side — Street consensus` — NOT the crypto seats, and never a bare generic label without the lens name.
 
@@ -326,10 +326,10 @@ Append to `.agents/memory/$(date +%F).md` using the standard workflow_memory_for
 **Verdicts:**
 - TICKER: [T1/T2/T3/AVOID] [ACCUMULATE/WAIT/AVOID/HOLD] | entry: [price zone or condition] | catalyst: [trigger] | invalidation: [kill condition]
 **Key delta:** [what changed vs prior run — one sentence]
-**Report:** [Notion page URL returned by stocks-advisor, or "inline" if unpublished]
+**Report:** [Notion page URL returned by analyst-stocks, or "inline" if unpublished]
 ```
 
-stocks-advisor writes per-ticker detail memory; this step adds the daily roll-up + the swap decisions. Do not skip.
+Record per-ticker analysis details from analyst-stocks; this step adds the daily roll-up + the swap decisions. Do not skip.
 
 ---
 
@@ -344,12 +344,12 @@ The skill is **idempotent per run** — re-running creates another dated Notion 
 ## Done when
 
 - [ ] `positions.csv` read and parsed without inventing data
-- [ ] stocks-advisor analysis completed (holdings-review mode)
+- [ ] analyst-stocks analysis completed (panel workflow)
 - [ ] Holdings ranked for accumulation; cheap-but-no-catalyst names labelled value traps, not buys
 - [ ] **SWAP table emitted — every BUY/ADD paired with a funding SELL** (no naked buys); tax-loss harvest
       only recommended with a named redeploy target, else labelled "raise cash, no target yet"
 - [ ] Report assembled: narrative + SWAP table + ACCUMULATE WATCH + DROP/funding pool + ETF section + SOURCES appendix
-- [ ] Notion publishing left to stocks-advisor (no duplicate publish here); captured the returned page URL if one was produced
+- [ ] Notion publishing left to analyst-stocks (no duplicate publish here); captured the returned page URL if one was produced
 - [ ] **Telegram recap posted to the channel** (id from `telegram.yaml`, read at runtime) — ACTION SUMMARY
       first, detail blocks grouped SELL/TRIM/EXIT → ADD → HOLD, only substantive seat lines (no "carried
       from" / "no data this run" filler — reused findings carry an `(as of MM-DD)` tag, dark seats collapsed

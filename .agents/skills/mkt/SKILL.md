@@ -1,6 +1,6 @@
 ---
 name: mkt
-description: "Turn a buy/sell thesis into a price/indicator ALERT job that a scheduled task checks at an interval and notifies you about WITH the reasoning. Wraps the open-source `mkt` terminal tool as the price + indicator (RSI/MACD/SMA) data engine. Use when stocks-advisor or crypto-advisor decides 'buy X at price P' or 'act when RSI/MACD hits V' and you want to be pinged when it triggers — i.e. 'set an alert', 'notify me when BTC hits 60k', 'watch AAVE for $73', 'alert me when RSI < 30', 'set a buy-zone alert', 'watch for the MACD cross', 'TradingView-style alert'. Registers the alert as a durable job with reasoning, then a runtime/cron scheduled check fires the notification. Recommend-only — never trades."
+description: "Turn a buy/sell thesis into a price/indicator ALERT job that a scheduled task checks at an interval and notifies you about WITH the reasoning. Wraps the open-source `mkt` terminal tool as the price + indicator (RSI/MACD/SMA) data engine. Use when analyst-stocks or crypto-advisor decides 'buy X at price P' or 'act when RSI/MACD hits V' and you want to be pinged when it triggers — i.e. 'set an alert', 'notify me when BTC hits 60k', 'watch AAVE for $73', 'alert me when RSI < 30', 'set a buy-zone alert', 'watch for the MACD cross', 'TradingView-style alert'. Registers the alert as a durable job with reasoning, then a runtime/cron scheduled check fires the notification. Recommend-only — never trades."
 license: MIT
 compatibility: opencode
 metadata:

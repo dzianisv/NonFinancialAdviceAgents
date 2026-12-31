@@ -4,7 +4,7 @@ dcf_pull.py — pull the REAL historical financial series a DCF needs for ONE ti
 via yfinance, so the hedgefund-morgan-stanley-dcf skill can ground every assumption
 in pulled history instead of inventing it.
 
-WHY THIS EXISTS (and why it is separate from stocks-advisor/fundamentals.py):
+WHY THIS EXISTS (and why it is separate from analyst-stocks/fundamentals.py):
   fundamentals.py returns a CURRENT point-in-time snapshot (today's price, PE, one
   revenue-growth number). A DCF needs the multi-year SERIES — revenue, operating
   margin, FCF, capex, share count over the last ~4-5 fiscal years — plus the CAPM

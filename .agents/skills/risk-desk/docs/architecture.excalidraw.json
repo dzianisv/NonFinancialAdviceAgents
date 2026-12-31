@@ -1,6 +1,6 @@
 {
   "type": "excalidraw-elements-source",
-  "note": "Source elements for the risk-desk architecture diagram (drawn 2026-07-16 via Excalidraw MCP, checkpointId 702904031265432c87). Layers: DATA -> ALPHA (stocks-advisor picker, on-demand) -> RISK DESK (always-on, overrides alpha) -> DELIVERY (watchlist-alerts cron -> Telegram + sheet audit) -> USER.",
+  "note": "Source elements for the risk-desk architecture diagram (drawn 2026-07-16 via Excalidraw MCP, checkpointId 702904031265432c87). Layers: DATA -> ALPHA (analyst-stocks picker, on-demand) -> RISK DESK (always-on, overrides alpha) -> DELIVERY (watchlist-alerts cron -> Telegram + sheet audit) -> USER.",
   "elements": [
     {"type":"text","id":"title","x":275,"y":0,"text":"Portfolio System v2 — Picker / Risk Desk / Delivery","fontSize":24},
     {"type":"text","id":"subtitle","x":330,"y":34,"text":"risk desk is ALWAYS-ON and overrides the picker (Citadel/Millennium model)","fontSize":14,"strokeColor":"#757575"},
@@ -10,7 +10,7 @@
     {"type":"rectangle","id":"mkt","x":540,"y":100,"width":340,"height":60,"backgroundColor":"#a5d8ff","fillStyle":"solid","roundness":{"type":3},"label":{"text":"Market data: Yahoo 1y OHLCV + fundamentals.py","fontSize":16}},
     {"type":"rectangle","id":"zalpha","x":120,"y":210,"width":390,"height":230,"backgroundColor":"#e5dbff","fillStyle":"solid","opacity":30,"roundness":{"type":3},"strokeColor":"#8b5cf6","strokeWidth":1},
     {"type":"text","id":"zalphal","x":135,"y":216,"text":"ALPHA — the PICKER (on-demand)","fontSize":14,"strokeColor":"#7c3aed"},
-    {"type":"rectangle","id":"advisor","x":150,"y":245,"width":330,"height":70,"backgroundColor":"#d0bfff","fillStyle":"solid","roundness":{"type":3},"label":{"text":"stocks-advisor\nscorecard (VALUE x TREND) + 6-seat panel","fontSize":16}},
+    {"type":"rectangle","id":"advisor","x":150,"y":245,"width":330,"height":70,"backgroundColor":"#d0bfff","fillStyle":"solid","roundness":{"type":3},"label":{"text":"analyst-stocks\nscorecard (VALUE x TREND) + 6-seat panel","fontSize":16}},
     {"type":"rectangle","id":"ideas","x":150,"y":345,"width":330,"height":60,"backgroundColor":"#eebefa","fillStyle":"solid","roundness":{"type":3},"label":{"text":"Entry ideas: ADD / WAIT / HOLD","fontSize":16}},
     {"type":"arrow","id":"a_pos_adv","x":325,"y":160,"width":0,"height":85,"points":[[0,0],[0,85]],"endArrowhead":"arrow","strokeColor":"#4a9eed"},
     {"type":"arrow","id":"a_adv_ideas","x":315,"y":315,"width":0,"height":30,"points":[[0,0],[0,30]],"endArrowhead":"arrow","strokeColor":"#8b5cf6"},

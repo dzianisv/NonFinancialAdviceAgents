@@ -77,11 +77,11 @@ Two tiers run on any backend. FAST catches same-day setups; SLOW produces a week
 
 ---
 
-## stocks-advisor — pluggable decision hierarchy
+## analyst-stocks — optional pluggable decision hierarchy
 
-The `stocks-advisor` skill runs a 5-seat analyst panel (fundamental / technical / narrative-macro / sentiment / smart-money) per stock, then routes through a **pluggable decision hierarchy** that replaces the default committee with a named hedge-fund decision chain.
+The optional [panel workflow](.agents/skills/analyst-stocks/references/panel-workflow.md) in `analyst-stocks` runs an analyst panel (fundamental / technical / narrative-macro / sentiment / smart-money) per stock, then routes through a **pluggable decision hierarchy** that replaces the default committee with a named hedge-fund decision chain.
 
-Invoke with `--hierarchy <name>`. Default is `bsc` (best eval score). All 8 hierarchies are blind-scored /25 against the same IBKR portfolio input (85 positions, $578k equity, COIN 21.5%):
+Select a hierarchy with `--hierarchy <name>`. The panel workflow defaults to `panel`; `bsc` has the best eval score below. All 8 hierarchies are blind-scored /25 against the same IBKR portfolio input (85 positions, $578k equity, COIN 21.5%):
 
 | Rank | Hierarchy | Key mechanism | Score |
 |:----:|:----------|:--------------|:-----:|
@@ -100,12 +100,12 @@ Invoke with `--hierarchy <name>`. Default is `bsc` (best eval score). All 8 hier
 
 **Run with a specific hierarchy:**
 ```
-Run stocks-advisor with --hierarchy bridgewater on: AAPL, KO, AXP
+Run the analyst-stocks panel with --hierarchy bridgewater on: AAPL, KO, AXP
 Review my portfolio [sheet URL] using --hierarchy bsc
 Compare hierarchies on: AAPL, KO — use all        # → routes to hierarchy-compare-workflow
 ```
 
-Hierarchy files: `.agents/skills/stocks-advisor/references/hierarchies/`
+Hierarchy files: `.agents/skills/analyst-stocks/references/hierarchies/`
 Eval workflow: `.claude/workflows/hierarchy-compare-workflow.js`
 
 ```
@@ -448,7 +448,7 @@ Stock questions route through `analyst-stocks` (Cases A–E), which sends each j
 graph TD
     FA[financial-advisor<br/>Proof gate + router] --> AS[analyst-stocks<br/>Hub: Cases A–E + 7-item sell gate]
 
-    AS -->|A: underwater / broken story| TRI[stocks-advisor triage.py<br/>attention only, FY-basis growth]
+    AS -->|A: underwater / broken story| TRI[analyst-stocks triage.py<br/>attention only, FY-basis growth]
     TRI --> LYN[analyst-peter-lynch<br/>lynch_metrics.py, PEG guard]
     LYN --> GATE[analyst-stocks sell gate<br/>+ rotation into a stronger name]
     AS -->|B: new entry| LYN
@@ -715,7 +715,7 @@ Full spec: [`docs/crypto-advisor-panel.prd.md`](docs/crypto-advisor-panel.prd.md
 | `/research-market-workflow` | Unified portfolio-aware research (crypto + equities). LLM manager discovers skills live, decides everything — assets, seats, panel, chair. Pass `question` + optional `portfolio` + `date`. Also: `args.strategy: "trend-discovery"` (prescreen → parallel journalism → non-obvious beneficiary mapping → skeptic filter) and `args.mode: "holdings-sweep"` (full-book ADD/HOLD/TRIM/EXIT review). |
 | `/multi-lens-quorum-workflow` | Convene N independent analyst lenses on ONE judgment call; synthesize consensus without averaging away dissent. |
 | `/pairwise-eval-workflow` | Blind A/B comparison of two research reports — N position-randomized judges, majority vote. Used in the improve loop. |
-| `/hierarchy-compare-workflow` | Runs the same portfolio prompt through multiple stocks-advisor decision hierarchies and blind-scores them /25. |
+| `/hierarchy-compare-workflow` | Runs the same portfolio prompt through multiple analyst-stocks decision hierarchies and blind-scores them /25. |
 | `/crypto-advisor-workflow` | Sequential per-token crypto analysis: TradingView data pull → 5-seat quorum → sourced narrative. |
 
 ### Data & monitoring

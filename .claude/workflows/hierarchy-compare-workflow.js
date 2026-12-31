@@ -1,6 +1,6 @@
 export const meta = {
   name: 'hierarchy-compare-workflow',
-  description: 'Run the same portfolio prompt through multiple stocks-advisor decision hierarchies and blind-score them /25',
+  description: 'Run the same portfolio prompt through multiple analyst-stocks decision hierarchies and blind-score them /25',
   phases: [
     { title: 'Run', detail: 'Fan out one agent per hierarchy on the same input' },
     { title: 'Judge', detail: 'Blind-score each output /25 using 5-dimension rubric' },
@@ -49,12 +49,12 @@ const JUDGE_SCHEMA = {
 // ── Prompts ───────────────────────────────────────────────────────────────────
 
 const runPrompt = (name) =>
-  `You are running the stocks-advisor skill with --hierarchy ${name} on this input:
+  `You are running the optional analyst-stocks panel with --hierarchy ${name} on this input:
 
 ${INPUT}
 
-Follow the SKILL.md at /Users/engineer/workspace/backtest/.agents/skills/stocks-advisor/SKILL.md.
-For the decision chain (Step 2), load and follow /Users/engineer/workspace/backtest/.agents/skills/stocks-advisor/references/hierarchies/${name}.md INSTEAD OF the hardcoded steps.
+Follow /Users/engineer/workspace/backtest/.agents/skills/analyst-stocks/references/panel-workflow.md.
+For the decision chain, load and follow /Users/engineer/workspace/backtest/.agents/skills/analyst-stocks/references/hierarchies/${name}.md INSTEAD OF the default panel hierarchy.
 Do not run the full TradingView loop — produce a simulated output showing what each seat would conclude and what the hierarchy's decision chain would decide.
 Output the full formatted report including signal table, sources, and recap.`
 
@@ -112,7 +112,7 @@ const synthesisPrompt = (judgedResults) => {
     `### ${r.hierarchy} (${r.score.total}/25)\nStrengths: ${r.score.strengths.join('; ')}\nWeaknesses: ${r.score.weaknesses.join('; ')}`
   ).join('\n\n')
 
-  return `You are producing the final comparison report for a multi-hierarchy stocks-advisor evaluation.
+  return `You are producing the final comparison report for a multi-hierarchy analyst-stocks evaluation.
 
 Below are the hierarchies tested, their blind scores, and their full reports. Produce:
 

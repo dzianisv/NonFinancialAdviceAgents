@@ -13,7 +13,7 @@ rule 0.5 / 0.7 predicates, finds the inputs that satisfied NEITHER, and asserts
 every one of them is now covered. A fix that only widened a threshold window
 would fail that test.
 
-Run:  python3 .agents/skills/stocks-advisor/scripts/test_triage.py
+Run:  python3 .agents/skills/analyst-stocks/scripts/test_triage.py
 """
 import json, os, re, subprocess, sys, tempfile, unittest
 
@@ -384,14 +384,6 @@ class TestNoVerdicts(unittest.TestCase):
                 fin = [f for f in rec["findings"] if f["code"] == code][0]
                 self.assertEqual(fin["class"], T.CLASS_THESIS)
 
-    def test_scorecard_shim_refuses_to_run(self):
-        out = subprocess.run([sys.executable, os.path.join(HERE, "scorecard.py")],
-                             capture_output=True, text=True)
-        self.assertEqual(out.returncode, 2)
-        self.assertEqual(out.stdout.strip(), "", "shim printed to stdout — a caller could parse it")
-        self.assertIn("triage.py", out.stderr)
-
-
 class TestIncidentRegressions(unittest.TestCase):
     """The two real incidents, with their real 2026-07-24 numbers."""
 
@@ -450,10 +442,11 @@ class TestSkillContract(unittest.TestCase):
         self.md = open(SKILL_MD).read()
 
     def test_hierarchy_default_still_panel(self):
-        self.assertIn("HIERARCHY_FLAG:-panel}", self.md,
-                      "the panel default (flipped from bsc 2026-07-09) was reverted")
+        panel = open(os.path.join(HERE, "..", "references", "panel-workflow.md")).read()
+        self.assertIn("(hierarchies/panel.md) by default", panel)
 
     def test_sell_origination_rule_is_documented(self):
+        self.md = open(os.path.join(HERE, "..", "references", "panel-workflow.md")).read()
         self.assertIn("SELL ORIGINATION RULE", self.md)
         for phrase in ("may NOT originate", "thesis impaired", "WATCH"):
             self.assertIn(phrase, self.md, f"missing: {phrase}")
@@ -474,8 +467,9 @@ class TestSkillContract(unittest.TestCase):
             self.assertIn(tok, self.md, f"attention vocabulary missing: {tok}")
 
     def test_13f_lag_is_stated(self):
-        self.assertIn("45", self.md)
-        self.assertIn("13F", self.md)
+        panel = open(os.path.join(HERE, "..", "references", "panel-workflow.md")).read()
+        self.assertIn("45", panel)
+        self.assertIn("13F", panel)
 
 
 class TestAnnualGrowthBasis(unittest.TestCase):

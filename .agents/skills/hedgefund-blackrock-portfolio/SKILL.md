@@ -31,7 +31,7 @@ engines and dresses the output as an IPS. Do NOT invent a new optimizer.
 
 Every number — allocation %, expected return range, expected max drawdown, ETF expense ratio — must come
 from the `tradfi-portfolio-manager` backtests, `fundamentals.py`
-(`/Users/engineer/.venv/bin/python3 .agents/skills/stocks-advisor/scripts/fundamentals.py <ticker.json>`),
+(`/Users/engineer/.venv/bin/python3 .agents/skills/analyst-stocks/scripts/fundamentals.py <ticker.json>`),
 the TradingView MCP, or a cited `web_fetch` (URL + date + verbatim quote). **Return ranges and drawdown
 figures MUST cite a historical basis (the v3 backtest 2000–2026: max DD −27% vs S&P −55%, lifetime 6.8%
 vs S&P 8.3%; or a cited external series) — never an invented number.** Anything unavailable →

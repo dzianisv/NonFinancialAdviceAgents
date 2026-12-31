@@ -4,7 +4,7 @@
  *
  * The ALWAYS-ON risk layer, modeled on Citadel/Millennium central-risk-desk
  * mechanics. Runs deterministic risk rules over HELD positions -- independent
- * of any alpha/picker view. (Historical note: stocks-advisor's scorecard.py
+ * of any alpha/picker view. (Historical note: analyst-stocks's scorecard.py
  * decide() was removed 2026-07-24 — the picker layer now ranks attention only
  * and emits no verdicts. This desk is unaffected: it was always independent.) Risk
  * overrides alpha: a stock the picker calls WAIT ("cheap, don't add") can

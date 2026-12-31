@@ -38,7 +38,7 @@ cost-of-equity assumption explicitly and show it, or output INSUFFICIENT — nev
 
 - **Historical series** (the DCF's raw material) → `scripts/dcf_pull.py` (this skill; yfinance financials,
   cashflow, balance sheet). This is the ONE place the numbers come from.
-- **Current snapshot cross-check** (price, PE, analyst count) → `stocks-advisor`'s `fundamentals.py` if a
+- **Current snapshot cross-check** (price, PE, analyst count) → `analyst-stocks`'s `fundamentals.py` if a
   second read is useful. Do not duplicate its logic.
 - Uses the repo venv: `/Users/engineer/.venv/bin/python3`.
 

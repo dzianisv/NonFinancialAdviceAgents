@@ -145,7 +145,7 @@ Before any new rule, test, or skill section, check in this order:
    book; replicate only when the author's exact rule needs a local answer.
 3. The specialist hubs above — the method may already live there.
 
-Legacy panels (`stocks-advisor`, `stocks-advisor-fast`) predate the proof
+Legacy panels (the optional [analyst-stocks panel](../analyst-stocks/references/panel-workflow.md), `stocks-advisor-fast`) predate the proof
 gate. Their analysis can be input; their advice may not be delivered
 without passing this skill. This skill is router, proof gate and decision
 map only — every method stays in its specialist.

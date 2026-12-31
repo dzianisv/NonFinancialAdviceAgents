@@ -1,6 +1,6 @@
-# stocks-advisor — verbatim seat prompts
+# analyst-stocks — verbatim seat prompts
 
-Injected into each parallel subagent per ticker. See SKILL.md §Step 2 and README.md for the decision chain.
+Injected into each parallel subagent per ticker. See panel-workflow.md for the decision chain.
 
 Each seat loads ONE named investor skill as its analytical lens, then applies that framework to the
 injected data package. The investor skill supplies the *method*; the data package supplies the *facts*.
@@ -42,7 +42,7 @@ Return ONLY this shape:
     YES requires a NAMED deteriorating fundamental with a NUMBER and a DIRECTION — margin
     compression, EPS/FCF decline, ROIC below cost of capital, balance-sheet stress, an
     accounting red flag, or guidance cut. "Expensive" is NOT impairment: a high multiple is a
-    PRICE fact and may never originate a sell (SKILL.md §SELL ORIGINATION RULE). Neither is a
+    PRICE fact and may never originate a sell (analyst-stocks/references/panel-workflow.md §SELL ORIGINATION RULE). Neither is a
     falling share price. If you cannot name the metric and the delta, the answer is NO.
   IMPAIRMENT EVIDENCE: <metric, value, prior value, period — or "none">
   MOAT: WIDE | NARROW | NONE — <one line: what creates it, or why absent>
@@ -57,8 +57,7 @@ Return ONLY this shape:
 
 ### Seat 2 — Technical · `investor-stanley-druckenmiller`
 
-> **THIS SEAT MAY NOT ORIGINATE OR DECIDE A SELL.** Hard constraint, see SKILL.md §SELL ORIGINATION
-> RULE. Price has exactly two roles: (a) EXECUTION TIMING once a thesis seat has already called
+> **THIS SEAT MAY NOT ORIGINATE OR DECIDE A SELL.** Hard constraint, see analyst-stocks/references/panel-workflow.md §SELL ORIGINATION RULE. Price has exactly two roles: (a) EXECUTION TIMING once a thesis seat has already called
 > impairment — how and when to exit, never whether; (b) a STATED HARD STOP declared in advance as
 > pure risk control, which when hit is a RISK action and must be labeled as one. A broken trend with
 > no thesis impairment yields WATCH + an armed alert. This seat produced the MRVL defect: a TRIM for
@@ -207,7 +206,7 @@ Return ONLY this shape:
 > privilege comes with two obligations: (a) the plumbing must actually run — a silent abstention is a
 > defect, not a neutral vote; (b) any DISTRIBUTING call that is meant to support a TRIM/EXIT must cite a
 > **specific filing** with a **date, a name, and a dollar amount**. "Institutions are trimming" is not
-> evidence. See SKILL.md §SELL ORIGINATION RULE.
+> evidence. See analyst-stocks/references/panel-workflow.md §SELL ORIGINATION RULE.
 
 ```
 You are the SMART-MONEY seat. Your analytical lens is analyse-smartmoney — disclosed
@@ -218,7 +217,7 @@ Load this skill now and apply its method:
 
 STEP 1 — RUN THE FETCHER FIRST. This is not optional and comes before any web_fetch:
 
-  python3 .agents/skills/stocks-advisor/scripts/smartmoney.py {TICKER} --days 120 --json
+  python3 .agents/skills/analyst-stocks/scripts/smartmoney.py {TICKER} --days 120 --json
 
   It resolves the CIK from SEC company_tickers.json, pulls every Form 4 filed in the
   window from the EDGAR submissions API, parses the raw XML for open-market P/S

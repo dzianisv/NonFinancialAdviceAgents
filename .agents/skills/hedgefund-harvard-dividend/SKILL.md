@@ -25,7 +25,7 @@ reasoning (durable income, capital preservation, decade-horizon DRIP), nothing m
 **Every yield, payout ratio, FCF figure, growth streak, and 5yr DGR must come from a live source — never
 memory, never a plausible-sounding estimate.** Sources, in order:
 
-1. `/Users/engineer/.venv/bin/python3 .agents/skills/stocks-advisor/scripts/fundamentals.py <ticker.json>` —
+1. `/Users/engineer/.venv/bin/python3 .agents/skills/analyst-stocks/scripts/fundamentals.py <ticker.json>` —
    gives `price`, `fcf`, `fcf_yield`, `market_cap`, `roe`, margins. (It does **not** emit dividend yield or
    payout ratio — get those from yfinance below.)
 2. yfinance in that same venv for the dividend fields fundamentals.py lacks:
@@ -49,7 +49,7 @@ without a fabricated value. **Never estimate a yield or payout ratio.**
 `analyst-crypto` (DeFi yield discovery; see `crypto-defi-yield-data/references/yield-strategies.md`) is the sibling yield guide; it covers **DeFi pool APY** (`defillama:get_yield_pools`), a
 different asset class from equity dividends. Cross-reference it when the user wants stablecoin/DeFi income
 instead of, or alongside, dividend equities — do not duplicate its APY conventions here. For the actual
-buy-timing on any single name in the final list, hand off to **`stocks-advisor`** (entry zone + trigger +
+buy-timing on any single name in the final list, hand off to **`analyst-stocks`** (entry zone + trigger +
 stop) — this skill sizes the income sleeve, it does not time entries.
 
 ## Dividend-safety score (1-10) — must be DERIVED, and the derivation stated

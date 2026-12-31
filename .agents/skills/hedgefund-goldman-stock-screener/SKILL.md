@@ -1,6 +1,6 @@
 ---
 name: hedgefund-goldman-stock-screener
-description: "Goldman-style senior-equity-analyst lens that turns a user's investment profile (risk tolerance, amount, horizon, sectors) into a screened top-10 equity shortlist. Per name: ticker, P/E vs sector, 5yr revenue trend, debt/equity health, dividend yield + payout sustainability, moat rating (weak/moderate/strong), 12-month bull/bear price targets, a 1-10 risk score with reasoning, and an entry zone + stop. Outputs a professional screening report plus a summary table. THIN WRAPPER — candidates come from a REAL screen run (stocks-trend-screener / dip-scanner) or the user's stated universe, and every per-name metric comes from stocks-advisor's fundamentals.py + triage, never invented. Triggers: \"screen stocks for me\", \"find me 10 stocks\", \"build a shortlist for my profile\", \"what should I buy given my risk tolerance\", \"top picks for my sectors\"."
+description: "Goldman-style senior-equity-analyst lens that turns a user's investment profile (risk tolerance, amount, horizon, sectors) into a screened top-10 equity shortlist. Per name: ticker, P/E vs sector, 5yr revenue trend, debt/equity health, dividend yield + payout sustainability, moat rating (weak/moderate/strong), 12-month bull/bear price targets, a 1-10 risk score with reasoning, and an entry zone + stop. Outputs a professional screening report plus a summary table. THIN WRAPPER — candidates come from a REAL screen run (stocks-trend-screener / dip-scanner) or the user's stated universe, and every per-name metric comes from analyst-stocks's fundamentals.py + triage, never invented. Triggers: \"screen stocks for me\", \"find me 10 stocks\", \"build a shortlist for my profile\", \"what should I buy given my risk tolerance\", \"top picks for my sectors\"."
 license: MIT
 compatibility: opencode
 metadata:
@@ -39,7 +39,7 @@ and did not survive out-of-sample (project memory: *scalable-alpha-mirage*). The
   walk-forward, deflated Sharpe) BEFORE any capital is committed.** Flag each name as such — do not present
   the shortlist as validated alpha.
 - Single-name selection is a **low-base-rate bet**: single names are satellites, the index is the core and
-  the bar (stocks-advisor honest base rate — 1 of 10 methods beat SPY on return, 0 of 10 on Sharpe).
+  the bar (analyse-fundamental honest base rate — 1 of 10 methods beat SPY on return, 0 of 10 on Sharpe).
 - yfinance fundamentals are **point-in-time UNSAFE** (today's numbers) — fine for *current* entry framing,
   never for backtesting the screen itself.
 
@@ -57,7 +57,7 @@ is dropped from the shortlist, not filled with plausible-looking values.
 - **Candidate discovery** → `stocks-trend-screener` (journalism/momentum-driven candidate generation) and/or
   `dip-scanner` (quality names ≥20/25/30% off the 52wk high). If the user gave an explicit universe, skip
   discovery and use it. Never assert a ticker from memory.
-- **Per-name metrics** → `stocks-advisor`'s `fundamentals.py`. **Attention ranking** → its `triage.py`.
+- **Per-name metrics** → `analyst-stocks`'s `fundamentals.py`. **Attention ranking** → its `triage.py`.
   The ACTION is the analyst's, bounded by §SELL ORIGINATION RULE — no script emits one.
   Do NOT reimplement valuation/trend/quality scoring here.
 - **Sector allocation / sizing** is out of scope — defer to `tradfi-portfolio-manager`. This skill outputs an
@@ -79,7 +79,7 @@ is dropped from the shortlist, not filled with plausible-looking values.
    ```bash
    mkdir -p .cache/hedgefund-screener/fund
    echo '{"symbol":"AVGO","period":"5y"}' > .cache/hedgefund-screener/AVGO.json
-   /Users/engineer/.venv/bin/python3 .agents/skills/stocks-advisor/scripts/fundamentals.py \
+   /Users/engineer/.venv/bin/python3 .agents/skills/analyst-stocks/scripts/fundamentals.py \
      .cache/hedgefund-screener/AVGO.json --out-dir .cache/hedgefund-screener/fund/
    ```
    Gives price, fwd/trailing P/E, revenue_growth, margins, roe, fcf_yield, MAs, 52wk levels, analyst count.
@@ -89,10 +89,10 @@ is dropped from the shortlist, not filled with plausible-looking values.
    longer produces an ACTION here. Triage only tells you which names deserve the analyst grid first, and
    surfaces names whose data is MISSING instead of silently dropping them.
    ```bash
-   /Users/engineer/.venv/bin/python3 .agents/skills/stocks-advisor/scripts/triage.py .cache/hedgefund-screener/fund/
+   /Users/engineer/.venv/bin/python3 .agents/skills/analyst-stocks/scripts/triage.py .cache/hedgefund-screener/fund/
    ```
    The ACTION for each name comes from **your** analyst work in steps 4–6. If that work concludes TRIM or
-   EXIT, `stocks-advisor` SKILL.md §SELL ORIGINATION RULE binds: the sell must be originated by a
+   EXIT, `analyst-stocks/references/panel-workflow.md` §SELL ORIGINATION RULE binds: the sell must be originated by a
    fundamentals / narrative / smart-money finding of thesis impairment with stated evidence. A weak chart or
    a stretched multiple alone is `WATCH`, never a sell.
 4. **Fill the per-name analyst grid** (each field sourced as above; INSUFFICIENT if the source is silent):

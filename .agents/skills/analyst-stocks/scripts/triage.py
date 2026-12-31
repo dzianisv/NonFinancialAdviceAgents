@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""stocks-advisor TRIAGE — an ATTENTION RANKER. It never emits a verdict.
+"""analyst-stocks TRIAGE — an ATTENTION RANKER. It never emits a verdict.
 
 WHY THIS FILE REPLACED scorecard.py
 -----------------------------------
@@ -65,8 +65,8 @@ Usage:
   python3 triage.py [<fundamentals.out.json | dir_of_out_jsons>] \
       [--positions positions.csv] [--hold-only TICK1,TICK2] [--out-dir DIR] [--json]
 
-  Target defaults to .cache/stocks-advisor/fundamentals/. --out-dir defaults to
-  .cache/stocks-advisor/ and receives _triage.json. Neither ever writes into
+  Target defaults to .cache/analyst-stocks/fundamentals/. --out-dir defaults to
+  .cache/analyst-stocks/ and receives _triage.json. Neither ever writes into
   this scripts/ directory.
 
 positions.csv (optional, gives concentration + gain context):
@@ -76,8 +76,8 @@ positions.csv (optional, gives concentration + gain context):
 """
 import json, sys, os, glob, csv
 
-DEFAULT_TARGET_DIR = os.path.join(".cache", "stocks-advisor", "fundamentals")
-DEFAULT_OUT_DIR = os.path.join(".cache", "stocks-advisor")
+DEFAULT_TARGET_DIR = os.path.join(".cache", "analyst-stocks", "fundamentals")
+DEFAULT_OUT_DIR = os.path.join(".cache", "analyst-stocks")
 OUT_FILENAME = "_triage.json"
 
 # ---- attention vocabulary (the ONLY vocabulary this script may emit) -------
@@ -823,7 +823,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     out_json = os.path.join(out_dir, OUT_FILENAME)
     payload = {
-        "kind": "stocks-advisor-triage",
+        "kind": "analyst-stocks-triage",
         "contract": "attention levels only (REVIEW_NOW/REVIEW/NO_ACTION) — never a verdict",
         "checks": [c.__name__ for c in CHECKS],
         "positions_load_errors": load_errors,

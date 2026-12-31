@@ -387,7 +387,7 @@ and keeps cross-run state. The narrative-news skill reads those events and tags 
                           └── tags PRICED_IN vs ACTIONABLE_CONTEXT vs NEW_CATALYST
                                    │
                           → consumed by: crypto-research-desk, stock-research-desk,
-                                          crypto-advisor, stocks-advisor
+                                          crypto-advisor, analyst-stocks
 ```
 
 ---

@@ -1,6 +1,6 @@
 ---
 name: tradingview-fetch
-description: "Fetches OHLCV + technical indicators from TradingView for a list of tokens or stocks, writes each result to .cache/tradingview/{date}/{SYMBOL}.json. Use this skill to pre-fetch TradingView data so downstream agents (seats, subagents, openclaw plugins) can read it as plain JSON without needing MCP access. Handles the single-chart-slot constraint internally — always sequential per symbol. Triggered by: 'fetch tradingview data for [tokens]', or called as a pre-step by crypto-advisor / stocks-advisor before running seat analysis."
+description: "Fetches OHLCV + technical indicators from TradingView for a list of tokens or stocks, writes each result to .cache/tradingview/{date}/{SYMBOL}.json. Use this skill to pre-fetch TradingView data so downstream agents (seats, subagents, openclaw plugins) can read it as plain JSON without needing MCP access. Handles the single-chart-slot constraint internally — always sequential per symbol. Triggered by: 'fetch tradingview data for [tokens]', or called as a pre-step by crypto-advisor / analyst-stocks before running seat analysis."
 license: MIT
 compatibility: opencode
 metadata:
@@ -216,7 +216,7 @@ print(d['price_usd'], d['zone'], d['pct_below_ath'])
 # then fetch their own data from DeFiLlama / F&G / news
 ```
 
-**crypto-advisor / stocks-advisor orchestrator:**
+**crypto-advisor / analyst-stocks orchestrator:**
 ```bash
 # Before running quorum — call tradingview-fetch first:
 # "Run tradingview-fetch for: BTC ETH SOL TON HYPE AAVE JUP UNI AERO PUMP LINK"
