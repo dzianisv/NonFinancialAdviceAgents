@@ -10,6 +10,8 @@ metadata:
   note: "Absorbs hedge-fund-13f-analysis (deep-read + portfolio cross-ref)"
 ---
 
+> **Local configuration:** If `~/.config/analyse-smartmoney-13f/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `ANALYSE_SMARTMONEY_13F_CONFIG` selects another config file; `ANALYSE_SMARTMONEY_13F_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # 13F Watch — Institutional Buy-Candidate Tracker
 
 This skill is part of the `analyse-smartmoney` family; the parent `analyse-smartmoney` skill synthesizes its output with the other spokes.

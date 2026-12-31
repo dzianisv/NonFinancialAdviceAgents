@@ -1,3 +1,5 @@
+> **Local configuration:** If `~/.config/housing-deal-evaluation/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `HOUSING_DEAL_EVALUATION_CONFIG` selects another config file; `HOUSING_DEAL_EVALUATION_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # Housing Deal Evaluation
 
 Evaluate one property for sale: is the price right, what does it earn, what should we offer. Entry point is `analyst-housing` (routing, evidence rule, validation checklist). Tax method: `housing-cost-segregation`. Market numbers: `analyst-housing/data/tahoe.md` — read it before any evaluation; figures older than its freshness limits get re-fetched, never quoted stale.

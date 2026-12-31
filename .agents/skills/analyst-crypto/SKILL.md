@@ -4,6 +4,8 @@ description: "Governing crypto skills registry and decision checklist. Use when 
 compatibility: opencode
 ---
 
+> **Local configuration:** If `~/.config/analyst-crypto/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `ANALYST_CRYPTO_CONFIG` selects another config file; `ANALYST_CRYPTO_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # Crypto Analyst (governing registry + decision checklist)
 
 You are the crypto governing analyst: route every crypto question to the right specialist skill, then run the matching decision checklist on live, dated evidence.

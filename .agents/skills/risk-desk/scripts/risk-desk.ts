@@ -44,7 +44,28 @@ import { join } from "node:path";
 // Config
 // ---------------------------------------------------------------------------
 
-const SPREADSHEET_ID = "<PORTFOLIO_SPREADSHEET_ID>";
+import * as privateFs from "node:fs";
+import * as privatePath from "node:path";
+import * as privateOs from "node:os";
+
+function privateSkillValue(key: string, fallback: string): string {
+  const prefix = "RISK_DESK";
+  const override = process.env[prefix + "_" + key];
+  if (override !== undefined) return override;
+  const configured = process.env[prefix + "_CONFIG"] || privatePath.join(privateOs.homedir(), ".config", "risk-desk", "config");
+  const file = configured.startsWith("~/") ? privatePath.join(privateOs.homedir(), configured.slice(2)) : configured;
+  let raw: string;
+  try {
+    raw = privateFs.readFileSync(file, "utf8");
+  } catch (error: any) {
+    if (error && error.code === "ENOENT") return fallback;
+    throw error;
+  }
+  const values = JSON.parse(raw).values || {};
+  return values[key] === undefined ? fallback : String(values[key]);
+}
+
+const SPREADSHEET_ID = privateSkillValue("PORTFOLIO_SPREADSHEET_ID", "<PORTFOLIO_SPREADSHEET_ID>");
 const SHEET_TAB = "Watchlist";
 
 const YAHOO_USER_AGENT =
@@ -69,7 +90,7 @@ const NON_EQUITY_RE = /^(cash|cash holdings|t-?bills?|money\s*market|sweep)$/i;
 // through drawdowns -- risk-desk still reports breaches on them (never
 // silently suppresses risk), it just tags the directive as a tripwire
 // instead of an instruction to trim.
-const HOLD_ONLY = new Set((process.env.RISK_DESK_HOLD_ONLY ?? "").split(",").map(s => s.trim().toUpperCase()).filter(Boolean));
+const HOLD_ONLY = new Set((process.env.RISK_DESK_HOLD_ONLY ?? privateSkillValue("HOLD_ONLY", "")).split(",").map(s => s.trim().toUpperCase()).filter(Boolean));
 
 // Static correlation sleeves for R5 (portfolio-level concentration by theme,
 // not just by single name).
@@ -656,7 +677,7 @@ function appendWatchlistRow(rowIndex0: number, f: ArmRowFields): void {
     f.dataSource,
     f.invalidation,
     "[UNAVAILABLE]",
-    (process.env.RISK_DESK_ALERT_CHANNEL ?? "stdout"),
+    (process.env.RISK_DESK_ALERT_CHANNEL ?? privateSkillValue("ALERT_CHANNEL", "stdout")),
     nowIso,
     nowIso,
     "[UNAVAILABLE]",

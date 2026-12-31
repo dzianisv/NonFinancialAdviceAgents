@@ -22,6 +22,16 @@ No dollar signs in matplotlib text (mathtext mangles $) — use USD wording."""
 import json, re, sys
 from datetime import datetime
 import matplotlib
+
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_analyst_hedgefund",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
@@ -30,8 +40,8 @@ import numpy as np
 g_path = sys.argv[1] if len(sys.argv) > 1 else '/tmp/growth6.json'
 c_path = sys.argv[2] if len(sys.argv) > 2 else '/tmp/closes16m.json'
 s_path = sys.argv[3] if len(sys.argv) > 3 else '/tmp/growth6_summary.json'
-f_path = sys.argv[4] if len(sys.argv) > 4 else 'filings.json'
-out_path = sys.argv[5] if len(sys.argv) > 5 else 'growth6-smart-money-timeline.png'
+f_path = sys.argv[4] if len(sys.argv) > 4 else _private_config.get('FILINGS_FILE', 'filings.json')
+out_path = sys.argv[5] if len(sys.argv) > 5 else _private_config.join('CHARTS_DIR', 'growth6-smart-money-timeline.png', 'growth6-smart-money-timeline.png')
 G = json.load(open(g_path))
 C = json.load(open(c_path))
 S = json.load(open(s_path))

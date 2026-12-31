@@ -20,13 +20,23 @@ OpenAI ~400B in is an ESTIMATE (capped at 12pt). Neoclouds 59.5B includes CoreWe
 No dollar signs in matplotlib text (mathtext mangles $) — use USD wording."""
 import json, os, sys
 import matplotlib
+
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_analyst_hedgefund",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.offsetbox import OffsetImage, AnnotationBbox
 from matplotlib.patches import FancyBboxPatch
 import matplotlib.image as mpimg
 
-LOGO_DIR = 'logos'
+LOGO_DIR = _private_config.join('CHARTS_DIR', 'logos', 'logos')
 
 NVDA_DEFAULT = {
     "company": "NVDA",
@@ -70,7 +80,7 @@ def main():
     data = NVDA_DEFAULT
     if len(sys.argv) > 1 and sys.argv[1].endswith('.json'):
         data = json.load(open(sys.argv[1]))
-    out_path = sys.argv[2] if len(sys.argv) > 2 else 'nvda-dependency-web.png'
+    out_path = sys.argv[2] if len(sys.argv) > 2 else _private_config.join('CHARTS_DIR', 'nvda-dependency-web.png', 'nvda-dependency-web.png')
     pos = {n['id']: (n['x'], n['y']) for n in data['nodes']}
     fig, ax = plt.subplots(figsize=(16, 10))
     ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis('off')

@@ -9,12 +9,22 @@ The lists in the JSON are newest-first — they are reversed here so time runs o
 No dollar signs in matplotlib text (mathtext mangles $) — use USD wording."""
 import json, sys
 import matplotlib
+
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_analyst_hedgefund",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
 summary_path = sys.argv[1] if len(sys.argv) > 1 else '/tmp/growth6_summary.json'
-out_path = sys.argv[2] if len(sys.argv) > 2 else 'growth6-earnings.png'
+out_path = sys.argv[2] if len(sys.argv) > 2 else _private_config.join('CHARTS_DIR', 'growth6-earnings.png', 'growth6-earnings.png')
 S = json.load(open(summary_path))
 # ORDER: the tickers in this run, in canonical order (the run's JSON decides
 # which tickers — the script is not hard-coded to one run's set).

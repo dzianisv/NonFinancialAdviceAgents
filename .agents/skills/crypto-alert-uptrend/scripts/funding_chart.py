@@ -29,10 +29,20 @@ import os
 import sys
 import urllib.request
 
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_crypto_alert_uptrend",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
+
 HL_INFO = "https://api.hyperliquid.xyz/info"
 BASELINE_PCT = 0.00125  # standard funding, %/hr (0.01% per 8h)
 NEG_HOURS = 24  # same threshold as watch.py FUNDING_NEG_HOURS
-DEFAULT_OUT = os.path.expanduser("~/charts/btc-funding-chart.png")
+DEFAULT_OUT = os.path.expanduser(_private_config.join('CHARTS_DIR', 'btc-funding-chart.png', '~/charts/btc-funding-chart.png'))
 
 
 def post_json(url, payload, timeout=30):

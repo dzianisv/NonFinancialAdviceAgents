@@ -3,6 +3,8 @@ name: analyst-peter-lynch
 description: Analyze an individual STOCK the way Peter Lynch's books do (One Up on Wall Street, Beating the Street) — classify it into one of the six categories (slow grower, stalwart, fast grower, cyclical, turnaround, asset play), write the two-minute story, check every Chapter 13 number from scripts/lynch_metrics.py (P/E vs growth and own history, PEG only where valid, net cash, debt type, dividends and payout, book value and hidden assets, cash flow, inventories vs sales, pension, pretax margin, insiders, buybacks, institutional ownership), and give the category's own sell test (story break, never price alone). Use for "Lynch view on X", "is the story broken", "is X a buy", "what category is X", "PEG/fair price for X". Stocks only, never crypto tokens. Governed by financial-advisor.
 ---
 
+> **Local configuration:** If `~/.config/analyst-peter-lynch/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `ANALYST_PETER_LYNCH_CONFIG` selects another config file; `ANALYST_PETER_LYNCH_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # Analyst — Peter Lynch (stocks only)
 
 > **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.

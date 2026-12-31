@@ -3,6 +3,8 @@ name: crypto-alert-uptrend
 description: "Watch Bitcoin in three states — KNIFE (falling knife, don't buy: weekly close in the bottom third of the week's range while the knife gate holds), INTEREST RETURNED (weekly close in the top third inside a value zone, forward test), and CAPITULATION (perp funding crosses from negative to positive after a long negative run — shorts crowded, washout advanced, informational only, never a buy signal) — plus the live hourly signal (Coinbase premium > 0 on 3 consecutive hourly samples, or a Binance taker-buy volume spike), which fires regardless of knife state (Dec 7, 2026: the knife governs buy language only, not information flow). Alerts on Telegram and in chat, each carrying its backtest rates."
 ---
 
+> **Local configuration:** If `~/.config/crypto-alert-uptrend/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `CRYPTO_ALERT_UPTREND_CONFIG` selects another config file; `CRYPTO_ALERT_UPTREND_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # Alert Crypto Uptrend
 
 Routing: `analyst-crypto` is the crypto hub/router that sends BTC cycle and state-alert questions here. This skill is the canonical home for the KNIFE / INTEREST / CAPITULATION rules; daily DeFi position monitoring belongs to `crypto-portfolio-sentry`, and weekly allocation to `crypto-defi-portfolio-manager`.

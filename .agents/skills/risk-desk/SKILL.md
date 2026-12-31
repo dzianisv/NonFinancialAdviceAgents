@@ -10,6 +10,8 @@ metadata:
   source: "Built to catch a common mistake illustrated here with invented data: a picker scores a position WAIT while it sits 8%+ of book, +100%+ gain, and broken below its 200d MA for weeks — nothing in the picker layer asked 'is this still sized right', only 'is this worth buying more of'. The picker layer no longer emits verdicts at all (analyst-stocks Step 0.82 is now attention-ranking only); this desk remains the sizing/stop authority."
 ---
 
+> **Local configuration:** If `~/.config/risk-desk/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `RISK_DESK_CONFIG` selects another config file; `RISK_DESK_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # risk-desk
 
 ## risk-desk is NOT a picker

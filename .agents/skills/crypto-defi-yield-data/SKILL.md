@@ -3,6 +3,8 @@ name: crypto-defi-yield-data
 description: "Shared crypto/DeFi data core for analyst-crypto, crypto-portfolio-sentry, crypto-defi-portfolio-manager and crypto-alert-uptrend. Canonical home of the live net APY after curator/performance fees rule (Morpho v1/v2 GraphQL + REST fee note, 2027-01-31 GraphQL retirement, Fluid/Aave/Kamino/Maple/Euler/Beefy, match by chain + contract address, never DeFiLlama alone). Owns the shared fetchers: tbill.py, fetch_apys.py, morpho_vault_status.ts, hyperliquid_status.ts, merkl_rewards.ts, portfolio_cache.ts, the multi-chain lister/ scripts, and references for pool discovery and position listing. Use when a crypto skill or question needs a live net APY, vault lifecycle status, Hyperliquid/Merkl figures, the T-bill yardstick, pool discovery, or a multi-chain position list."
 ---
 
+> **Local configuration:** If `~/.config/crypto-defi-yield-data/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `CRYPTO_DEFI_YIELD_DATA_CONFIG` selects another config file; `CRYPTO_DEFI_YIELD_DATA_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # crypto-defi-yield-data — shared crypto/DeFi data core
 
 One home for the data rules and fetchers the crypto skills share, so each of them stays focused on its own job and every rule lives in exactly one place:

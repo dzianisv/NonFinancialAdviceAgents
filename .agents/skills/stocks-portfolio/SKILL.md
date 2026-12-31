@@ -20,6 +20,8 @@ metadata:
   version: "1.0"
 ---
 
+> **Local configuration:** If `~/.config/stocks-portfolio/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `STOCKS_PORTFOLIO_CONFIG` selects another config file; `STOCKS_PORTFOLIO_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # stocks-portfolio — refresh the stock + private-equity book
 
 > **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.

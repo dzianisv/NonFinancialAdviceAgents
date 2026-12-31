@@ -13,12 +13,22 @@ Value labels inside the bar (white bold) when the bar is tall, else below it (da
 No dollar signs in matplotlib text (mathtext mangles $) — use USD wording."""
 import json, os, sys
 import matplotlib
+
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_alert_stocks_uptrend",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
 in_path = sys.argv[1] if len(sys.argv) > 1 else '/tmp/dip_alert.json'
-out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser('~/charts/dip-chart.png')
+out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser(_private_config.join('CHARTS_DIR', 'dip-chart.png', '~/charts/dip-chart.png'))
 D = json.load(open(in_path))
 rows = sorted(D['rows'], key=lambda r: r['pct'])
 names = [r['ticker'] for r in rows]

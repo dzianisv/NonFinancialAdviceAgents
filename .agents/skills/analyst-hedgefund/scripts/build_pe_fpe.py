@@ -25,10 +25,20 @@ Output: PNG preview (sheet tab "Quarterly charts" Section E is canonical).
 """
 import sys
 import matplotlib
+
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_analyst_hedgefund",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "pe-fpe.png"
+OUT = sys.argv[1] if len(sys.argv) > 1 else _private_config.join('CHARTS_DIR', 'pe-fpe.png', 'pe-fpe.png')
 
 QUARTERS = ["Q3 25", "Q4 25", "Q1 26", "Q2 26", "Q3 26", "Today"]
 # None = not published / not meaningful (At Loss / n/m)

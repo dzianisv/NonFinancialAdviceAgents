@@ -69,6 +69,16 @@ import textwrap
 from datetime import date
 
 import matplotlib
+
+import importlib.util as _private_importlib
+import os as _private_os
+
+_private_spec = _private_importlib.spec_from_file_location(
+    "_private_config_stocks_report",
+    _private_os.path.join(_private_os.path.dirname(_private_os.path.realpath(__file__)), '../private_config.py'))
+_private_config = _private_importlib.module_from_spec(_private_spec)
+_private_spec.loader.exec_module(_private_config)
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
@@ -203,7 +213,7 @@ def main():
                     help="run date YYYY-MM-DD; the 6-month Form 4 window ends here")
     ap.add_argument("--levels", nargs="*", default=[])
     ap.add_argument("--filings",
-                    default=".cache/stocks-report/filings.json")
+                    default=_private_config.get('FILINGS_FILE', '.cache/stocks-report/filings.json'))
     ap.add_argument("--ptr-extra", default=None)
     ap.add_argument("--form4-extra", default=None)
     ap.add_argument("--q3-13f", default=None)

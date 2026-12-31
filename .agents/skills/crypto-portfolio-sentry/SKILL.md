@@ -3,6 +3,8 @@ name: crypto-portfolio-sentry
 description: "DeFi position skill: daily broken-story watch (depegs, NAV drops, vault share-price haircuts, bad debt, hacks, withdrawal freezes), the multi-chain position lister and snapshot, the deep protocol-exposure scan (history, entry/exit terms), and realized-yield / history audits with realized vs unrealized PnL separated. Use when asked to \"watch my DeFi positions\", \"did this vault break\", \"list my DeFi positions\", \"refresh the DeFi snapshot\", \"what protocols have these wallets used\", \"can I exit this position\", \"what yield did I get last year\", or \"run over vault/LP history\". Read-only; not for stock analysis or placing trades."
 ---
 
+> **Local configuration:** If `~/.config/crypto-portfolio-sentry/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `CRYPTO_PORTFOLIO_SENTRY_CONFIG` selects another config file; `CRYPTO_PORTFOLIO_SENTRY_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # crypto-portfolio-sentry
 
 Crypto Portfolio Sentry — watches DeFi positions for anomalies (depegs, collateral problems, broken-story news, pool/vault health) and alerts. It is also the canonical home for listing positions, scanning protocol exposure, and auditing realized yield.

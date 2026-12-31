@@ -9,6 +9,8 @@ metadata:
   role: trade-and-convergence-alerts
 ---
 
+> **Local configuration:** If `~/.config/alert-smart-money-trades/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `ALERT_SMART_MONEY_TRADES_CONFIG` selects another config file; `ALERT_SMART_MONEY_TRADES_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # Alert Smart-Money Trades
 
 Run commands from this skill's directory (`.agents/skills/alert-smart-money-trades` in the repository, or the installed skill directory).

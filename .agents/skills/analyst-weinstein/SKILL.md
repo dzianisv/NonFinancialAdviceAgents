@@ -3,6 +3,8 @@ name: analyst-weinstein
 description: "Judge stock timing the way Stan Weinstein did — stage analysis (30-week MA, volume, Mansfield relative strength): dip vs falling knife, and when a downtrend becomes buyable."
 ---
 
+> **Local configuration:** If `~/.config/analyst-weinstein/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `ANALYST_WEINSTEIN_CONFIG` selects another config file; `ANALYST_WEINSTEIN_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
+
 # Stan Weinstein Stage Analysis
 
 > Governing skill: [`financial-advisor`](../financial-advisor/SKILL.md) is the entry point for any investing advice. Its proof gate governs this skill's output — every suggestion carries a book citation (title + author) or a backtest we ran (suite + head + OOS + n), checked against `backtests/hypotheses.md`; FAIL rows are banned advice, UNTESTED is watch-only.

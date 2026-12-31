@@ -7,7 +7,7 @@
 
 > Disclaimer: This report is for educational and analytical purposes only. Nothing here constitutes financial advice. Past backtest performance does not guarantee future results. Consult a licensed fiduciary advisor before making any investment decisions.
 
-Source code & data: [github.com/d<USER_NAME>/backtest](https://github.com/d<USER_NAME>/backtest)
+Source code & data: [github.com/<USER_ACCOUNT>/backtest](https://github.com/<USER_ACCOUNT>/backtest)
 
 
 ### TL;DR
@@ -261,7 +261,7 @@ Avg CAGR gap (Strategy minus Lump Sum):
 
 ---
 
-Code: [Full backtest source on GitHub →](https://github.com/d<USER_NAME>/backtest)
+Code: [Full backtest source on GitHub →](https://github.com/<USER_ACCOUNT>/backtest)
 
 ---
 
