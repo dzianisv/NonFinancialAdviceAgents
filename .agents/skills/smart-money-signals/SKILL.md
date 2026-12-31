@@ -1,11 +1,11 @@
 ---
 name: smart-money-signals
-description: The canonical resource list and weighting framework for smart-money signals: insider trading (SEC Form 4), congress trading (PTR, STOCK Act), hedge-fund 13F, options unusual activity, momentum, and company reports. Owns the data sources, the price rules, the warning definitions, and how each signal weighs into the final BUY / WAIT / HOLD / TRIM decision. Used by stocks-report, alert-stocks-uptrend and analyst-hedgefund; they point here, they do not duplicate it. Use when asked "what is the insider warning rule", "Form 4 warning definition", "congress exit veto", "13F lag", or "how much does each smart-money signal weigh".
+description: "The canonical resource list and weighting framework for smart-money signals: insider trading (SEC Form 4), congress trading (PTR, STOCK Act), hedge-fund 13F, options unusual activity, momentum, and company reports. Owns the data sources, the price rules, the warning definitions, and how each signal weighs into the final BUY / WAIT / HOLD / TRIM decision. Used by stocks-report, alert-stocks-uptrend and analyst-hedgefund; they point here, they do not duplicate it. Use when asked \"what is the insider warning rule\", \"Form 4 warning definition\", \"congress exit veto\", \"13F lag\", or \"how much does each smart-money signal weigh\"."
 ---
 
 # Smart Money Signals: one canonical copy
 
-> Governing skill: [`financial-advisor`](https://github.com/<GITHUB_OWNER>/NonFinancialAdviceAgents/tree/main/.agents/skills/financial-advisor/SKILL.md) is the entry point for any investing advice. Its proof gate governs this skill's output — every suggestion carries a book citation (title + author) or a backtest we ran (suite + head + OOS + n), checked against `backtests/hypotheses.md`; FAIL rows are banned advice, UNTESTED is watch-only.
+> Governing skill: [`financial-advisor`](../financial-advisor/SKILL.md) is the entry point for any investing advice. Its proof gate governs this skill's output — every suggestion carries a book citation (title + author) or a backtest we ran (suite + head + OOS + n), checked against `backtests/hypotheses.md`; FAIL rows are banned advice, UNTESTED is watch-only.
 
 Purpose: one place that says where every smart-money number comes from, what form it is filed on, how to get its price, and how much it weighs in the final decision. The three skills that use it, stocks-report (daily report), alert-stocks-uptrend (dip alert), analyst-hedgefund (deep dive), point here and do not duplicate it. Change a rule here once and all three pick it up. If a skill's own section disagrees with this file, this file wins.
 

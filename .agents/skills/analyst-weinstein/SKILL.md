@@ -1,3 +1,8 @@
+---
+name: analyst-weinstein
+description: "Judge stock timing the way Stan Weinstein did — stage analysis (30-week MA, volume, Mansfield relative strength): dip vs falling knife, and when a downtrend becomes buyable."
+---
+
 # Stan Weinstein Stage Analysis
 
 > Governing skill: [`financial-advisor`](../financial-advisor/SKILL.md) is the entry point for any investing advice. Its proof gate governs this skill's output — every suggestion carries a book citation (title + author) or a backtest we ran (suite + head + OOS + n), checked against `backtests/hypotheses.md`; FAIL rows are banned advice, UNTESTED is watch-only.

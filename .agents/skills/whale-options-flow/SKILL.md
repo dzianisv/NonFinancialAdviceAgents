@@ -1,11 +1,11 @@
 ---
 name: whale-options-flow
-description: Track whale / large options flow for a ticker: how much call and put premium was bought, at what strikes and expiries, and what price that implies. Use when asked "how do whales behave", "unusual options activity", "what are big traders buying", or to set a sell price from options flow. Daily, per ticker.
+description: "Track whale / large options flow for a ticker: how much call and put premium was bought, at what strikes and expiries, and what price that implies. Use when asked \"how do whales behave\", \"unusual options activity\", \"what are big traders buying\", or to set a sell price from options flow. Daily, per ticker."
 ---
 
 # Whale Options Flow
 
-> Governing skill: [`financial-advisor`](https://github.com/<GITHUB_OWNER>/NonFinancialAdviceAgents/tree/main/.agents/skills/financial-advisor/SKILL.md) is the entry point for any investing advice. Its proof gate governs this skill's output — every suggestion carries a book citation (title + author) or a backtest we ran (suite + head + OOS + n), checked against `backtests/hypotheses.md`; FAIL rows are banned advice, UNTESTED is watch-only.
+> Governing skill: [`financial-advisor`](../financial-advisor/SKILL.md) is the entry point for any investing advice. Its proof gate governs this skill's output — every suggestion carries a book citation (title + author) or a backtest we ran (suite + head + OOS + n), checked against `backtests/hypotheses.md`; FAIL rows are banned advice, UNTESTED is watch-only.
 
 ## Pull a live chain first
 
