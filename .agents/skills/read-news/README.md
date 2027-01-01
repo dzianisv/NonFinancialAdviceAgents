@@ -59,7 +59,7 @@ unsurfaced events only
 news_store.ts:445-458"]
 
     CONSUMERS["Consumers
-narrative-news · analyse-narrative
+narrative-news · analyst-narrative
 crypto-advisor · stocks-trend-screener"]
 
     F9 --> FETCH
@@ -203,10 +203,10 @@ and `by_asset` is omitted.
 ## Consumers
 
 - **`narrative-news`** — primary crypto panel gather seat; calls `read_news.ts` and emits the new/updated events for the consolidated brief (narrative-news/SKILL.md:18)
-- **`analyse-narrative`** — interpretation layer; runs `read_news.ts` first as single entry point for all news sources, then classifies events PRICED_IN vs ACTIONABLE_CONTEXT (analyse-narrative/SKILL.md:65)
+- **`analyst-narrative`** — interpretation layer; runs `read_news.ts` first as single entry point for all news sources, then classifies events PRICED_IN vs ACTIONABLE_CONTEXT (analyst-narrative/SKILL.md:65)
 - **`crypto-advisor`** — cites feed-script records (FT/WSJ/read_news.ts) as source-of-truth; hard rule against fabricating headlines (crypto-advisor/SKILL.md:170)
 - **`stocks-trend-screener`** — uses `read_news.ts` for a deterministic firm-wide macro feed (stocks-trend-screener/SKILL.md:126)
-- **`analyse-sellside`** — separate skill, NOT a consumer of this pipeline: it fetches structured sell-side data (analyst ratings, price targets, fair-value/moat) directly via `web_fetch`. `read-news`'s Morningstar/Google-Finance fetchers only ever return news headlines, never that structured data — see `SKILL.md`'s boundary note.
+- **`analyst-sellside`** — separate skill, NOT a consumer of this pipeline: it fetches structured sell-side data (analyst ratings, price targets, fair-value/moat) directly via `web_fetch`. `read-news`'s Morningstar/Google-Finance fetchers only ever return news headlines, never that structured data — see `SKILL.md`'s boundary note.
 
 ## Layout
 

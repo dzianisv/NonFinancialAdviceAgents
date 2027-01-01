@@ -1,13 +1,13 @@
 ---
 name: hedgefund-mckinsey-macro
-description: "Executive macro briefing in the voice of a McKinsey Global Institute partner advising a sovereign fund: takes the user's holdings + their single biggest economic concern and returns the current rate-environment impact (growth vs value), inflation-trend sector winners/losers, a GDP-growth read on earnings, USD-strength impact on international vs domestic holdings, employment/consumer-spending implications, a 6-12mo Fed-policy outlook, global risks (geopolitics/trade/supply), a sector-rotation recommendation by cycle stage, specific portfolio adjustments, and a timeline of when each factor hits. THIN WRAPPER over macro-panel + analyse-macro — every CPI/rate/GDP/jobs data point is a dated live fetch, never from memory. Triggers: \"macro briefing on my portfolio\", \"what does the macro environment mean for my holdings\", \"sector rotation for this cycle\", \"how do rates/inflation/the dollar affect my book\", \"Fed outlook and what to adjust\". Educational, not advice."
+description: "Executive macro briefing in the voice of a McKinsey Global Institute partner advising a sovereign fund: takes the user's holdings + their single biggest economic concern and returns the current rate-environment impact (growth vs value), inflation-trend sector winners/losers, a GDP-growth read on earnings, USD-strength impact on international vs domestic holdings, employment/consumer-spending implications, a 6-12mo Fed-policy outlook, global risks (geopolitics/trade/supply), a sector-rotation recommendation by cycle stage, specific portfolio adjustments, and a timeline of when each factor hits. THIN WRAPPER over macro-panel + analyst-macro — every CPI/rate/GDP/jobs data point is a dated live fetch, never from memory. Triggers: \"macro briefing on my portfolio\", \"what does the macro environment mean for my holdings\", \"sector rotation for this cycle\", \"how do rates/inflation/the dollar affect my book\", \"Fed outlook and what to adjust\". Educational, not advice."
 license: MIT
 compatibility: opencode
 metadata:
   audience: macro-aware-allocators
   domain: macro-portfolio-strategy
   role: macro-institute-partner
-  source: "Persona = McKinsey Global Institute partner (STYLE only, not an affiliation). Wraps macro-panel + analyse-macro; grounds every macro data point in feed-cpi/feed-fomc/cited fetches with dates."
+  source: "Persona = McKinsey Global Institute partner (STYLE only, not an affiliation). Wraps macro-panel + analyst-macro; grounds every macro data point in feed-cpi/feed-fomc/cited fetches with dates."
 ---
 
 # hedgefund-mckinsey-macro — Executive Macro Briefing
@@ -32,10 +32,10 @@ recalled from memory.** Sources:
 Print the **as-of date** next to every macro number. If a data point cannot be fetched, mark it
 **INSUFFICIENT** and say the read is provisional — **never fill the gap with a remembered figure.**
 
-## Reuse — this wraps `macro-panel` + `analyse-macro`
+## Reuse — this wraps `macro-panel` + `analyst-macro`
 
 For the macro *view* itself (is this a tailwind or headwind, and why), route through **`macro-panel`** (the
-multi-thinker debate — Alden/Dalio/Druckenmiller/Hunt/Pettis/Napier/Buffett) and **`analyse-macro`** (the
+multi-thinker debate — Alden/Dalio/Druckenmiller/Hunt/Pettis/Napier/Buffett) and **`analyst-macro`** (the
 liquidity→dollar→cycle lens). This skill is the **portfolio-translation layer** on top of them: it turns their
 read into holdings-specific adjustments. Do not re-derive the macro debate here — convene it and cite it.
 
@@ -75,5 +75,5 @@ the macro adjustments respect existing hard risk limits rather than talking past
 Output translates a **live, dated** macro picture (feed-cpi / feed-fomc / cited fetches — zero from-memory
 numbers) into holdings-specific winners/losers, a cycle-stage rotation call, and concrete per-position
 adjustments **reconciled with `risk-desk`**, plus a dated timeline. The macro *view* is convened via
-`macro-panel`/`analyse-macro`, not re-derived. Any un-fetchable data point is marked INSUFFICIENT and the read
+`macro-panel`/`analyst-macro`, not re-derived. Any un-fetchable data point is marked INSUFFICIENT and the read
 flagged provisional.

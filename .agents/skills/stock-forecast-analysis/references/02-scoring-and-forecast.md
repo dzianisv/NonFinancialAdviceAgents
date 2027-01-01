@@ -61,7 +61,7 @@ Route to `hedgefund-jpmorgan-earnings` + transcript. Start 50.
 Clamp.
 
 ### Technical momentum (15%) → 0-100
-Route to `analyse-technical` (`ta.py`). Start 50.
+Route to `analyst-technical` (`ta.py`). Start 50.
 - Price vs 200-DMA: above +15, below −15.
 - Price vs 50-DMA: above +8, below −8.
 - MACD histogram: positive +8, negative −8.
@@ -70,7 +70,7 @@ Route to `analyse-technical` (`ta.py`). Start 50.
 Clamp. Report the Bullish/Neutral/Bearish sentiment label alongside.
 
 ### Valuation (15%) → 0-100
-Route to `analyse-fundamental`. Start 55 (slightly generous — good companies deserve some premium).
+Route to `analyst-fundamental`. Start 55 (slightly generous — good companies deserve some premium).
 - Fwd P/E vs 5-yr own median: cheap tercile +15, expensive tercile −15.
 - PEG: <1 +12, 1-2 +3, >3 −12.
 - P/FCF vs peers: cheap +10, expensive −10.
@@ -78,7 +78,7 @@ Route to `analyse-fundamental`. Start 55 (slightly generous — good companies d
 Clamp. A premium name (NVDA) lands ~40-50 here — a deliberate offset, matching the real report.
 
 ### Analyst forecast support (10%) → 0-100
-Route to `analyse-sellside`. Start 50.
+Route to `analyst-sellside`. Start 50.
 - Consensus: Strong Buy +20, Buy +10, Hold 0, Sell −20.
 - Net estimate revisions (30d): up >5% +15, down >5% −15 (revisions > level).
 - Implied upside on **median** target: >25% +10, <0 −10.

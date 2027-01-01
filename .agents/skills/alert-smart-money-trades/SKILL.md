@@ -108,10 +108,10 @@ Cross-reference the day's signal pools and fire an immediate alert when the same
 |---|---|---|---|---|
 | `dip` | `<repo>/.cache/dip-scanner/dip_candidates.jsonl` | `DIP_POOL` | ≤5d | dip-scanner (07:45 UTC, `--emit-pool`) |
 | `journalism` | `~/.config/alert-smart-money-trades/market-data/pools/narrative.jsonl`, fallback `<repo>/pools/narrative.jsonl` | `NARRATIVE_POOL` | ≤5d | mention_velocity (08:10 UTC) |
-| `13f` | `~/.config/alert-smart-money-trades/market-data/13f/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-13f/recommended.jsonl` | `THIRTEENF_LEDGER` | ≤14d | analyse-smartmoney-13f; disclosed-trade alerts above |
-| `congress` | `~/.config/alert-smart-money-trades/market-data/congress/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-ptr/recommended.jsonl` | `CONGRESS_LEDGER` | ≤14d | analyse-smartmoney-ptr; disclosed-trade alerts above |
-| `13d` | `~/.config/alert-smart-money-trades/market-data/13d/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-13d/recommended.jsonl` | `THIRTEEND_LEDGER` | ≤14d | analyse-smartmoney-13d; disclosed-trade alerts above |
-| `form4` | `~/.config/alert-smart-money-trades/market-data/form4/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-form4/recommended.jsonl` | `FORM4_LEDGER` | ≤14d | analyse-smartmoney-form4; disclosed-trade alerts above |
+| `13f` | `~/.config/alert-smart-money-trades/market-data/13f/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-13f/recommended.jsonl` | `THIRTEENF_LEDGER` | ≤14d | analyst-smartmoney-13f; disclosed-trade alerts above |
+| `congress` | `~/.config/alert-smart-money-trades/market-data/congress/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-ptr/recommended.jsonl` | `CONGRESS_LEDGER` | ≤14d | analyst-smartmoney-ptr; disclosed-trade alerts above |
+| `13d` | `~/.config/alert-smart-money-trades/market-data/13d/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-13d/recommended.jsonl` | `THIRTEEND_LEDGER` | ≤14d | analyst-smartmoney-13d; disclosed-trade alerts above |
+| `form4` | `~/.config/alert-smart-money-trades/market-data/form4/recommended.jsonl`, fallback `<repo>/.cache/analyst-smartmoney-form4/recommended.jsonl` | `FORM4_LEDGER` | ≤14d | analyst-smartmoney-form4; disclosed-trade alerts above |
 
 Each pool resolves to the first existing path: env override, default, then repo fallback.
 

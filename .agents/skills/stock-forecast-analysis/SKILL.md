@@ -1,6 +1,6 @@
 ---
 name: stock-forecast-analysis
-description: "Reproduces TipRanks' AI Stock Analysis report (the /stocks/{ticker}/stock-analysis page) for one US equity — an LLM-synthesized 0-100 rating (>=70 Outperform / 40-69 Neutral / <40 Underperform), the AI's OWN 12-month price target (distinct from analyst consensus), Positive/Negative Factors, and the full section stack: Business Overview, Financial Statement Overview with Income/Balance/CashFlow sub-scores (0-100), Technical Analysis (MAs/MACD/RSI/STOCH), Valuation & KPIs, Analyst Forecast, Earnings Call Summary + guidance, Risk Analysis, Peer Comparison, Corporate Events. Conductor: routes each section to an existing analyse-* / earnings / news seat, then synthesizes a transparent, weight-disclosed score. Use for \"analyse/forecast stock X\", \"AI stock analysis of X\", \"what's the outlook / rating / price target on X\", \"is X outperform\". Educational, AI-generated, may contain errors, not advice; analysis is not a trade trigger — route live orders through strategy-discovery-backtest."
+description: "Reproduces TipRanks' AI Stock Analysis report (the /stocks/{ticker}/stock-analysis page) for one US equity — an LLM-synthesized 0-100 rating (>=70 Outperform / 40-69 Neutral / <40 Underperform), the AI's OWN 12-month price target (distinct from analyst consensus), Positive/Negative Factors, and the full section stack: Business Overview, Financial Statement Overview with Income/Balance/CashFlow sub-scores (0-100), Technical Analysis (MAs/MACD/RSI/STOCH), Valuation & KPIs, Analyst Forecast, Earnings Call Summary + guidance, Risk Analysis, Peer Comparison, Corporate Events. Conductor: routes each section to an existing analyst-* / earnings / news seat, then synthesizes a transparent, weight-disclosed score. Use for \"analyse/forecast stock X\", \"AI stock analysis of X\", \"what's the outlook / rating / price target on X\", \"is X outperform\". Educational, AI-generated, may contain errors, not advice; analysis is not a trade trigger — route live orders through strategy-discovery-backtest."
 license: MIT
 compatibility: opencode
 metadata:
@@ -28,7 +28,7 @@ TipRanks runs **two** different products; do not conflate them:
 | Price target | n/a (Smart Score has none) | the **AI's own** target, which routinely **diverges** from analyst consensus (live NVDA: AI $223 vs consensus $309.94) |
 | Output | one number + factor bars | a **multi-section narrative report** (below) |
 
-This skill reproduces the **AI Stock Analysis report**. It does **not** lean on 13F / Form-4 / blogger / crowd sentiment — those are Smart Score factors and are visibly absent from the AI report's drivers. If the user wants the 1-10 Smart Score instead, tell them and route to `analyse-sellside` + `analyse-smartmoney` + `analyse-fundamental`.
+This skill reproduces the **AI Stock Analysis report**. It does **not** lean on 13F / Form-4 / blogger / crowd sentiment — those are Smart Score factors and are visibly absent from the AI report's drivers. If the user wants the 1-10 Smart Score instead, tell them and route to `analyst-sellside` + `analyst-smartmoney` + `analyst-fundamental`.
 
 ## The report sections → seat routing
 
@@ -37,13 +37,13 @@ The AI report is a fixed section stack. Reproduce every section; route each to i
 | Report section (verbatim from the page) | Owning seat / source (route here) | What it contributes |
 |---|---|---|
 | **Rating (0-100) + Outperform/Neutral/Underperform** | the conductor (synthesis) | headline score — composed from the sub-scores below |
-| **AI Price Target + Action (Reiterated/Raised/Lowered)** | the conductor + `analyse-technical` (price), `analyse-fundamental` (fair value) | AI's own 12-mo target — **distinct** from consensus |
+| **AI Price Target + Action (Reiterated/Raised/Lowered)** | the conductor + `analyst-technical` (price), `analyst-fundamental` (fair value) | AI's own 12-mo target — **distinct** from consensus |
 | **Summary + Positive Factors / Negative Factors** | the conductor (synthesis over all seats) | 2-3 named bull drivers + named bear drivers |
-| **Business Overview & Revenue Model** | `analyse-fundamental` + `web_fetch` company profile | what the company does / how it makes money |
-| **Financial Statement Overview** + **Income / Balance Sheet / Cash Flow sub-scores (0-100)** | `analyse-fundamental` (EDGAR XBRL / yfinance) | quality of the three statements, each scored 0-100 |
-| **Technical Analysis** (50/100/200-DMA, MACD, RSI, STOCH, sentiment) | `analyse-technical` (`scripts/ta.py`) | trend + momentum read |
-| **Valuation & KPIs** (P/E, PEG, P/B, P/S, P/FCF, EV ratios, div yield, growth) | `analyse-fundamental` | valuation context |
-| **Analyst Forecast** (consensus, 1Y target, # analysts, EPS/Rev FY) | `analyse-sellside` | the *consensus* view — shown as context, NOT the AI target |
+| **Business Overview & Revenue Model** | `analyst-fundamental` + `web_fetch` company profile | what the company does / how it makes money |
+| **Financial Statement Overview** + **Income / Balance Sheet / Cash Flow sub-scores (0-100)** | `analyst-fundamental` (EDGAR XBRL / yfinance) | quality of the three statements, each scored 0-100 |
+| **Technical Analysis** (50/100/200-DMA, MACD, RSI, STOCH, sentiment) | `analyst-technical` (`scripts/ta.py`) | trend + momentum read |
+| **Valuation & KPIs** (P/E, PEG, P/B, P/S, P/FCF, EV ratios, div yield, growth) | `analyst-fundamental` | valuation context |
+| **Analyst Forecast** (consensus, 1Y target, # analysts, EPS/Rev FY) | `analyst-sellside` | the *consensus* view — shown as context, NOT the AI target |
 | **Earnings Call Summary + sentiment + Company Guidance** | `hedgefund-jpmorgan-earnings` + transcript `web_fetch` | latest call: positive/negative updates + guidance figures |
 | **Risk Analysis** (# risk factors, top category, new risks) | `web_fetch` latest 10-K/10-Q risk factors (EDGAR) | disclosed risk profile |
 | **Peer Comparison** (peer 0-100 ratings + financials table) | run this skill's scoring across 3-5 peers | relative standing |
@@ -57,11 +57,11 @@ TipRanks' NVDA report literally explains its own score: *"scores highly due to o
 
 | Sub-score (0-100) | Weight | Seat | Driver |
 |---|---|---|---|
-| **Financial statements** (avg of Income/Balance/CashFlow sub-scores) | **35%** | `analyse-fundamental` | profitability, margins, leverage, cash generation, earnings quality |
+| **Financial statements** (avg of Income/Balance/CashFlow sub-scores) | **35%** | `analyst-fundamental` | profitability, margins, leverage, cash generation, earnings quality |
 | **Earnings call & guidance** | **20%** | `hedgefund-jpmorgan-earnings` | beat/miss, guidance direction, demand visibility, capital returns |
-| **Technical momentum** | **15%** | `analyse-technical` | price vs 50/100/200-DMA, MACD, RSI, STOCH |
-| **Valuation** | **15%** | `analyse-fundamental` | P/E, PEG, P/FCF vs history & peers (premium = drag) |
-| **Analyst forecast support** | **10%** | `analyse-sellside` | consensus rating + implied upside as corroboration |
+| **Technical momentum** | **15%** | `analyst-technical` | price vs 50/100/200-DMA, MACD, RSI, STOCH |
+| **Valuation** | **15%** | `analyst-fundamental` | P/E, PEG, P/FCF vs history & peers (premium = drag) |
+| **Analyst forecast support** | **10%** | `analyst-sellside` | consensus rating + implied upside as corroboration |
 | **Risk & corporate events** | **5%** | EDGAR / `read-news` | risk-factor load, event sentiment |
 
 `rating = round(Σ wᵢ × subᵢ)`, clamped 0-100. **Outlook buckets (inferred from live data — 70→Outperform, 63/61→Neutral):** **>=70 Outperform · 40-69 Neutral · <40 Underperform.** The exact TipRanks threshold is undisclosed; state that we inferred ~70.
@@ -92,7 +92,7 @@ If forward EPS is `UNAVAIL`, widen the target to a range and say so — never in
 
 ## Grounding & anti-hallucination (non-negotiable)
 
-- Every load-bearing number (a sub-score's driver, a guidance figure, a DMA, a target) must trace to a page a seat `web_fetch`ed **this run**, or to `ta.py` / `analyse-fundamental` output this run. No number from memory.
+- Every load-bearing number (a sub-score's driver, a guidance figure, a DMA, a target) must trace to a page a seat `web_fetch`ed **this run**, or to `ta.py` / `analyst-fundamental` output this run. No number from memory.
 - Cite as `[Tn] https://exact-url (YYYY-MM-DD) — "verbatim figure"`. Source name alone is not a citation.
 - **Never fabricate a TipRanks score, weight, or LLM prompt** — they are undisclosed. Our weights are ours; say so.
 - Missing section = `UNAVAIL` (loud) + re-normalize; never a silent 0.
@@ -116,12 +116,12 @@ The headline 0-100 rating keeps the **outlook** words (>=70 Outperform · 40-69 
 
 The terse "1-3 driver numbers" is not enough to render the report the way the page looks. Each seat returns its sub-score **plus** the display fields below (all cited, this run). Missing field = `UNAVAIL` (loud), never blank.
 
-- **`analyse-fundamental` (financials):** the three sub-scores + the **multi-year Breakdown table** — TTM and up to 5 fiscal years for: Total Revenue, Gross Profit, EBITDA, Net Income, Total Assets, Cash & ST Investments, Total Debt, Total Liabilities, Stockholders Equity, Free Cash Flow, Operating Cash Flow. TipRanks shows this exact grid.
-- **`analyse-fundamental` (snapshot + KPIs):** Market Cap, Dividend Yield, Avg Volume (3M), P/E, Beta, Revenue Growth, EPS Growth, Sector, Industry, Employees, Country; **Share Statistics** (EPS TTM, Shares Outstanding, 10/30-day avg volume); **Financial Highlights & Ratios** (PEG, P/B, P/S, P/FCF, EV/EBITDA, EV/Revenue).
-- **`analyse-fundamental` / profile (business overview):** a **Company Description** paragraph + a **How the Company Makes Money** paragraph (segments / revenue model).
-- **`analyse-technical`:** Sentiment word; Last Price; **Price Trends** 50/100/200-DMA each with value + Positive/Negative vs price; **Market Momentum** MACD/RSI/STOCH each with value + Positive/Negative/Neutral; a 2-3 sentence narrative like TipRanks writes.
+- **`analyst-fundamental` (financials):** the three sub-scores + the **multi-year Breakdown table** — TTM and up to 5 fiscal years for: Total Revenue, Gross Profit, EBITDA, Net Income, Total Assets, Cash & ST Investments, Total Debt, Total Liabilities, Stockholders Equity, Free Cash Flow, Operating Cash Flow. TipRanks shows this exact grid.
+- **`analyst-fundamental` (snapshot + KPIs):** Market Cap, Dividend Yield, Avg Volume (3M), P/E, Beta, Revenue Growth, EPS Growth, Sector, Industry, Employees, Country; **Share Statistics** (EPS TTM, Shares Outstanding, 10/30-day avg volume); **Financial Highlights & Ratios** (PEG, P/B, P/S, P/FCF, EV/EBITDA, EV/Revenue).
+- **`analyst-fundamental` / profile (business overview):** a **Company Description** paragraph + a **How the Company Makes Money** paragraph (segments / revenue model).
+- **`analyst-technical`:** Sentiment word; Last Price; **Price Trends** 50/100/200-DMA each with value + Positive/Negative vs price; **Market Momentum** MACD/RSI/STOCH each with value + Positive/Negative/Neutral; a 2-3 sentence narrative like TipRanks writes.
 - **`hedgefund-jpmorgan-earnings`:** Earnings Call Date + quarter tag + Next Earnings Date; Sentiment word; a summary paragraph; **Positive Updates** and **Negative Updates** each as *named* items (bold title + figure); a **Company Guidance** paragraph of the actual guided figures.
-- **`analyse-sellside`:** the Forecast card — 1Y consensus target, upside %, Rating Consensus word, # Analysts, EPS Forecast (FY), Revenue Forecast (FY).
+- **`analyst-sellside`:** the Forecast card — 1Y consensus target, upside %, Rating Consensus word, # Analysts, EPS Forecast (FY), Revenue Forecast (FY).
 - **Risk seat (EDGAR):** the TipRanks sentence form — "<Company> disclosed **N** risk factors in its most recent report; the most in the '<category>' category" + "Latest Risks Added: **N** New Risks" + any material flag.
 - **Peer seat:** each peer's overall 0-100 + outlook word, and a **Financial Indicators** table (Market Cap, P/E, ROE, Dividend Yield, Revenue Growth, EPS Growth), plus a Sector overall rating.
 - **Corporate events:** dated, sentiment-tagged 8-K-derived events.
@@ -230,10 +230,10 @@ Fan out to the seats, sub-score each section, compose, then skeptic-gate. Illust
 </thinking>
 
 Fan-out (each from its seat, this run):
-- `analyse-fundamental`: Income 98, Balance 94, Cash Flow 96 (rev TTM $253B, FCF $119B, low debt) → financials sub **96** [T1]. Valuation premium (P/E 31, P/FCF 47) → valuation sub **45** [T5].
-- `analyse-technical` (`ta.py`): last 201.7; below 50DMA(209.8), above 200DMA(192.2); MACD +0.15 weak, RSI 48 → technicals sub **50**, Neutral [T2].
+- `analyst-fundamental`: Income 98, Balance 94, Cash Flow 96 (rev TTM $253B, FCF $119B, low debt) → financials sub **96** [T1]. Valuation premium (P/E 31, P/FCF 47) → valuation sub **45** [T5].
+- `analyst-technical` (`ta.py`): last 201.7; below 50DMA(209.8), above 200DMA(192.2); MACD +0.15 weak, RSI 48 → technicals sub **50**, Neutral [T2].
 - `hedgefund-jpmorgan-earnings`: Q1 beat, guided Q2 rev $91B ±2%, record FCF, $80B buyback; call sentiment Positive → earnings sub **90** [T3].
-- `analyse-sellside`: consensus Strong Buy, 1Y $309.94, 37 analysts → analyst sub **85** [T4].
+- `analyst-sellside`: consensus Strong Buy, 1Y $309.94, 37 analysts → analyst sub **85** [T4].
 - Risk/events: 24 risk factors, recent events positive (buyback, board) → risk/events sub **70** [T6].
 
 Rating = .35(96)+.20(90)+.15(50)+.15(45)+.10(85)+.05(70) = 33.6+18+7.5+6.75+8.5+3.5 = **77.85 → 78 → Outperform.**

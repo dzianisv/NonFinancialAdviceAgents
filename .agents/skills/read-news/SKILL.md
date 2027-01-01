@@ -1,6 +1,6 @@
 ---
 name: read-news
-description: "The ONE front door for the financial-news pipeline — fetch + normalize + dedup + store + query, in a single Bun/TypeScript stack. Pulls every wired RSS feed (including CoinDesk, FT, WSJ and Bloomberg) via `read_news.ts`, collapses multi-outlet coverage of the same story into ONE event (SQLite full-text and similarity clustering), keeps cross-run state so the panel never re-reads news it already saw, and answers ranked hybrid queries. Use when gathering the crypto/macro news feed, when narrative-news / analyse-narrative needs deduped events, when an advisor needs FT/WSJ headlines on demand, when Seeking Alpha analyst articles for given tickers are needed (FT + WSJ + Seeking Alpha in one `--assets` command), or when asked to \"get the news\", \"what's new since last run\", \"dedup crypto news\", \"cluster multi-outlet coverage\", \"query the news store\", \"FT headlines\", \"WSJ markets news\", or \"what is the news saying about X\". Keyless, no API key, no embedding model required. NEVER fabricates a headline or body."
+description: "The ONE front door for the financial-news pipeline — fetch + normalize + dedup + store + query, in a single Bun/TypeScript stack. Pulls every wired RSS feed (including CoinDesk, FT, WSJ and Bloomberg) via `read_news.ts`, collapses multi-outlet coverage of the same story into ONE event (SQLite full-text and similarity clustering), keeps cross-run state so the panel never re-reads news it already saw, and answers ranked hybrid queries. Use when gathering the crypto/macro news feed, when narrative-news / analyst-narrative needs deduped events, when an advisor needs FT/WSJ headlines on demand, when Seeking Alpha analyst articles for given tickers are needed (FT + WSJ + Seeking Alpha in one `--assets` command), or when asked to \"get the news\", \"what's new since last run\", \"dedup crypto news\", \"cluster multi-outlet coverage\", \"query the news store\", \"FT headlines\", \"WSJ markets news\", or \"what is the news saying about X\". Keyless, no API key, no embedding model required. NEVER fabricates a headline or body."
 license: MIT
 compatibility: opencode
 metadata:
@@ -13,11 +13,11 @@ metadata:
 
 > **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
 
-The single news pipeline the [[narrative-news]] and [[analyse-narrative]] gather seats read. It
+The single news pipeline the [[narrative-news]] and [[analyst-narrative]] gather seats read. It
 **fetches** every wired feed, **normalizes** each article into the common record, **collapses
 multi-outlet coverage of the same event into ONE event** carrying a `source_count` (crowdedness), and
 **keeps state across runs** so the panel never re-reads news it already saw — the same "no re-alert"
-discipline as [[analyse-smartmoney-13f]] / [[dip-scanner]].
+discipline as [[analyst-smartmoney-13f]] / [[dip-scanner]].
 
 This skill replaces the old `feed-*` per-source adapters and the `crypto-news-store` Python store: one
 Bun/TypeScript stack, one SQLite file, one front door.
@@ -120,7 +120,7 @@ Returns **events, not raw rows**.
 ## Source ownership — read-news is the sole fetch front door
 
 `read_news.ts` is the ONE place any skill/workflow fetches financial news from. Consumers
-([[narrative-news]], [[analyse-narrative]], `crypto-advisor`, `stocks-trend-screener`, etc.) must call
+([[narrative-news]], [[analyst-narrative]], `crypto-advisor`, `stocks-trend-screener`, etc.) must call
 `read_news.ts` and read its `{events}` / `{unavailable}` output — they must never scrape any of the sources
 below directly (no ad-hoc `curl`/`fetch` against FT, WSJ, TradingView, CoinMarketCap, Google Finance,
 Morningstar, Yahoo, or Google News from consumer code). Centralizing fetch here is what makes dedup,
@@ -162,7 +162,7 @@ computed identically regardless of source.
 **Source priority for narrative analysis:**
 1. `read_news.ts` — primary; run first, covers the 10-feed firehose plus any per-asset/discovery sources requested
 2. `--source googlenews --query "..."` — targeted Bloomberg/Reuters/BI/CNBC/IBD entity search when the firehose misses a name
-3. SEC EDGAR (`analyse-fundamental` / direct `web_fetch`, not this pipeline) — hard, timestamped primary-source regulatory/treasury events
+3. SEC EDGAR (`analyst-fundamental` / direct `web_fetch`, not this pipeline) — hard, timestamped primary-source regulatory/treasury events
 4. CoinGecko trending (direct `web_fetch`, not this pipeline) — retail attention signal
 5. farside.co.uk — ETF flows; WebFetch/CDP path only (JS-rendered, not curl-able, not wired into this pipeline)
 
@@ -222,19 +222,19 @@ extends explicitly to every new source:
   successfully-fetched feed look broken. See `read-news/README.md` "Date semantics" and
   `feeds/bofainstitute.ts`.
 
-## Boundary with `analyse-sellside`
+## Boundary with `analyst-sellside`
 
 `read-news`'s Morningstar and Google Finance fetchers return **news headlines only**, for event clustering.
 Structured sell-side data — analyst consensus ratings, price targets, fair-value/moat scores — is owned by
-the separate `analyse-sellside` skill, which fetches its own data directly via `web_fetch` (not through this
+the separate `analyst-sellside` skill, which fetches its own data directly via `web_fetch` (not through this
 pipeline). `read-news` must never attempt to route or re-derive that structured data through its
-news-event clustering pipeline; if a workflow needs consensus ratings/price targets, call `analyse-sellside`
+news-event clustering pipeline; if a workflow needs consensus ratings/price targets, call `analyst-sellside`
 directly instead of trying to mine it out of `read_news.ts` headlines.
 
 ## Fit
 
 `read_news.ts` (fetch + normalize via `feeds/`) → **`ingest`** (dedup + cluster) → **`new-since` / `query`**
-→ [[narrative-news]] / [[analyse-narrative]] emit the NEW/updated events to the panel and own the
+→ [[narrative-news]] / [[analyst-narrative]] emit the NEW/updated events to the panel and own the
 priced-in judgment. This skill owns fetch + dedup + recency + cross-run state; it does not judge.
 
 > Educational, not advice. Events are context + disconfirmation, never a trigger.

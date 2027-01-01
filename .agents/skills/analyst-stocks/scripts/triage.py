@@ -415,7 +415,7 @@ def check_no_fundamental_basis(ctx):
                         _grade("NO_FUNDAMENTAL_BASIS", REVIEW, ctx["relevance"]),
                         f"instrument type {qt} — a basket, not an operating company. The own/size "
                         f"question is a macro/sleeve call: route to tradfi-portfolio-manager or "
-                        f"analyse-macro. No company-fundamental seat applies.")
+                        f"analyst-macro. No company-fundamental seat applies.")
     return _finding("NO_FUNDAMENTAL_BASIS", CLASS_DATA, CLEAR, NO_ACTION,
                     f"instrument type {qt} — operating company, normal seat routing")
 

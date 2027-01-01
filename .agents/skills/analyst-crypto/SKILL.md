@@ -92,27 +92,27 @@ Each rule and workflow lives in exactly one skill. This hub routes to it and run
 
 | Skill | Use when |
 |---|---|
-| `analyse-onchain` | Interpret BTC (or alt) on-chain valuation: MVRV-Z, NUPL, realized price, Puell, LTH/STH, exchange flows. |
-| `crypto-onchain-data` | Fetch the raw on-chain / market-structure numbers `analyse-onchain` interprets. |
-| `analyse-defi` | Protocol value accrual: revenue, TVL, fee distribution. Not BTC MVRV. |
-| `analyse-macro` | Crypto macro: global liquidity, Fed balance sheet, M2, DXY, rates, ETF-flow regime. |
-| `crypto-liquidity-data` | Fetch the raw liquidity series `analyse-macro` interprets. |
-| `analyse-sentiment` | Fear & Greed, funding, crowd positioning as a contrarian lens. |
-| `analyse-orderflow` | BTC microstructure: depth, OI, liquidations, CVD, CME gap. |
-| `analyse-smartmoney-positioning` | Funding, basis, OI, options skew / put-call for crypto derivatives. |
-| `analyse-narrative` | Interpret crypto news / ETF / regulatory catalysts. Context, never a standalone trigger. |
+| `analyst-onchain` | Interpret BTC (or alt) on-chain valuation: MVRV-Z, NUPL, realized price, Puell, LTH/STH, exchange flows. |
+| `crypto-onchain-data` | Fetch the raw on-chain / market-structure numbers `analyst-onchain` interprets. |
+| `analyst-defi` | Protocol value accrual: revenue, TVL, fee distribution. Not BTC MVRV. |
+| `analyst-macro` | Crypto macro: global liquidity, Fed balance sheet, M2, DXY, rates, ETF-flow regime. |
+| `crypto-liquidity-data` | Fetch the raw liquidity series `analyst-macro` interprets. |
+| `analyst-sentiment` | Fear & Greed, funding, crowd positioning as a contrarian lens. |
+| `analyst-orderflow` | BTC microstructure: depth, OI, liquidations, CVD, CME gap. |
+| `analyst-smartmoney-positioning` | Funding, basis, OI, options skew / put-call for crypto derivatives. |
+| `analyst-narrative` | Interpret crypto news / ETF / regulatory catalysts. Context, never a standalone trigger. |
 | `narrative-news` | Data-only gather of new crypto news events. |
 | `read-news` | Fetch, dedupe, and query the news pipeline. |
-| `analyse-technical` | Daily/weekly trend and entry-zone timing on spot crypto. Multi-timeframe structure and invalidation only. Never a standalone crypto verdict. |
+| `analyst-technical` | Daily/weekly trend and entry-zone timing on spot crypto. Multi-timeframe structure and invalidation only. Never a standalone crypto verdict. |
 | `tradingview-fetch` | Prefetch OHLCV + indicators for a token list. |
-| `analyse-comprehensive-crypto` | Full five-seat crypto panel (on-chain, sentiment, macro, order flow, narrative). |
+| `analyst-comprehensive-crypto` | Full five-seat crypto panel (on-chain, sentiment, macro, order flow, narrative). |
 | `dip-scanner` | Crypto names ≥20/25/30% below 52-week high, gated on Fear & Greed. |
 
 ### Desks, screens, execution
 
 | Skill | Use when |
 |---|---|
-| `crypto-advisor` | Per-token BUY/SELL/HOLD across the crypto universe. Loads `analyse-onchain` internally — do not double-call. |
+| `crypto-advisor` | Per-token BUY/SELL/HOLD across the crypto universe. Loads `analyst-onchain` internally — do not double-call. |
 | `crypto-desk` | Long-term crypto book questions: dip, DCA, allocation, why BTC dropped. |
 | `crypto-token-screener` | Screen tokens on holder revenue, yield, mcap/FDV, BTC as hurdle. |
 | `crypto-audit` | Why a chain/token collapsed, unlocks, fees-to-holder, re-entry triggers. |
@@ -131,7 +131,7 @@ Stock-only — never route a crypto question here: `analyst-stocks`, `analyst-pe
 
 1. Live data first. Fetch this run. Date and source every figure.
 2. Route, then checklist. Do not skip the case checklist because a specialist already voted.
-3. `analyse-technical` may time an entry. It never decides a crypto buy, hold, or exit alone.
+3. `analyst-technical` may time an entry. It never decides a crypto buy, hold, or exit alone.
 4. Separate base yield from reward emissions. Take the real yield; refuse the premium.
 5. Compare every yield venue to the live 3-month US T-bill (`python3 ../crypto-defi-yield-data/scripts/tbill.py`) and to idle stablecoin at 0%.
 6. A score, vote, or APY with a missing risk input cannot clear a deploy gate.
@@ -206,7 +206,7 @@ Decision inputs for Cases A–E. Each lives in one reference file; open it when 
 ## Case C — Spot crypto buy / hold / exit
 
 - Thesis is crypto-native only: supply/unlock calendar, MVRV / realized price / on-chain demand, ETF and exchange flows, macro liquidity regime.
-- Route evidence through `analyse-onchain`, `analyse-macro`, `analyse-narrative`, and `crypto-alert-uptrend` as the question requires. `analyse-technical` may mark structure and invalidation only.
+- Route evidence through `analyst-onchain`, `analyst-macro`, `analyst-narrative`, and `crypto-alert-uptrend` as the question requires. `analyst-technical` may mark structure and invalidation only.
 - If MVRV comes from bitcoin-data.com or BGeometrics, print the as-of date and warn when it is stale.
 - Exit discipline: do not sell an underwater spot coin just to sit in cash, and do not keep a broken one only because selling realizes a loss. Compare it live against cash, a T-bill and the stronger candidate. Exit a broken story when rotating into a stronger candidate, or as an explicit tax-loss swap with a wash-sale / re-entry plan.
 - Hold check: a Hold on spot is stress-tested on crypto-native evidence (on-chain valuation, flows, supply / unlocks, derivatives, macro liquidity) against the best alternative; if it fails, say rotate or exit.

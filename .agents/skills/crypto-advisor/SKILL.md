@@ -20,11 +20,11 @@ Loop through the token universe **one token at a time** (TradingView has a singl
 **Three-layer hedge-fund pipeline.** Research Desk gathers data; CIO consolidates into a briefing package; Investment Panel reads the briefing and votes.
 
 **Layer 1 — Research Desk** (data gatherers, no votes):
-- `analyse-technical` → TradingView MCP — OHLCV, RSI, BB, MACD, MAs
-- `analyse-onchain` → MVRV-Z, realized price, NUPL, Puell, LTH/STH supply, exchange flows
-- `analyse-defi` → DeFiLlama: TVL, fee distribution, protocol accrual
-- `analyse-macro` → GLI, M2, DXY, ETF flows, halving cycle, macro headlines
-- `analyse-smartmoney` → Whale flows, exchange inflows/outflows, OTC desk, positioning
+- `analyst-technical` → TradingView MCP — OHLCV, RSI, BB, MACD, MAs
+- `analyst-onchain` → MVRV-Z, realized price, NUPL, Puell, LTH/STH supply, exchange flows
+- `analyst-defi` → DeFiLlama: TVL, fee distribution, protocol accrual
+- `analyst-macro` → GLI, M2, DXY, ETF flows, halving cycle, macro headlines
+- `analyst-smartmoney` → Whale flows, exchange inflows/outflows, OTC desk, positioning
 
 **Layer 2 — CIO** consolidates → one briefing package per token
 
@@ -34,7 +34,7 @@ Loop through the token universe **one token at a time** (TradingView has a singl
 - `investor-ray-dalio` → Cycle school (Dalio/Templeton)
 - `investor-stanley-druckenmiller` → Trend school (Druckenmiller/Carver)
 - `investor-lyn-alden` → Debasement school (fiscal dominance, scarce-asset, BTC-as-hurdle)
-- `analyse-defi` → On-chain school (Burniske) — dual role: research + vote
+- `analyst-defi` → On-chain school (Burniske) — dual role: research + vote
 
 **Why tokens loop sequentially:** TradingView has a single chart slot (`chart_set_symbol` is a global mutation). CIO pulls TV data for one token at a time. The Research Desk and Investment Panel for a given token each run in parallel within their phase, but the per-token pipeline is strictly sequential.
 
@@ -97,7 +97,7 @@ Educational, not financial advice.
 
 ## Hard constraints — read before running (these dictate the whole design)
 
-1. **TradingView MCP tools live ONLY in the orchestrator (you).** Subagents get a fresh toolset with **no** `tradingview-*` tools, so YOU pull every chart datum. Never tell a subagent to "pull TradingView data" — it cannot. The `analyse-technical` subagent *receives* the pre-assembled TV data package from CIO and formats the technical brief from it (no MCP access of its own). All other research subagents fetch their own data sources via `web_fetch`.
+1. **TradingView MCP tools live ONLY in the orchestrator (you).** Subagents get a fresh toolset with **no** `tradingview-*` tools, so YOU pull every chart datum. Never tell a subagent to "pull TradingView data" — it cannot. The `analyst-technical` subagent *receives* the pre-assembled TV data package from CIO and formats the technical brief from it (no MCP access of its own). All other research subagents fetch their own data sources via `web_fetch`.
 2. **The chart is a single shared symbol slot.** `chart_set_symbol` mutates the one global chart — two tokens cannot be pulled at once. **The per-token data loop is strictly sequential, one token at a time.** Track progress in `todos` so a `/loop` or interrupted run resumes cleanly.
 3. **Read every indicator from TradingView — don't recompute it.** `data_get_study_values` returns RSI(14), Bollinger(20,2), MACD(12,26,9), Volume at standard lengths — use them verbatim. The only gap is moving averages: `chart_manage_indicator` ignores the MA `length` input and has no `update` action. So EMA20 / SMA50 / SMA200 / 200-week-MA — and only those — are computed by `scripts/indicators.py` from the MCP's **own** returned closes (the data source stays 100% TradingView).
 
@@ -159,11 +159,11 @@ echo "Lyn context: $RUN_DIR/lyn_current_context.md — degrades to [UNAVAILABLE]
 
 Pick the next `pending` todo, `UPDATE todos SET status='in_progress'`, then for that token:
 
-> **Why sequential:** TradingView has a single shared chart slot. CIO must pull TV data before spawning Phase 1 subagents (the `analyse-technical` brief depends on it). Only one token can occupy the chart at a time. Within each phase, all subagents for the current token run in parallel.
+> **Why sequential:** TradingView has a single shared chart slot. CIO must pull TV data before spawning Phase 1 subagents (the `analyst-technical` brief depends on it). Only one token can occupy the chart at a time. Within each phase, all subagents for the current token run in parallel.
 
 ### 1a. CIO pulls TradingView data (orchestrator-only, sequential)
 
-CIO executes the full TradingView data pull for this token **before** spawning any subagents. This produces the data package for `analyse-technical`.
+CIO executes the full TradingView data pull for this token **before** spawning any subagents. This produces the data package for `analyst-technical`.
 
 ```
 chart_get_state → dedup indicators → chart_set_symbol(BINANCE:{TOKEN}USDT) →
@@ -197,13 +197,13 @@ Spawn all five research subagents in parallel. Each returns a structured brief (
 
 | Researcher | Skill | Data source |
 |---|---|---|
-| `analyse-technical` | `analyse-technical` | Receives `tv_data_package` from CIO — formats technical brief from pre-pulled data; no MCP access |
-| `analyse-onchain` | `analyse-onchain` | Fetches MVRV-Z, realized price, NUPL, Puell multiple from glassnode / lookintobitcoin / cryptoquant |
-| `analyse-defi` | `analyse-defi` | Fetches DeFiLlama: TVL, fee distribution, protocol revenue accrual |
-| `analyse-macro` | `analyse-macro` | Fetches GLI/M2/DXY, ETF flows, halving cycle context, macro headlines |
-| `analyse-smartmoney` | `analyse-smartmoney` | Fetches exchange inflows/outflows, whale wallet movements, OTC desk data, positioning |
+| `analyst-technical` | `analyst-technical` | Receives `tv_data_package` from CIO — formats technical brief from pre-pulled data; no MCP access |
+| `analyst-onchain` | `analyst-onchain` | Fetches MVRV-Z, realized price, NUPL, Puell multiple from glassnode / lookintobitcoin / cryptoquant |
+| `analyst-defi` | `analyst-defi` | Fetches DeFiLlama: TVL, fee distribution, protocol revenue accrual |
+| `analyst-macro` | `analyst-macro` | Fetches GLI/M2/DXY, ETF flows, halving cycle context, macro headlines |
+| `analyst-smartmoney` | `analyst-smartmoney` | Fetches exchange inflows/outflows, whale wallet movements, OTC desk data, positioning |
 
-Pass to each researcher: `{ token: "{TOKEN}", price_usd: {PRICE}, tv_data_package: <json> }`. Only `analyse-technical` uses `tv_data_package`; the others fetch their own data sources.
+Pass to each researcher: `{ token: "{TOKEN}", price_usd: {PRICE}, tv_data_package: <json> }`. Only `analyst-technical` uses `tv_data_package`; the others fetch their own data sources.
 
 **Researcher brief format** (returned by each, no vote):
 ```
@@ -220,7 +220,7 @@ Invalidation anchor: <what data change would flip this picture>
 
 Technical researcher brief format (no fetching — receives TV package from CIO):
 ```
-analyse-technical — {TOKEN}
+analyst-technical — {TOKEN}
 Data source: TradingView MCP (pre-pulled by CIO)
 Brief:
   - Price: ${price_usd} | EMA20: {x} | SMA50: {x} | SMA200: {x} | 200wMA: {x}
@@ -241,7 +241,7 @@ Brief:
 > is needed.
 
 **`web_fetch` ≥2 of these T1 starting URLs, plus the `read-news` call below for T2 journalism** per token
-(applies to `analyse-macro`, `analyse-smartmoney`, and `analyse-defi` where applicable):
+(applies to `analyst-macro`, `analyst-smartmoney`, and `analyst-defi` where applicable):
 
 **On-chain data (T1 — try first):**
 - Fear & Greed: `https://api.alternative.me/fng/?limit=1` (JSON)
@@ -277,7 +277,7 @@ On error or no relevant content, write `[FETCH FAILED: <url>]` — do not count 
 
 A descriptive summary ("protocol revenue confirmed", "GHO expansion ongoing") is a paraphrase and **FAILS** this check. If no quotable metric string exists, write `[FETCH FAILED: no parseable metric found]`.
 
-**On-chain seat — tokenomics live check (DeFi tokens).** For any non-L1 token (not BTC/ETH/SOL/TON), `analyse-defi` must verify protocol mechanics via live fetch before writing the DeFi brief. **NEVER state a tokenomics claim (fee switch, buyback, burn, staking yield, revenue accrual) from memory — governance votes change protocol economics at any time.**
+**On-chain seat — tokenomics live check (DeFi tokens).** For any non-L1 token (not BTC/ETH/SOL/TON), `analyst-defi` must verify protocol mechanics via live fetch before writing the DeFi brief. **NEVER state a tokenomics claim (fee switch, buyback, burn, staking yield, revenue accrual) from memory — governance votes change protocol economics at any time.**
 
 1. `web_fetch https://defillama.com/protocol/{slug}` — check the **Protocol Revenue** row and the description for burns, buybacks, revenue distribution.
 2. If DeFiLlama shows non-zero revenue AND recall says "no accrual" → **you are stale**. Check journalism
@@ -344,9 +344,9 @@ Spawn all six investor subagents in parallel. Each reads the **full briefing pac
 | `investor-ray-dalio` | `investor-ray-dalio` | Cycle — macro regime, liquidity cycle, risk parity perspective (Dalio/Templeton) |
 | `investor-stanley-druckenmiller` | `investor-stanley-druckenmiller` | Trend — price structure, momentum, entry/exit timing (Druckenmiller/Carver) |
 | `investor-lyn-alden` | `investor-lyn-alden` | Debasement — fiscal dominance, currency debasement, scarce-asset / BTC-as-hurdle (Alden) |
-| `analyse-defi` (Burniske) | `analyse-defi` | On-chain — fee capture, token velocity, protocol cash flows (Burniske lens) |
+| `analyst-defi` (Burniske) | `analyst-defi` | On-chain — fee capture, token velocity, protocol cash flows (Burniske lens) |
 
-> **`analyse-defi` dual role:** In Phase 1, `analyse-defi` gathered DeFiLlama data (TVL/fees) and returned a data brief. In Phase 2, it reads the full briefing package and votes from Chris Burniske's on-chain value accrual lens — same skill, separate role.
+> **`analyst-defi` dual role:** In Phase 1, `analyst-defi` gathered DeFiLlama data (TVL/fees) and returned a data brief. In Phase 2, it reads the full briefing package and votes from Chris Burniske's on-chain value accrual lens — same skill, separate role.
 
 > **Lyn Alden seat — live context:** The briefing package includes a **"Lyn Alden — current views (live, last 30d)"** section fetched from her X/Nostr/blog this run. The Lyn seat MUST weigh this live macro stance ON TOP OF the standing framework (*Broken Money*, fiscal dominance, BTC-as-hurdle). When her current read shifts or reinforces the vote, cite the specific dated post in the Reason field (e.g. `2026-06-21 X thread: "writing about the implications of the US/Iran MOU…"`). Filter the live feed: macro/monetary-policy signal counts; personal, fiction, or book-promotion posts do not.
 

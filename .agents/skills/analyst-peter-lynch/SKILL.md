@@ -18,7 +18,7 @@ This is the single canonical Lynch skill (the former `investor-peter-lynch` lens
 - **Stocks only.** Never apply this lens to crypto tokens, stablecoins, DeFi or funds; crypto goes to `analyst-crypto` (crypto-native evidence only). ETFs and index funds are out of scope — no verdicts.
 - **"Invest in what you know" is where research starts, not a substitute for it** (*One Up*, Ch. 1–2, Ch. 6–7): liking the product earns a place on the research list; the numbers below decide.
 - **No invented rules.** Every threshold here is the book's or is labelled as a script heuristic. Personal portfolio rules (position caps, "never trim X") live only in the operator's private copy of `references/portfolio-sources.md` and are always labelled as the operator's rule, never Lynch's.
-- **No chart talk, no options levels, no analyst ratings as reasons.** Lynch's seat does not use moving averages, stages, call walls or consensus ratings to decide; a rating cut or a price target is a lead to research, never a Lynch reason. Timing belongs to `analyst-weinstein` / `analyse-technical` and never decides a sell.
+- **No chart talk, no options levels, no analyst ratings as reasons.** Lynch's seat does not use moving averages, stages, call walls or consensus ratings to decide; a rating cut or a price target is a lead to research, never a Lynch reason. Timing belongs to `analyst-weinstein` / `analyst-technical` and never decides a sell.
 
 ## Step 1 — Numbers first (script, never memory)
 

@@ -1,11 +1,11 @@
 # Risks & Honest Assessment — What This Lens Will NOT Promise
-> Source: repo house finding (hold/mid-risk beats day-trading after costs — see MEMORY); `risk-management` and `analyse-systematic-trading` (cost speed limit); DeFi failure-mode catalogue. Distilled 2026-06.
+> Source: repo house finding (hold/mid-risk beats day-trading after costs — see MEMORY); `risk-management` and `analyst-systematic-trading` (cost speed limit); DeFi failure-mode catalogue. Distilled 2026-06.
 
 ## Core thesis
 A crypto lens earns trust by being honest about what it **cannot** do. It cannot time tops and bottoms; it cannot make day-trading profitable after costs; it cannot remove crypto's structural failure modes. What it *can* do is deploy capital **well without predicting** — via liquidity-governed, valuation-and-sentiment-tilted DCA, vol-target-sized — and refuse the seductive-but-losing alternatives.
 
 ## Key frameworks / mental models
-- **TA day-timing does not beat DCA after costs.** This is the repo's central, repeated finding (`analyse-systematic-trading` cost speed limit: pay ≤ ⅓ of expected Sharpe in costs; day-trading's turnover blows the budget). The house verdict: **hold / mid-risk beats day-trading after costs.** Most active retail crypto traders lose money net of fees, slippage, and spreads.
+- **TA day-timing does not beat DCA after costs.** This is the repo's central, repeated finding (`analyst-systematic-trading` cost speed limit: pay ≤ ⅓ of expected Sharpe in costs; day-trading's turnover blows the budget). The house verdict: **hold / mid-risk beats day-trading after costs.** Most active retail crypto traders lose money net of fees, slippage, and spreads.
 - **The genuine analytical tension is the signal, not a bug.** On-chain can say *cheap* while liquidity says *rolling over* — both true at once. The honest resolution is **steady tilted DCA, not conviction lump-sum**: deploy measured, keep dry powder, let the liquidity governor cap pace.
 - **Every metric decays.** MVRV-Z thresholds drift, F&G is gameable, GLI proxies lag, ETF/custody flows blur on-chain reads. **Re-pull live readings every time** — never act on a cached number.
 

@@ -160,7 +160,7 @@ timing."
   (`scripts/current_context.ts`), not a cached stance. Date every "current view" claim.
 - **Ground load-bearing claims** in a specific source — a `kb/<slug>.md` article (full text) or a
   `references/` theme file (via `article-index.md`), not this summary. If a number can't be verified, say so.
-- This skill **complements** `analyse-fundamental` (the valuation/backtest gate) and feeds
+- This skill **complements** `analyst-fundamental` (the valuation/backtest gate) and feeds
   `regime-detection` / `portfolio-construction`; it does not replace your own analysis or the backtest gate.
 
 ## Done when

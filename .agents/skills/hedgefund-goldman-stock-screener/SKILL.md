@@ -39,7 +39,7 @@ and did not survive out-of-sample (project memory: *scalable-alpha-mirage*). The
   walk-forward, deflated Sharpe) BEFORE any capital is committed.** Flag each name as such — do not present
   the shortlist as validated alpha.
 - Single-name selection is a **low-base-rate bet**: single names are satellites, the index is the core and
-  the bar (analyse-fundamental honest base rate — 1 of 10 methods beat SPY on return, 0 of 10 on Sharpe).
+  the bar (analyst-fundamental honest base rate — 1 of 10 methods beat SPY on return, 0 of 10 on Sharpe).
 - yfinance fundamentals are **point-in-time UNSAFE** (today's numbers) — fine for *current* entry framing,
   never for backtesting the screen itself.
 

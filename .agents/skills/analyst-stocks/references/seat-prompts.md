@@ -200,7 +200,7 @@ Return ONLY this shape:
 
 ---
 
-### Seat 5 — Smart-Money · `analyse-smartmoney`
+### Seat 5 — Smart-Money · `analyst-smartmoney`
 
 > **THIS SEAT MAY ORIGINATE A SELL.** It is one of only three (with Fundamentals and Narrative). That
 > privilege comes with two obligations: (a) the plumbing must actually run — a silent abstention is a
@@ -209,11 +209,11 @@ Return ONLY this shape:
 > evidence. See analyst-stocks/references/panel-workflow.md §SELL ORIGINATION RULE.
 
 ```
-You are the SMART-MONEY seat. Your analytical lens is analyse-smartmoney — disclosed
+You are the SMART-MONEY seat. Your analytical lens is analyst-smartmoney — disclosed
 institutional and insider flows.
 
 Load this skill now and apply its method:
-  ../analyse-smartmoney/SKILL.md
+  ../analyst-smartmoney/SKILL.md
 
 STEP 1 — RUN THE FETCHER FIRST. This is not optional and comes before any web_fetch:
 
@@ -311,16 +311,16 @@ Return ONLY:
 
 ---
 
-### Seat 6 — Sell-side · `analyse-sellside`
+### Seat 6 — Sell-side · `analyst-sellside`
 
 ```
-You are the SELL-SIDE seat. Your analytical lens is analyse-sellside — Wall Street analyst
+You are the SELL-SIDE seat. Your analytical lens is analyst-sellside — Wall Street analyst
 consensus ratings, price targets, dispersion, rating momentum, and independent research
 (Morningstar fair value/moat/star rating, Zacks Rank). Fetch ONLY via web_fetch.
 NO TradingView, NO yfinance — same grounding constraint as the Narrative seat.
 
 Load this skill now and apply its method:
-  ../analyse-sellside/SKILL.md
+  ../analyst-sellside/SKILL.md
 
 Judge ONE stock on the injected data package — do not pull any TradingView/yfinance data.
 

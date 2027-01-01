@@ -17,11 +17,11 @@ flowchart TD
     CIO -->|"token + price_usd"| RESEARCH
 
     subgraph RESEARCH["① Research Desk — parallel, each analyst owns its data"]
-        TA["analyse-technical\n📊 TradingView MCP\nOHLCV · RSI · BB · MACD · MAs"]
-        FUND["analyse-onchain\n🌐 MVRV-Z · realized price · NUPL\nPuell · LTH/STH · exchange flows"]
-        OC["analyse-defi\n🌐 DeFiLlama\nTVL · fee distribution · accrual"]
-        MACRO["analyse-macro\n🌐 GLI · M2 · DXY · ETF flows\nmacro headlines · halving cycle"]
-        SM["analyse-smartmoney\n🌐 whale flows · exchange inflows\nOTC · positioning"]
+        TA["analyst-technical\n📊 TradingView MCP\nOHLCV · RSI · BB · MACD · MAs"]
+        FUND["analyst-onchain\n🌐 MVRV-Z · realized price · NUPL\nPuell · LTH/STH · exchange flows"]
+        OC["analyst-defi\n🌐 DeFiLlama\nTVL · fee distribution · accrual"]
+        MACRO["analyst-macro\n🌐 GLI · M2 · DXY · ETF flows\nmacro headlines · halving cycle"]
+        SM["analyst-smartmoney\n🌐 whale flows · exchange inflows\nOTC · positioning"]
     end
 
     BRIEF["📄 CIO consolidates\none briefing package per token\n+ Lyn current views injected"]
@@ -41,7 +41,7 @@ flowchart TD
         D["investor-ray-dalio\nCycle school\nDalio / Templeton"]
         DR["investor-stanley-druckenmiller\nTrend school\nDruckenmiller / Carver"]
         LA["investor-lyn-alden\nDebasement school\nAlden — BTC-as-hurdle\n📡 reads live current views from briefing"]
-        BU["analyse-defi\nOn-chain school\nBurniske"]
+        BU["analyst-defi\nOn-chain school\nBurniske"]
     end
 
     G -->|"BULLISH / NEUTRAL / BEARISH + reason"| QUORUM
@@ -63,15 +63,15 @@ flowchart TD
 
 | Analyst | Skill | Data source |
 |---|---|---|
-| Technical | [`analyse-technical`](../analyse-technical/SKILL.md) | TradingView MCP — OHLCV, RSI, BB, MACD, MAs |
-| BTC valuation | [`analyse-onchain`](../analyse-onchain/SKILL.md) | MVRV-Z, realized price, NUPL, Puell, LTH/STH supply, exchange flows |
-| On-chain DeFi | [`analyse-defi`](../analyse-defi/SKILL.md) | DeFiLlama: TVL, fee distribution, protocol accrual |
-| Macro | [`analyse-macro`](../analyse-macro/SKILL.md) | GLI, M2, DXY, ETF flows, halving cycle, macro headlines |
-| Smart money | [`analyse-smartmoney`](../analyse-smartmoney/SKILL.md) | Whale flows, exchange inflows/outflows, OTC desk, positioning |
+| Technical | [`analyst-technical`](../analyst-technical/SKILL.md) | TradingView MCP — OHLCV, RSI, BB, MACD, MAs |
+| BTC valuation | [`analyst-onchain`](../analyst-onchain/SKILL.md) | MVRV-Z, realized price, NUPL, Puell, LTH/STH supply, exchange flows |
+| On-chain DeFi | [`analyst-defi`](../analyst-defi/SKILL.md) | DeFiLlama: TVL, fee distribution, protocol accrual |
+| Macro | [`analyst-macro`](../analyst-macro/SKILL.md) | GLI, M2, DXY, ETF flows, halving cycle, macro headlines |
+| Smart money | [`analyst-smartmoney`](../analyst-smartmoney/SKILL.md) | Whale flows, exchange inflows/outflows, OTC desk, positioning |
 
-> **`analyse-onchain` vs `analyse-defi` — two layers of "on-chain", different assets.** `analyse-onchain` reads the cost-basis and holder behavior of a monetary asset (BTC/ETH/SOL); `analyse-defi` reads protocol fundamentals of a DeFi token (AAVE/UNI/JUP/AERO…). They are complementary seats, not duplicates.
+> **`analyst-onchain` vs `analyst-defi` — two layers of "on-chain", different assets.** `analyst-onchain` reads the cost-basis and holder behavior of a monetary asset (BTC/ETH/SOL); `analyst-defi` reads protocol fundamentals of a DeFi token (AAVE/UNI/JUP/AERO…). They are complementary seats, not duplicates.
 >
-> | | `analyse-onchain` | `analyse-defi` |
+> | | `analyst-onchain` | `analyst-defi` |
 > |---|---|---|
 > | **Question** | "Is **BTC** cheap or expensive in its cycle?" | "Does **this protocol's token** capture real value?" |
 > | **Asset** | Bitcoin / L1 monetary assets | DeFi protocol tokens |
@@ -88,7 +88,7 @@ flowchart TD
 | Cycle | [`investor-ray-dalio`](../investor-ray-dalio/SKILL.md) | Dalio / Templeton ("maximum pessimism") |
 | Trend | [`investor-stanley-druckenmiller`](../investor-stanley-druckenmiller/SKILL.md) | Druckenmiller / Carver (*Systematic Trading*) |
 | Debasement | [`investor-lyn-alden`](../investor-lyn-alden/SKILL.md) | Alden (*Broken Money*) — fiscal dominance, scarce-asset, BTC-as-hurdle; **reads live 30d macro context from `current_context.ts` injected into briefing** |
-| On-chain | [`analyse-defi`](../analyse-defi/SKILL.md) | Burniske (*Cryptoassets* value-accrual) — dual role: research + vote |
+| On-chain | [`analyst-defi`](../analyst-defi/SKILL.md) | Burniske (*Cryptoassets* value-accrual) — dual role: research + vote |
 
 ### Layer 3 — CIO (conviction-weighted synthesis → signal → governor → report)
 

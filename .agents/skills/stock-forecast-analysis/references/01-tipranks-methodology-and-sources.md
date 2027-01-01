@@ -92,9 +92,9 @@ valuation (offset) > dividend (minor).** That is the basis for our section weigh
 | Section | Free/cheap source | Reliability |
 |---|---|---|
 | Financial Statement Overview + sub-scores | **SEC EDGAR XBRL `companyfacts`** (`https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json`), `yfinance` financials, StockAnalysis.com, Finviz | High — enables Piotroski, margins, accruals, FCF |
-| Technical Analysis (MAs/MACD/RSI/STOCH) | price via `yfinance`/Stooq → `analyse-technical`'s `scripts/ta.py` (`pandas`/`ta`) | Fully reproducible |
+| Technical Analysis (MAs/MACD/RSI/STOCH) | price via `yfinance`/Stooq → `analyst-technical`'s `scripts/ta.py` (`pandas`/`ta`) | Fully reproducible |
 | Valuation & KPIs | `yfinance` `.info`, StockAnalysis.com, Finviz, Macrotrends | High |
-| Analyst Forecast (consensus, target, # analysts, EPS/Rev FY) | `analyse-sellside` (Yahoo/StockAnalysis/TipRanks/MarketBeat), Finnhub, FMP | Medium-high for consensus level |
+| Analyst Forecast (consensus, target, # analysts, EPS/Rev FY) | `analyst-sellside` (Yahoo/StockAnalysis/TipRanks/MarketBeat), Finnhub, FMP | Medium-high for consensus level |
 | Earnings Call Summary + guidance | earnings-call transcript (`web_fetch` of Motley Fool/Seeking Alpha/company IR), `hedgefund-jpmorgan-earnings` | Transcript often free; sentiment reproducible |
 | Risk Analysis | latest **10-K/10-Q "Risk Factors"** (EDGAR full-text) | High (official) |
 | Corporate Events | **EDGAR 8-K** filing feed (`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=8-K`), `read-news` | High (official) |

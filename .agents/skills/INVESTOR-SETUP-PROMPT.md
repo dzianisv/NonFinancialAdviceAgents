@@ -34,11 +34,11 @@ The `risk-desk/scripts/portfolio_monitor.py` script reads this file and fires al
 | Skill | Requirement | Status |
 |-------|-------------|--------|
 | regime-detection | `yfinance` Python package | Pre-installed in pod (Dockerfile ships it) |
-| analyse-smartmoney-ptr | none — scrapes Capitol Trades | Works out of the box; no signup |
+| analyst-smartmoney-ptr | none — scrapes Capitol Trades | Works out of the box; no signup |
 | feed-fomc | `web_fetch` (federalreserve.gov) | Works reliably |
-| analyse-smartmoney-polymarket | `web_fetch` (gamma-api.polymarket.com) | Works reliably |
+| analyst-smartmoney-polymarket | `web_fetch` (gamma-api.polymarket.com) | Works reliably |
 | stocks-trend-screener | `read_news.ts --source googlenews` (read-news adapter) | Works reliably |
-| analyse-smartmoney-13f | `web_fetch` (sec.gov EDGAR) | Works reliably |
+| analyst-smartmoney-13f | `web_fetch` (sec.gov EDGAR) | Works reliably |
 
 **Notes:**
 - Yahoo Finance requires session cookies — raw `web_fetch` gets 429. Use `regime_monitor.py` (yfinance) only.
@@ -63,20 +63,20 @@ STEP 1 — VERIFY SKILLS
 Confirm these skills are loaded and tell me which are missing:
 
 SIGNAL SKILLS:
-  analyse-smartmoney-polymarket       (Polymarket + Kalshi + CME FedWatch — required by superforecasting)
+  analyst-smartmoney-polymarket       (Polymarket + Kalshi + CME FedWatch — required by superforecasting)
   analyst-derivatives-positioning  (futures funding/OI, options skew/IV — required by superforecasting)
   feed-fomc                 (Fed statements + hawkish/dovish delta — required by macro-panel)
   stocks-trend-screener         (FT / WSJ via read-news adapters — journalism-driven; Seeking Alpha excluded, not automatable)
-  analyse-smartmoney-13f                    (institutional 13F buys, deduped — requires hedge-fund-13f-analysis)
-  hedge-fund-13f-analysis      (EDGAR filing reader — required sub-skill of analyse-smartmoney-13f)
-  analyse-smartmoney-ptr      (STOCK Act purchases, deduped)
+  analyst-smartmoney-13f                    (institutional 13F buys, deduped — requires hedge-fund-13f-analysis)
+  hedge-fund-13f-analysis      (EDGAR filing reader — required sub-skill of analyst-smartmoney-13f)
+  analyst-smartmoney-ptr      (STOCK Act purchases, deduped)
   regime-detection             (risk-on/off from 200dMA, VIX, credit spreads)
 
 ANALYSIS SKILLS:
   macro-panel              (7 macro-thinker lenses: Dalio / Druckenmiller / Lyn Alden / Hunt / Pettis / Napier / Buffett)
   multi-lens-quorum        (buy/sell/hold verdict engine — also add Graham/Housel for deep-value/behavioral seat)
-  superforecasting         (dated probability + invalidation triggers — requires analyse-smartmoney-polymarket + analyst-derivatives-positioning)
-  analyse-fundamental     (valuation, FCF, quality screen — cross-checks with hedge-fund-13f-analysis)
+  superforecasting         (dated probability + invalidation triggers — requires analyst-smartmoney-polymarket + analyst-derivatives-positioning)
+  analyst-fundamental     (valuation, FCF, quality screen — cross-checks with hedge-fund-13f-analysis)
 
 PORTFOLIO SKILLS:
   risk-desk                (CSV discipline check: fires price triggers on your holdings — has runnable portfolio_monitor.py)
@@ -101,11 +101,11 @@ A) REGIME CHECK (regime-detection):
 
 B) FED / FOMC (feed-fomc):
    - Fetch latest FOMC statement from federalreserve.gov.
-   - Fetch CME FedWatch probabilities for next 2 meetings (via analyse-smartmoney-polymarket).
+   - Fetch CME FedWatch probabilities for next 2 meetings (via analyst-smartmoney-polymarket).
    - Output: next meeting date, current rate, tone (HAWKISH/NEUTRAL/DOVISH), key language quote,
      tone delta vs prior statement, rate path the market is pricing.
 
-C) POLYMARKET / PREDICTION MARKETS (analyse-smartmoney-polymarket):
+C) POLYMARKET / PREDICTION MARKETS (analyst-smartmoney-polymarket):
    - Pull live Polymarket markets relevant to markets: S&P levels, Fed decisions, macro outcomes.
    - Pull Kalshi economic event markets.
    - Output: top 5 markets by liquidity with crowd probability + what it means for equities.
@@ -117,7 +117,7 @@ D) JOURNALISM SCAN (stocks-trend-screener — broad mandate):
      are converging on RIGHT NOW. What sectors are getting attention? What catalysts are live?
    - Output: theme list, specific companies mentioned, any tickers worth routing to quorum.
 
-E) 13F INSTITUTIONAL FILINGS (analyse-smartmoney-13f):
+E) 13F INSTITUTIONAL FILINGS (analyst-smartmoney-13f):
    - Pull most recent 13F for the CONVICTION bucket (drives scoring/tiering): Buffett/Berkshire Hathaway
      Inc (CIK 0001067983), Ackman/Pershing Square Capital Management, L.P. (CIK 0001336528),
      Klarman/Baupost Group LLC/MA (CIK 0001061768), Li Lu/Himalaya Capital Management LLC
@@ -129,11 +129,11 @@ E) 13F INSTITUTIONAL FILINGS (analyse-smartmoney-13f):
      own. (Renaissance and Point72 remain tracked as general institutional-flow corroboration
      managers but are no longer labeled top-5-by-AUM — corrected 2026-07-14.)
    - New initiations + adds only. Drop puts, trims, exits.
-   - DEDUPE against ledger: python3 <skills>/analyse-smartmoney-13f/watch.py seen <TICKER>
+   - DEDUPE against ledger: python3 <skills>/analyst-smartmoney-13f/watch.py seen <TICKER>
    - Output: new candidates only (not previously recommended).
 
-F) CONGRESSIONAL PURCHASES (analyse-smartmoney-ptr):
-   - Pull last 90 days: python3 <skills>/analyse-smartmoney-ptr/watch.py recent --days 90
+F) CONGRESSIONAL PURCHASES (analyst-smartmoney-ptr):
+   - Pull last 90 days: python3 <skills>/analyst-smartmoney-ptr/watch.py recent --days 90
    - Keep purchases only. Rank by cross-member cluster (≥3 members same ticker = strong signal).
    - DEDUPE against ledger.
    - Output: new candidates only.
@@ -158,8 +158,8 @@ After collecting all signals above, do the following synthesis:
 
 2. CROSS-REFERENCE SIGNALS:
    Build a candidate list by merging:
-   - Tickers from analyse-smartmoney-13f (new institutional buys)
-   - Tickers from analyse-smartmoney-ptr (new congressional purchases)
+   - Tickers from analyst-smartmoney-13f (new institutional buys)
+   - Tickers from analyst-smartmoney-ptr (new congressional purchases)
    - Tickers from journalism scan (companies with live catalysts in FT/WSJ/SA)
    - Tickers from risk-desk written triggers (FIRED sell signals = sell candidates)
    A ticker appearing in 2+ independent sources = elevated conviction; note the overlap.
@@ -168,9 +168,9 @@ After collecting all signals above, do the following synthesis:
    For each candidate that survived the above (max 5 per run to keep it actionable):
    - State the question: "Should I BUY / ADD / HOLD / TRIM / SELL [TICKER] given the current
      macro backdrop and what I already own?"
-   - Convene 4-6 independent lenses: choose from analyse-systematic-trading,
+   - Convene 4-6 independent lenses: choose from analyst-systematic-trading,
      investor-lyn-alden, investor-ray-dalio, investor-warren-buffett,
-     investor-stanley-druckenmiller, analyse-fundamental, analyse-technical.
+     investor-stanley-druckenmiller, analyst-fundamental, analyst-technical.
    - Each lens reads the question + the signal evidence, then gives:
      VERDICT (BUY/HOLD/SELL) + CONVICTION (1-5) + ONE REASON + WHAT WOULD CHANGE MY MIND.
    - Synthesize the quorum. Preserve dissent.

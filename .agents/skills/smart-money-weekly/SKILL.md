@@ -17,7 +17,7 @@ This is a **flow digest**, not a valuation and not a daily report. No Lynch verd
 
 Every statement carries its source and date. This digest reports movements only — it issues no verdict, level, allocation, pick or plan. Any conclusion drawn from a movement carries the backtest and book reference behind it, or it is not stated. Tag movements in the daily report table as [TABLE] — never [HELD]: the user does not hold every table name (AMD, INTC are table names, not holdings). State unverified dates or amounts as unverified in the note, never silently.
 
-**Gap filled (repo rule: grep first):** no existing skill combines the five legs into one weekly notify-only digest. `analyse-smartmoney-13f`, `analyse-smartmoney-ptr` and `analyse-smartmoney-form4` are gather seats — they pull one form each. `smart-money-signals` is the canonical rules copy — sources, forms, lags, price rules — not a run. `stocks-report` is a daily full-table report. None of them diffs against a state file and reports only what is new. This skill is the consolidation layer on top of them.
+**Gap filled (repo rule: grep first):** no existing skill combines the five legs into one weekly notify-only digest. `analyst-smartmoney-13f`, `analyst-smartmoney-ptr` and `analyst-smartmoney-form4` are gather seats — they pull one form each. `smart-money-signals` is the canonical rules copy — sources, forms, lags, price rules — not a run. `stocks-report` is a daily full-table report. None of them diffs against a state file and reports only what is new. This skill is the consolidation layer on top of them.
 
 ## Scope — the five legs
 
@@ -39,7 +39,7 @@ Follow `smart-money-signals` for every source, form, lag and price rule. It is t
 - **ARK:** ARK daily trade disclosure (ark-funds.com / ARK email). Aggregate per QQQ ticker over the run week, net $.
 - **Flows:** Lipper / EPFR weekly fund-flow prints; Goldman prime-broker hedge-fund exposure notes. Report only a fresh print (new week). If no fresh print exists, the leg is silent — never repeat last week's print.
 
-The gather seats (`analyse-smartmoney-13f`, `analyse-smartmoney-ptr`, `analyse-smartmoney-form4`) do the pulling where they fit. This skill consolidates their output into the digest; it does not re-pull what they already pulled in the same run.
+The gather seats (`analyst-smartmoney-13f`, `analyst-smartmoney-ptr`, `analyst-smartmoney-form4`) do the pulling where they fit. This skill consolidates their output into the digest; it does not re-pull what they already pulled in the same run.
 
 ## What counts as a movement
 

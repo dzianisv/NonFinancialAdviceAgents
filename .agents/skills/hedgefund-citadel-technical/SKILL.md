@@ -1,6 +1,6 @@
 ---
 name: hedgefund-citadel-technical
-description: "Citadel-style quant-trader lens for a single ticker (+ optional current position). Returns trend on daily/weekly/monthly, exact support/resistance levels, 50/100/200-day MAs + crossover signals, RSI/MACD/Bollinger with plain-English reads, volume trend, chart-pattern ID, Fibonacci retracement zones, an entry/stop/target with R:R ratio, and a confidence rating. THIN WRAPPER over the analyse-technical engine + the TradingView MCP — every indicator value is a LIVE pull, never estimated. Triggers: \"technical read on <ticker>\", \"what do the charts say\", \"support and resistance for X\", \"is X a buy technically\", \"entry stop target for X\"."
+description: "Citadel-style quant-trader lens for a single ticker (+ optional current position). Returns trend on daily/weekly/monthly, exact support/resistance levels, 50/100/200-day MAs + crossover signals, RSI/MACD/Bollinger with plain-English reads, volume trend, chart-pattern ID, Fibonacci retracement zones, an entry/stop/target with R:R ratio, and a confidence rating. THIN WRAPPER over the analyst-technical engine + the TradingView MCP — every indicator value is a LIVE pull, never estimated. Triggers: \"technical read on <ticker>\", \"what do the charts say\", \"support and resistance for X\", \"is X a buy technically\", \"entry stop target for X\"."
 license: MIT
 compatibility: opencode
 metadata:
@@ -17,17 +17,17 @@ claim of affiliation** with Citadel LLC.
 
 ## This is a THIN WRAPPER — do not build a second TA engine
 
-The indicator math lives in **`analyse-technical`** (`scripts/ta.py`: 200d/30wk/50d MAs, RSI, MACD, OBV,
+The indicator math lives in **`analyst-technical`** (`scripts/ta.py`: 200d/30wk/50d MAs, RSI, MACD, OBV,
 volume, support/resistance, Weinstein stage). The live indicator values and rendered chart come from the
 **TradingView MCP**. This skill runs those two, then packages a quant-desk entry/stop/target read. Do NOT
 recompute indicators by hand.
 
-- **WRAPPER OVER:** `analyse-technical` (`scripts/ta.py`) + the TradingView MCP.
+- **WRAPPER OVER:** `analyst-technical` (`scripts/ta.py`) + the TradingView MCP.
 
 ## No-fabrication guardrail (non-negotiable)
 
 Every indicator, price, support/resistance, and Fibonacci level MUST be a live pull from
-`analyse-technical`'s `scripts/ta.py`, the TradingView MCP, or a cited `web_fetch` — **no invented
+`analyst-technical`'s `scripts/ta.py`, the TradingView MCP, or a cited `web_fetch` — **no invented
 support/resistance levels; derive them from real OHLCV.** Anything unavailable → `INSUFFICIENT`, never
 estimated. Fundamentals fallback: `python3
 .agents/skills/analyst-stocks/scripts/fundamentals.py <ticker.json>` supplies price + MA50/MA200 only.
@@ -45,7 +45,7 @@ MACD, Bollinger, or S/R from a dead feed.
 
 ## Procedure
 
-1. **Run the engine:** `python .agents/skills/analyse-technical/scripts/ta.py <SYMBOL> --json` for the
+1. **Run the engine:** `python .agents/skills/analyst-technical/scripts/ta.py <SYMBOL> --json` for the
    trend/stage/MA/RSI/MACD/volume/structure backbone.
 2. **Pull live values from TradingView** (orchestrator): `chart_set_symbol` → `data_get_study_values`
    (RSI / MACD / Bollinger / MAs) + `quote_get` + `data_get_ohlcv` (summary=true) for exact S/R and

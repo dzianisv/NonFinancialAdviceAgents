@@ -48,7 +48,7 @@ move, no reaction stat is recalled from memory or invented.** Specifically:
   python3 .agents/skills/analyst-stocks/scripts/fundamentals.py \
     .cache/hedgefund-earnings/ORCL.json --out-dir .cache/hedgefund-earnings/
   ```
-- **Polymarket adapter** → if the repo's `analyse-smartmoney-polymarket` skill is the cleanest way to check
+- **Polymarket adapter** → if the repo's `analyst-smartmoney-polymarket` skill is the cleanest way to check
   for a real market, use it rather than a raw guess.
 - **News / guidance context** → the `read-news` feed scripts, not raw publisher `web_fetch` of blocked pages.
 
