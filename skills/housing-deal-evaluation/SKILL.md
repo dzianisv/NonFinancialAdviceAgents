@@ -20,6 +20,8 @@ Default underwriting, in chat and in Notion, is always two full-year cases with 
 
 ## 3. Collect the facts
 
+- **Jurisdiction comes from the parcel, never from the mailing address.** Record the APN and county from the assessor record / MLS subdivision field / Redfin county field, and determine whether the parcel sits inside an incorporated town/city or in unincorporated county (town-limits GIS or the MLS subdivision/area fields). A USPS city name and ZIP are mailing labels, not jurisdiction: 96161 spans both the Town of Truckee (which caps STRs) and unincorporated Placer County (Northstar — Placer County program, no town cap). Every permit, tax, and fee conclusion keys off the parcel's actual jurisdiction; a report that names a jurisdiction without a parcel-level source does not ship. (Added Jan 1, 2027 after the 102 Basque Dr evaluation assigned Northstar to the Town of Truckee from its mailing address and wrongly reported STR blocked.)
+- **Community consistency check:** the subdivision name, MLS area, listing-text landmarks (resort and HOA names), and the comp set must all agree with the community named in the report. Any disagreement (e.g. comps and listing text say Northstar while the narrative says Tahoe Donner) stops the report until reconciled — the mismatch is exactly how a wrong jurisdiction survives into the verdict.
 - **Links verbatim only** — copied from a tool result, never constructed or guessed (a guessed Zillow zpid renders as a different property). No verbatim URL → link the MLS category page that lists it, or give the address unlinked.
 - Record: address, subdivision, beds/baths, sqft, year built, lot; ask, price history, DOM; Zestimate/Redfin estimate with ranges; HOA dues + name + coverage; parking; furnished or not; listing's STR claims (claims, not facts).
 - **Assessor:** open the parcel page for the exact APN (URL pattern in `analyst-housing` registry). Record land, building, extra features, taxable value. Verify Land + Building + Extra Features = Taxable Value before using any of it. Never quote land from memory, a listing, or a percentage.
@@ -36,6 +38,7 @@ Never judge price from asks, Zestimate, or price history alone.
 
 ## 5. VHR — verify before any income verdict
 
+0. **Name the governing body from §3's parcel check first** (county vs incorporated town/city — mountain towns like Truckee, South Lake Tahoe and Mammoth Lakes run their own STR caps that do not apply one street outside the town line, and county programs differ from all of them). The Douglas County steps below are the Douglas County instance of this check, not a default: for any other jurisdiction, pull that body's own program page, cap/waitlist status, transfer rule, and fee schedule the same way, and cite it.
 1. GIS point query for the parcel (endpoint in `analyst-housing` registry): record neighborhood, cap, issued, open, with the date checked. Cross-check the county Waitlist page for full neighborhoods.
 2. A permit does **not** transfer with a sale; the new owner applies via OPAL after a Tahoe Douglas Fire inspection. State this in every verdict.
 3. One permit left in the neighborhood = a **permit race** — flag it; the deal is not STR-safe until the county confirms.
