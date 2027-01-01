@@ -547,3 +547,7 @@ Consolidated here from the former standalone `stocks-hold-or-sell` skill (Dec 31
 **Critic pass before delivery.** A separate critic worker reopens every source and verifies every number, link and confidence score against the per-ticker files; corrections go back to the subagent or worker that produced the cell. Before delivery, verify: every losing position has exactly one verdict; every SELL cites filed evidence of a broken story; every call under 75% went through the separate due diligence; every reference is listed; every number has a link.
 
 Educational analysis, not personalized investment advice.
+
+## Critic rules (Jan 1, 2027, on the Dec 31 report + dip alert)
+
+- **One high basis per ticker per day: dividend-adjusted.** Dec 31 the report's knife highs were adjusted (VOO $716.28, META $779.22, AVGO $492.41, all Oct 6 / Sep 24 / Jun 3) while the dip alert's highs and every drawdown level came from unadjusted prices (VOO $718.47, META $779.82, AVGO $495.00, same dates; dip script `auto_adjust=False`). A reader could not recompute any level from the printed high, and the VOO entry high sat above the printed intraday high. Knife %, dip-credit %, -15/-20/-25% levels and rolling entries all use the adjusted series; if a kept level was set from an unadjusted high, the agreement paragraph names both highs and says the level is kept or reset — never two silent highs for one date. Same-day agreement now compares the high itself, ticker by ticker, not only verdict/entry/momentum.

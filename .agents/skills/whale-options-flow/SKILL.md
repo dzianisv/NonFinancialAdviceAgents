@@ -66,7 +66,7 @@ description: "Track whale / large options flow for a ticker: how much call and p
 
 - Open-interest data check (Nov 18, 2026, critic): fill missing open interest with 0 before the max-pain sum. A max pain far from the underlying (below half the price) is a data error, never a level. Fix the data and re-pull, never report it (Nov 17, 2026: the first pull printed NVDA Dec 18 max pain $0.50 from missing open interest). **OI settlement-date label (Nov 26, 2026, critic: the Nov 25 report labelled the feed OI "most likely Mon Nov 23 OCC OI" while the dip alert's md said "Tue Nov 24 positions" and its own json said "TBD" — three labels for the same OI, whose figures agree):** OI is labelled with the pull date and time; the settlement date is stated only when verified from the feed (for example by diffing OI against the previous pull, method named), labelled "inferred" when inferred, never asserted from the lag pattern. The md and the json carry the same label.
 
-- Read put volume below spot as hedging unless the chain gives other evidence and read call volume inside the expected range as ordinary activity.
+- Put/call volume shows activity and where positioning sits, never motive: hedging vs betting is n/d without trade-side data (Jan 1, 2027 critic).
 
 - Give one line per stock that names the ceiling and the floor the chain implies and whether that confirms or contradicts the sell level.
 
@@ -110,3 +110,9 @@ The options check is done when it names the chain date and time, the expiry, the
 ## Critic rules (Dec 17, 2026)
 
 - **Estimator disagreement includes the central-difference check, not only the lognormal.** When primary, central-difference and lognormal chances at the printed level span more than 5 points, print the span as a range and name the estimators. Dec 16 printed ASML 86.4%/79.2% and TSM 81.8% alone while the options file's central-difference figures were 97.2% and 96.6% — the printed range hid the widest disagreement in its own file.
+
+## Critic rules (Jan 1, 2027)
+
+- **Define the term-structure words in this file.** IV = how much movement options prices imply, in % a year. Skew = how much more downside protection costs than upside. ATM = strike nearest today's price. OI = open interest, contracts still open. OTM = strike away from today's price on the side with no built-in value. 25-delta = the strike whose option price moves about 25 cents per $1 stock move. Whale = a very large options trader; direction n/d without a trade-side feed. Every output using these words prints the plain definition at first use.
+- **No motive reads from volume.** "Read put volume below spot as hedging" contradicted this skill's own volume-is-activity rule. Volume and open interest name where positioning sits, never why; hedging vs betting prints n/d without trade-side data.
+- **Lognormal cross-check defined or dropped.** It was required in the disagreement rule but never defined. Lognormal check = chance above the level assuming returns follow a lognormal curve with the chain's implied volatility; if the run does not compute it, the span names only the estimators actually computed.
