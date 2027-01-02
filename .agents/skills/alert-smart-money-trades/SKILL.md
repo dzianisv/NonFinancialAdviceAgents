@@ -31,6 +31,7 @@ Run commands from this skill's directory (`.agents/skills/alert-smart-money-trad
 3. Never put a token in this skill or print one.
 4. **Send nothing when nothing qualifies.** Silent run = update the state file and stop.
 5. Tag movements in the daily report table as [TABLE] — never [HELD] — except the held flag in "Flow legs", which marks movements touching a held ticker `[HELD]` and lists them first. (The user does not hold every table name.)
+6. **Price and trade date on every reported movement (user, Jan 2, 2027).** Every line in the note shows the trade date (not only the filing date) and the price, using the per-source price rule in `smart-money-signals`: Form 4 — the exact filed price per share; ARK — the share count plus the close used for the dollar figure, labeled an estimate; PTR / OGE — the amount range as filed plus the market close on the trade date, labeled as the close, never a range midpoint presented as an exact price; 13F — the quarter-end close with the position date. When a source discloses no price, the line says so explicitly instead of omitting it.
 
 Both scripts use Python 3 standard library. No venv needed.
 
