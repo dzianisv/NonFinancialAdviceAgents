@@ -529,7 +529,6 @@ THINKER-PERSONA LENSES (worldview-based):
 ├── research-michael-pettis  S-I=CA / "trade wars are class wars" / China
 ├── research-russell-napier  financial repression / credit guarantees / structural inflation
 ├── investor-warren-buffett  circle of competence / moat / margin of safety / Buffett Indicator
-├── stocks-hold-or-sell      STUB → stocks-report §Hold-or-sell review of losing positions
 ├── investor-benjamin-graham  Mr. Market / net-nets / Graham number / 7 criteria
 └── research-morgan-housel  behavioral guardrail (non-voting) — "enough" / room for error
 
@@ -639,7 +638,6 @@ robinhood-connector ───── Robinhood agentic MCP (notification → live
 | [research-michael-pettis](research-michael-pettis/SKILL.md) | Trade / capital-flows / China |
 | [research-russell-napier](research-russell-napier/SKILL.md) | Financial repression / structural-inflation |
 | [investor-warren-buffett](investor-warren-buffett/SKILL.md) | Bubble-discipline / quality-value / cash-as-option |
-| [stocks-hold-or-sell](stocks-hold-or-sell/SKILL.md) | STUB — retired Jan 1, 2027; the protocol lives in [stocks-report §Hold-or-sell review](stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions) |
 | [investor-benjamin-graham](investor-benjamin-graham/SKILL.md) | Rules-based value origin — margin of safety, Mr. Market |
 | [research-morgan-housel](research-morgan-housel/SKILL.md) | Behavioral-finance / investor-psychology guardrail |
 
