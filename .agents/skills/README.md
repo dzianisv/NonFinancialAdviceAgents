@@ -502,7 +502,7 @@ crypto-defi-portfolio-manager (PM — delegates to subagent team)
 ├── uses: crypto-token-screener (6-point value-accrual + BTC hurdle)
 ├── uses: analyst-crypto (protocol/DeFi risk signals, references/risk-assessment.md)
 ├── uses: crypto-defi-yield-data (DeFi yield discovery, references/yield-strategies.md; live net APY rule)
-└── uses: crypto-portfolio-sentry / crypto-alert-uptrend (daily watch & history audit; BTC cycle alerts)
+└── uses: crypto-portfolio-sentry / alert-crypto-uptrend (daily watch & history audit; BTC cycle alerts — alert-crypto-uptrend lives in dzianisv/skills-internal)
 │
 → weekly cycle: assess → research → ticket → investor executes
 → NEVER holds shitty assets; reasons from crypto-native risk
@@ -665,7 +665,7 @@ robinhood-connector ───── Robinhood agentic MCP (notification → live
 | [analyst-stocks](analyst-stocks/SKILL.md) | Stock hub/router + decision checklists (Cases A–E) |
 | [analyst-crypto](analyst-crypto/SKILL.md) | Crypto hub/router + decision checklists |
 | [crypto-portfolio-sentry](crypto-portfolio-sentry/SKILL.md) | Daily watch, deep scan, history audit |
-| [crypto-alert-uptrend](crypto-alert-uptrend/SKILL.md) | BTC cycle alerts |
+| alert-crypto-uptrend (dzianisv/skills-internal) | BTC cycle alerts |
 | [crypto-defi-yield-data](crypto-defi-yield-data/SKILL.md) | Shared data core: net APY rule, fetchers, lister |
 
 ### Equity desk
@@ -698,7 +698,6 @@ robinhood-connector ───── Robinhood agentic MCP (notification → live
 | Skill | Role |
 |-------|------|
 | [skill-supervisor](skill-supervisor/SKILL.md) | Propose/dispose improvement loop (anti-reward-hacking) |
-| [hedge-fund-committee-eval](hedge-fund-committee-eval/SKILL.md) | Blind LLM-as-judge for committee runs (0-100) |
 | [crypto-workflow-eval](crypto-workflow-eval/SKILL.md) | Blind LLM-as-judge for crypto workflow (0-100) |
 
 ### Operational / infrastructure

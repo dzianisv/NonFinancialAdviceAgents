@@ -795,14 +795,15 @@ fetches, normalizes, and dedupes the financial-news pipeline. Remaining standalo
 | `analyst-stocks` | Stock hub/router and decision checklists (Cases A-E) |
 | `analyst-crypto` | Crypto hub/router and decision checklists (Cases A-E) |
 | `crypto-portfolio-sentry` | Daily DeFi watch, deep protocol-exposure scan, realized-yield history audit |
-| `crypto-alert-uptrend` | BTC cycle alerts: KNIFE / INTEREST / CAPITULATION |
+| `alert-crypto-uptrend` (dzianisv/skills-internal) | BTC cycle alerts: KNIFE / INTEREST / CAPITULATION |
+| `credit-regime-dip-deployment` | Credit-regime dip deployment: how to buy a dip (lump vs ladder vs DCA) by credit-spread regime |
 | `crypto-defi-yield-data` | Shared core: live net APY after fees, T-bill, pool discovery, vault status, position lister |
 | `hedge-fund-manager` | Portfolio-level management and sizing |
-| `hedge-strategy-builder` | 3-stage strategy pipeline: generate 3 candidates → backtest (CAGR/Sharpe/DD/win rate) → risk-reward refinement |
 | `multi-lens-quorum` | Convene N lenses on a judgment call |
 | `portfolio-construction` | Portfolio construction and allocation |
 | `rebalancing` | Rebalancing logic |
 | `risk-management` | Risk management and position sizing |
+| `stocks-dip-alert` | Daily dip alert for VOO, QQQ and top holdings — notifies only on an actionable BUY / SELL / TRIM |
 | `tax-loss-harvesting` | Tax-loss harvesting |
 | `tax-advisor` | Personal US tax: gather every document and income source, quarterly estimated-tax safe-harbor checks (Form 2210), pre-filing completeness, IRS Wage & Income Transcript reconciliation, and line-by-line review of a drafted 1040/1040-X (Form 8606 line 7 vs line 8) — see `.agents/skills/tax-advisor/README.md` |
 | `tradfi-portfolio-manager` | TradFi portfolio manager skill |

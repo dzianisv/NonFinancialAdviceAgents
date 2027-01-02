@@ -558,7 +558,7 @@ The book is ~fully invested, so a buy recommendation without a funding source is
 - Columns: `SELL (source) | $ | → | BUY (accumulate) | $ | Why buy-side is the better 1–2yr hold`.
 - No SWAP table when the run recommends no buys — silence, not an empty table.
 
-**Publishing note (from stocks-daily, not migrated):** stocks-daily published via analyst-stocks' Notion config and a Telegram channel read from `.cache/stocks-daily/telegram.yaml` (both config-gated, opt-in, and no cron job ran stocks-daily). That wiring was NOT moved here: this report keeps its own delivery (chat + the Notion delivery above). If a Telegram swap post is wanted again, wire it as a new delivery rule here — do not resurrect stocks-daily.
+**Publishing note (from stocks-daily — Telegram publishing dropped, Jan 1, 2027):** stocks-daily published via analyst-stocks' Notion config and a Telegram channel read from `.cache/stocks-daily/telegram.yaml`. That wiring is dropped, not pending migration: the `telegram.yaml` config was deleted on Jan 1, 2027, and this report's delivery is chat + the Notion delivery above only. Do not resurrect stocks-daily or its Telegram publishing.
 
 Educational analysis, not personalized investment advice.
 

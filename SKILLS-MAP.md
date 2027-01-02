@@ -56,7 +56,7 @@ QUESTION TYPE
      │
      └── any crypto / DeFi / staking / vault / perp question
               → analyst-crypto  (`.agents/skills/analyst-crypto/` — hub/router + case checklists; never Lynch/Weinstein)
-                  ├── crypto-portfolio-sentry · crypto-defi-portfolio-manager · crypto-alert-uptrend
+                  ├── crypto-portfolio-sentry · crypto-defi-portfolio-manager · alert-crypto-uptrend (dzianisv/skills-internal)
                   └── crypto-defi-yield-data (shared core: live net APY after fees, fetchers, lister)
 ```
 
@@ -69,6 +69,7 @@ QUESTION TYPE
 | Skill | Cadence | Trigger type |
 |-------|---------|-------------|
 | dip-screener | daily | silent-unless-signal |
+| stocks-dip-alert | daily | silent-unless-actionable-dip |
 | regime-detection | daily | silent-unless-transition |
 | alert-smart-money-trades | daily | silent-unless-≥2-pool-hits |
 | feed-fomc | daily | silent-unless-fed-event |
@@ -119,7 +120,6 @@ all `analyst-*` lenses (consumed by multi-lens-quorum),
 | Skill | When |
 |-------|------|
 | skill-supervisor | before shipping any SKILL.md edit |
-| hedge-fund-committee-eval | after running hedge-fund-committee-workflow |
 | crypto-workflow-eval | after running research-market-workflow (crypto) |
 
 ### Deprecated — do not use
