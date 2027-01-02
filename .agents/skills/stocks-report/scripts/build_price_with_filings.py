@@ -152,11 +152,19 @@ def fmt_shares(sh):
 
 
 def quarter_end_before(d):
-    """Latest quarter-end (Mar 31 / Jun 30 / Sep 30 / Dec 31) on or before d."""
-    for m, day in ((12, 31), (9, 30), (6, 30), (3, 31)):
-        q = date(d.year, m, day)
-        if q <= d:
-            return q
+    """Latest quarter-end whose 13F filings can exist by the run date d.
+
+    13F reports are due 45 days after quarter-end, so the plottable
+    quarter is the latest quarter-end q with q + 45 days <= d. (Fix
+    2027-01-01: the old rule, latest quarter-end on or before the last
+    price bar, picked Dec 31 on a Jan 1-2 run and labelled Sep 30
+    positions as a Dec 31 "Q3 13F" diamond.)"""
+    from datetime import timedelta
+    for year in (d.year, d.year - 1):
+        for m, day in ((12, 31), (9, 30), (6, 30), (3, 31)):
+            q = date(year, m, day)
+            if q + timedelta(days=45) <= d:
+                return q
     return date(d.year - 1, 12, 31)
 
 
@@ -308,8 +316,7 @@ def main():
     top_fund = holders[0] if holders else None
     q3 = load_json(args.q3_13f)
     q3_text = (q3 or {}).get("tickers", {}).get(t)
-    q_end = quarter_end_before(date.fromisoformat(
-        df.index[-1].strftime("%Y-%m-%d")))
+    q_end = quarter_end_before(asof)
     q3_close = None
     for dstr in sorted(close_by_date, reverse=True):
         if dstr <= q_end.isoformat():
@@ -463,7 +470,7 @@ def main():
             off, va = (0, -28), "top"
         else:
             off, va = (0, 12), "bottom"
-        ax.annotate("Q3 13F %s" % q_end.strftime("%b %d"),
+        ax.annotate("Q%d 13F %s" % ((q_end.month - 1) // 3 + 1, q_end.strftime("%b %d")),
                     xy=(d, q3_close), xytext=off, textcoords="offset points",
                     ha="center", va=va, fontsize=9,
                     arrowprops=dict(arrowstyle="->", color="#111111", lw=0.8))
@@ -518,8 +525,8 @@ def main():
             l_oge = ""
         l3_parts = []
         if q3_close:
-            l3_parts.append("13F Q3 (%s, close %.2f USD): %s."
-                            % (q_end.strftime("%b %d"), q3_close,
+            l3_parts.append("13F Q%d (%s, close %.2f USD): %s."
+                            % ((q_end.month - 1) // 3 + 1, q_end.strftime("%b %d"), q3_close,
                                q3_text or "no Q3 changes in this run's filings file"))
         if top5 is not None:
             top_name = (top_fund.get("fund") or top_fund.get("holder") or "")
@@ -592,7 +599,7 @@ def main():
     print("OGE: %d buys avg %s / %d sells avg %s"
           % (len(oge_buys), ("%.2f" % o_avg) if o_avg else "n/a",
              len(oge_sells), ("%.2f" % o_savg) if o_savg else "n/a"))
-    print("13F Q3 close: %s (quarter-end %s); Q2 top5: %s"
+    print("13F close: %s (quarter-end %s); top5: %s"
           % (("%.2f" % q3_close) if q3_close else "n/a", q_end,
              ("%.2f%%" % top5) if top5 is not None else "n/a"))
 
