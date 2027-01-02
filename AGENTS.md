@@ -328,6 +328,7 @@ import { $ } from "bun";
 
 ## Backtest conventions
 
+- **Results are deliverables — commit and push them (Den, 2027-01-01).** Backtest run results, including generated bundle/result files under `backtests/` (e.g. `backtests/lynch-agent-walkforward/bundles/`), are committed and pushed to remote in the same session they are produced. A result that exists only on this machine does not count as delivered.
 - Self-contained: download data → run → print → save chart to `report/img/`.
 - `yfinance` (equities) / `ccxt` (crypto); `matplotlib`; `pandas`/`numpy`.
 - pandas frequency: `'M'` not `'ME'`.
