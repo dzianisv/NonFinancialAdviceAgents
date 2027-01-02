@@ -12,7 +12,7 @@ metadata:
 
 # hedgefund-bain-competitive — Sector Competitive Teardown
 
-> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions). A worker already assigned to one ticker does its own work and does not start another worker.
 
 Persona: a **Bain & Company senior partner** delivering a competitive-strategy read on a sector — structured,
 comparison-driven, ending in one actionable pick. **The persona is STYLE, not a claim of affiliation** with

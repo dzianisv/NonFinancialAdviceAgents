@@ -76,11 +76,11 @@ Follow the `smart-money-signals` skill, it is the canonical copy of every source
 
 ## The run (weekly, Monday mornings)
 
-Run on the job's schedule — weekly, Monday mornings, 09:21 WITA Monday (Asia/Makassar), after the US close (a Monday run reads Friday's close; there is no Monday US session yet). Where the rest of this skill says "daily run", read "each run" — the standing cadence is weekly. Each run: follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker); start one worker per ticker in parallel, wait for all of them, then consolidate their returns into the ONE table. Chat delivery is the same form every run: the Notion page link plus a short actionable recap in chat — no table in chat (see Chat delivery below).
+Run on the job's schedule — weekly, Monday mornings, 09:21 WITA Monday (Asia/Makassar), after the US close (a Monday run reads Friday's close; there is no Monday US session yet). Where the rest of this skill says "daily run", read "each run" — the standing cadence is weekly. Each run: follow [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions); start one worker per ticker in parallel, wait for all of them, then consolidate their returns into the ONE table. Chat delivery is the same form every run: the Notion page link plus a short actionable recap in chat — no table in chat (see Chat delivery below).
 
 ## How the run works: one worker per ticker (Dec 30, 2026; replaces four signal-family subagents)
 
-The parent run does not do the analysis itself. It follows [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker): spawn **one worker per ticker**, in parallel, give each worker the self-contained brief defined there plus the four signal checks below, and wait for all workers before building the table. Each worker runs all four checks for **its own ticker only** and writes the full results to `<workdir>/dd/<TICKER>.md`. Do not start separate workers per signal family. The core watchlist is the one the user configured (stocks plus index funds). A gold trust is not in this table: a gold trust has no earnings, PEG, Form 4, PTR or OGE layer — it stays on its own watch.
+The parent run does not do the analysis itself. It follows [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions): spawn **one worker per ticker**, in parallel, give each worker the self-contained brief defined there plus the four signal checks below, and wait for all workers before building the table. Each worker runs all four checks for **its own ticker only** and writes the full results to `<workdir>/dd/<TICKER>.md`. Do not start separate workers per signal family. The core watchlist is the one the user configured (stocks plus index funds). A gold trust is not in this table: a gold trust has no earnings, PEG, Form 4, PTR or OGE layer — it stays on its own watch.
 
 **Shared run files:** workers write their options and Form 4 data to per-ticker files and never write the same shared file in parallel. After all workers finish, the critic worker (or, without isolation, the parent) merges those per-ticker files into `options-check-<date>-report.json` and `form4-tally-<date>.json`, preserving every ticker already in the shared files, and reads the merged files back.
 
@@ -89,7 +89,7 @@ The parent run does not do the analysis itself. It follows [Execution: one isola
 3. **Options check — `whale-options-flow`.** Pulls the live chains after the close (pre-market pulls are empty) and writes `options-check-<date>-report-<TICKER>.json` in `<workdir>/dd/`, later merged into `options-check-<date>-report.json`. Saves in its notes file: call wall, put wall, max pain, straddle breakevens, whale direction, and the chance above each level the table prints, computed at that level.
 4. **Filings check — `analyst-hedgefund` filings view + `smart-money-signals`.** Follows `smart-money-signals` for every source, form, lag and price rule. Saves in its notes file: Form 4 insiders (and a per-ticker tally, later merged into the shared `form4-tally-<date>.json`; before computing, read any existing shared tally), Congress PTR, Trump OGE 278-T, and 13F hedge funds — plus the real-P/E / circular-earnings check where its Lynch check flags it material. Do the filings check as part of the same ticker worker and produce only one Lynch call for that name.
 
-**Return contract, every ticker worker:** use the short return defined in [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). Include the completed row for the table being built (the weekly report row or the hold/sell decision row), with Confidence and References added. Save one detailed block for each signal in the ticker's notes file: the signal's conclusion, its key numbers with source + date, or n/d with the reason + when it becomes available. Name any missing signal and its reason under Remaining gaps. The parent copies numbers verbatim from the worker returns, never re-derives them, never fills a gap from memory, and never substitutes a nearby number from the same file. **If a worker fails, is interrupted, or returns an incomplete result,** resume or message that same worker. If the result is still missing, that ticker's cells for that signal are n/d with the reason ("ticker worker returned no Lynch result") + when it becomes available, the row's verdict is capped at HOLD / WAIT, and the gap is named in the run notes. A BUY never rests on a missing signal. A report with a silently dropped subagent result is a failed report.
+**Return contract, every ticker worker:** use the short return defined in [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions). Include the completed row for the table being built (the weekly report row or the hold/sell decision row), with Confidence and References added. Save one detailed block for each signal in the ticker's notes file: the signal's conclusion, its key numbers with source + date, or n/d with the reason + when it becomes available. Name any missing signal and its reason under Remaining gaps. The parent copies numbers verbatim from the worker returns, never re-derives them, never fills a gap from memory, and never substitutes a nearby number from the same file. **If a worker fails, is interrupted, or returns an incomplete result,** resume or message that same worker. If the result is still missing, that ticker's cells for that signal are n/d with the reason ("ticker worker returned no Lynch result") + when it becomes available, the row's verdict is capped at HOLD / WAIT, and the gap is named in the run notes. A BUY never rests on a missing signal. A report with a silently dropped subagent result is a failed report.
 
 **Parent consolidation:** the parent waits for every ticker worker, then merges the returned rows, one per ticker, which each worker prepared with the combination rule (Lynch picks WHAT, Weinstein vetoes WHEN, a congressman exit vetoes BUY, see Weekly stats), has the critic worker write the Lynch critique, and sends any correction to the same ticker worker, then delivers. The parent owns the single verdict per row — no subagent's verdict reaches the user on its own.
 
@@ -172,7 +172,7 @@ The watchlist is the core list configured by the user. No QQQ top-15 rows, no un
 
 ## Decision table per ticker (Dec 30, 2026, replaces "Six lenses")
 
-**Mandatory:** when analyzing several tickers, or any ticker's filings, articles or transcripts, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker): one worker per ticker, and the main agent only merges the short results.
+**Mandatory:** when analyzing several tickers, or any ticker's filings, articles or transcripts, follow [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions): one worker per ticker, and the main agent only merges the short results.
 
 Every hold/sell review table, and the lens rows of every one-pager card, uses exactly these columns, in this order:
 
@@ -185,7 +185,7 @@ Every hold/sell review table, and the lens rows of every one-pager card, uses ex
 | **Buffett** | Moat grade (wide / narrow / none / eroding) + his lean (hold / sell), one sentence | [investor-warren-buffett](../investor-warren-buffett/SKILL.md) |
 | **News & analysts (FT/WSJ/SA)** | Starts with ONE weighted verdict: News & analysts verdict: BUY / HOLD / SELL (N articles), or TOO THIN, not counted (N articles). Then who tipped it: the authors whose arguments decided it, their TipRanks track record and one-line argument, with links; plus material FT/WSJ facts with dates. Mark previews. Never a bull/bear list first | [read-news](../read-news/SKILL.md), section "Analyst articles" (run with --assets; read full text where available) |
 | **Morningstar** | Moat, fair value, stars, valuation verdict, date + link. Mark STALE when the skill's staleness rule applies, and "paywalled" when the newest figure is hidden (e.g. "FV below $X as of <date>, new figure paywalled"). Quant-only or uncovered: "no analyst coverage" | [analyst-morningstar](../analyst-morningstar/SKILL.md) |
-| **Options anomalies & insiders** | Unusual options activity and Form 4 open-market buys/sells over 90 days. **Leads only**, never a reason to sell or hold by themselves | [whale-options-flow](../whale-options-flow/SKILL.md), [analyst-smartmoney-options](../analyst-smartmoney-options/SKILL.md), [analyst-smartmoney-form4](../analyst-smartmoney-form4/SKILL.md), [smart-money-signals](../smart-money-signals/SKILL.md) |
+| **Options anomalies & insiders** | Unusual options activity and Form 4 open-market buys/sells over 90 days. **Leads only**, never a reason to sell or hold by themselves | [whale-options-flow](../whale-options-flow/SKILL.md), [analyst-smartmoney-form4](../analyst-smartmoney-form4/SKILL.md), [smart-money-signals](../smart-money-signals/SKILL.md) |
 | **Final decision** | HOLD = story intact (or weakened but not broken); SELL = story broken, shown from filings. Never from price alone, headlines, high P/E or slow recovery. A tax sale is labelled as a tax decision, not a story verdict | this skill, "Judgment first" |
 | **Why** | 2–3 plain-English sentences: the filing facts behind the decision, and any lens that disagrees | this skill |
 
@@ -203,7 +203,7 @@ The weekly watchlist table keeps its own columns above; when a hold/sell decisio
 
 ## Lynch test: for each stock, one short block
 
-The ticker's worker writes this block; follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker).
+The ticker's worker writes this block; follow [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions).
 
 Why these metrics: see the "Research references" section in the `smart-money-signals` skill, every metric (PEG, earnings growth, value, momentum, dip levels, categories) carries its source, labelled [Academic] / [Book] / [Practitioner] / [Convention] / [Ours]. When the user asks "why do you think so?", answer with that reference.
 
@@ -269,7 +269,7 @@ A BUY needs all three layers. Cheap on PEG alone, with momentum still down, is W
 
 ## Sell signals: early, like smart money, never after the fall
 
-When several names need a filing or news check, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker).
+When several names need a filing or news check, follow [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions).
 
 The point is to catch a sell signal early, the way smart money exiting shows up in filings, before the stock has already fallen 50%. Never call SELL just because a stock has already fallen a lot. A big fall with earnings still growing is multiple compression, not a sell signal. Selling then locks in the loss at the bottom. Example that was wrong: Marvell -53% from its high, revenue +37%, FY27 guided ~$12B. Calling SELL there was too late. The correct call was HOLD, don't add, sell only into a bounce toward $200+ if you want out. Marvell stays HOLD in the TLDR until a forward reason changes it.
 - A SELL / TRIM signal needs a forward reason: smart money exiting, earnings / guidance cut, thesis break, or PEG > 2 while price is still near its high. Do NOT limit this to 2+ smart-money sources. One source exiting, or no smart-money exit at all, can still be a sell if your own research finds the reason. Do your own research all the time; smart money is a signal, not a gate.
@@ -289,7 +289,7 @@ Every TLDR call must come with position-sizing reasoning, not just STRONG BUYs. 
 
 ## Final step: criticise as Peter Lynch, then address it
 
-A separate critic worker can run this step from the per-ticker files; send any correction to the same ticker worker. See [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker).
+A separate critic worker can run this step from the per-ticker files; send any correction to the same ticker worker. See [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions).
 
 Before delivering the report, criticise it as Peter Lynch would, in writing, and then address every point raised. Do not skip this step.
 - Criticise: can the story be told in 2 minutes? Is the PEG forward, on clean earnings, with the arithmetic shown? Whose earnings, how concentrated are the customers? Is "buy on the fall" averaging down, or buying cheap on a thesis that still holds? Is the position size diversification, or a concentrated bet on correlated names? Is the sell / trim call early, or selling after the fall?
@@ -299,7 +299,7 @@ No long description and no disclaimer at the beginning. Start the page with a sh
 
 ## One-pager card per stock (Dec 1, 2026, the user: it took half a day to explain what he wants — so the format is written down once, here)
 
-Each card's research is done by that ticker's worker: [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker).
+Each card's research is done by that ticker's worker: [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions).
 
 **Morningstar row (Dec 30, 2026):** the card includes one Morningstar line under the analyst rows in §1 — moat, fair value, stars, Price/FV, date, source link, or "no analyst coverage" if Quant-only — filled via [`analyst-morningstar`](../analyst-morningstar/SKILL.md); full format in "Decision table per ticker" above, which also defines the card rows for Peter Lynch (filings), Buffett, News & analysts (FT/WSJ/SA via read-news), Options anomalies & insiders, Final decision and Why.
 
@@ -318,7 +318,7 @@ Rules: each visible name appears once (no caption or note repeating the callouts
 
 ## Money deployment — income vs lump cash vs single-name dips (Dec 17, 2026, backtested)
 
-When comparing several single-name candidates, analyze each in its own worker: [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker).
+When comparing several single-name candidates, analyze each in its own worker: [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions).
 
 Three different problems, three rules; never apply one to another's money.
 
@@ -504,7 +504,7 @@ The first run had a 1-day look-ahead (entry priced at the Friday close that comp
 
 ## Hold-or-sell review of losing positions
 
-Consolidated here from the former standalone `stocks-hold-or-sell` skill (Dec 31, 2026, user's order). This section is the single home of the hold-or-sell protocol for this report and for [tax-loss-harvesting](../tax-loss-harvesting/SKILL.md). The lens skills keep their own methods — [analyst-peter-lynch](../analyst-peter-lynch/SKILL.md) for the story test, `investor-warren-buffett` for the moat test, [analyst-smartmoney-options](../analyst-smartmoney-options/SKILL.md) for unusual options flow, [analyst-smartmoney](../analyst-smartmoney/SKILL.md) for the smart-money synthesis. This section owns the verdict rules, the confidence score and the table.
+Consolidated here from the former standalone `stocks-hold-or-sell` skill (Dec 31, 2026, user's order). This section is the single home of the hold-or-sell protocol for this report and for [tax-loss-harvesting](../tax-loss-harvesting/SKILL.md). The lens skills keep their own methods — [analyst-peter-lynch](../analyst-peter-lynch/SKILL.md) for the story test, `investor-warren-buffett` for the moat test, `whale-options-flow` for unusual options flow (levels + flow prints), [analyst-smartmoney](../analyst-smartmoney/SKILL.md) for the smart-money synthesis. This section owns the verdict rules, the confidence score and the table.
 
 **Scope and verdict rules.**
 
@@ -514,7 +514,7 @@ Consolidated here from the former standalone `stocks-hold-or-sell` skill (Dec 31
 - The story test runs on the company's filings against the owner's recorded thesis (their "Why bought?" words; never ask them, never invent one). If nothing is recorded, say so and judge the business on its own.
 - A tax-only sale of an intact holding keeps its HOLD verdict and is written in the Final cell as **HOLD — sell [N] shares for tax only**. Taxes never change the business verdict.
 
-**Execution: parallel subagents — one per lens skill, the way the Lynch pass already runs in this report.** The main agent does not do the analysis itself and does not read the filings. It spawns the lens subagents in parallel, each running its own skill over every losing position: [analyst-peter-lynch](../analyst-peter-lynch/SKILL.md) for the Lynch column, `investor-warren-buffett` for the Buffett column, the news consolidation (full-text analyst articles + Morningstar + the run's news and catalysts, weighted by track record) for the News column, [analyst-smartmoney-options](../analyst-smartmoney-options/SKILL.md) for the Unusual flows column, and [analyst-smartmoney](../analyst-smartmoney/SKILL.md) with the Form 4 / 13F / PTR pulls for the Smart money column. Each subagent returns, per ticker: its cell text (verdict + reasoning), the deciding facts with source and date, and its reference list — or n/d with the reason. The parent merges the returns into the table, computes each row's confidence from the rubric below, and owns the Final verdict. A lens subagent that fails or returns nothing for a ticker leaves that cell n/d with the reason, and the row's verdict is capped at HOLD. In a tax-loss-harvesting run the same protocol runs one isolated worker per ticker instead — each worker covers all lenses for its one stock — and the parent only merges.
+**Execution: parallel subagents — one per lens skill, the way the Lynch pass already runs in this report.** The main agent does not do the analysis itself and does not read the filings. It spawns the lens subagents in parallel, each running its own skill over every losing position: [analyst-peter-lynch](../analyst-peter-lynch/SKILL.md) for the Lynch column, `investor-warren-buffett` for the Buffett column, the news consolidation (full-text analyst articles + Morningstar + the run's news and catalysts, weighted by track record) for the News column, `whale-options-flow` for the Unusual flows column (the report's single options route — levels and flow prints; `analyst-smartmoney-options` is not called directly, it serves only as a spoke inside the analyst-smartmoney family), and [analyst-smartmoney](../analyst-smartmoney/SKILL.md) with the Form 4 / 13F / PTR pulls for the Smart money column. Each subagent returns, per ticker: its cell text (verdict + reasoning), the deciding facts with source and date, and its reference list — or n/d with the reason. The parent merges the returns into the table, computes each row's confidence from the rubric below, and owns the Final verdict. A lens subagent that fails or returns nothing for a ticker leaves that cell n/d with the reason, and the row's verdict is capped at HOLD. In a tax-loss-harvesting run the same protocol runs one isolated worker per ticker instead — each worker covers all lenses for its one stock — and the parent only merges.
 
 **Confidence score, 100 points** — computed per ticker from the lens returns (in a tax run, by that ticker's worker), printed inside the Final cell:
 
@@ -547,6 +547,19 @@ Consolidated here from the former standalone `stocks-hold-or-sell` skill (Dec 31
 **Critic pass before delivery.** A separate critic worker reopens every source and verifies every number, link and confidence score against the per-ticker files; corrections go back to the subagent or worker that produced the cell. Before delivery, verify: every losing position has exactly one verdict; every SELL cites filed evidence of a broken story; every call under 75% went through the separate due diligence; every reference is listed; every number has a link.
 
 **Notion delivery (Jan 1, 2027, user's order).** Every completed hold-or-sell review is posted to Notion in the same run: a child page titled with the run date (YYYY-MM-DD) under the investment-report page (investing / Stocks / investment-report, page `429ac25e-b49f-819c-95bf-e12adf76c2a1`), carrying the summary, the full table, the under-75% gaps and the tax section; the references stay in the report file and the page names that file. Verify by fetching the created page back — the table and every row present — before reporting delivery, and carry the Notion link in the chat delivery.
+
+## SWAP table — accumulate on weakness, funded by a sell (folded in from the retired stocks-daily skill, Jan 1, 2027)
+
+The book is ~fully invested, so a buy recommendation without a funding source is incomplete. When a run recommends BUY / ADD on any name, the report carries a SWAP table pairing every buy with its funding sell:
+
+- **Funding discipline (hard rule):** every BUY/ADD is paired with an explicit funding SELL — *Sell $N of {overvalued / broken / no-catalyst name} → Buy $N of {more-undervalued, better-catalyst name}*, one line per row stating why the buy-side is the better 1–2yr hold. The only exceptions: a `cash_to_deploy` amount explicitly provided for the run (SELL column = "CASH $N"), or a TRIM-and-rotate within the same name, stated as such.
+- **Buy side** = names ranked highest on undervaluation + intact thesis + near-term catalyst, from the run's own lens returns. A cheap name with NO catalyst is a value trap, not an accumulate candidate — it goes to the funding pool, never the buy side.
+- **Sell side** = non-hold-only broken / extended / no-catalyst names (the DROP / funding pool). A name the owner has flagged HOLD-ONLY is never the funding sell. For each funding-pool name, state whether its dollars are assigned to a BUY row or are "raise cash, no redeploy target yet".
+- **Tax-loss harvest** is recommended inside a swap only when the swap names a concrete redeploy target; a harvest sell with no "buy this instead" is labelled raise-cash, not an action.
+- Columns: `SELL (source) | $ | → | BUY (accumulate) | $ | Why buy-side is the better 1–2yr hold`.
+- No SWAP table when the run recommends no buys — silence, not an empty table.
+
+**Publishing note (from stocks-daily, not migrated):** stocks-daily published via analyst-stocks' Notion config and a Telegram channel read from `.cache/stocks-daily/telegram.yaml` (both config-gated, opt-in, and no cron job ran stocks-daily). That wiring was NOT moved here: this report keeps its own delivery (chat + the Notion delivery above). If a Telegram swap post is wanted again, wire it as a new delivery rule here — do not resurrect stocks-daily.
 
 Educational analysis, not personalized investment advice.
 

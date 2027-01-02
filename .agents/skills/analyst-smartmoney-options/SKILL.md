@@ -22,6 +22,8 @@ This skill owns what happens below that: a named ticker, specific strikes, indiv
 multi-seat quorum, route aggregate reads to positioning and named-ticker flow reads here; do not
 assign both seats to the same signal.
 
+**stocks-report routing (Jan 1, 2027 consolidation):** stocks-report does not call this skill directly. Its single options route is `whale-options-flow`, which carries this skill's flow-print reading (sweeps vs blocks, volume vs OI, aggressor side, hedge-as-signal caution). This skill serves only as a spoke inside the `analyst-smartmoney` family.
+
 ## Worldview
 
 The core thesis is weak and must be stated plainly: **a single large print is rarely informative.**

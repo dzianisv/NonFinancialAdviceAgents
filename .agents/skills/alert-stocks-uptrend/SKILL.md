@@ -24,7 +24,7 @@ The daily job `alert-stocks-uptrend` runs all three parts after the US close, in
 5. **Public skill, generic content.** Keep watchlists beyond the broad benchmark funds, holdings, amounts, shares, cost basis, account ids and state in the user's private configuration. Never write them here.
 6. **Write in plain English.** No idioms or unexplained jargon. Explain any technical term at first use. For a company, say what it sells rather than printing only an investing category.
 7. **Recurring buys are a separate plan.** These alerts do not stop the user's approved recurring investments. Monthly income invested on arrival: H-026 PASS. Never apply this skill to crypto; Lynch analysis does not apply to indexes or ETFs.
-8. When company-level analysis covers several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker assigned to one ticker does its own work.
+8. When company-level analysis covers several tickers, follow [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions). A worker assigned to one ticker does its own work.
 
 | Level (first close from the trailing 52-week / 252-day closing high) | Indexes: S&P 500, Nasdaq-100, VOO, QQQ | Individual stocks |
 |---|---|---|

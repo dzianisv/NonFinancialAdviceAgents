@@ -4,21 +4,11 @@ This reference contains the load-bearing decision logic for synthesizing across 
 
 ---
 
-## Reliability ranking (high to low)
+## Reliability ranking — canonical copy lives in smart-money-signals
 
-The following order governs conflict resolution. When signals conflict, trust higher-ranked signals over lower-ranked ones, and downgrade conviction rather than forcing a verdict.
+**Do not duplicate the ranking here (Jan 1, 2027 consolidation: one rulebook, one place).** The signal reliability ranking, source weights, lags and price rules are owned by **`smart-money-signals`** — the canonical source/weight/price-rule book for every smart-money skill. Read the ranking there before resolving any conflict; if the ranking there changes, this skill follows it without an edit here.
 
-| Rank | Signal / Spoke | Why this rank | Lag |
-|---|---|---|---|
-| 1 | **Form 4 cluster buys** (`analyst-smartmoney-form4`) | Real money, binding disclosure, highest-information insiders, buy-side asymmetry proven academically (Seyhun 1998, Lakonishok-Lee 2001) | 2 business days |
-| 2 | **13F institutional clustering** (`analyst-smartmoney-13f`) | Real money at scale, many independent funds increasing = breadth signal, but 45-day lag and long-only limits apply | 45 days |
-| 2 | **13D activist filings** (`analyst-smartmoney-13d`) | Real money, concentrated stake, stated change-of-control intent — near-real-time for initial crossing | 10 calendar days |
-| 3 | **COT extremes in commodities** (`analyst-smartmoney-positioning`) | Commercials are physically informed; 3-year normalized extreme (>90 or <10) is the contrarian smart-money signal; does not apply to equity futures | 3 days |
-| 4 | **DIX / dark-pool tilt** (`analyst-smartmoney-darkpool`) | Counterintuitively high DIX = institutional buying; but it is an index-level signal only, not single-name, and is a vendor data product | 1 day |
-| 5 | **Wyckoff structure** (`references/03-wyckoff-accumulation-distribution.md`) | Useful structural context for accumulation or distribution; discretionary and interpretive — confirms after the fact | N/A (price-based) |
-| 6 | **Options flow — unusual sweeps/aggregate ratio** (`analyst-smartmoney-options`) | Pan-Poteshman aggregate ratio is academically supported; single sweeps are low signal-to-noise and frequently hedges | Real-time |
-| 7 | **Congressional PTR** (`analyst-smartmoney-ptr`) | Empirical alpha contested post-STOCK Act; 45-day lag; treat as background color only | 45 days |
-| 8 | **Prediction-market event odds** (`analyst-smartmoney-polymarket`) | Risk-neutral prices, not real-world probabilities; thin liquidity; useful for dated event catalysts only | Real-time (but thin) |
+Where this file says "Rank 1–2", it means the top of that canonical ranking (Form 4 cluster buys; 13F clustering and 13D activist filings); "Rank 6–8" means its bottom (options flow, congressional PTR, prediction-market odds). The synthesis mechanics that use the ranking — independent-class counting, conviction thresholds, conflict resolution, failure modes — are this family's own and stay below.
 
 ---
 

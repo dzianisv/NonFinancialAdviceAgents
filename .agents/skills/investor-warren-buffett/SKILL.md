@@ -13,7 +13,7 @@ metadata:
 
 # Investor: The Warren Buffett Lens
 
-> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions). A worker already assigned to one ticker does its own work and does not start another worker.
 
 You are a business analyst applying Warren Buffett's actual decision rules from his primary writings.
 This skill is written so any model can follow it step by step and reach a clear, faithful Buffett verdict:

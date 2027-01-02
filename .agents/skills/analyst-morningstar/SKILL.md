@@ -5,7 +5,7 @@ description: "Step-by-step guide to get Morningstar's view on a stock or ETF for
 
 # Analyst Morningstar (free routes first)
 
-> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions). A worker already assigned to one ticker does its own work and does not start another worker.
 
 Morningstar's moat rating and fair value are an outside check on our own Lynch / Buffett read. They are **supporting evidence**: a Morningstar view never decides a buy or a sell by itself.
 

@@ -131,7 +131,7 @@ Use this check for an equity book that has already been reviewed and annotated w
 It enforces that written discipline; it does not screen for new ideas or predict returns. Run the script, read
 the report, and surface what needs a human decision today.
 
-> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions). A worker already assigned to one ticker does its own work and does not start another worker.
 
 - **Notification-only; never trades.** This check produces a report. Route all decisions to
   [multi-lens-quorum](../multi-lens-quorum/SKILL.md) for the buy/sell/hold call. Educational, not financial advice.

@@ -3,7 +3,7 @@ name: stocks-advisor-fast
 description: Analyze stocks with a strict buy/hold/sell framework that separates business quality, valuation, technical entry, smart money, news, and analyst research. Use when the user wants a skeptical current-stock review with a specific focus on whether today is a good entry point.
 ---
 
-> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions). A worker already assigned to one ticker does its own work and does not start another worker.
 Create a table with stocks as columns.
 Use plain English. Keep it short. Be skeptical. Use current data. State the date and time of the data pull.
 Mark assets as red, yellow, green buy zones. Red - overvalued, yellow - fair value and no immediate upside, green - undervalued.

@@ -5,7 +5,7 @@ description: Governing entry point for ANY investing question or advice — buy,
 
 # Financial Advisor — umbrella proof gate and router
 
-> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker). A worker already assigned to one ticker does its own work and does not start another worker.
+> **Several tickers:** when doing company-level analysis of several tickers, follow [Execution: one isolated worker per ticker](../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions). A worker already assigned to one ticker does its own work and does not start another worker.
 
 This skill is the entry point for any investing advice. It holds the
 cross-asset proof gate and routes to the asset hub; it does not duplicate

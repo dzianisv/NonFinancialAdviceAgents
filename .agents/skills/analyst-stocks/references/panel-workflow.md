@@ -1,10 +1,10 @@
 # Optional stock panel
 
-Supporting procedure for workflows that still request a multi-seat panel, such as stocks-daily, research-market holdings sweeps, and hierarchy comparisons. Normal stock questions follow [analyst-stocks](../SKILL.md). This is not a separate skill. Panel output is supporting analysis; every verdict still passes [analyst-stocks](../SKILL.md) and the [financial-advisor proof gate](../../financial-advisor/SKILL.md). Stocks only; crypto routes to analyst-crypto.
+Supporting procedure for workflows that still request a multi-seat panel, such as research-market holdings sweeps, and hierarchy comparisons. Normal stock questions follow [analyst-stocks](../SKILL.md). This is not a separate skill. Panel output is supporting analysis; every verdict still passes [analyst-stocks](../SKILL.md) and the [financial-advisor proof gate](../../financial-advisor/SKILL.md). Stocks only; crypto routes to analyst-crypto.
 
 ## Procedure
 
-1. For several tickers, follow [Execution: one isolated worker per ticker](../../stocks-hold-or-sell/SKILL.md#execution-one-isolated-worker-per-ticker).
+1. For several tickers, follow [Execution: one isolated worker per ticker](../../stocks-report/SKILL.md#hold-or-sell-review-of-losing-positions).
 2. Screen every name: write a JSON input such as {"symbol": "AVGO", "period": "1y"} for each ticker, run python3 .agents/skills/analyst-stocks/scripts/fundamentals.py <ticker.json>, then run python3 .agents/skills/analyst-stocks/scripts/triage.py .cache/analyst-stocks/fundamentals --positions <positions.csv>. The positions file uses Position,MarketValue,Unrealized_PnL. Triage emits only REVIEW_NOW, REVIEW, or NO_ACTION. **No script may emit a verdict.** Prioritize REVIEW_NOW; when there are more than 12 names, run the full panel on the highest-priority names (about 10) and give the rest a one-line screen.
 3. Gather live company filings, news from read-news, prices, and smart-money data with python3 .agents/skills/analyst-stocks/scripts/smartmoney.py <TICKER> --days 120 --json. Name every missing source. 13F is due 45 calendar days after quarter end; it can corroborate newer disclosures but never originates a sell.
 4. Apply the verbatim prompts in [seat-prompts.md](seat-prompts.md) to each company one at a time within its worker.
@@ -136,7 +136,7 @@ empty, **skip publishing silently** and finish the run; absence is not an error.
 
 ## Publishing to Notion
 
-This skill is the **single owner** of Notion publishing for stock research (`stocks-daily` delegates here).
+This skill is the **single owner** of Notion publishing for stock research. (The retired `stocks-daily` skill used to delegate here; it was folded into stocks-report on Jan 1, 2027.)
 Publishing is opt-in and silent-skip — never fail the run because of it.
 
 1. **Read the publish target:**
