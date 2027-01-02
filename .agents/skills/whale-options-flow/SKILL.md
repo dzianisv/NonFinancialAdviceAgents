@@ -23,6 +23,16 @@ description: "Track whale / large options flow for a ticker: how much call and p
 
 - One file per run (Nov 18, 2026, critic): the report writes its options check to options-check-<date>-report.json and the dip alert to options-check-<date>-dipalert.json. Never write the shared options-check-<date>.json name from two runs. On Nov 17 the dip alert overwrote the report's file mid-run and the report had to fall back to its -subagent file.
 
+## Read flow prints — sweeps, blocks, volume vs open interest (moved from analyst-smartmoney-options, Jan 1, 2027 consolidation)
+
+This skill is the single options route for stocks-report, including the hold-or-sell **Unusual flows** column. The flow-print reading below came from `analyst-smartmoney-options`; that skill now serves only as a spoke inside the `analyst-smartmoney` family and is not called by stocks-report directly.
+
+- **Unusual = volume >> open interest.** Volume far exceeding existing OI at a strike means new positions opening, not rolls. Primary filter: pull the full chain for the 2–4 nearest liquid expiries; flag strikes where volume is >3× OI and the absolute size is meaningful for the ticker.
+- **Sweeps vs blocks.** A *sweep* splits one order across multiple exchanges to fill fast — urgency and directional intent; default sweeps toward signal. A *block* is negotiated, single-venue, and is **frequently a hedge** against an existing position, not a directional bet; default blocks toward noise until confirmed. A single large print is rarely informative — the primary failure mode is **hedge-as-signal**: a large put buy protecting a long position is not bearish conviction. State that limitation whenever a lone large block is the evidence.
+- **Aggressor side.** Where a feed gives it: call volume at/above the ask with vol>>OI = new long; at/below the bid = closing or short. Without aggressor side, say so — free chain data (Yahoo / Nasdaq strike-level volume + OI, Barchart unusual-activity flags) gives the vol/OI structure only, never the side.
+- **The signal that survives scrutiny:** repeated, aggressive, sweep-style accumulation at OTM strikes over multiple sessions, volume significantly exceeding OI, in a name with liquid options, confirmed by price trend (Pan & Poteshman 2006; Easley, O'Hara & Srinivas 1998). Require a pattern, not a point. OTM call buildup with fast-rising OI = positioning for a large move up — but the buyer can also be hedging or speculating small.
+- **Honest data statement, every Unusual flows read:** OPRA-level flow data (aggressor side, sweep tags, spread-leg isolation) is largely paywalled (unusualwhales, market-chameleon, cheddarflow). Free proxies give vol/OI structure — necessary, not sufficient. When working from free data, mark the read TENTATIVE and name the limitation; never present a free-proxy print as a tagged sweep.
+
 ## Read volume as activity only
 
 - Treat volume and open interest as a measure of activity and never as proof of direction.

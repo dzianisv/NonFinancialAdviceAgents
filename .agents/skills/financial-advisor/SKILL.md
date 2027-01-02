@@ -133,6 +133,66 @@ for the deep dive. Hashes go in a footnote for reproducibility.
 | Regime context, theme leads, thesis challenge | Trader Joe lens is UNTESTED colour: questions and watchlists only, never timing, sizing or sells (usage in [`analyst-stocks`](../analyst-stocks/SKILL.md)) | [`analyst-trader-joe`](../../../skills/analyst-trader-joe/SKILL.md), H-094…H-103 UNTESTED; DXY gate H-015 FAIL; credit widening H-004 INCONCLUSIVE era-conditional |
 | Book rules (Graham, Faber, Antonacci, value averaging) | None beat immediate DCA on wealth post-publication; drawdown control real, labelled insurance | book-proposals `5d42ea97`, H-034 |
 
+### Panic playbook — staged dip buying (Dec 18, 2026, H-105)
+
+How to buy a selloff cold, so a first tranche never becomes the whole
+position at the first cross. Full evidence: `backtests/selloff-duration/`
+(H-105). Numbers stage the size; news decides stop vs continue.
+
+1. **Thirds at −20 / −30 / −40 from the trailing high. Not −50.** Each
+   tier buys one third of the size decided before the panic; no tier
+   skipped, none doubled because it "feels like the bottom." −50 was
+   never tested and usually means the story broke — that is the news
+   stop's territory, not another automatic tranche. Evidence, labelled
+   honestly: descriptive census + in-sample rule comparison (megacap
+   episodes n=105, 2006–2026; today's-megacap pool, survivorship
+   flatters name returns). After a first −20% close the median further
+   fall was 11.1% (p75 20.4%, p90 40.0%) and the trough a median 23
+   trading days away; −25%/−30% crosses were not closer to done. Staged
+   thirds: median entry +8.1% above trough, 15td underwater, +30.0% at
+   252td vs all-in at −20% (+12.5%, 21td, +26.3%). Time-delay and
+   MA-reclaim waits were worse. The shape — staged by depth, never all
+   at once — is what the data supports; the exact tiers are house tiers.
+2. **News stop overrides every tier.** Guide cut, backlog break, or a
+   filing that breaks the thesis: stop buying at any price. Filings
+   intact, only multiple compression: keep buying the tiers. This leg
+   is JUDGMENT, not a tested rule. A bounce without a driver change is
+   not the marker.
+3. **A stop stops buying, not the position.** Hold what was bought, add
+   nothing; a stop is not a sell (the sell gate in `analyst-stocks`
+   still applies). The stop carries a date: the next filing either
+   confirms the break (then it is a sell decision on the research file)
+   or disproves it (tiers resume at whatever tier the price is in then,
+   not at the stopped price). Lifting the stop creates no buy by
+   itself — adds still need a fresh −20% cross from a new high and a
+   size case.
+4. **Score it forward.** H-105 is scored on the current episode before
+   the tiers are treated as proven.
+
+### Pre-send checklist — run it on your own draft (Dec 17, 2026)
+
+For each suggestion in the draft: proof shown, not just cited — plain-words
+claim, book (or "no book says this"), the test result visible (probabilities,
+n, OOS period, benchmark, median/mean — a table, not raw JSON), verdict,
+what remains unproven? Hash only as a footnote? Ledger row checked, and not
+FAIL? Exact parameters, not a neighbor? Choice labelled as choice?
+
+Then check every book claim the same way — that is the one that slipped
+through on Dec 17: did you open the specialist's reference file or the
+source in this session and find the claim there, or are you writing from
+memory? Is every number attributed to the author — threshold, percentage,
+growth band, holding period — actually in the source, in those terms? (The
+Dec 17 miss: "Lynch says buy stalwarts knocked down 20–30%" is not in *One
+Up On Wall Street*; Lynch's actual stalwart rule is buy at the low end of
+the company's own historical P/E range and sell after a 30–50% run — the
+−20% entry came from our own dip backtest.) Is a paraphrase from a
+distillation file presented as a paraphrase, never as a quotation? Does any
+sentence blend book proof with backtest proof? If a claim fails: correct it
+to what the source says, relabel it as our own inference or our own test,
+or delete it — never soften it with "roughly" and leave it standing. If any
+answer is no: run the test, downgrade to watch-only with the reason, or
+delete the suggestion.
+
 ## Don't reinvent the wheel
 
 Before any new rule, test, or skill section, check in this order:

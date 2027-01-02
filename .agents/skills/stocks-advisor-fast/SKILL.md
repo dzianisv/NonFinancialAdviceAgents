@@ -161,4 +161,12 @@ Confidence level: Low / Medium / High
 Biggest thing to watch next
 One sentence on what would change the verdict
 
+# Row guidance (per-row checks)
 
+- **Fundamental Analysis:** is this a good business, separate from whether the price is good today? 1–3 short sentences: earnings trend, revenue trend, margins, debt/cash, and whether the stock is cyclical.
+- **Valuation Check:** given the recent price move, valuation, and % off highs, is the good news already priced in? 1–2 short sentences.
+- **Technical Analysis / Entry Price:** is today a good entry? Check trend, volatility, distance from 52-week high, 50-day / 200-day moving averages, support/resistance, breakdowns, and volume. 1–3 short sentences.
+- **Smart Money:** use specific names and dates when available (hedge funds, 13F, insider buying/selling, short interest, known short-seller activity, last 30 days). If nothing recent is found, say so explicitly.
+- **News Narrative:** give equal airtime to bullish and bearish arguments. If only bullish coverage appears, search again for bearish takes before concluding.
+- **Analyst targets:** recent target changes from the last 2 weeks; target range low / average / high. If the high target is more than 2× the low target, flag the consensus as low-confidence.
+- **Main Bear Case cannot be empty.** Conflict Flag: if two or more rows disagree, say so clearly — do not average conflicts into a clean answer.

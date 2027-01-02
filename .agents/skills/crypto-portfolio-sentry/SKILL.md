@@ -184,6 +184,10 @@ POST https://api.maple.finance/v2/graphql
                  aumTimeSeries(range: WEEK) { loansUsd collateralUsd } } }
 ```
 
+**Gate — run only while a live syrupUSDC position exists.** Check the latest unified listing first: if no wallet holds syrupUSDC, skip this script and do not report Maple loan-book health — a protocol the owner no longer holds is not an alert. Re-enable only on a verified live syrupUSDC position.
+
+**Cannot see (periodic agent deep-dive, triggered by these warnings or monthly):** borrower identities, the affiliated-wallet share of loans (Nov 2026 Bitquery: ~70% to Maple-affiliated wallets), loan rates, borrower concentration (top-3 ≈ 66% of the book, Nov 26, 2026), and per-loan margin-call distance. No public endpoint exposes them — they need on-chain tracing and third-party assessments (Bitquery, LlamaRisk, TID). A (b)/(c) warning can also fire in a broad crypto selloff (collateral prices falling): a firing means "look at the book", not "money is lost".
+
 Thresholds (all WARN, never auto-alert): collateralRatio < 150%; series ratio down >3pp in 7 days; series loansUsd down >10% in 7 days; syrupUSDC NAV up <0.05% in 7 days while apy >4%. A warning means "look at the book", not "money is lost" — check whether the driver is collateral prices or loan-book shrinkage.
 
 ## Unified listing (scripts/positions.py)
