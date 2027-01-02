@@ -1,6 +1,6 @@
 # Land Search — Marin / Bay Area Container House
 
-Find vacant land the user can actually put a container house on. Entry point is `analyst-housing` (evidence rule and validation checklist apply in full). Price method borrows from `housing-deal-evaluation` (sold comps only). A cheap lot that cannot legally hold a dwelling is not a candidate, it is a trap.
+Find vacant land Den can actually put a container house on. Entry point is `analyst-housing` (evidence rule and validation checklist apply in full). Price method borrows from `housing-deal-evaluation` (sold comps only). A cheap lot that cannot legally hold a dwelling is not a candidate, it is a trap.
 
 ## 1. Scope and defaults
 
@@ -54,7 +54,7 @@ A lot failing any gate is out, with the gate named. Do not score it, do not soft
   - Commercial and auction channels, which list residential-capable land too: Crexi, LoopNet, Auction dot com, Xome, Hubzu, foreclosure and REO listings.
   - Classifieds and FSBO: Craigslist, Facebook Marketplace, Nextdoor posts, OfferUp, local FSBO signs and boards, Marin IJ classifieds.
   - Public and distressed sales: Marin County tax-defaulted land sales and surplus property sales, probate and estate sales, trust sales, divorce and bankruptcy listings, code-enforcement and vacant-lot lists where published.
-  - Off-market: buildable vacant parcels identified in MarinMap with no listing, long-held by one owner, land value only on the assessor roll. Record them as off-market leads with APN and owner of record. No outreach without the user, but the lead itself is a result and belongs in the report.
+  - Off-market: buildable vacant parcels identified in MarinMap with no listing, long-held by one owner, land value only on the assessor roll. Record them as off-market leads with APN and owner of record. No outreach without Den, but the lead itself is a result and belongs in the report.
   - Local brokers who specialize in Marin land and builders who buy lots: their coming-soon and pocket listings are a source, checked by their own listing pages.
 
 - Dedupe across channels by APN. The same parcel on five sites is one candidate, priced once, from the freshest source.

@@ -5,7 +5,7 @@ description: "Format every housing report as one table — Address | Price | Roo
 
 # Housing rental table
 
-Scope: rentals and places to live. For properties FOR SALE, use `housing-deal-evaluation` instead (hub: `analyst-housing`) — purchase chat and Notion tables use `Address | Ask (STR% / LTR%) | STR @ 5% | LTR @ 5% | Reasoning`. Ask is the linked live price plus net yields at that ask, illustrative example: `[$500,000](url) (3.00% / 6.00%)`. STR @ 5% and LTR @ 5% are the fair price plus `(fair_price − ask) / ask` (illustrative examples: `~$300k (−40%)`, `~$600k (+20%)`, or `None` when that case's NOI ≤ 0) — no yield in those cells. Not this rental table.
+Scope: rentals and places to live. For properties FOR SALE, use `housing-deal-evaluation` instead (hub: `analyst-housing`) — purchase chat and Notion tables use `Address | Ask (STR% / LTR%) | STR @ 5% | LTR @ 5% | Reasoning`. Ask is the linked live price plus net yields at that ask, e.g. `[$499,950](url) (2.90% / 6.17%)`. STR @ 5% and LTR @ 5% are the fair price plus `(fair_price − ask) / ask` (`~$318k (−36%)`, `~$602k (+20%)`, or `None` when that case's NOI ≤ 0) — no yield in those cells. Not this rental table.
 
 ## Format — every housing post, no exceptions
 
