@@ -1,6 +1,6 @@
 ---
 name: crypto-defi-yield-data
-description: "Shared crypto/DeFi data core for analyst-crypto, crypto-portfolio-sentry, crypto-defi-portfolio-manager and crypto-alert-uptrend. Canonical home of the live net APY after curator/performance fees rule (Morpho v1/v2 GraphQL + REST fee note, 2027-01-31 GraphQL retirement, Fluid/Aave/Kamino/Maple/Euler/Beefy, match by chain + contract address, never DeFiLlama alone). Owns the shared fetchers: tbill.py, fetch_apys.py, morpho_vault_status.ts, hyperliquid_status.ts, merkl_rewards.ts, portfolio_cache.ts, the multi-chain lister/ scripts, and references for pool discovery and position listing. Use when a crypto skill or question needs a live net APY, vault lifecycle status, Hyperliquid/Merkl figures, the T-bill yardstick, pool discovery, or a multi-chain position list."
+description: "Shared crypto/DeFi data core for analyst-crypto, crypto-portfolio-sentry, crypto-defi-portfolio-manager and alert-crypto-uptrend. Canonical home of the live net APY after curator/performance fees rule (Morpho v1/v2 GraphQL + REST fee note, 2027-01-31 GraphQL retirement, Fluid/Aave/Kamino/Maple/Euler/Beefy, match by chain + contract address, never DeFiLlama alone). Owns the shared fetchers: tbill.py, fetch_apys.py, morpho_vault_status.ts, hyperliquid_status.ts, merkl_rewards.ts, portfolio_cache.ts, the multi-chain lister/ scripts, and references for pool discovery and position listing. Use when a crypto skill or question needs a live net APY, vault lifecycle status, Hyperliquid/Merkl figures, the T-bill yardstick, pool discovery, or a multi-chain position list."
 ---
 
 > **Local configuration:** If `~/.config/crypto-defi-yield-data/config` exists, read this skill and its references through `python3 <this-skill-directory>/private_config.py <file-relative-to-skill>` (default file: `SKILL.md`). The JSON file keeps user-specific paths, accounts and links outside the repository. `CRYPTO_DEFI_YIELD_DATA_CONFIG` selects another config file; `CRYPTO_DEFI_YIELD_DATA_<KEY>` overrides an individual `values` key. Without local configuration, use the generic instructions and ask the user for any required values.
@@ -14,7 +14,7 @@ One home for the data rules and fetchers the crypto skills share, so each of the
 | `analyst-crypto` | Hub/router; decision checklists Cases A–E | Live net APY, T-bill yardstick, pool discovery, risk-free comparison inputs |
 | `crypto-portfolio-sentry` | Daily broken-story watch, deep scan, history audit | Live net APY, multi-chain position lister, T-bill |
 | `crypto-defi-portfolio-manager` | Weekly review, caps, from→to tickets, scan workflow | Live net APY, pool discovery, vault status, Hyperliquid, Merkl, wallet cache |
-| `crypto-alert-uptrend` | BTC cycle alerts | Nothing required; T-bill if a yield comparison is requested |
+| `alert-crypto-uptrend` | BTC cycle alerts | Nothing required; T-bill if a yield comparison is requested |
 
 Routing in: `analyst-crypto` is the hub. This core is a data layer; it does not make buy/hold/exit decisions.
 

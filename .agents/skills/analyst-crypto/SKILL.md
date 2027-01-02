@@ -1,6 +1,6 @@
 ---
 name: analyst-crypto
-description: "Governing crypto skills registry and decision checklist. Use when any crypto, token, DeFi, staking, LST, vault, LP, perp, wallet, or on-chain question is asked — buy, hold, exit, deposit, stake, leverage, consolidate, or which crypto skill to load. Routes to the real crypto/DeFi skills, including the sibling skills crypto-portfolio-sentry, crypto-defi-portfolio-manager and crypto-alert-uptrend, and runs the case checklists. Never apply stock-only frameworks (analyst-peter-lynch, analyst-weinstein, investor-peter-lynch) to crypto."
+description: "Governing crypto skills registry and decision checklist. Use when any crypto, token, DeFi, staking, LST, vault, LP, perp, wallet, or on-chain question is asked — buy, hold, exit, deposit, stake, leverage, consolidate, or which crypto skill to load. Routes to the real crypto/DeFi skills, including the sibling skills crypto-portfolio-sentry, crypto-defi-portfolio-manager and alert-crypto-uptrend, and runs the case checklists. Never apply stock-only frameworks (analyst-peter-lynch, analyst-weinstein, investor-peter-lynch) to crypto."
 compatibility: opencode
 ---
 
@@ -56,7 +56,7 @@ Load first for any crypto / DeFi / on-chain question, then route:
 | Realized yield / vault-LP history audit | `crypto-portfolio-sentry` (history audit mode) |
 | Weekly DeFi review, rebalance, from→to tickets | `crypto-defi-portfolio-manager` |
 | Review yielding positions vs a BTC rotation | `crypto-defi-portfolio-manager` (scan workflow) |
-| BTC cycle / knife / interest / capitulation | `crypto-alert-uptrend` |
+| BTC cycle / knife / interest / capitulation | `alert-crypto-uptrend` |
 | Any "trade X" or new quantitative rule | `strategy-discovery-backtest` then `backtest` before sizing |
 
 ## Crypto skills registry
@@ -73,7 +73,7 @@ Homes: `.agents/skills/<name>/` in this repo (`<GITHUB_OWNER>/NonFinancialAdvice
 | `strategy-discovery-backtest` | Any "trade X" or new rule. PASS required before an order. |
 | `backtest` | Backtest a quantitative crypto signal or skill before sizing. |
 | `mkt` | Turn a crypto price or indicator trigger into a scheduled alert with a stated WHY. |
-| `crypto-alert-uptrend` | BTC cycle/state alerts: MVRV value bands, KNIFE / INTEREST / CAPITULATION, Coinbase premium, volume. |
+| `alert-crypto-uptrend` | BTC cycle/state alerts: MVRV value bands, KNIFE / INTEREST / CAPITULATION, Coinbase premium, volume. |
 | `skeptic` | Before presenting price levels, protocol mechanics, or macro claims. |
 | `regime-detection` | Risk-on / risk-off exposure dial that crypto-desk consumes. |
 
@@ -85,7 +85,7 @@ Each rule and workflow lives in exactly one skill. This hub routes to it and run
 |---|---|---|
 | `crypto-portfolio-sentry` | Daily broken-story watch (quantitative thresholds + news scan), position listing and DeFi snapshot, deep protocol-exposure scan (history, entry/exit terms, ERC-4626), realized-yield / history audits (realized vs unrealized split, per-leg attribution, incentives, loss + compensation) | "watch my DeFi positions", "did this vault break", "list my positions", "what protocols did these wallets touch", "can I exit", "what yield did I actually earn", "run over vault history" |
 | `crypto-defi-portfolio-manager` | Weekly DeFi book review, moderate-risk allocation bands and caps, stablecoin allowlist and reject list, wallet scan workflow (`crypto-defi-yield-data/scripts/fetch_apys.py`), from→to tickets | "manage my crypto/DeFi portfolio", "weekly review", "rebalance", "where to deploy USDC", "review my yielding positions" |
-| `crypto-alert-uptrend` | BTC cycle/state alerts: MVRV value bands, KNIFE / INTEREST / CAPITULATION, Coinbase premium, volume | "is BTC in a knife / interest / capitulation state", BTC cycle alert |
+| `alert-crypto-uptrend` | BTC cycle/state alerts: MVRV value bands, KNIFE / INTEREST / CAPITULATION, Coinbase premium, volume | "is BTC in a knife / interest / capitulation state", BTC cycle alert |
 | `crypto-defi-yield-data` | Shared data core: canonical live net APY after curator/performance fees rule, T-bill yardstick, pool discovery (`references/yield-strategies.md`), Morpho vault status, Hyperliquid, Merkl, wallet cache, multi-chain position lister (`scripts/lister/`, `references/position-lister.md`) | Any live net APY, vault status, T-bill, pool discovery or position-list lookup |
 
 ### Crypto-native analysis seats
@@ -206,7 +206,7 @@ Decision inputs for Cases A–E. Each lives in one reference file; open it when 
 ## Case C — Spot crypto buy / hold / exit
 
 - Thesis is crypto-native only: supply/unlock calendar, MVRV / realized price / on-chain demand, ETF and exchange flows, macro liquidity regime.
-- Route evidence through `analyst-onchain`, `analyst-macro`, `analyst-narrative`, and `crypto-alert-uptrend` as the question requires. `analyst-technical` may mark structure and invalidation only.
+- Route evidence through `analyst-onchain`, `analyst-macro`, `analyst-narrative`, and `alert-crypto-uptrend` as the question requires. `analyst-technical` may mark structure and invalidation only.
 - If MVRV comes from bitcoin-data.com or BGeometrics, print the as-of date and warn when it is stale.
 - Exit discipline: do not sell an underwater spot coin just to sit in cash, and do not keep a broken one only because selling realizes a loss. Compare it live against cash, a T-bill and the stronger candidate. Exit a broken story when rotating into a stronger candidate, or as an explicit tax-loss swap with a wash-sale / re-entry plan.
 - Hold check: a Hold on spot is stress-tested on crypto-native evidence (on-chain valuation, flows, supply / unlocks, derivatives, macro liquidity) against the best alternative; if it fails, say rotate or exit.

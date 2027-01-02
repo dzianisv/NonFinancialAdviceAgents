@@ -197,7 +197,7 @@ When reporting a run, the table carries the five inputs per row (or the key ones
 ### Telegram delivery
 
 The script owns Telegram delivery, like `watch.py` in
-crypto-alert-uptrend. The job posts the same text to the Stocks chat;
+alert-crypto-uptrend. The job posts the same text to the Stocks chat;
 the script sends it to Telegram itself when the alert fires.
 
 - Config lives in the state file only, never in this skill or the
